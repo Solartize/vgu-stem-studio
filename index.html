@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VGU STEM Studio — ECE Interactive Learning Hub</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX CSS & JS (CDN) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-subject="physics">
+  <!-- Mobile Drawer Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Course Navigation">
+      <div class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>VGU STEM Studio</h1>
+          <span>ECE Engineering Hub</span>
+        </div>
+        <button id="btn-close-sidebar" class="icon-btn mobile-only" aria-label="Close menu">
+          ✕
+        </button>
+      </div>
+
+      <!-- Subject Switcher -->
+      <div class="sidebar-section">
+        <div class="section-label">Subjects</div>
+        <div class="subject-switcher" role="tablist" aria-label="Select Subject">
+          <button class="subject-btn active" data-subject="physics" role="tab" aria-selected="true">
+            <span class="subject-dot" style="--dot: #38bdf8"></span>
+            <span class="subject-meta">
+              <strong>Physics 1</strong>
+              <small>ECE-PHY101</small>
+            </span>
+          </button>
+          <button class="subject-btn" data-subject="linalg" role="tab" aria-selected="false">
+            <span class="subject-dot" style="--dot: #a78bfa"></span>
+            <span class="subject-meta">
+              <strong>Linear Algebra</strong>
+              <small>ECE-MAT102</small>
+            </span>
+          </button>
+          <button class="subject-btn" data-subject="calculus" role="tab" aria-selected="false">
+            <span class="subject-dot" style="--dot: #34d399"></span>
+            <span class="subject-meta">
+              <strong>Calculus 1</strong>
+              <small>ECE-MAT101</small>
+            </span>
+          </button>
+          <button class="subject-btn" data-subject="english_eng" role="tab" aria-selected="false">
+            <span class="subject-dot" style="--dot: #fbbf24"></span>
+            <span class="subject-meta">
+              <strong>English for Engineering</strong>
+              <small>ECE-EEN</small>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subject Mastery Progress -->
+      <div class="sidebar-section">
+        <div class="progress-header">
+          <span class="section-label">Subject Mastery</span>
+          <span id="subject-progress-text" class="mono-stat">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="subject-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Chapter List -->
+      <div class="sidebar-section chapters-section">
+        <div class="section-label">Chapters &amp; Lectures</div>
+        <nav id="chapter-list" class="chapter-list" aria-label="Chapters"></nav>
+      </div>
+
+      <!-- Sidebar Footer Actions -->
+      <div class="sidebar-footer">
+        <button id="btn-review-wrong-shortcut" class="sidebar-action-btn warning-outline">
+          <span>Review Mistakes</span>
+          <span id="wrong-count-badge" class="badge">0</span>
+        </button>
+        <button id="btn-open-json-modal" class="sidebar-action-btn">
+          <span>⇄ Import / Backup JSON</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="main-content">
+      <!-- Mobile Header Bar -->
+      <header class="mobile-topbar">
+        <button id="btn-open-sidebar" class="icon-btn" aria-label="Open menu">☰</button>
+        <span class="mobile-brand">VGU STEM Studio</span>
+        <button id="btn-mobile-json" class="icon-btn" aria-label="Import JSON">⇄</button>
+      </header>
+
+      <!-- Active Chapter Header -->
+      <section class="workspace-header">
+        <div class="header-info">
+          <div class="header-eyebrow">
+            <span id="subject-code-pill" class="pill">ECE-PHY101</span>
+            <span id="subject-name-crumb" class="crumb">Physics 1</span>
+          </div>
+          <h2 id="chapter-title">Loading curriculum...</h2>
+          <p id="chapter-summary" class="chapter-summary"></p>
+        </div>
+
+        <!-- Studio Mode Tabs -->
+        <div class="mode-tabs" role="tablist" aria-label="Study Modes">
+          <button id="tab-btn-1" class="mode-tab active" data-tab="formulas" role="tab" aria-selected="true">
+            <span class="tab-icon">∑</span> <span class="tab-label">Formula Vault</span>
+          </button>
+          <button id="tab-btn-2" class="mode-tab" data-tab="lab" role="tab" aria-selected="false">
+            <span class="tab-icon">◎</span> <span class="tab-label">Interactive Lab</span>
+          </button>
+          <button id="tab-btn-3" class="mode-tab" data-tab="quiz" role="tab" aria-selected="false">
+            <span class="tab-icon">✓</span> <span class="tab-label">Practice Quiz</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 1: FORMULA VAULT / EEN GLOSSARY ==================== -->
+      <section id="panel-formulas" class="tab-panel active" role="tabpanel">
+        <!-- STEM Formula Vault View -->
+        <div id="stem-formula-view">
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <span id="formula-count-label" class="muted-label">0 core formulas</span>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-mark-chapter-done" class="btn btn-secondary">
+                Mark Chapter Reviewed
+              </button>
+            </div>
+          </div>
+          <div id="formula-grid" class="formula-grid"></div>
+        </div>
+
+        <!-- EEN Technical Glossary & Flashcards View -->
+        <div id="een-glossary-view" hidden></div>
+      </section>
+
+      <!-- ==================== TAB 2: INTERACTIVE LAB / EEN PROCESS BUILDER ==================== -->
+      <section id="panel-lab" class="tab-panel" role="tabpanel">
+        <!-- STEM Canvas Lab View -->
+        <div id="stem-lab-view" class="lab-layout">
+          <!-- Canvas Stage -->
+          <div class="lab-stage-card">
+            <div class="lab-stage-header">
+              <div>
+                <h3 id="lab-title">Interactive Simulation</h3>
+                <p id="lab-subtitle" class="muted-label"></p>
+              </div>
+              <div id="lab-stage-actions" class="lab-stage-actions"></div>
+            </div>
+            <div class="canvas-wrapper">
+              <canvas id="sim-canvas" aria-label="Interactive STEM Simulation Canvas"></canvas>
+            </div>
+            <div id="lab-telemetry" class="telemetry-grid"></div>
+          </div>
+
+          <!-- Dynamic Simulation Controls -->
+          <aside class="lab-controls-card">
+            <h4 class="controls-heading">Parameters &amp; Controls</h4>
+            <div id="lab-controls-body" class="controls-body"></div>
+          </aside>
+        </div>
+
+        <!-- EEN Process Description Builder View -->
+        <div id="een-process-view" hidden></div>
+      </section>
+
+      <!-- ==================== TAB 3: PRACTICE QUIZ / EEN EXAM (A1-A4) ==================== -->
+      <section id="panel-quiz" class="tab-panel" role="tabpanel">
+        <div class="quiz-header-bar">
+          <div class="quiz-mode-pills">
+            <button id="btn-quiz-mode-chapter" class="pill-toggle active">
+              Chapter Practice
+            </button>
+            <button id="btn-quiz-mode-wrong" class="pill-toggle">
+              Review Wrong Answers <span id="quiz-wrong-badge" class="badge small">0</span>
+            </button>
+          </div>
+          <div id="quiz-progress-meta" class="mono-stat"></div>
+        </div>
+
+        <!-- EEN 4-Section Filter & 90-Min Timer Bar -->
+        <div id="een-exam-bar" class="een-exam-bar" hidden></div>
+
+        <div id="quiz-stage" class="quiz-stage"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== JSON IMPORT / BACKUP MODAL ==================== -->
+  <div id="json-modal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="json-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="json-modal-title">Import / Update Curriculum JSON</h3>
+          <p class="muted-label">
+            Paste JSON exported from NotebookLM to add new chapters or practice questions without editing code.
+          </p>
+        </div>
+        <button id="btn-close-json-modal" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-controls-row">
+          <label class="field-group">
+            <span>Target Subject</span>
+            <select id="json-target-subject" class="input-select">
+              <option value="auto">Auto-detect from JSON</option>
+              <option value="physics">Physics 1 (ECE-PHY101)</option>
+              <option value="linalg">Linear Algebra (ECE-MAT102)</option>
+              <option value="calculus">Calculus 1 (ECE-MAT101)</option>
+              <option value="english_eng">English for Engineering (ECE-EEN)</option>
+            </select>
+          </label>
+          <div class="modal-quick-btns">
+            <button id="btn-insert-sample-json" class="btn btn-ghost">Load Sample Chapter JSON</button>
+            <button id="btn-export-backup" class="btn btn-secondary">Export Backup (.json)</button>
+          </div>
+        </div>
+
+        <label class="field-group">
+          <span>JSON Payload (supports full subject, single chapter, chapter array, or <code>{ chapterId, questions }</code>)</span>
+          <textarea
+            id="json-input-area"
+            class="json-textarea"
+            rows="12"
+            spellcheck="false"
+            placeholder='{ "id": "phy-lec-6", "title": "Lecture 6: Potential Energy & Conservation", "summary": "...", "formulas": [...], "questions": [...] }'
+          ></textarea>
+        </label>
+
+        <div id="json-feedback" class="json-feedback" hidden></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-reset-curriculum" class="btn btn-danger-ghost">Reset to Default Data</button>
+        <div class="modal-footer-right">
+          <button id="btn-cancel-json" class="btn btn-ghost">Cancel</button>
+          <button id="btn-apply-json" class="btn btn-primary">Merge &amp; Save to LocalStorage</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main Application Entry Point -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

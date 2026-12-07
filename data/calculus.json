@@ -1,0 +1,354 @@
+{
+  "id": "calculus",
+  "name": "Calculus 1",
+  "code": "ECE-MAT101",
+  "accent": "#34d399",
+  "description": "Limits, Derivatives, Optimization, Riemann Integrals & Engineering Applications",
+  "chapters": [
+    {
+      "id": "calc-ch-1",
+      "title": "Chapter 1: Functions, Limits and Continuity",
+      "summary": "Limit laws, Squeeze Theorem, fundamental trigonometric limits, and continuity criteria.",
+      "formulas": [
+        {
+          "title": "Fundamental Trigonometric Limit",
+          "latex": "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1, \\qquad \\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0",
+          "explanation": "Derived via the Squeeze Theorem (with $x$ in radians). The cornerstone for differentiating trigonometric functions and small-angle approximations.",
+          "tags": ["Limits", "Trigonometry"]
+        },
+        {
+          "title": "Euler's Number Limit Definition",
+          "latex": "\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = e, \\qquad \\lim_{x \\to 0} \\frac{e^x - 1}{x} = 1",
+          "explanation": "Defines continuous exponential growth/decay used in RC/RL transient circuit responses.",
+          "tags": ["Exponential", "Limits"]
+        },
+        {
+          "title": "Continuity at a Point",
+          "latex": "\\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = f(a)",
+          "explanation": "A function is continuous at $x = a$ if $f(a)$ is defined, the two-sided limit exists, and they are equal.",
+          "tags": ["Continuity", "IVT"]
+        }
+      ],
+      "questions": [
+        {
+          "id": "calc-1-q1",
+          "type": "numeric",
+          "prompt": "Evaluate the limit: $\\lim_{x \\to 0} \\frac{\\sin(5x)}{x}$.",
+          "answer": 5,
+          "tolerance": 0.01,
+          "unit": "",
+          "hints": [
+            "Rewrite the expression to match $\\frac{\\sin u}{u}$ by multiplying numerator and denominator by $5$.",
+            "$\\lim_{x \\to 0} 5 \\cdot \\frac{\\sin(5x)}{5x}$.",
+            "Let $u = 5x \\to 0$: since $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$, the limit equals $5 \\times 1 = 5$."
+          ],
+          "explanation": "$\\lim_{x \\to 0} \\frac{\\sin(5x)}{x} = 5 \\lim_{x \\to 0} \\frac{\\sin(5x)}{5x} = 5$."
+        },
+        {
+          "id": "calc-1-q2",
+          "type": "numeric",
+          "prompt": "Evaluate $\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$.",
+          "answer": 6,
+          "tolerance": 0.01,
+          "unit": "",
+          "hints": [
+            "Direct substitution gives the indeterminate form $\\frac{0}{0}$.",
+            "Factor the numerator as a difference of squares: $x^2 - 9 = (x - 3)(x + 3)$.",
+            "Cancel $(x - 3)$ for $x \\ne 3$ and evaluate $\\lim_{x \\to 3}(x + 3) = 6$."
+          ],
+          "explanation": "$\\frac{(x-3)(x+3)}{x-3} = x + 3 \\to 6$ as $x \\to 3$."
+        },
+        {
+          "id": "calc-1-q3",
+          "type": "mcq",
+          "prompt": "For what value of $k$ is $f(x) = \\begin{cases} x^2 + 1 & x \\le 2 \\\\ kx - 1 & x > 2 \\end{cases}$ continuous at $x = 2$?",
+          "options": ["$k = 3$", "$k = 2$", "$k = 5$", "$k = 2.5$"],
+          "answer": 0,
+          "hints": [
+            "For continuity at $x = 2$, the left-hand limit must equal the right-hand limit.",
+            "Left-hand limit: $\\lim_{x \\to 2^-}(x^2 + 1) = 4 + 1 = 5$.",
+            "Set right-hand limit equal to $5$: $2k - 1 = 5 \\implies 2k = 6 \\implies k = 3$."
+          ],
+          "explanation": "Matching left and right limits at $x = 2$: $2^2 + 1 = 2k - 1 \\implies 5 = 2k - 1 \\implies k = 3$."
+        }
+      ]
+    },
+    {
+      "id": "calc-ch-2",
+      "title": "Chapter 2: Differentiation & Related Rates",
+      "summary": "Derivative definition, product/quotient/chain rules, implicit differentiation, and related rates.",
+      "formulas": [
+        {
+          "title": "Limit Definition & Tangent Line",
+          "latex": "f'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h}, \\qquad y = f(x_0) + f'(x_0)(x - x_0)",
+          "explanation": "The derivative $f'(x_0)$ gives the instantaneous rate of change and the slope of the tangent line at $x_0$.",
+          "tags": ["Derivative", "Tangent Line"]
+        },
+        {
+          "title": "Product, Quotient & Chain Rules",
+          "latex": "(fg)' = f'g + fg', \\qquad \\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}, \\qquad \\frac{d}{dx}f(g(x)) = f'(g(x))g'(x)",
+          "explanation": "Core differentiation rules for composite and rational engineering functions.",
+          "tags": ["Chain Rule", "Rules"]
+        },
+        {
+          "title": "Related Rates (Chain Rule in Time)",
+          "latex": "\\frac{dV}{dt} = \\frac{dV}{dr} \\cdot \\frac{dr}{dt}",
+          "explanation": "Differentiate geometric or physical constraints implicitly with respect to time $t$ before substituting instantaneous values.",
+          "tags": ["Related Rates", "Implicit"]
+        }
+      ],
+      "questions": [
+        {
+          "id": "calc-2-q1",
+          "type": "mcq",
+          "prompt": "Find the derivative of $f(x) = e^{3x}\\sin(x)$.",
+          "options": [
+            "$e^{3x}(3\\sin x + \\cos x)$",
+            "$3e^{3x}\\cos x$",
+            "$e^{3x}(\\sin x + 3\\cos x)$",
+            "$e^{3x}(3\\sin x - \\cos x)$"
+          ],
+          "answer": 0,
+          "hints": [
+            "Apply the product rule: $(uv)' = u'v + uv'$ with $u = e^{3x}$ and $v = \\sin x$.",
+            "By the chain rule, $u' = 3e^{3x}$, and $v' = \\cos x$.",
+            "Combine and factor out $e^{3x}$: $3e^{3x}\\sin x + e^{3x}\\cos x = e^{3x}(3\\sin x + \\cos x)$."
+          ],
+          "explanation": "Product + chain rule gives $f'(x) = 3e^{3x}\\sin x + e^{3x}\\cos x = e^{3x}(3\\sin x + \\cos x)$."
+        },
+        {
+          "id": "calc-2-q2",
+          "type": "numeric",
+          "prompt": "What is the slope of the tangent line to $f(x) = x^3 - 2x + 5$ at $x_0 = 2$?",
+          "answer": 10,
+          "tolerance": 0.01,
+          "unit": "",
+          "hints": [
+            "Differentiate term by term: $f'(x) = 3x^2 - 2$.",
+            "Evaluate $f'(x)$ at $x_0 = 2$.",
+            "$f'(2) = 3(2^2) - 2 = 12 - 2 = 10$."
+          ],
+          "explanation": "$f'(x) = 3x^2 - 2$, so at $x_0 = 2$ the slope is $3(4) - 2 = 10$."
+        },
+        {
+          "id": "calc-2-q3",
+          "type": "numeric",
+          "prompt": "The radius of a circle increases at $\\frac{dr}{dt} = 2\\text{ cm/s}$. Find $\\frac{dA}{dt}$ (in $\\text{cm}^2\\text{/s}$, round to 2 decimals) when $r = 5\\text{ cm}$ (use $\\pi \\approx 3.1416$).",
+          "answer": 62.83,
+          "tolerance": 0.2,
+          "unit": "cm²/s",
+          "hints": [
+            "Relate area and radius: $A = \\pi r^2$.",
+            "Differentiate with respect to $t$: $\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt}$.",
+            "Substitute $r = 5$ and $\\frac{dr}{dt} = 2$: $\\frac{dA}{dt} = 2\\pi(5)(2) = 20\\pi \\approx 62.83\\text{ cm}^2\\text{/s}$."
+          ],
+          "explanation": "$\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt} = 2\\pi(5)(2) = 20\\pi \\approx 62.83\\text{ cm}^2\\text{/s}$."
+        }
+      ]
+    },
+    {
+      "id": "calc-ch-3",
+      "title": "Chapter 3: Applications of Differentiation & L'Hopital's Rule",
+      "summary": "Critical points, Mean Value Theorem, concavity, optimization, and L'Hopital's Rule for indeterminate forms.",
+      "formulas": [
+        {
+          "title": "L'Hopital's Rule",
+          "latex": "\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)} \\quad \\left(\\text{for } \\frac{0}{0} \\text{ or } \\frac{\\infty}{\\infty}\\right)",
+          "explanation": "Applies strictly when the limit yields an indeterminate form $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$ and the differentiated limit exists.",
+          "tags": ["L'Hopital", "Indeterminate"]
+        },
+        {
+          "title": "Mean Value Theorem (MVT)",
+          "latex": "f'(c) = \\frac{f(b) - f(a)}{b - a} \\quad \\text{for some } c \\in (a, b)",
+          "explanation": "If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, some point $c$ has an instantaneous slope equal to the average rate of change.",
+          "tags": ["MVT", "Theorems"]
+        },
+        {
+          "title": "Second Derivative Test for Extrema",
+          "latex": "f'(c) = 0 \\text{ and } f''(c) > 0 \\implies \\text{Local Min}; \\qquad f''(c) < 0 \\implies \\text{Local Max}",
+          "explanation": "Uses concavity ($f''$) at a stationary point to classify local minima and maxima in optimization problems.",
+          "tags": ["Optimization", "Concavity"]
+        }
+      ],
+      "questions": [
+        {
+          "id": "calc-3-q1",
+          "type": "numeric",
+          "prompt": "Use L'Hopital's Rule to evaluate $\\lim_{x \\to 0} \\frac{e^{2x} - 1}{x}$.",
+          "answer": 2,
+          "tolerance": 0.01,
+          "unit": "",
+          "hints": [
+            "Check indeterminate form: as $x \\to 0$, numerator $\\to e^0 - 1 = 0$ and denominator $\\to 0$.",
+            "Differentiate numerator and denominator separately: $\\frac{d}{dx}(e^{2x}-1) = 2e^{2x}$ and $\\frac{d}{dx}(x) = 1$.",
+            "Evaluate $\\lim_{x \\to 0} \\frac{2e^{2x}}{1} = 2e^0 = 2$."
+          ],
+          "explanation": "By L'Hopital's Rule, $\\lim_{x \\to 0} \\frac{2e^{2x}}{1} = 2$."
+        },
+        {
+          "id": "calc-3-q2",
+          "type": "mcq",
+          "prompt": "Find the local minimum of $f(x) = x^2 - 6x + 10$.",
+          "options": ["$x = 3$, value $f(3) = 1$", "$x = 3$, value $f(3) = 10$", "$x = -3$, value $f(-3) = 37$", "$x = 6$, value $f(6) = 10$"],
+          "answer": 0,
+          "hints": [
+            "Set $f'(x) = 2x - 6 = 0 \\implies x = 3$.",
+            "Check concavity: $f''(x) = 2 > 0$, confirming a local minimum.",
+            "Evaluate $f(3) = 3^2 - 6(3) + 10 = 9 - 18 + 10 = 1$."
+          ],
+          "explanation": "$f'(x) = 2x - 6 = 0$ at $x = 3$ with $f''(3) = 2 > 0$, giving minimum $f(3) = 1$."
+        },
+        {
+          "id": "calc-3-q3",
+          "type": "numeric",
+          "prompt": "Evaluate $\\lim_{x \\to \\infty} \\frac{3x^2 + 5x}{x^2 - 1}$.",
+          "answer": 3,
+          "tolerance": 0.01,
+          "unit": "",
+          "hints": [
+            "This is a $\\frac{\\infty}{\\infty}$ indeterminate form.",
+            "Apply L'Hopital's Rule twice (or divide top and bottom by $x^2$).",
+            "First derivative: $\\frac{6x + 5}{2x}$; second derivative: $\\frac{6}{2} = 3$."
+          ],
+          "explanation": "Dividing by $x^2$ (or applying L'Hopital's Rule twice) yields $3$."
+        }
+      ]
+    },
+    {
+      "id": "calc-ch-4",
+      "title": "Chapter 4: Integration & Fundamental Theorem of Calculus",
+      "summary": "Riemann sums, definite integrals, FTC Parts 1 & 2, u-substitution, and integration by parts.",
+      "formulas": [
+        {
+          "title": "Riemann Sum Definition of Definite Integral",
+          "latex": "\\int_a^b f(x)\\,dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*)\\,\\Delta x, \\qquad \\Delta x = \\frac{b - a}{n}",
+          "explanation": "Approximates net signed area under $f(x)$ using $n$ rectangles of width $\\Delta x$ (Left, Right, or Midpoint sampling).",
+          "tags": ["Riemann Sum", "Integral"]
+        },
+        {
+          "title": "Fundamental Theorem of Calculus (FTC)",
+          "latex": "\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x), \\qquad \\int_a^b f(x)\\,dx = F(b) - F(a)",
+          "explanation": "Connects differentiation and integration as inverse processes, where $F'(x) = f(x)$ is any antiderivative of $f$.",
+          "tags": ["FTC", "Antiderivative"]
+        },
+        {
+          "title": "u-Substitution & Integration by Parts",
+          "latex": "\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du, \\qquad \\int u\\,dv = uv - \\int v\\,du",
+          "explanation": "Substitution reverses the Chain Rule; Integration by Parts reverses the Product Rule (LIATE guideline).",
+          "tags": ["Techniques", "Integration"]
+        }
+      ],
+      "questions": [
+        {
+          "id": "calc-4-q1",
+          "type": "numeric",
+          "prompt": "Compute the definite integral $\\int_0^3 (2x + 1)\\,dx$.",
+          "answer": 12,
+          "tolerance": 0.01,
+          "unit": "",
+          "hints": [
+            "Find an antiderivative: $F(x) = x^2 + x$.",
+            "Apply FTC Part 2: $F(3) - F(0)$.",
+            "Evaluate $(3^2 + 3) - (0) = 9 + 3 = 12$."
+          ],
+          "explanation": "$\\left[x^2 + x\\right]_0^3 = (9 + 3) - 0 = 12$."
+        },
+        {
+          "id": "calc-4-q2",
+          "type": "mcq",
+          "prompt": "Using FTC Part 1, what is $\\frac{d}{dx} \\int_1^x \\cos(t^2)\\,dt$?",
+          "options": ["$\\cos(x^2)$", "$\\sin(x^2)$", "$-2x\\sin(x^2)$", "$\\cos(x^2) - \\cos(1)$"],
+          "answer": 0,
+          "hints": [
+            "Recall FTC Part 1: $\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$.",
+            "Here the integrand is $f(t) = \\cos(t^2)$ and the upper bound is simply $x$.",
+            "Replace $t$ with $x$ directly: $\\cos(x^2)$."
+          ],
+          "explanation": "By FTC Part 1, differentiating an integral with upper limit $x$ recovers the integrand evaluated at $x$: $\\cos(x^2)$."
+        },
+        {
+          "id": "calc-4-q3",
+          "type": "numeric",
+          "prompt": "Evaluate $\\int_0^1 2x e^{x^2}\\,dx$ (round to 2 decimal places; $e \\approx 2.7183$).",
+          "answer": 1.72,
+          "tolerance": 0.03,
+          "unit": "",
+          "hints": [
+            "Use $u$-substitution: let $u = x^2$, so $du = 2x\\,dx$.",
+            "Update bounds: $x = 0 \\implies u = 0$, and $x = 1 \\implies u = 1$.",
+            "Compute $\\int_0^1 e^u\\,du = e^1 - e^0 = e - 1 \\approx 1.72$."
+          ],
+          "explanation": "With $u = x^2$, $\\int_0^1 e^u\\,du = e - 1 \\approx 1.7183$."
+        }
+      ]
+    },
+    {
+      "id": "calc-ch-5",
+      "title": "Chapter 5: Applications of Integration (Area & Volume)",
+      "summary": "Area between curves, disk/washer volumes of revolution, cylindrical shells, and average value of a function.",
+      "formulas": [
+        {
+          "title": "Area Between Two Curves",
+          "latex": "A = \\int_a^b \\big(f_{\\text{top}}(x) - g_{\\text{bottom}}(x)\\big)\\,dx",
+          "explanation": "Integrate the vertical gap between the upper and lower bounding curves over their intersection interval $[a, b]$.",
+          "tags": ["Area", "Curves"]
+        },
+        {
+          "title": "Volume of Revolution (Disk & Washer Method)",
+          "latex": "V = \\pi \\int_a^b \\left([R(x)]^2 - [r(x)]^2\\right)\\,dx",
+          "explanation": "Slices perpendicular to the axis of rotation form disks (when $r(x)=0$) or washers with outer radius $R(x)$ and inner radius $r(x)$.",
+          "tags": ["Volume", "Disk/Washer"]
+        },
+        {
+          "title": "Cylindrical Shells & Average Value",
+          "latex": "V = 2\\pi \\int_a^b x\\,f(x)\\,dx, \\qquad f_{\\text{avg}} = \\frac{1}{b - a}\\int_a^b f(x)\\,dx",
+          "explanation": "Shells slice parallel to the rotation axis. The average value formula is widely used in ECE to find DC and RMS signal values.",
+          "tags": ["Shells", "Average Value"]
+        }
+      ],
+      "questions": [
+        {
+          "id": "calc-5-q1",
+          "type": "numeric",
+          "prompt": "Find the area enclosed between $y = x$ and $y = x^2$ on $[0, 1]$ (enter as a decimal rounded to 3 decimal places).",
+          "answer": 0.167,
+          "tolerance": 0.005,
+          "unit": "",
+          "hints": [
+            "On $[0, 1]$, $x \\ge x^2$, so the upper curve is $x$ and lower curve is $x^2$.",
+            "Set up $A = \\int_0^1 (x - x^2)\\,dx = \\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1$.",
+            "Evaluate $\\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.167$."
+          ],
+          "explanation": "$A = \\int_0^1 (x - x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.167$."
+        },
+        {
+          "id": "calc-5-q2",
+          "type": "mcq",
+          "prompt": "The region under $y = \\sqrt{x}$ on $[0, 4]$ is rotated about the $x$-axis. What is the exact volume of the solid?",
+          "options": ["$8\\pi$", "$16\\pi$", "$4\\pi$", "$\\frac{16}{3}\\pi$"],
+          "answer": 0,
+          "hints": [
+            "Use the disk method: $V = \\pi \\int_0^4 [R(x)]^2\\,dx$ with $R(x) = \\sqrt{x}$.",
+            "Simplify $[\\sqrt{x}]^2 = x$, so $V = \\pi \\int_0^4 x\\,dx$.",
+            "Evaluate $\\pi \\left[\\frac{x^2}{2}\\right]_0^4 = \\pi \\cdot \\frac{16}{2} = 8\\pi$."
+          ],
+          "explanation": "$V = \\pi \\int_0^4 (\\sqrt{x})^2\\,dx = \\pi \\left[\\frac{x^2}{2}\\right]_0^4 = 8\\pi$."
+        },
+        {
+          "id": "calc-5-q3",
+          "type": "numeric",
+          "prompt": "Find the average value $f_{\\text{avg}}$ of $f(x) = 3x^2$ on the interval $[0, 2]$.",
+          "answer": 4,
+          "tolerance": 0.01,
+          "unit": "",
+          "hints": [
+            "Use $f_{\\text{avg}} = \\frac{1}{b-a}\\int_a^b f(x)\\,dx = \\frac{1}{2-0}\\int_0^2 3x^2\\,dx$.",
+            "Compute the integral: $\\int_0^2 3x^2\\,dx = [x^3]_0^2 = 8$.",
+            "Divide by the interval width $2$: $f_{\\text{avg}} = \\frac{8}{2} = 4$."
+          ],
+          "explanation": "$f_{\\text{avg}} = \\frac{1}{2}[x^3]_0^2 = \\frac{8}{2} = 4$."
+        }
+      ]
+    }
+  ]
+}

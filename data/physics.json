@@ -1,0 +1,297 @@
+{
+  "id": "physics",
+  "name": "Physics 1",
+  "code": "ECE-PHY101",
+  "accent": "#38bdf8",
+  "description": "Classical Mechanics, Kinematics, Newton's Laws & Energy for ECE Students",
+  "chapters": [
+    {
+      "id": "phy-lec-1",
+      "title": "Lecture 1: Units, Physical Quantities & Vectors",
+      "summary": "SI units, dimensional consistency, Cartesian vector decomposition, dot product, and cross product.",
+      "formulas": [
+        {
+          "title": "Vector Magnitude & Direction (2D)",
+          "latex": "|\\vec{A}| = \\sqrt{A_x^2 + A_y^2}, \\qquad \\theta = \\operatorname{atan2}(A_y, A_x)",
+          "explanation": "Any 2D vector can be expressed in Cartesian components $\\vec{A} = A_x\\hat{i} + A_y\\hat{j}$, making vector addition and equilibrium analysis algebraic.",
+          "tags": ["Vectors", "Decomposition"]
+        },
+        {
+          "title": "Scalar (Dot) Product",
+          "latex": "\\vec{A} \\cdot \\vec{B} = |\\vec{A}||\\vec{B}|\\cos\\phi = A_x B_x + A_y B_y + A_z B_z",
+          "explanation": "Measures the projection of one vector onto another. Essential in physics for computing mechanical work ($W = \\vec{F}\\cdot\\vec{s}$) and electric flux.",
+          "tags": ["Dot Product", "Projection"]
+        },
+        {
+          "title": "Vector (Cross) Product",
+          "latex": "|\\vec{A} \\times \\vec{B}| = |\\vec{A}||\\vec{B}|\\sin\\phi, \\qquad \\vec{A} \\times \\vec{B} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ A_x & A_y & A_z \\\\ B_x & B_y & B_z \\end{vmatrix}",
+          "explanation": "Produces a vector perpendicular to both $\\vec{A}$ and $\\vec{B}$ following the right-hand rule. Used for torque and magnetic Lorentz force.",
+          "tags": ["Cross Product", "3D Vectors"]
+        },
+        {
+          "title": "Unit Vector Normalization",
+          "latex": "\\hat{u}_A = \\frac{\\vec{A}}{|\\vec{A}|}",
+          "explanation": "A dimensionless vector of length $1$ pointing solely in the direction of $\\vec{A}$.",
+          "tags": ["Unit Vector", "Direction"]
+        }
+      ],
+      "questions": [
+        {
+          "id": "phy-1-q1",
+          "type": "mcq",
+          "prompt": "Given $\\vec{A} = 3\\hat{i} - 4\\hat{j}$ and $\\vec{B} = 2\\hat{i} + 5\\hat{j}$, what is the scalar (dot) product $\\vec{A} \\cdot \\vec{B}$?",
+          "options": ["$-14$", "$26$", "$14$", "$-26$"],
+          "answer": 0,
+          "hints": [
+            "Use the Cartesian formula for the dot product: $\\vec{A} \\cdot \\vec{B} = A_x B_x + A_y B_y$.",
+            "Identify the components: $A_x = 3, A_y = -4$ and $B_x = 2, B_y = 5$.",
+            "Multiply and sum: $(3)(2) + (-4)(5) = 6 - 20 = -14$."
+          ],
+          "explanation": "The dot product is $\\vec{A} \\cdot \\vec{B} = (3)(2) + (-4)(5) = 6 - 20 = -14$."
+        },
+        {
+          "id": "phy-1-q2",
+          "type": "numeric",
+          "prompt": "A displacement vector has components $A_x = 6\\text{ m}$ and $A_y = 8\\text{ m}$. Calculate its magnitude $|\\vec{A}|$ in meters.",
+          "answer": 10,
+          "tolerance": 0.05,
+          "unit": "m",
+          "hints": [
+            "Apply the 2D Euclidean norm: $|\\vec{A}| = \\sqrt{A_x^2 + A_y^2}$.",
+            "Square each component: $6^2 + 8^2 = 36 + 64 = 100$.",
+            "Take the square root: $\\sqrt{100} = 10\\text{ m}$."
+          ],
+          "explanation": "By the Pythagorean theorem, $|\\vec{A}| = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\text{ m}$."
+        },
+        {
+          "id": "phy-1-q3",
+          "type": "mcq",
+          "prompt": "If $\\vec{A} = 2\\hat{i}$ and $\\vec{B} = 3\\hat{j}$, what is the cross product $\\vec{A} \\times \\vec{B}$?",
+          "options": ["$6\\hat{k}$", "$-6\\hat{k}$", "$6$", "$0$"],
+          "answer": 0,
+          "hints": [
+            "Recall the cyclic unit-vector identity: $\\hat{i} \\times \\hat{j} = \\hat{k}$.",
+            "Factor out the scalar magnitudes: $(2\\hat{i}) \\times (3\\hat{j}) = (2 \\cdot 3)(\\hat{i} \\times \\hat{j})$.",
+            "This gives $6\\hat{k}$, pointing along the $+z$ axis."
+          ],
+          "explanation": "Since $\\hat{i} \\times \\hat{j} = \\hat{k}$, we have $(2\\hat{i}) \\times (3\\hat{j}) = 6\\hat{k}$."
+        }
+      ]
+    },
+    {
+      "id": "phy-lec-2",
+      "title": "Lecture 2: Particle Kinematics (1D & 2D Projectile Motion)",
+      "summary": "Position, velocity, acceleration relations, constant-acceleration SUVAT equations, and 2D projectile trajectories.",
+      "formulas": [
+        {
+          "title": "1D Constant-Acceleration Equations",
+          "latex": "v = v_0 + at, \\qquad x = x_0 + v_0 t + \\frac{1}{2}at^2, \\qquad v^2 = v_0^2 + 2a(x - x_0)",
+          "explanation": "Valid whenever acceleration $a$ is constant over the time interval $t$.",
+          "tags": ["1D Kinematics", "Constant Acceleration"]
+        },
+        {
+          "title": "2D Projectile Equations of Motion",
+          "latex": "x(t) = (v_0 \\cos\\theta)t, \\qquad y(t) = (v_0 \\sin\\theta)t - \\frac{1}{2}gt^2",
+          "explanation": "Horizontal velocity $v_x = v_0\\cos\\theta$ remains constant (ignoring air drag), while vertical motion experiences constant downward acceleration $-g$.",
+          "tags": ["Projectile Motion", "2D Kinematics"]
+        },
+        {
+          "title": "Maximum Height & Horizontal Range",
+          "latex": "H_{\\max} = \\frac{v_0^2 \\sin^2\\theta}{2g}, \\qquad R = \\frac{v_0^2 \\sin(2\\theta)}{g}, \\qquad T_{\\text{flight}} = \\frac{2 v_0 \\sin\\theta}{g}",
+          "explanation": "Applies to projectiles launched from and landing on the same horizontal elevation ($y_0 = y_f = 0$). Maximum range occurs at $\\theta = 45^\\circ$.",
+          "tags": ["Range", "Trajectory"]
+        }
+      ],
+      "questions": [
+        {
+          "id": "phy-2-q1",
+          "type": "numeric",
+          "prompt": "A projectile is launched from level ground with $v_0 = 20\\text{ m/s}$ at $\\theta = 30^\\circ$. Using $g = 9.8\\text{ m/s}^2$, find its maximum height $H_{\\max}$ (in meters, round to 2 decimals).",
+          "answer": 5.1,
+          "tolerance": 0.1,
+          "unit": "m",
+          "hints": [
+            "Use the maximum height formula: $H_{\\max} = \\frac{v_0^2 \\sin^2\\theta}{2g}$.",
+            "Compute the vertical launch speed: $v_{0y} = v_0 \\sin(30^\\circ) = 20 \\times 0.5 = 10\\text{ m/s}$.",
+            "Evaluate $H_{\\max} = \\frac{10^2}{2 \\times 9.8} = \\frac{100}{19.6} \\approx 5.10\\text{ m}$."
+          ],
+          "explanation": "With $v_{0y} = 20\\sin(30^\\circ) = 10\\text{ m/s}$, $H_{\\max} = \\frac{v_{0y}^2}{2g} = \\frac{100}{19.6} \\approx 5.10\\text{ m}$."
+        },
+        {
+          "id": "phy-2-q2",
+          "type": "mcq",
+          "prompt": "At the highest point of a 2D projectile's trajectory (launched at $0^\\circ < \\theta < 90^\\circ$, no air resistance), which statement is true?",
+          "options": [
+            "$v_y = 0$, $v_x = v_0\\cos\\theta$, and $a_y = -g$",
+            "$v_y = 0$, $v_x = 0$, and $a_y = 0$",
+            "$v_y = 0$, $v_x = v_0\\cos\\theta$, and $a_y = 0$",
+            "$v_y = v_0\\sin\\theta$, $v_x = 0$, and $a_y = -g$"
+          ],
+          "answer": 0,
+          "hints": [
+            "At the apex, the vertical velocity momentarily stops changing upward and becomes zero ($v_y = 0$).",
+            "Horizontal acceleration is zero, so $v_x = v_0\\cos\\theta$ is unchanged.",
+            "Gravity acts continuously throughout the flight, so $a_y = -g$ even at the peak."
+          ],
+          "explanation": "At the apex, only the vertical velocity is zero ($v_y = 0$). The horizontal velocity stays $v_0\\cos\\theta$ and gravity still produces $a_y = -g$."
+        },
+        {
+          "id": "phy-2-q3",
+          "type": "numeric",
+          "prompt": "A car accelerates uniformly from rest ($v_0 = 0$) at $a = 4\\text{ m/s}^2$ for $t = 5\\text{ s}$. How far does it travel (in meters)?",
+          "answer": 50,
+          "tolerance": 0.1,
+          "unit": "m",
+          "hints": [
+            "Use the displacement equation: $\\Delta x = v_0 t + \\frac{1}{2}at^2$.",
+            "Since $v_0 = 0$, this simplifies to $\\Delta x = \\frac{1}{2}at^2$.",
+            "Substitute $a = 4$ and $t = 5$: $\\Delta x = 0.5 \\times 4 \\times 25 = 50\\text{ m}$."
+          ],
+          "explanation": "Starting from rest, $\\Delta x = \\frac{1}{2}(4)(5^2) = 50\\text{ m}$."
+        }
+      ]
+    },
+    {
+      "id": "phy-lec-3-4",
+      "title": "Lecture 3 & 4: Force, Motion & Newton's Laws",
+      "summary": "Inertial frames, Newton's three laws, free-body diagrams, static/kinetic friction, and centripetal dynamics.",
+      "formulas": [
+        {
+          "title": "Newton's Second Law",
+          "latex": "\\sum \\vec{F} = m\\vec{a} = \\frac{d\\vec{p}}{dt}",
+          "explanation": "The net external force acting on a particle equals its mass times acceleration (or rate of change of linear momentum).",
+          "tags": ["Dynamics", "Newton's Laws"]
+        },
+        {
+          "title": "Static & Kinetic Friction",
+          "latex": "f_s \\le \\mu_s N, \\qquad f_k = \\mu_k N",
+          "explanation": "Static friction adjusts up to $\\mu_s N$ to prevent slipping; once sliding begins, kinetic friction opposes relative motion with magnitude $\\mu_k N$.",
+          "tags": ["Friction", "Contact Forces"]
+        },
+        {
+          "title": "Inclined Plane Force Decomposition",
+          "latex": "F_{\\parallel} = mg\\sin\\theta, \\qquad N = mg\\cos\\theta",
+          "explanation": "Rotating the coordinate axes along an incline of angle $\\theta$ decouples normal equilibrium from downslope acceleration.",
+          "tags": ["Free-Body Diagram", "Incline"]
+        },
+        {
+          "title": "Uniform Circular Motion (Centripetal Force)",
+          "latex": "F_c = m a_c = \\frac{mv^2}{r} = m\\omega^2 r",
+          "explanation": "Any net inward radial force required to keep an object of mass $m$ moving along a circular path of radius $r$ at speed $v$.",
+          "tags": ["Circular Motion", "Centripetal"]
+        }
+      ],
+      "questions": [
+        {
+          "id": "phy-34-q1",
+          "type": "numeric",
+          "prompt": "A $5\\text{ kg}$ block rests on a horizontal floor with $\\mu_k = 0.2$. A horizontal pull of $F = 25\\text{ N}$ is applied. Using $g = 9.8\\text{ m/s}^2$, find the block's acceleration $a$ (in $\\text{m/s}^2$, round to 2 decimals).",
+          "answer": 3.04,
+          "tolerance": 0.08,
+          "unit": "m/s²",
+          "hints": [
+            "First find the normal force on a flat surface: $N = mg = 5 \\times 9.8 = 49\\text{ N}$.",
+            "Compute kinetic friction: $f_k = \\mu_k N = 0.2 \\times 49 = 9.8\\text{ N}$.",
+            "Apply Newton's 2nd Law: $a = \\frac{F - f_k}{m} = \\frac{25 - 9.8}{5} = \\frac{15.2}{5} = 3.04\\text{ m/s}^2$."
+          ],
+          "explanation": "$N = 49\\text{ N}$, $f_k = 0.2(49) = 9.8\\text{ N}$, so $a = (25 - 9.8)/5 = 3.04\\text{ m/s}^2$."
+        },
+        {
+          "id": "phy-34-q2",
+          "type": "mcq",
+          "prompt": "A block slides down a frictionless incline of angle $\\theta = 30^\\circ$. What is its acceleration along the ramp?",
+          "options": ["$g\\sin(30^\\circ) = 0.5g$", "$g\\cos(30^\\circ) \\approx 0.866g$", "$g\\tan(30^\\circ) \\approx 0.577g$", "$g$"],
+          "answer": 0,
+          "hints": [
+            "Project gravity $mg$ parallel to the incline: $F_{\\parallel} = mg\\sin\\theta$.",
+            "With no friction, $ma = mg\\sin\\theta$.",
+            "Mass cancels out: $a = g\\sin(30^\\circ) = 0.5g$."
+          ],
+          "explanation": "Along a frictionless incline, $ma = mg\\sin\\theta \\implies a = g\\sin(30^\\circ) = 0.5g$."
+        },
+        {
+          "id": "phy-34-q3",
+          "type": "numeric",
+          "prompt": "A $2\\text{ kg}$ ball is whirled in a horizontal circle of radius $r = 0.5\\text{ m}$ at constant speed $v = 4\\text{ m/s}$. What is the required centripetal force $F_c$ (in Newtons)?",
+          "answer": 64,
+          "tolerance": 0.1,
+          "unit": "N",
+          "hints": [
+            "Use the centripetal force relation: $F_c = \\frac{mv^2}{r}$.",
+            "Substitute $m = 2$, $v = 4$, and $r = 0.5$.",
+            "Compute: $F_c = \\frac{2 \\times 16}{0.5} = 64\\text{ N}$."
+          ],
+          "explanation": "$F_c = \\frac{mv^2}{r} = \\frac{2(4^2)}{0.5} = 64\\text{ N}$."
+        }
+      ]
+    },
+    {
+      "id": "phy-lec-5",
+      "title": "Lecture 5: Work, Power, and Kinetic Energy",
+      "summary": "Mechanical work by constant and variable forces, Work-Kinetic Energy Theorem, Hooke's law springs, and instantaneous power.",
+      "formulas": [
+        {
+          "title": "Mechanical Work (General & Constant Force)",
+          "latex": "W = \\int_{r_1}^{r_2} \\vec{F} \\cdot d\\vec{r}, \\qquad W_{\\text{const}} = \\vec{F} \\cdot \\Delta\\vec{r} = F\\Delta r\\cos\\phi",
+          "explanation": "Only the force component parallel to the displacement does mechanical work. Measured in Joules ($1\\text{ J} = 1\\text{ N}\\cdot\\text{m}$).",
+          "tags": ["Work", "Line Integral"]
+        },
+        {
+          "title": "Work-Kinetic Energy Theorem",
+          "latex": "W_{\\text{net}} = \\Delta K = K_f - K_i = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2",
+          "explanation": "The total work done by all forces acting on a particle equals the change in its kinetic energy.",
+          "tags": ["Kinetic Energy", "Energy Theorem"]
+        },
+        {
+          "title": "Work Done by a Spring & Instantaneous Power",
+          "latex": "W_s = \\frac{1}{2}k x_i^2 - \\frac{1}{2}k x_f^2, \\qquad P = \\frac{dW}{dt} = \\vec{F} \\cdot \\vec{v}",
+          "explanation": "A linear spring obeys Hooke's law $F_s = -kx$. Instantaneous mechanical power (in Watts) is the dot product of force and velocity.",
+          "tags": ["Spring", "Power"]
+        }
+      ],
+      "questions": [
+        {
+          "id": "phy-5-q1",
+          "type": "numeric",
+          "prompt": "A constant force of $40\\text{ N}$ pulls a sled $10\\text{ m}$ horizontally at an angle of $60^\\circ$ above the ground. How much work (in Joules) does this force do?",
+          "answer": 200,
+          "tolerance": 0.5,
+          "unit": "J",
+          "hints": [
+            "Use $W = F d \\cos\\phi$.",
+            "Recall $\\cos(60^\\circ) = 0.5$.",
+            "Compute $W = 40 \\times 10 \\times 0.5 = 200\\text{ J}$."
+          ],
+          "explanation": "$W = F d \\cos(60^\\circ) = 40 \\times 10 \\times 0.5 = 200\\text{ J}$."
+        },
+        {
+          "id": "phy-5-q2",
+          "type": "numeric",
+          "prompt": "A $4\\text{ kg}$ object starts from rest and has $W_{\\text{net}} = 72\\text{ J}$ of net work done on it. What is its final speed $v_f$ (in $\\text{m/s}$)?",
+          "answer": 6,
+          "tolerance": 0.05,
+          "unit": "m/s",
+          "hints": [
+            "Apply the Work-Kinetic Energy Theorem: $W_{\\text{net}} = \\frac{1}{2}mv_f^2 - 0$.",
+            "Solve for $v_f$: $v_f = \\sqrt{\\frac{2 W_{\\text{net}}}{m}}$.",
+            "Substitute $W_{\\text{net}} = 72$ and $m = 4$: $v_f = \\sqrt{\\frac{144}{4}} = \\sqrt{36} = 6\\text{ m/s}$."
+          ],
+          "explanation": "From $72 = \\frac{1}{2}(4)v_f^2 = 2v_f^2$, we get $v_f^2 = 36 \\implies v_f = 6\\text{ m/s}$."
+        },
+        {
+          "id": "phy-5-q3",
+          "type": "mcq",
+          "prompt": "An electric motor applies a constant forward force of $150\\text{ N}$ to keep a cart moving at a steady speed of $4\\text{ m/s}$. What is the motor's output power?",
+          "options": ["$600\\text{ W}$", "$37.5\\text{ W}$", "$300\\text{ W}$", "$1200\\text{ W}$"],
+          "answer": 0,
+          "hints": [
+            "Use the instantaneous power formula: $P = \\vec{F} \\cdot \\vec{v}$.",
+            "Since force and velocity are in the same direction, $P = Fv$.",
+            "Calculate $P = 150 \\times 4 = 600\\text{ W}$."
+          ],
+          "explanation": "Instantaneous power is $P = Fv = (150\\text{ N})(4\\text{ m/s}) = 600\\text{ W}$."
+        }
+      ]
+    }
+  ]
+}

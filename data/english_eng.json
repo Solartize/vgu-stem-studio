@@ -1,0 +1,501 @@
+{
+  "id": "english_eng",
+  "name": "English for Engineering",
+  "code": "ECE-EEN",
+  "accent": "#fbbf24",
+  "description": "Technical Vocabulary, Datasheets, Embedded Process Descriptions & VGU Exam Prep (A1–A4)",
+  "chapters": [
+    {
+      "id": "een-s1-3",
+      "title": "Session 1-3: Basic Engineering & Circuits",
+      "summary": "Core electrical circuit terminology, Ohm's/Kirchhoff's verbal descriptions, tolerance/rating qualifiers, and formal safety requirements.",
+      "vocabulary": [
+        {
+          "id": "een-v-1",
+          "term": "Impedance",
+          "pos": "noun",
+          "definition": "The total opposition that an electrical circuit presents to alternating current (AC), combining resistance and reactance.",
+          "example": "The input impedance of the operational amplifier shall be at least $1\\text{ M}\\Omega$ to prevent loading the sensor stage.",
+          "conditionKeywords": ["shall", "at least"]
+        },
+        {
+          "id": "een-v-2",
+          "term": "Voltage Drop",
+          "pos": "noun",
+          "definition": "The reduction in electrical potential along the path of a current flowing through a passive component or conductor.",
+          "example": "The forward voltage drop across the silicon diode is approximately $0.7\\text{ V}$, provided that the diode is forward-biased.",
+          "conditionKeywords": ["provided that"]
+        },
+        {
+          "id": "een-v-3",
+          "term": "Short Circuit",
+          "pos": "noun",
+          "definition": "An abnormal low-resistance connection between two nodes of an electrical circuit intended to be at different voltages, causing excessive current.",
+          "example": "The fuse interrupts power flow only if the fault current exceeds its rated threshold for at least $20\\text{ ms}$.",
+          "conditionKeywords": ["only if", "at least"]
+        },
+        {
+          "id": "een-v-4",
+          "term": "Power Dissipation",
+          "pos": "noun",
+          "definition": "The rate at which electrical energy is converted into heat by a resistive or active electronic component.",
+          "example": "Continuous power dissipation across the $100\\,\\Omega$ resistor shall be at most $0.25\\text{ W}$ to avoid thermal failure.",
+          "conditionKeywords": ["shall", "at most"]
+        },
+        {
+          "id": "een-v-5",
+          "term": "Provided that",
+          "pos": "conjunction",
+          "definition": "A formal engineering conditional phrase meaning 'on the condition that' or 'if and only if a prerequisite is satisfied'.",
+          "example": "The linear voltage regulator outputs a stable $5.0\\text{ V}$, provided that the input voltage remains at least $7.0\\text{ V}$.",
+          "conditionKeywords": ["provided that", "at least"]
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "een-1-q1",
+          "section": "A1",
+          "type": "mcq",
+          "prompt": "[A1 — Engineering Vocabulary] In an AC circuit, the combined opposition to current flow due to both resistance and reactance is called:",
+          "options": ["Impedance", "Conductance", "Capacitance", "Inductance"],
+          "answer": 0,
+          "hints": [
+            "Look for the term that combines resistive ($R$) and reactive ($X$) opposition.",
+            "Conductance is the reciprocal of resistance, while capacitance and inductance are component properties."
+          ],
+          "explanation": "Impedance ($Z = R + jX$) represents the total opposition to AC current combining resistance and reactance."
+        },
+        {
+          "id": "een-1-q2",
+          "section": "A2",
+          "type": "mcq",
+          "prompt": "[A2 — Technical Reading] \"The buck converter operates at $92\\%$ efficiency, provided that the load current is at least $200\\text{ mA}$ and at most $2.0\\text{ A}$.\" When is $92\\%$ efficiency guaranteed?",
+          "options": [
+            "When $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$",
+            "When $I_{\\text{load}} < 200\\text{ mA}$",
+            "When $I_{\\text{load}} > 2.0\\text{ A}$",
+            "At any load current above $0\\text{ mA}$"
+          ],
+          "answer": 0,
+          "hints": [
+            "'at least $200\\text{ mA}$' means $\\ge 200\\text{ mA}$.",
+            "'at most $2.0\\text{ A}$' means $\\le 2.0\\text{ A}$."
+          ],
+          "explanation": "'Provided that' introduces a mandatory operating window: $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$."
+        },
+        {
+          "id": "een-1-q3",
+          "section": "A3",
+          "type": "mcq",
+          "prompt": "[A3 — Datasheet & Spec] A circuit protection note states: \"The relay shall disconnect the load only if the bus voltage drops below $10.5\\text{ V}$.\" What does 'shall' signify in engineering specifications?",
+          "options": [
+            "A mandatory requirement",
+            "An optional recommendation",
+            "A future prediction",
+            "A tentative hypothesis"
+          ],
+          "answer": 0,
+          "hints": [
+            "In IEEE/IEC standards, 'shall', 'should', and 'may' have distinct legal/technical meanings.",
+            "'Shall' denotes strict compliance; 'should' is a recommendation; 'may' is permission."
+          ],
+          "explanation": "In engineering standards and datasheets, 'shall' indicates a binding, mandatory requirement."
+        },
+        {
+          "id": "een-1-q4",
+          "section": "A4",
+          "type": "mcq",
+          "prompt": "[A4 — Technical Communication] Which sentence best follows formal, objective engineering style?",
+          "options": [
+            "Excessive current is limited by a $220\\,\\Omega$ series resistor.",
+            "We put a $220\\,\\Omega$ resistor in series so it won't fry the LED.",
+            "You should stick a $220\\,\\Omega$ resistor there to stop too much current.",
+            "The resistor kind of blocks the extra electricity nicely."
+          ],
+          "answer": 0,
+          "hints": [
+            "Formal technical writing avoids personal pronouns ('we', 'you') and slang ('fry', 'stick', 'kind of').",
+            "Passive voice ('is limited by') keeps the focus on the physical component and mechanism."
+          ],
+          "explanation": "Formal technical communication uses objective passive voice, precise terminology, and exact values with units."
+        }
+      ],
+      "processTasks": [
+        {
+          "id": "een-p-1",
+          "title": "DC Power Supply Regulation & Overcurrent Protection",
+          "scenario": "Describe how a regulated DC power supply steps down AC mains ($220\\text{ V AC}$), rectifies it, regulates it to $5.0\\text{ V DC}$, and protects a load against currents above $1.5\\text{ A}$.",
+          "keySpecs": ["220 V", "5.0 V", "1.5 A", "rectifier"],
+          "steps": [
+            "First, the $220\\text{ V}$ AC mains voltage is stepped down to $9\\text{ V}$ AC by a step-down transformer.",
+            "Next, the stepped-down AC waveform is converted into pulsating DC by a full-bridge rectifier.",
+            "Then, voltage ripple is smoothed by a parallel electrolytic filter capacitor.",
+            "After that, the filtered voltage is stabilized to a constant $5.0\\text{ V}$ DC output by a linear voltage regulator.",
+            "Finally, the output current is monitored by a protection circuit, which disconnects the load if the current exceeds $1.5\\text{ A}$."
+          ],
+          "modelParagraph": "First, the 220 V AC mains voltage is stepped down to 9 V AC by a step-down transformer. Next, the alternating waveform is converted into pulsating DC by a full-bridge rectifier. Then, the voltage ripple is reduced by an electrolytic smoothing capacitor. After that, the filtered DC voltage is stabilized to a constant 5.0 V output by a voltage regulator. Finally, the load current is continuously monitored, and the output is disconnected automatically if the current exceeds 1.5 A."
+        }
+      ]
+    },
+    {
+      "id": "een-s4",
+      "title": "Session 4: Microcontroller Systems & Technical Paraphrasing",
+      "summary": "MCU peripherals (ADC, PWM, GPIO, interrupts), precision paraphrasing without losing numeric constraints, and technical definitions.",
+      "vocabulary": [
+        {
+          "id": "een-v-6",
+          "term": "Analog-to-Digital Converter (ADC)",
+          "pos": "noun",
+          "definition": "A peripheral circuit that samples a continuous analog voltage and quantizes it into a discrete binary number.",
+          "example": "The 12-bit ADC samples the thermistor voltage every $100\\text{ ms}$, provided that the input stays within $0\\text{ V}$ to $3.3\\text{ V}$.",
+          "conditionKeywords": ["provided that"]
+        },
+        {
+          "id": "een-v-7",
+          "term": "Pulse-Width Modulation (PWM)",
+          "pos": "noun",
+          "definition": "A modulation technique that controls average power delivered to a load by varying the duty cycle of a fixed-frequency square wave.",
+          "example": "Motor speed is adjusted by varying the PWM duty cycle from $0\\%$ to $100\\%$ at a carrier frequency of at least $20\\text{ kHz}$.",
+          "conditionKeywords": ["at least"]
+        },
+        {
+          "id": "een-v-8",
+          "term": "Interrupt Service Routine (ISR)",
+          "pos": "noun",
+          "definition": "A specialized software function executed immediately by a microcontroller when a hardware or software interrupt event occurs.",
+          "example": "The ISR execution time shall be kept at most $50\\,\\mu\\text{s}$ so that real-time communication packets are not dropped.",
+          "conditionKeywords": ["shall", "at most"]
+        },
+        {
+          "id": "een-v-9",
+          "term": "Pull-Up Resistor",
+          "pos": "noun",
+          "definition": "A resistor connected between a signal line and the supply rail ($V_{CC}$) to ensure a defined logic HIGH state when no active device drives the line.",
+          "example": "An external $10\\text{ k}\\Omega$ pull-up resistor is required only if the internal GPIO pull-up is disabled in firmware.",
+          "conditionKeywords": ["only if"]
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "een-4-q1",
+          "section": "A1",
+          "type": "mcq",
+          "prompt": "[A1 — Engineering Vocabulary] Which microcontroller mechanism pauses normal program execution to handle an urgent external hardware signal?",
+          "options": ["Hardware Interrupt", "Pull-down Resistor", "Voltage Divider", "Clock Prescaler"],
+          "answer": 0,
+          "hints": [
+            "Think of the mechanism associated with an ISR (Interrupt Service Routine).",
+            "It eliminates the need for continuous CPU polling."
+          ],
+          "explanation": "A hardware interrupt immediately suspends the main loop to execute an Interrupt Service Routine (ISR)."
+        },
+        {
+          "id": "een-4-q2",
+          "section": "A2",
+          "type": "mcq",
+          "prompt": "[A2 — Technical Reading] Which sentence accurately paraphrases: \"The microcontroller enters sleep mode only if no UART bytes are received for at least 5 seconds\"?",
+          "options": [
+            "A minimum 5-second idle period on the UART line is a necessary condition for the MCU to enter sleep mode.",
+            "The MCU enters sleep mode every 5 seconds regardless of UART activity.",
+            "The MCU wakes up whenever UART is idle for at most 5 seconds.",
+            "UART communication is disabled permanently after 5 seconds."
+          ],
+          "answer": 0,
+          "hints": [
+            "'only if' establishes a necessary condition.",
+            "'at least 5 seconds' translates to 'a minimum 5-second period'."
+          ],
+          "explanation": "Accurate technical paraphrasing preserves both the logical qualifier ('only if' = necessary condition) and the numeric bound ('at least 5 s' = minimum 5 s)."
+        },
+        {
+          "id": "een-4-q3",
+          "section": "A3",
+          "type": "mcq",
+          "prompt": "[A3 — Datasheet & Spec] A 10-bit ADC uses a $3.3\\text{ V}$ reference. A specification note states: \"Input voltage shall not exceed $V_{\\text{REF}} + 0.3\\text{ V}$.\" What is the absolute maximum allowed input voltage?",
+          "options": ["$3.6\\text{ V}$", "$3.3\\text{ V}$", "$3.0\\text{ V}$", "$5.0\\text{ V}$"],
+          "answer": 0,
+          "hints": [
+            "Substitute $V_{\\text{REF}} = 3.3\\text{ V}$ into $V_{\\text{REF}} + 0.3\\text{ V}$.",
+            "'shall not exceed' means the maximum allowed value is $3.3 + 0.3 = 3.6\\text{ V}$."
+          ],
+          "explanation": "$V_{\\max} = 3.3\\text{ V} + 0.3\\text{ V} = 3.6\\text{ V}$."
+        },
+        {
+          "id": "een-4-q4",
+          "section": "A4",
+          "type": "mcq",
+          "prompt": "[A4 — Technical Communication] Which rewrite best converts \"The MCU reads the sensor and then turns on the fan\" into formal technical passive voice?",
+          "options": [
+            "First, the sensor signal is sampled by the MCU; subsequently, the cooling fan is activated.",
+            "First, we read the sensor with the MCU and turn the fan on.",
+            "The sensor was reading the MCU and turning on the fan.",
+            "You first sample the sensor, then activate the cooling fan."
+          ],
+          "answer": 0,
+          "hints": [
+            "Use Present Simple Passive (`is + past participle`) for standard system behavior.",
+            "Avoid personal pronouns and use precise verbs ('sampled', 'activated')."
+          ],
+          "explanation": "Present Simple Passive ('is sampled', 'is activated') with formal connectors ('First', 'subsequently') is the gold standard for engineering descriptions."
+        }
+      ],
+      "processTasks": [
+        {
+          "id": "een-p-2",
+          "title": "Microcontroller Temperature Monitoring & Fan Control",
+          "scenario": "Describe the closed-loop operation of an STM32/Arduino temperature monitoring system that samples an analog sensor via a 10-bit ADC every 500 ms and triggers a 12 V PWM cooling fan when temperature exceeds 45 °C.",
+          "keySpecs": ["10-bit ADC", "500 ms", "45 °C", "PWM"],
+          "steps": [
+            "First, ambient temperature is converted into a proportional analog voltage by the temperature sensor.",
+            "Next, the analog voltage is sampled every 500 ms and digitized by the microcontroller's 10-bit ADC.",
+            "Then, the resulting digital value is converted into degrees Celsius and compared against the 45 °C threshold in firmware.",
+            "After that, if the measured temperature exceeds 45 °C, a PWM control signal is generated by the timer peripheral.",
+            "Finally, the cooling fan speed is adjusted proportionally via a MOSFET driver stage until the temperature returns to the safe range."
+          ],
+          "modelParagraph": "First, the ambient temperature is converted into an analog voltage by the temperature sensor. Next, this voltage is sampled every 500 ms and digitized by the microcontroller's 10-bit ADC. Then, the digital reading is converted into degrees Celsius and compared with the 45 °C threshold. After that, if the threshold is exceeded, a PWM control signal is generated by the microcontroller. Finally, the cooling fan is driven through a MOSFET stage to reduce the system temperature."
+        }
+      ]
+    },
+    {
+      "id": "een-s5",
+      "title": "Session 5: Datasheets & Specifications",
+      "summary": "Reading Absolute Maximum Ratings, Recommended Operating Conditions, Electrical Characteristics tables, and timing diagrams.",
+      "vocabulary": [
+        {
+          "id": "een-v-10",
+          "term": "Absolute Maximum Ratings",
+          "pos": "noun phrase",
+          "definition": "Stress limits beyond which permanent physical damage to an integrated circuit may occur; functional operation is not implied at these limits.",
+          "example": "Junction temperature shall remain at most $125\\,^\\circ\\text{C}$ under all operating conditions.",
+          "conditionKeywords": ["shall", "at most"]
+        },
+        {
+          "id": "een-v-11",
+          "term": "Quiescent Current ($I_Q$)",
+          "pos": "noun phrase",
+          "definition": "The small standby supply current drawn by an IC when it is powered on but delivering no load current.",
+          "example": "The low-dropout regulator consumes a quiescent current of at most $15\\,\\mu\\text{A}$ at no load.",
+          "conditionKeywords": ["at most"]
+        },
+        {
+          "id": "een-v-12",
+          "term": "Slew Rate",
+          "pos": "noun phrase",
+          "definition": "The maximum rate of change of an amplifier's output voltage per unit time, typically expressed in $\\text{V}/\\mu\\text{s}$.",
+          "example": "The op-amp slew rate shall be at least $5\\text{ V}/\\mu\\text{s}$ to reproduce the high-frequency square wave without distortion.",
+          "conditionKeywords": ["shall", "at least"]
+        },
+        {
+          "id": "een-v-13",
+          "term": "Derating",
+          "pos": "noun",
+          "definition": "The intentional reduction of a component's maximum allowable electrical rating as ambient temperature increases.",
+          "example": "Above $70\\,^\\circ\\text{C}$, the maximum power rating is derated linearly, provided that airflow remains natural convection.",
+          "conditionKeywords": ["provided that"]
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "een-5-q1",
+          "section": "A1",
+          "type": "mcq",
+          "prompt": "[A1 — Engineering Vocabulary] Which datasheet parameter measures the standby current consumed by a voltage regulator under zero-load conditions?",
+          "options": ["Quiescent Current", "Saturation Current", "Slew Rate", "Dropout Voltage"],
+          "answer": 0,
+          "hints": [
+            "'Quiescent' literally means 'at rest' or 'idle'.",
+            "It is a critical spec for battery-powered IoT/ECE devices."
+          ],
+          "explanation": "Quiescent current ($I_Q$) is the idle current drawn by the IC itself when no external load current is supplied."
+        },
+        {
+          "id": "een-5-q2",
+          "section": "A2",
+          "type": "mcq",
+          "prompt": "[A2 — Technical Reading] Why do semiconductor datasheets include a warning under 'Absolute Maximum Ratings'?",
+          "options": [
+            "Operating continuously at these limits can degrade reliability or permanently damage the device.",
+            "These ratings represent the most energy-efficient operating point.",
+            "The IC will automatically shut down safely whenever these values are reached.",
+            "These ratings only apply during shipping and storage."
+          ],
+          "answer": 0,
+          "hints": [
+            "Distinguish 'Absolute Maximum Ratings' (survival limits) from 'Recommended Operating Conditions' (normal design range)."
+          ],
+          "explanation": "Absolute Maximum Ratings are stress limits; prolonged exposure causes reliability degradation or permanent damage."
+        },
+        {
+          "id": "een-5-q3",
+          "section": "A3",
+          "type": "mcq",
+          "prompt": "[A3 — Datasheet & Spec] An LDO datasheet lists: Output = $3.3\\text{ V}$, Dropout Voltage (max) = $0.4\\text{ V}$ at $500\\text{ mA}$. What is the minimum input voltage $V_{\\text{IN}}$ needed to guarantee regulation at $500\\text{ mA}$?",
+          "options": ["$3.7\\text{ V}$", "$2.9\\text{ V}$", "$3.3\\text{ V}$", "$5.0\\text{ V}$"],
+          "answer": 0,
+          "hints": [
+            "For an LDO to stay in regulation, $V_{\\text{IN}} \\ge V_{\\text{OUT}} + V_{\\text{dropout}}$.",
+            "Add $3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
+          ],
+          "explanation": "$V_{\\text{IN(min)}} = V_{\\text{OUT}} + V_{\\text{DO}} = 3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
+        },
+        {
+          "id": "een-5-q4",
+          "section": "A4",
+          "type": "mcq",
+          "prompt": "[A4 — Technical Communication] When summarizing a datasheet table in an engineering report, which statement is most accurate?",
+          "options": [
+            "The sensor requires a supply voltage between $2.7\\text{ V}$ and $5.5\\text{ V}$ and draws a typical current of $1.2\\text{ mA}$.",
+            "The sensor needs around 3 to 5 volts and uses very little electricity.",
+            "You can power the sensor with basically any 3V or 5V battery.",
+            "The sensor voltage is $2.7$ to $5.5$ with $1.2$ current."
+          ],
+          "answer": 0,
+          "hints": [
+            "Always preserve exact min/max/typical values and explicit SI units ($\\text{V}$, $\\text{mA}$).",
+            "Avoid vague quantifiers like 'around', 'very little', or 'basically'."
+          ],
+          "explanation": "Precise reporting retains exact numeric boundaries, qualifier type ('typical'), and explicit SI units."
+        }
+      ],
+      "processTasks": [
+        {
+          "id": "een-p-3",
+          "title": "IC Datasheet Verification & Thermal Check Workflow",
+          "scenario": "Describe the standard engineering verification workflow for selecting a 3.3 V LDO regulator supplying 400 mA from a 5.0 V rail while keeping junction temperature below 125 °C.",
+          "keySpecs": ["3.3 V", "400 mA", "5.0 V", "125 °C"],
+          "steps": [
+            "First, the required output voltage of 3.3 V and maximum load current of 400 mA are identified from the system budget.",
+            "Next, the input supply of 5.0 V is verified to exceed the sum of 3.3 V and the maximum dropout voltage.",
+            "Then, internal power dissipation is calculated using $P_D = (5.0\\text{ V} - 3.3\\text{ V}) \\times 400\\text{ mA} = 0.68\\text{ W}$.",
+            "After that, the estimated junction temperature is computed from $P_D$ and the package thermal resistance $\\theta_{JA}$.",
+            "Finally, the regulator is approved for PCB layout only if the calculated junction temperature remains strictly below 125 °C."
+          ],
+          "modelParagraph": "First, the required 3.3 V output rail and 400 mA maximum load current are determined from the system power budget. Next, the 5.0 V input rail is checked against the datasheet dropout voltage to guarantee stable regulation. Then, the internal power dissipation of 0.68 W is calculated across the regulator. After that, the expected junction temperature is estimated using the package thermal resistance. Finally, the component is approved for PCB layout only if the junction temperature stays strictly below the 125 °C absolute maximum rating."
+        }
+      ]
+    },
+    {
+      "id": "een-s7",
+      "title": "Session 7: Embedded Systems & Process Description",
+      "summary": "End-to-end IoT/embedded data pipelines, passive-voice process writing, sequence connectors, and sensor-to-cloud telemetry.",
+      "vocabulary": [
+        {
+          "id": "een-v-14",
+          "term": "Signal Conditioning",
+          "pos": "noun phrase",
+          "definition": "Analog processing (amplification, filtering, level shifting) applied to a raw sensor output before digitization by an ADC.",
+          "example": "Raw millivolt signals from the pH probe are amplified and low-pass filtered during signal conditioning before sampling.",
+          "conditionKeywords": ["before"]
+        },
+        {
+          "id": "een-v-15",
+          "term": "Telemetry",
+          "pos": "noun",
+          "definition": "The automated measurement and wireless transmission of sensor data from remote embedded nodes to a central monitoring station.",
+          "example": "Encrypted telemetry packets are transmitted over Wi-Fi every $10\\text{ s}$, provided that network connectivity is available.",
+          "conditionKeywords": ["provided that"]
+        },
+        {
+          "id": "een-v-16",
+          "term": "Watchdog Timer (WDT)",
+          "pos": "noun phrase",
+          "definition": "A hardware timer that automatically resets an embedded microcontroller if firmware hangs and fails to refresh it within a set interval.",
+          "example": "The system shall be reset automatically by the watchdog timer if firmware fails to respond within at most $2.0\\text{ s}$.",
+          "conditionKeywords": ["shall", "at most"]
+        },
+        {
+          "id": "een-v-17",
+          "term": "Threshold",
+          "pos": "noun",
+          "definition": "A predefined boundary value that triggers an alert, state transition, or actuation when crossed by a measured variable.",
+          "example": "An alarm is triggered only if the water turbidity remains above the $5\\text{ NTU}$ threshold for at least $3$ consecutive readings.",
+          "conditionKeywords": ["only if", "at least"]
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "een-7-q1",
+          "section": "A1",
+          "type": "mcq",
+          "prompt": "[A1 — Engineering Vocabulary] Which stage amplifies and filters a weak analog sensor output before feeding it into a microcontroller's ADC?",
+          "options": ["Signal Conditioning", "Clock Gating", "Firmware Flashing", "Bus Arbitration"],
+          "answer": 0,
+          "hints": [
+            "Raw sensors often output tiny voltages with high-frequency noise.",
+            "This front-end stage prepares ('conditions') the signal for the ADC."
+          ],
+          "explanation": "Signal conditioning prepares raw analog sensor outputs (via amplification, filtering, and impedance matching) for accurate ADC conversion."
+        },
+        {
+          "id": "een-7-q2",
+          "section": "A2",
+          "type": "mcq",
+          "prompt": "[A2 — Technical Reading] \"If the Wi-Fi link drops, telemetry records are buffered in local flash memory and uploaded only if connectivity is restored.\" What happens during a Wi-Fi outage?",
+          "options": [
+            "Sensor readings are stored locally in flash memory until Wi-Fi reconnects.",
+            "All sensor readings are permanently discarded.",
+            "The microcontroller powers off immediately.",
+            "Data is uploaded over Ethernet instead."
+          ],
+          "answer": 0,
+          "hints": [
+            "'buffered in local flash memory' means temporarily saved on-device.",
+            "'only if connectivity is restored' specifies when the upload resumes."
+          ],
+          "explanation": "During an outage, records are buffered locally in flash memory and transmitted once Wi-Fi connectivity returns."
+        },
+        {
+          "id": "een-7-q3",
+          "section": "A3",
+          "type": "mcq",
+          "prompt": "[A3 — Datasheet & Spec] A smart water node sleeps for $58\\text{ s}$ at $20\\,\\mu\\text{A}$ and transmits for $2\\text{ s}$ at $100\\text{ mA}$ per $60\\text{ s}$ cycle. Which stage dominates total battery consumption?",
+          "options": [
+            "The $2\\text{ s}$ active transmission phase",
+            "The $58\\text{ s}$ deep sleep phase",
+            "Both phases consume equal charge",
+            "Cannot be determined without voltage"
+          ],
+          "answer": 0,
+          "hints": [
+            "Compare charge $Q = I \\cdot t$: Sleep = $20\\,\\mu\\text{A} \\times 58\\text{ s} = 1.16\\text{ mC}$.",
+            "Transmit = $100\\text{ mA} \\times 2\\text{ s} = 200\\text{ mC}$ — over $170\\times$ larger!"
+          ],
+          "explanation": "Transmission consumes $200\\text{ mC}$ per cycle versus only $1.16\\text{ mC}$ during sleep, so active transmission dominates battery usage."
+        },
+        {
+          "id": "een-7-q4",
+          "section": "A4",
+          "type": "mcq",
+          "prompt": "[A4 — Technical Communication] Which set of sequence connectors creates the clearest logical flow for a 5-step embedded process description?",
+          "options": [
+            "First, ... Next, ... Then, ... After that, ... Finally, ...",
+            "However, ... Although, ... Nevertheless, ... Yet, ... Still, ...",
+            "Because, ... Since, ... Therefore, ... Thus, ... Hence, ...",
+            "Maybe, ... Also, ... Plus, ... Anyway, ... Done."
+          ],
+          "answer": 0,
+          "hints": [
+            "Process descriptions require chronological/sequential transitions, not contrast ('However') or casual speech ('Anyway')."
+          ],
+          "explanation": "'First, Next, Then, After that, Finally' clearly signpost chronological stages in an embedded workflow."
+        }
+      ],
+      "processTasks": [
+        {
+          "id": "een-p-4",
+          "title": "IoT Water Quality Monitoring System (pH & Turbidity)",
+          "scenario": "Write a technical process description explaining how an ESP32-based water quality node reads pH and turbidity sensors, digitizes them with a 12-bit ADC, evaluates a 5 NTU turbidity threshold, and transmits JSON telemetry over Wi-Fi every 10 s.",
+          "keySpecs": ["pH", "12-bit ADC", "5 NTU", "10 s"],
+          "steps": [
+            "First, water parameters are measured continuously by the submerged pH and turbidity probes.",
+            "Next, the weak analog sensor outputs are amplified and filtered by a signal conditioning circuit.",
+            "Then, the conditioned signals are digitized every 10 s by the ESP32's internal 12-bit ADC.",
+            "After that, the calibrated values are compared against the 5 NTU turbidity threshold to detect contamination alerts.",
+            "Finally, the processed measurements are packaged into JSON telemetry and transmitted to the cloud dashboard over Wi-Fi."
+          ],
+          "modelParagraph": "First, water quality parameters are measured by the submerged pH and turbidity sensors. Next, the raw analog outputs are amplified and filtered through a signal conditioning stage. Then, the conditioned signals are sampled every 10 s and digitized by the ESP32's 12-bit ADC. After that, the calibrated readings are evaluated against the 5 NTU turbidity threshold to flag abnormal conditions. Finally, the formatted telemetry data is transmitted over Wi-Fi to the remote monitoring dashboard."
+        }
+      ]
+    }
+  ]
+}
