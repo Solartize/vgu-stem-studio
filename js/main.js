@@ -6,7 +6,7 @@
  * Lab lifecycle, Practice Quiz engine, and NotebookLM JSON import/export modal.
  */
 
-import { DataManager, renderMath } from './dataManager.js';
+import { DataManager, renderMath, t, loc, getLang, setLang } from './dataManager.js';
 import { VisualizerController } from './visualizer.js';
 import { QuizEngine } from './quiz.js';
 
@@ -117,11 +117,60 @@ class StemStudioApp {
     }
 
     this.bindEvents();
+    this.syncStaticI18n();
     this.selectSubject(this.state.subjectId, this.state.chapterId);
     this.switchTab(this.state.activeTab);
   }
 
+  /**
+   * Switch global language (EN <-> VI), save to localStorage, update all UI
+   * labels, Canvas annotations, Quiz views, and re-render KaTeX formulas.
+   */
+  applyLanguage(lang) {
+    setLang(lang);
+    this.syncStaticI18n();
+    this.updateModeTabLabels();
+    this.renderChapterList();
+    this.renderActiveChapter();
+
+    // Update Canvas Lab without losing parameters
+    if (this.state.activeTab === 'lab' && this.state.subjectId !== 'english_eng') {
+      this.visualizer.refreshLanguage();
+    }
+
+    // Update Quiz without losing active question / hints / timer
+    this.quizEngine.refreshLanguage();
+
+    // Guarantee KaTeX re-renders cleanly across the active workspace
+    renderMath(document.querySelector('.main-content'));
+  }
+
+  syncStaticI18n() {
+    const lang = getLang();
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key) el.textContent = t(key);
+    });
+  }
+
   bindEvents() {
+    // Language Switcher (EN / VI) — Sidebar & Mobile Topbar
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.lang !== getLang()) {
+          this.applyLanguage(btn.dataset.lang);
+        }
+      });
+    });
+
     // Subject switcher buttons
     document.querySelectorAll('.subject-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -142,7 +191,7 @@ class StemStudioApp {
       const reviewed = this.dataManager.toggleChapterReviewed(this.state.chapterId);
       this.updateChapterReviewedButton();
       this.refreshProgressUI();
-      this.showToast(reviewed ? 'Chapter marked as reviewed!' : 'Chapter review mark cleared.');
+      this.showToast(reviewed ? t('toastChapterMarked') : t('toastChapterCleared'));
     });
 
     // Review Mistakes sidebar shortcut
@@ -179,18 +228,18 @@ class StemStudioApp {
           ? this.state.subjectId
           : this.jsonTargetSubject.value;
       this.jsonInputArea.value = this.dataManager.getSampleChapterJson(target);
-      this.setJsonFeedback('Sample NotebookLM chapter template loaded. Click "Merge & Save" to add it.', 'success');
+      this.setJsonFeedback(t('sampleLoadedMsg'), 'success');
     });
 
     document.getElementById('btn-export-backup').addEventListener('click', () => {
       this.dataManager.exportBackup();
-      this.showToast('Curriculum backup downloaded (.json)');
+      this.showToast(t('toastBackupDownloaded'));
     });
 
     document.getElementById('btn-apply-json').addEventListener('click', () => {
       const raw = this.jsonInputArea.value.trim();
       if (!raw) {
-        this.setJsonFeedback('Please paste a JSON payload first.', 'error');
+        this.setJsonFeedback(t('pasteFirstMsg'), 'error');
         return;
       }
       try {
@@ -200,24 +249,28 @@ class StemStudioApp {
           this.state.subjectId
         );
         this.setJsonFeedback(
-          `Success! Added ${result.chaptersAdded} chapter(s), updated ${result.chaptersUpdated} chapter(s), and merged ${result.questionsAdded} question(s).`,
+          t('mergeSuccessMsg', {
+            a: result.chaptersAdded,
+            u: result.chaptersUpdated,
+            q: result.questionsAdded,
+          }),
           'success'
         );
         this.selectSubject(this.state.subjectId, this.state.chapterId);
-        this.showToast('Curriculum updated & saved to localStorage!');
+        this.showToast(t('toastCurriculumUpdated'));
       } catch (err) {
         this.setJsonFeedback(err.message, 'error');
       }
     });
 
     document.getElementById('btn-reset-curriculum').addEventListener('click', () => {
-      if (!window.confirm('Reset all subjects back to the default JSON files? Custom imported chapters will be removed.')) {
+      if (!window.confirm(t('confirmReset'))) {
         return;
       }
       this.dataManager.resetToDefaults();
       this.selectSubject(this.state.subjectId);
       this.closeJsonModal();
-      this.showToast('Curriculum restored to default JSON files.');
+      this.showToast(t('toastCurriculumReset'));
     });
 
     // Keyboard escape closes modal
@@ -279,15 +332,15 @@ class StemStudioApp {
 
     if (tab1) {
       tab1.querySelector('.tab-icon').textContent = isEen ? 'Aa' : '∑';
-      tab1.querySelector('.tab-label').textContent = isEen ? 'Glossary & Flashcards' : 'Formula Vault';
+      tab1.querySelector('.tab-label').textContent = isEen ? t('tabGlossary') : t('tabFormulas');
     }
     if (tab2) {
       tab2.querySelector('.tab-icon').textContent = isEen ? '⇄' : '◎';
-      tab2.querySelector('.tab-label').textContent = isEen ? 'Process Builder' : 'Interactive Lab';
+      tab2.querySelector('.tab-label').textContent = isEen ? t('tabProcess') : t('tabLab');
     }
     if (tab3) {
       tab3.querySelector('.tab-icon').textContent = '✓';
-      tab3.querySelector('.tab-label').textContent = isEen ? 'Exam Practice (A1–A4)' : 'Practice Quiz';
+      tab3.querySelector('.tab-label').textContent = isEen ? t('tabExam') : t('tabQuiz');
     }
 
     this.stemFormulaView.hidden = isEen;
@@ -356,10 +409,10 @@ class StemStudioApp {
       const reviewed = this.dataManager.isChapterReviewed(chapter.id);
 
       btn.innerHTML = `
-        <span class="chapter-item-title">${this.escapeHtml(chapter.title)}</span>
+        <span class="chapter-item-title">${this.escapeHtml(loc(chapter, 'title'))}</span>
         <span class="chapter-item-meta">
-          <span>${stats.solved}/${stats.total} quiz</span>
-          ${reviewed ? '<span class="chapter-check">✓ Reviewed</span>' : '<span>Open</span>'}
+          <span>${t('quizCount', { solved: stats.solved, total: stats.total })}</span>
+          ${reviewed ? `<span class="chapter-check">${t('reviewedBadge')}</span>` : `<span>${t('openBadge')}</span>`}
         </span>
       `;
       btn.addEventListener('click', () => this.selectChapter(chapter.id));
@@ -375,9 +428,9 @@ class StemStudioApp {
     if (!subject || !chapter) return;
 
     this.subjectCodePill.textContent = subject.code;
-    this.subjectNameCrumb.textContent = subject.name;
-    this.chapterTitleEl.textContent = chapter.title;
-    this.chapterSummaryEl.textContent = chapter.summary || '';
+    this.subjectNameCrumb.textContent = loc(subject, 'name');
+    this.chapterTitleEl.textContent = loc(chapter, 'title');
+    this.chapterSummaryEl.textContent = loc(chapter, 'summary') || '';
 
     if (subject.id === 'english_eng') {
       this.renderEenGlossary(chapter);
@@ -442,31 +495,31 @@ class StemStudioApp {
             id="een-vocab-search"
             class="input-text een-search-input"
             type="text"
-            placeholder="Search term, definition, or keyword (shall, provided that...)"
+            placeholder="${t('searchVocabPlaceholder')}"
             value="${this.escapeHtml(this.eenState.searchQuery)}"
           />
           <select id="een-session-scope" class="input-select" style="width:auto">
-            <option value="current" ${this.eenState.sessionScope === 'current' ? 'selected' : ''}>Current Session</option>
-            <option value="all" ${this.eenState.sessionScope === 'all' ? 'selected' : ''}>All Sessions</option>
+            <option value="current" ${this.eenState.sessionScope === 'current' ? 'selected' : ''}>${t('currentSession')}</option>
+            <option value="all" ${this.eenState.sessionScope === 'all' ? 'selected' : ''}>${t('allSessions')}</option>
           </select>
           <select id="een-mastery-filter" class="input-select" style="width:auto">
-            <option value="all" ${this.eenState.masteryFilter === 'all' ? 'selected' : ''}>All Status</option>
-            <option value="mastered" ${this.eenState.masteryFilter === 'mastered' ? 'selected' : ''}>Đã thuộc (Mastered)</option>
-            <option value="review" ${this.eenState.masteryFilter === 'review' ? 'selected' : ''}>Cần ôn lại (Review)</option>
+            <option value="all" ${this.eenState.masteryFilter === 'all' ? 'selected' : ''}>${t('allStatus')}</option>
+            <option value="mastered" ${this.eenState.masteryFilter === 'mastered' ? 'selected' : ''}>${t('statusMastered')}</option>
+            <option value="review" ${this.eenState.masteryFilter === 'review' ? 'selected' : ''}>${t('statusReview')}</option>
           </select>
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <div class="quiz-mode-pills">
             <button id="een-view-glossary" class="pill-toggle ${this.eenState.viewMode === 'glossary' ? 'active' : ''}">
-              Glossary
+              ${t('glossaryMode')}
             </button>
             <button id="een-view-flashcards" class="pill-toggle ${this.eenState.viewMode === 'flashcards' ? 'active' : ''}">
-              Flashcards
+              ${t('flashcardsMode')}
             </button>
           </div>
           <button id="een-btn-session-done" class="btn btn-secondary ${reviewed ? 'completed' : ''}">
-            ${reviewed ? '✓ Session Reviewed' : 'Mark Session Reviewed'}
+            ${reviewed ? t('sessionReviewed') : t('markSessionReviewed')}
           </button>
         </div>
       </div>
@@ -511,7 +564,7 @@ class StemStudioApp {
       const isNowReviewed = this.dataManager.toggleChapterReviewed(this.state.chapterId);
       this.refreshProgressUI();
       this.renderEenGlossary(chapter);
-      this.showToast(isNowReviewed ? 'Session marked as reviewed!' : 'Session review mark cleared.');
+      this.showToast(isNowReviewed ? t('toastSessionMarked') : t('toastSessionCleared'));
     });
 
     this.renderEenVocabBody(chapter);
@@ -526,8 +579,8 @@ class StemStudioApp {
     if (items.length === 0) {
       bodyEl.innerHTML = `
         <div class="empty-state">
-          <h3>No matching engineering terms</h3>
-          <p>Try clearing your search query or switching to "All Sessions".</p>
+          <h3>${t('noVocabTitle')}</h3>
+          <p>${t('noVocabDesc')}</p>
         </div>
       `;
       return;
@@ -543,8 +596,8 @@ class StemStudioApp {
       bodyEl.innerHTML = `
         <div class="flashcard-stage">
           <div class="flashcard-nav">
-            <span class="mono-stat">Card ${this.eenState.flashcardIndex + 1} / ${items.length}</span>
-            <span class="muted-label">Click card to flip</span>
+            <span class="mono-stat">${t('cardCounter', { cur: this.eenState.flashcardIndex + 1, total: items.length })}</span>
+            <span class="muted-label">${t('clickToFlip')}</span>
           </div>
 
           <div id="een-flashcard-scene" class="flashcard-scene ${this.eenState.flashcardFlipped ? 'flipped' : ''}">
@@ -553,31 +606,31 @@ class StemStudioApp {
                 <span class="pos-badge">${this.escapeHtml(card.pos || 'term')}</span>
                 <h3>${card.term}</h3>
                 ${kwHtml ? `<div class="keyword-row">${kwHtml}</div>` : ''}
-                <span class="muted-label" style="margin-top:8px">Tap to reveal technical definition &amp; circuit example</span>
+                <span class="muted-label" style="margin-top:8px">${t('tapToReveal')}</span>
               </div>
               <div class="flashcard-face flashcard-back">
                 <div class="vocab-card-top">
                   <strong>${card.term}</strong>
                   <span class="pos-badge">${this.escapeHtml(card.pos || 'term')}</span>
                 </div>
-                <p class="vocab-def">${card.definition}</p>
-                <p class="vocab-example"><strong>ECE Example:</strong> ${card.example}</p>
-                ${kwHtml ? `<div class="keyword-row"><span class="muted-label" style="font-size:0.75rem">Keywords:</span> ${kwHtml}</div>` : ''}
+                <p class="vocab-def">${loc(card, 'definition')}</p>
+                <p class="vocab-example"><strong>${t('eceExample')}</strong> ${card.example}</p>
+                ${kwHtml ? `<div class="keyword-row"><span class="muted-label" style="font-size:0.75rem">${t('conditionCues')}</span> ${kwHtml}</div>` : ''}
               </div>
             </div>
           </div>
 
           <div class="flashcard-nav">
-            <button id="fc-prev" class="btn btn-secondary">← Previous</button>
+            <button id="fc-prev" class="btn btn-secondary">${t('prevBtn')}</button>
             <div style="display:flex; gap:8px;">
               <button class="vocab-status-btn ${card.status === 'mastered' ? 'active-mastered' : ''}" data-fc-status="mastered">
-                ✓ Đã thuộc
+                ${t('btnMastered')}
               </button>
               <button class="vocab-status-btn ${card.status === 'review' ? 'active-review' : ''}" data-fc-status="review">
-                ↻ Cần ôn lại
+                ${t('btnReview')}
               </button>
             </div>
-            <button id="fc-next" class="btn btn-primary">Next →</button>
+            <button id="fc-next" class="btn btn-primary">${t('nextBtn')}</button>
           </div>
         </div>
       `;
@@ -636,11 +689,11 @@ class StemStudioApp {
                   <h3 class="vocab-term">${item.term}</h3>
                   <span class="pos-badge">${this.escapeHtml(item.pos || 'term')}</span>
                 </div>
-                <p class="vocab-def">${item.definition}</p>
-                <p class="vocab-example"><strong>Circuit / MCU Example:</strong> ${item.example}</p>
+                <p class="vocab-def">${loc(item, 'definition')}</p>
+                <p class="vocab-example"><strong>${t('eceExample')}</strong> ${item.example}</p>
                 ${
                   kwHtml
-                    ? `<div class="keyword-row"><span class="muted-label" style="font-size:0.75rem">Condition cues:</span> ${kwHtml}</div>`
+                    ? `<div class="keyword-row"><span class="muted-label" style="font-size:0.75rem">${t('conditionCues')}</span> ${kwHtml}</div>`
                     : ''
                 }
                 <div class="vocab-actions">
@@ -649,14 +702,14 @@ class StemStudioApp {
                     data-vocab-id="${item.id}"
                     data-status="mastered"
                   >
-                    ✓ Đã thuộc
+                    ${t('btnMastered')}
                   </button>
                   <button
                     class="vocab-status-btn ${item.status === 'review' ? 'active-review' : ''}"
                     data-vocab-id="${item.id}"
                     data-status="review"
                   >
-                    ↻ Cần ôn lại
+                    ${t('btnReview')}
                   </button>
                 </div>
               </article>
@@ -728,8 +781,8 @@ class StemStudioApp {
     if (tasks.length === 0) {
       this.eenProcessView.innerHTML = `
         <div class="empty-state">
-          <h3>No Process Description tasks in this session</h3>
-          <p>Use "Import / Backup JSON" to add embedded process tasks for this session.</p>
+          <h3>${t('noProcessTitle')}</h3>
+          <p>${t('noProcessDesc')}</p>
         </div>
       `;
       return;
@@ -742,6 +795,11 @@ class StemStudioApp {
     const showModel = Boolean(this.eenState.processShowModel[task.id]);
     const evalRes = this.evaluateProcessParagraph(draft, task.keySpecs || []);
     const allOrderCorrect = order.every((origIdx, pos) => origIdx === pos);
+    const passiveNote = evalRes.hasInformalPronoun
+      ? t('chkPassivePronoun')
+      : evalRes.hasPassive
+      ? t('chkPassiveOk')
+      : t('chkPassiveNeed');
 
     this.eenProcessView.innerHTML = `
       <div class="process-layout">
@@ -749,8 +807,8 @@ class StemStudioApp {
         <section class="process-card">
           <div class="lab-stage-header" style="margin-bottom:0">
             <div>
-              <h3>1. Sequence Ordering: ${this.escapeHtml(task.title)}</h3>
-              <p class="muted-label" style="margin-top:4px">${task.scenario}</p>
+              <h3>${t('seqHeading', { title: this.escapeHtml(task.title) })}</h3>
+              <p class="muted-label" style="margin-top:4px">${loc(task, 'scenario')}</p>
             </div>
           </div>
 
@@ -778,32 +836,25 @@ class StemStudioApp {
           ${
             checked
               ? `<div class="feedback-banner ${allOrderCorrect ? 'correct' : 'wrong'}">
-                   ${
-                     allOrderCorrect
-                       ? '✓ Perfect sequence! All embedded system stages are in the exact logical order.'
-                       : 'Some steps are out of order (highlighted in red). Drag or use ▲/▼ arrows to reorder.'
-                   }
+                   ${allOrderCorrect ? t('seqCorrectMsg') : t('seqWrongMsg')}
                  </div>`
               : ''
           }
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="een-btn-check-seq" class="btn btn-primary">Check Sequence</button>
-            <button id="een-btn-shuffle-seq" class="btn btn-secondary">Shuffle</button>
-            <button id="een-btn-solve-seq" class="btn btn-ghost">Show Correct Order</button>
+            <button id="een-btn-check-seq" class="btn btn-primary">${t('checkSequence')}</button>
+            <button id="een-btn-shuffle-seq" class="btn btn-secondary">${t('shuffleBtn')}</button>
+            <button id="een-btn-solve-seq" class="btn btn-ghost">${t('showCorrectOrder')}</button>
           </div>
         </section>
 
         <!-- Right: Technical Paragraph Writer & Self-Check Checklist -->
         <section class="process-card">
-          <h3>2. Technical Process Paragraph Builder</h3>
-          <p class="muted-label">
-            Rewrite the workflow as a cohesive engineering paragraph using <strong>Present Simple Passive</strong>,
-            <strong>sequence connectors</strong>, and exact <strong>specifications &amp; units</strong>.
-          </p>
+          <h3>${t('paraHeading')}</h3>
+          <p class="muted-label">${t('paraIntro')}</p>
 
           <div>
-            <span class="section-label" style="display:block; margin-bottom:6px">Required Specs &amp; Units to Preserve</span>
+            <span class="section-label" style="display:block; margin-bottom:6px">${t('requiredSpecs')}</span>
             <div id="een-spec-chips" class="spec-chips">
               ${(task.keySpecs || [])
                 .map(
@@ -821,34 +872,34 @@ class StemStudioApp {
             id="een-process-textarea"
             class="json-textarea"
             rows="7"
-            placeholder="First, the ambient signal is measured by... Next, ... Then, ... After that, ... Finally, ..."
+            placeholder="${t('paraPlaceholder')}"
           >${this.escapeHtml(draft)}</textarea>
 
           <div id="een-checklist-box" class="checklist-box">
             <div class="checklist-row ${evalRes.connectorsOk ? 'passed' : ''}">
               <span>${evalRes.connectorsOk ? '✓' : '○'}</span>
-              <span>Sequence connectors used (${evalRes.foundConnectors.length}/3 min: First, Next, Then, After that, Finally)</span>
+              <span>${t('chkConnectors', { n: evalRes.foundConnectors.length })}</span>
             </div>
             <div class="checklist-row ${evalRes.passiveOk ? 'passed' : ''}">
               <span>${evalRes.passiveOk ? '✓' : '○'}</span>
-              <span>Formal Passive Voice &amp; Present Simple (${evalRes.hasInformalPronoun ? 'remove personal pronouns I/we/you' : evalRes.hasPassive ? 'passive detected' : 'add "is/are + past participle"'})</span>
+              <span>${t('chkPassive', { note: passiveNote })}</span>
             </div>
             <div class="checklist-row ${evalRes.specsOk ? 'passed' : ''}">
               <span>${evalRes.specsOk ? '✓' : '○'}</span>
-              <span>Exact parameters &amp; SI units preserved (${evalRes.matchedSpecs.length}/${(task.keySpecs || []).length})</span>
+              <span>${t('chkSpecs', { m: evalRes.matchedSpecs.length, t: (task.keySpecs || []).length })}</span>
             </div>
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="een-btn-toggle-model" class="btn btn-secondary">
-              ${showModel ? 'Hide Model Paragraph' : 'Show Model Paragraph'}
+              ${showModel ? t('hideModelPara') : t('showModelPara')}
             </button>
           </div>
 
           ${
             showModel
               ? `<div class="model-answer-box">
-                   <strong style="color:var(--accent); display:block; margin-bottom:4px;">Model Technical Description:</strong>
+                   <strong style="color:var(--accent); display:block; margin-bottom:4px;">${t('modelDescLabel')}</strong>
                    ${this.escapeHtml(task.modelParagraph || '')}
                  </div>`
               : ''
@@ -913,7 +964,7 @@ class StemStudioApp {
       if (order.every((origIdx, pos) => origIdx === pos)) {
         this.dataManager.markProcessTaskCompleted(task.id);
         this.refreshProgressUI();
-        this.showToast('Process sequence verified & saved!');
+        this.showToast(t('toastProcessVerified'));
       }
       this.renderEenProcessBuilder(chapter);
     });
@@ -951,18 +1002,23 @@ class StemStudioApp {
 
       const checkEl = document.getElementById('een-checklist-box');
       if (checkEl) {
+        const livePassiveNote = live.hasInformalPronoun
+          ? t('chkPassivePronoun')
+          : live.hasPassive
+          ? t('chkPassiveOk')
+          : t('chkPassiveNeed');
         checkEl.innerHTML = `
           <div class="checklist-row ${live.connectorsOk ? 'passed' : ''}">
             <span>${live.connectorsOk ? '✓' : '○'}</span>
-            <span>Sequence connectors used (${live.foundConnectors.length}/3 min: First, Next, Then, After that, Finally)</span>
+            <span>${t('chkConnectors', { n: live.foundConnectors.length })}</span>
           </div>
           <div class="checklist-row ${live.passiveOk ? 'passed' : ''}">
             <span>${live.passiveOk ? '✓' : '○'}</span>
-            <span>Formal Passive Voice &amp; Present Simple (${live.hasInformalPronoun ? 'remove personal pronouns I/we/you' : live.hasPassive ? 'passive detected' : 'add "is/are + past participle"'})</span>
+            <span>${t('chkPassive', { note: livePassiveNote })}</span>
           </div>
           <div class="checklist-row ${live.specsOk ? 'passed' : ''}">
             <span>${live.specsOk ? '✓' : '○'}</span>
-            <span>Exact parameters &amp; SI units preserved (${live.matchedSpecs.length}/${(task.keySpecs || []).length})</span>
+            <span>${t('chkSpecs', { m: live.matchedSpecs.length, t: (task.keySpecs || []).length })}</span>
           </div>
         `;
       }
@@ -978,13 +1034,13 @@ class StemStudioApp {
 
   renderFormulas(chapter) {
     const formulas = chapter.formulas || [];
-    this.formulaCountLabel.textContent = `${formulas.length} core formula${formulas.length === 1 ? '' : 's'} & theorem${formulas.length === 1 ? '' : 's'}`;
+    this.formulaCountLabel.textContent = t('coreFormulasCount', { n: formulas.length });
 
     if (formulas.length === 0) {
       this.formulaGridEl.innerHTML = `
         <div class="empty-state">
-          <h3>No formulas in this chapter yet</h3>
-          <p>Use "Import / Backup JSON" to add formulas from NotebookLM.</p>
+          <h3>${t('noFormulasTitle')}</h3>
+          <p>${t('noFormulasDesc')}</p>
         </div>
       `;
       return;
@@ -993,16 +1049,16 @@ class StemStudioApp {
     this.formulaGridEl.innerHTML = formulas
       .map((f) => {
         const tagsHtml = (f.tags || [])
-          .map((t) => `<span class="tag">${this.escapeHtml(t)}</span>`)
+          .map((tag) => `<span class="tag">${this.escapeHtml(tag)}</span>`)
           .join('');
         return `
           <article class="formula-card">
             <div class="formula-card-header">
-              <h3 class="formula-card-title">${this.escapeHtml(f.title)}</h3>
+              <h3 class="formula-card-title">${this.escapeHtml(loc(f, 'title'))}</h3>
               <div class="formula-tags">${tagsHtml}</div>
             </div>
             <div class="formula-math-box">$$${f.latex}$$</div>
-            <p class="formula-explanation">${this.escapeHtml(f.explanation || '')}</p>
+            <p class="formula-explanation">${this.escapeHtml(loc(f, 'explanation') || '')}</p>
           </article>
         `;
       })
@@ -1015,8 +1071,8 @@ class StemStudioApp {
   updateChapterReviewedButton() {
     const reviewed = this.dataManager.isChapterReviewed(this.state.chapterId);
     this.btnMarkChapterDone.textContent = reviewed
-      ? '✓ Chapter Reviewed'
-      : 'Mark Chapter Reviewed';
+      ? t('chapterReviewed')
+      : t('markChapterReviewed');
     this.btnMarkChapterDone.classList.toggle('completed', reviewed);
   }
 
@@ -1041,8 +1097,8 @@ class StemStudioApp {
         const meta = item.querySelector('.chapter-item-meta');
         if (meta) {
           meta.innerHTML = `
-            <span>${stats.solved}/${stats.total} quiz</span>
-            ${reviewed ? '<span class="chapter-check">✓ Reviewed</span>' : '<span>Open</span>'}
+            <span>${t('quizCount', { solved: stats.solved, total: stats.total })}</span>
+            ${reviewed ? `<span class="chapter-check">${t('reviewedBadge')}</span>` : `<span>${t('openBadge')}</span>`}
           `;
         }
       });

@@ -7,6 +7,8 @@
  *   3. Calculus 1: Derivative & Riemann Sum Lab (custom f(x), tangent line, Riemann rectangles)
  */
 
+import { t, getLang } from './dataManager.js';
+
 export class VisualizerController {
   constructor({ canvas, titleEl, subtitleEl, actionsEl, telemetryEl, controlsEl }) {
     this.canvas = canvas;
@@ -91,6 +93,22 @@ export class VisualizerController {
     }
   }
 
+  /**
+   * Re-render active simulation UI labels & canvas annotations on EN <-> VI switch
+   * without resetting user parameters.
+   */
+  refreshLanguage() {
+    if (!this.activeSubject) return;
+    if (this.activeSubject === 'physics') {
+      this.setupPhysicsUI();
+    } else if (this.activeSubject === 'linalg') {
+      this.setupLinalgUI();
+    } else if (this.activeSubject === 'calculus') {
+      this.setupCalculusUI();
+    }
+    this.drawCurrent();
+  }
+
   resizeCanvas() {
     const rect = this.canvas.parentElement.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
@@ -144,20 +162,19 @@ export class VisualizerController {
   }
 
   setupPhysicsUI() {
-    this.titleEl.textContent = 'Projectile & Vector Lab';
-    this.subtitleEl.textContent =
-      'Real-time 2D kinematics with live velocity decomposition (vx, vy, and resultant v).';
+    this.titleEl.textContent = t('phyTitle');
+    this.subtitleEl.textContent = t('phySubtitle');
 
     this.actionsEl.innerHTML = `
-      <button id="phy-btn-toggle" class="btn btn-primary">Pause</button>
-      <button id="phy-btn-reset" class="btn btn-secondary">Reset</button>
+      <button id="phy-btn-toggle" class="btn btn-primary">${this.physics.playing ? t('pauseBtn') : t('playBtn')}</button>
+      <button id="phy-btn-reset" class="btn btn-secondary">${t('resetBtn')}</button>
     `;
 
     const tFlight = this.getPhysicsFlightTime();
     this.controlsEl.innerHTML = `
       <div class="control-group">
         <div class="control-label-row">
-          <span>Initial Velocity (v₀)</span>
+          <span>${t('phyV0')}</span>
           <span id="phy-v0-val" class="control-val">${this.physics.v0} m/s</span>
         </div>
         <input id="phy-v0-slider" type="range" min="8" max="60" step="1" value="${this.physics.v0}" />
@@ -165,7 +182,7 @@ export class VisualizerController {
 
       <div class="control-group">
         <div class="control-label-row">
-          <span>Launch Angle (θ)</span>
+          <span>${t('phyAngle')}</span>
           <span id="phy-ang-val" class="control-val">${this.physics.angleDeg}°</span>
         </div>
         <input id="phy-ang-slider" type="range" min="5" max="85" step="1" value="${this.physics.angleDeg}" />
@@ -173,32 +190,27 @@ export class VisualizerController {
 
       <div class="control-group">
         <div class="control-label-row">
-          <span>Gravity (g)</span>
+          <span>${t('phyGravity')}</span>
           <span id="phy-g-val" class="control-val">${this.physics.g.toFixed(2)} m/s²</span>
         </div>
         <input id="phy-g-slider" type="range" min="1.6" max="24.8" step="0.1" value="${this.physics.g}" />
         <div class="preset-grid">
-          <button class="preset-btn" data-g="9.81">Earth (9.81)</button>
-          <button class="preset-btn" data-g="1.62">Moon (1.62)</button>
-          <button class="preset-btn" data-g="3.71">Mars (3.71)</button>
-          <button class="preset-btn" data-g="24.79">Jupiter (24.8)</button>
+          <button class="preset-btn" data-g="9.81">${t('phyEarth')}</button>
+          <button class="preset-btn" data-g="1.62">${t('phyMoon')}</button>
+          <button class="preset-btn" data-g="3.71">${t('phyMars')}</button>
+          <button class="preset-btn" data-g="24.79">${t('phyJupiter')}</button>
         </div>
       </div>
 
       <div class="control-group">
         <div class="control-label-row">
-          <span>Time Scrubber (t)</span>
+          <span>${t('phyTime')}</span>
           <span id="phy-time-val" class="control-val">${this.physics.t.toFixed(2)} s</span>
         </div>
         <input id="phy-time-slider" type="range" min="0" max="${tFlight.toFixed(2)}" step="0.01" value="${this.physics.t.toFixed(2)}" />
       </div>
 
-      <div class="lab-note">
-        <strong>Vector Legend:</strong><br/>
-        • <span style="color:#38bdf8">Cyan</span> = Total velocity <strong>v</strong> (tangent to path)<br/>
-        • <span style="color:#34d399">Emerald</span> = Constant horizontal <strong>vₓ</strong><br/>
-        • <span style="color:#fbbf24">Amber</span> = Vertical <strong>vᵧ</strong> (zero at apex)
-      </div>
+      <div class="lab-note">${t('phyLegend')}</div>
     `;
 
     const syncFlightSliderMax = () => {
@@ -242,19 +254,19 @@ export class VisualizerController {
       this.physics.playing = false;
       this.physics.t = parseFloat(e.target.value);
       document.getElementById('phy-time-val').textContent = `${this.physics.t.toFixed(2)} s`;
-      document.getElementById('phy-btn-toggle').textContent = 'Play';
+      document.getElementById('phy-btn-toggle').textContent = t('playBtn');
       this.drawPhysics();
     });
 
     document.getElementById('phy-btn-toggle').addEventListener('click', (e) => {
       this.physics.playing = !this.physics.playing;
-      e.target.textContent = this.physics.playing ? 'Pause' : 'Play';
+      e.target.textContent = this.physics.playing ? t('pauseBtn') : t('playBtn');
     });
 
     document.getElementById('phy-btn-reset').addEventListener('click', () => {
       this.physics.t = 0;
       this.physics.playing = true;
-      document.getElementById('phy-btn-toggle').textContent = 'Pause';
+      document.getElementById('phy-btn-toggle').textContent = t('pauseBtn');
     });
   }
 
@@ -361,7 +373,8 @@ export class VisualizerController {
     ctx.beginPath();
     ctx.arc(toPxX(apexX), toPxY(hMax), 3.5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillText(`Hmax=${hMax.toFixed(1)}m`, toPxX(apexX) - 34, toPxY(hMax) - 10);
+    const apexLbl = getLang() === 'vi' ? `Đỉnh Hmax=${hMax.toFixed(1)}m` : `Hmax=${hMax.toFixed(1)}m`;
+    ctx.fillText(apexLbl, toPxX(apexX) - 40, toPxY(hMax) - 10);
 
     // Current particle state
     const curX = vx0 * t;
@@ -394,19 +407,19 @@ export class VisualizerController {
     // Update Telemetry
     this.telemetryEl.innerHTML = `
       <div class="telemetry-card">
-        <span class="telemetry-label">Position (x, y)</span>
+        <span class="telemetry-label">${t('phyTelPos')}</span>
         <span class="telemetry-value">(${curX.toFixed(1)}, ${curY.toFixed(1)}) m</span>
       </div>
       <div class="telemetry-card">
-        <span class="telemetry-label">Velocity (vx, vy)</span>
+        <span class="telemetry-label">${t('phyTelVel')}</span>
         <span class="telemetry-value">(${curVx.toFixed(1)}, ${curVy.toFixed(1)}) m/s</span>
       </div>
       <div class="telemetry-card">
-        <span class="telemetry-label">Speed |v|</span>
+        <span class="telemetry-label">${t('phyTelSpeed')}</span>
         <span class="telemetry-value">${curSpeed.toFixed(2)} m/s</span>
       </div>
       <div class="telemetry-card">
-        <span class="telemetry-label">Range / Flight T</span>
+        <span class="telemetry-label">${t('phyTelRange')}</span>
         <span class="telemetry-value">${range.toFixed(1)}m / ${tFlight.toFixed(2)}s</span>
       </div>
     `;
@@ -417,20 +430,19 @@ export class VisualizerController {
      ========================================================================= */
 
   setupLinalgUI() {
-    this.titleEl.textContent = '2D Matrix Transformation Lab';
-    this.subtitleEl.textContent =
-      'Drag basis vectors î (cyan) and ĵ (rose) directly on the grid, or edit the 2×2 matrix entries.';
+    this.titleEl.textContent = t('laTitle');
+    this.subtitleEl.textContent = t('laSubtitle');
 
     this.actionsEl.innerHTML = `
       <button id="la-btn-eigen" class="btn ${this.linalg.showEigen ? 'btn-primary' : 'btn-secondary'}">
-        Eigenvectors: ${this.linalg.showEigen ? 'ON' : 'OFF'}
+        ${this.linalg.showEigen ? t('laEigenOn') : t('laEigenOff')}
       </button>
-      <button id="la-btn-identity" class="btn btn-secondary">Reset Identity</button>
+      <button id="la-btn-identity" class="btn btn-secondary">${t('laResetId')}</button>
     `;
 
     this.controlsEl.innerHTML = `
       <div class="control-group">
-        <span class="section-label" style="margin-bottom:4px">Transformation Matrix A = [ î'  ĵ' ]</span>
+        <span class="section-label" style="margin-bottom:4px">${t('laMatLabel')}</span>
         <div class="matrix-input-box">
           <div class="matrix-cell">
             <label for="la-a">a₁₁ (î'ₓ)</label>
@@ -452,22 +464,18 @@ export class VisualizerController {
       </div>
 
       <div class="control-group">
-        <span class="section-label" style="margin-bottom:4px">Quick Matrix Presets</span>
+        <span class="section-label" style="margin-bottom:4px">${t('laPresetsLabel')}</span>
         <div class="preset-grid">
-          <button class="preset-btn" data-mat="1,0.8,0,1">Horizontal Shear</button>
-          <button class="preset-btn" data-mat="0.71,-0.71,0.71,0.71">Rotate 45°</button>
-          <button class="preset-btn" data-mat="2,0,0,0.5">Anisotropic Scale</button>
-          <button class="preset-btn" data-mat="2,1,1,2">Symmetric (Real λ)</button>
-          <button class="preset-btn" data-mat="1,0,0,-1">Reflect X-axis</button>
-          <button class="preset-btn" data-mat="1.5,1.5,1,1">Singular (det=0)</button>
+          <button class="preset-btn" data-mat="1,0.8,0,1">${t('laPresetShear')}</button>
+          <button class="preset-btn" data-mat="0.71,-0.71,0.71,0.71">${t('laPresetRot')}</button>
+          <button class="preset-btn" data-mat="2,0,0,0.5">${t('laPresetScale')}</button>
+          <button class="preset-btn" data-mat="2,1,1,2">${t('laPresetSym')}</button>
+          <button class="preset-btn" data-mat="1,0,0,-1">${t('laPresetReflect')}</button>
+          <button class="preset-btn" data-mat="1.5,1.5,1,1">${t('laPresetSingular')}</button>
         </div>
       </div>
 
-      <div class="lab-note">
-        <strong>Interactive Tip:</strong> Click &amp; drag the glowing tips of
-        <span style="color:#38bdf8">î'</span> or <span style="color:#f472b6">ĵ'</span> on the canvas.
-        Gold dashed lines indicate real <strong>eigenvector spans</strong> where A·v = λv.
-      </div>
+      <div class="lab-note">${t('laTip')}</div>
     `;
 
     ['a', 'b', 'c', 'd'].forEach((key) => {
@@ -491,7 +499,7 @@ export class VisualizerController {
 
     document.getElementById('la-btn-eigen').addEventListener('click', (e) => {
       this.linalg.showEigen = !this.linalg.showEigen;
-      e.target.textContent = `Eigenvectors: ${this.linalg.showEigen ? 'ON' : 'OFF'}`;
+      e.target.textContent = this.linalg.showEigen ? t('laEigenOn') : t('laEigenOff');
       e.target.className = `btn ${this.linalg.showEigen ? 'btn-primary' : 'btn-secondary'}`;
       this.drawLinalg();
     });
@@ -703,26 +711,26 @@ export class VisualizerController {
 
     const statusStr =
       Math.abs(det) < 1e-3
-        ? 'Singular (Rank < 2)'
+        ? t('laStatusSingular')
         : det > 0
-        ? 'Invertible (+Orient)'
-        : 'Invertible (Flipped)';
+        ? t('laStatusPos')
+        : t('laStatusNeg');
 
     this.telemetryEl.innerHTML = `
       <div class="telemetry-card">
-        <span class="telemetry-label">Determinant det(A)</span>
+        <span class="telemetry-label">${t('laTelDet')}</span>
         <span class="telemetry-value">${det.toFixed(3)}</span>
       </div>
       <div class="telemetry-card">
-        <span class="telemetry-label">Trace tr(A)</span>
+        <span class="telemetry-label">${t('laTelTrace')}</span>
         <span class="telemetry-value">${(a + d).toFixed(2)}</span>
       </div>
       <div class="telemetry-card">
-        <span class="telemetry-label">Eigenvalues</span>
+        <span class="telemetry-label">${t('laTelEigen')}</span>
         <span class="telemetry-value">${eigenStr}</span>
       </div>
       <div class="telemetry-card">
-        <span class="telemetry-label">Space Status</span>
+        <span class="telemetry-label">${t('laTelStatus')}</span>
         <span class="telemetry-value">${statusStr}</span>
       </div>
     `;
@@ -827,37 +835,36 @@ export class VisualizerController {
   }
 
   setupCalculusUI() {
-    this.titleEl.textContent = 'Derivative & Riemann Sum Lab';
-    this.subtitleEl.textContent =
-      'Explore tangent slope f\'(x₀) and Riemann rectangle approximations for definite integrals.';
+    this.titleEl.textContent = t('calcTitle');
+    this.subtitleEl.textContent = t('calcSubtitle');
 
     this.actionsEl.innerHTML = `
       <select id="calc-method-select" class="input-select" style="width:auto">
-        <option value="left" ${this.calculus.method === 'left' ? 'selected' : ''}>Left Riemann</option>
-        <option value="midpoint" ${this.calculus.method === 'midpoint' ? 'selected' : ''}>Midpoint Riemann</option>
-        <option value="right" ${this.calculus.method === 'right' ? 'selected' : ''}>Right Riemann</option>
+        <option value="left" ${this.calculus.method === 'left' ? 'selected' : ''}>${t('calcLeft')}</option>
+        <option value="midpoint" ${this.calculus.method === 'midpoint' ? 'selected' : ''}>${t('calcMid')}</option>
+        <option value="right" ${this.calculus.method === 'right' ? 'selected' : ''}>${t('calcRight')}</option>
       </select>
     `;
 
     this.controlsEl.innerHTML = `
       <div class="control-group">
         <label class="control-label-row" for="calc-expr-input">
-          <span>Function f(x)</span>
-          <span class="control-val">JS / Math syntax</span>
+          <span>${t('calcFnLabel')}</span>
+          <span class="control-val">${t('calcFnSyntax')}</span>
         </label>
         <input id="calc-expr-input" class="input-text" type="text" value="${this.calculus.expr}" />
         <div id="calc-expr-error" class="lab-error">${this.calculus.error}</div>
         <div class="preset-grid">
-          <button class="preset-btn" data-fn="0.25*x^2 - 0.5*x + 0.5">Quadratic</button>
+          <button class="preset-btn" data-fn="0.25*x^2 - 0.5*x + 0.5">${t('calcPresetQuad')}</button>
           <button class="preset-btn" data-fn="sin(x) + 1.5">sin(x) + 1.5</button>
-          <button class="preset-btn" data-fn="0.15*x^3 - x + 1">Cubic</button>
-          <button class="preset-btn" data-fn="2.5*exp(-0.3*x^2)">Gaussian Bell</button>
+          <button class="preset-btn" data-fn="0.15*x^3 - x + 1">${t('calcPresetCubic')}</button>
+          <button class="preset-btn" data-fn="2.5*exp(-0.3*x^2)">${t('calcPresetGauss')}</button>
         </div>
       </div>
 
       <div class="control-group">
         <div class="control-label-row">
-          <span>Tangent Point (x₀)</span>
+          <span>${t('calcX0')}</span>
           <span id="calc-x0-val" class="control-val">${this.calculus.x0.toFixed(2)}</span>
         </div>
         <input id="calc-x0-slider" type="range" min="-4.5" max="4.5" step="0.05" value="${this.calculus.x0}" />
@@ -865,7 +872,7 @@ export class VisualizerController {
 
       <div class="control-group">
         <div class="control-label-row">
-          <span>Riemann Rectangles (n)</span>
+          <span>${t('calcN')}</span>
           <span id="calc-n-val" class="control-val">${this.calculus.n}</span>
         </div>
         <input id="calc-n-slider" type="range" min="2" max="60" step="1" value="${this.calculus.n}" />
@@ -873,7 +880,7 @@ export class VisualizerController {
 
       <div class="control-group">
         <div class="control-label-row">
-          <span>Integral Bounds [a, b]</span>
+          <span>${t('calcBounds')}</span>
           <span id="calc-bounds-val" class="control-val">[${this.calculus.a}, ${this.calculus.b}]</span>
         </div>
         <div class="preset-grid">
@@ -882,9 +889,7 @@ export class VisualizerController {
         </div>
       </div>
 
-      <div class="lab-note">
-        <strong>Visual Guide:</strong> Slide <strong>x₀</strong> to move the gold tangent line, and increase <strong>n</strong> to watch the Riemann sum converge to the exact definite integral.
-      </div>
+      <div class="lab-note">${t('calcGuide')}</div>
     `;
 
     document.getElementById('calc-method-select').addEventListener('change', (e) => {
@@ -1075,19 +1080,19 @@ export class VisualizerController {
     const absErr = Math.abs(riemannSum - exactIntegral);
     this.telemetryEl.innerHTML = `
       <div class="telemetry-card">
-        <span class="telemetry-label">f(x₀) &amp; Slope f'(x₀)</span>
+        <span class="telemetry-label">${t('calcTelSlope')}</span>
         <span class="telemetry-value">${Number.isFinite(y0) ? y0.toFixed(2) : '—'} / ${Number.isFinite(slope) ? slope.toFixed(2) : '—'}</span>
       </div>
       <div class="telemetry-card">
-        <span class="telemetry-label">Riemann Sum (n=${n})</span>
+        <span class="telemetry-label">${t('calcTelRiemann', { n })}</span>
         <span class="telemetry-value">${riemannSum.toFixed(4)}</span>
       </div>
       <div class="telemetry-card">
-        <span class="telemetry-label">Exact Integral ∫</span>
+        <span class="telemetry-label">${t('calcTelExact')}</span>
         <span class="telemetry-value">${exactIntegral.toFixed(4)}</span>
       </div>
       <div class="telemetry-card">
-        <span class="telemetry-label">Approx. Error |Δ|</span>
+        <span class="telemetry-label">${t('calcTelErr')}</span>
         <span class="telemetry-value">${absErr.toFixed(4)}</span>
       </div>
     `;

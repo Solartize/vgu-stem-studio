@@ -165,6 +165,57 @@ button {
   color: var(--text-secondary);
 }
 
+/* Language Switcher (EN / VI) */
+.lang-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.lang-bar-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.lang-toggle {
+  display: inline-flex;
+  background: #070b14;
+  border: 1px solid var(--border-strong);
+  border-radius: 99px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 99px;
+  transition: background 0.16s, color 0.16s;
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+}
+
+.lang-btn.active {
+  background: var(--accent);
+  color: #090e1a;
+}
+
+.lang-toggle.compact .lang-btn {
+  padding: 4px 8px;
+  font-size: 0.7rem;
+}
+
 .sidebar-section {
   padding: 14px 16px 6px;
 }

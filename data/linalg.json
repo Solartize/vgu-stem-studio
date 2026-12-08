@@ -1,6 +1,7 @@
 {
   "id": "linalg",
   "name": "Linear Algebra",
+  "name_vi": "Đại số Tuyến tính (Linear Algebra)",
   "code": "ECE-MAT102",
   "accent": "#a78bfa",
   "description": "Complex Numbers, Linear Systems, Vector Spaces, Determinants & Eigenvalues for ECE",
@@ -8,24 +9,32 @@
     {
       "id": "la-lec-1",
       "title": "Lecture 1: Complex Numbers, Gaussian Elimination & Matrices",
+      "title_vi": "Bài 1: Số phức, Khử Gauss & Ma trận (Complex Numbers & Matrices)",
       "summary": "Polar/Euler form of complex numbers, row reduction (RREF), matrix multiplication, and matrix inverses.",
+      "summary_vi": "Dạng cực/Euler của số phức (Complex Numbers), phép khử Gauss (Gaussian Elimination / RREF), nhân ma trận và ma trận nghịch đảo (Matrix Inverse).",
       "formulas": [
         {
           "title": "Complex Numbers & Euler's Formula",
+          "title_vi": "Số phức & Công thức Euler (Complex Numbers & Euler's Formula)",
           "latex": "z = a + bi = r e^{i\\theta} = r(\\cos\\theta + i\\sin\\theta), \\qquad r = |z| = \\sqrt{a^2 + b^2}",
           "explanation": "Fundamental to ECE circuit phasors and Fourier analysis. Multiplication in polar form multiplies magnitudes and adds angles.",
+          "explanation_vi": "Nền tảng của phương pháp vector quay (Phasors) trong mạch điện AC và phân tích Fourier. Nhân hai số phức dạng cực bằng cách nhân mô-đun và cộng góc pha.",
           "tags": ["Complex Numbers", "Euler's Formula"]
         },
         {
           "title": "Matrix Multiplication & Transpose",
+          "title_vi": "Nhân Ma trận & Chuyển vị (Matrix Multiplication & Transpose)",
           "latex": "(AB)_{ij} = \\sum_{k=1}^{n} A_{ik} B_{kj}, \\qquad (AB)^T = B^T A^T",
           "explanation": "Matrix multiplication is associative but generally non-commutative ($AB \\ne BA$). Note the order reversal under transposition.",
+          "explanation_vi": "Phép nhân ma trận có tính kết hợp nhưng nhìn chung không giao hoán ($AB \\ne BA$). Lưu ý thứ tự bị đảo ngược khi lấy chuyển vị (Transpose).",
           "tags": ["Matrices", "Algebra"]
         },
         {
           "title": "2×2 Matrix Inverse",
+          "title_vi": "Ma trận nghịch đảo 2×2 (2×2 Matrix Inverse)",
           "latex": "A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\implies A^{-1} = \\frac{1}{ad - bc} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} \\quad (ad - bc \\ne 0)",
           "explanation": "A $2\\times 2$ matrix is invertible if and only if its determinant $ad - bc$ is non-zero.",
+          "explanation_vi": "Ma trận $2\\times 2$ khả nghịch (Invertible) khi và chỉ khi định thức (Determinant) $ad - bc \\ne 0$.",
           "tags": ["Inverse", "Linear Systems"]
         }
       ],
@@ -34,6 +43,7 @@
           "id": "la-1-q1",
           "type": "numeric",
           "prompt": "Find the modulus $|z|$ of the complex number $z = 3 - 4i$.",
+          "prompt_vi": "Tìm mô-đun (Modulus) $|z|$ của số phức $z = 3 - 4i$.",
           "answer": 5,
           "tolerance": 0.01,
           "unit": "",
@@ -42,12 +52,19 @@
             "Substitute $a = 3$ and $b = -4$: $|z| = \\sqrt{3^2 + (-4)^2}$.",
             "Evaluate $\\sqrt{9 + 16} = \\sqrt{25} = 5$."
           ],
-          "explanation": "$|3 - 4i| = \\sqrt{3^2 + (-4)^2} = \\sqrt{25} = 5$."
+          "hints_vi": [
+            "Mô-đun (Modulus) của $z = a + bi$ là $|z| = \\sqrt{a^2 + b^2}$.",
+            "Thay $a = 3$ và $b = -4$: $|z| = \\sqrt{3^2 + (-4)^2}$.",
+            "Tính kết quả: $\\sqrt{9 + 16} = \\sqrt{25} = 5$."
+          ],
+          "explanation": "$|3 - 4i| = \\sqrt{3^2 + (-4)^2} = \\sqrt{25} = 5$.",
+          "explanation_vi": "Ta có $|3 - 4i| = \\sqrt{3^2 + (-4)^2} = \\sqrt{25} = 5$."
         },
         {
           "id": "la-1-q2",
           "type": "mcq",
           "prompt": "Using Euler's identity, what is the value of $e^{i\\pi} + 1$?",
+          "prompt_vi": "Sử dụng đẳng thức Euler (Euler's Identity), giá trị của $e^{i\\pi} + 1$ bằng bao nhiêu?",
           "options": ["$0$", "$2$", "$i$", "$-1$"],
           "answer": 0,
           "hints": [
@@ -55,12 +72,19 @@
             "Substitute $\\theta = \\pi$: $\\cos\\pi = -1$ and $\\sin\\pi = 0$.",
             "Therefore $e^{i\\pi} = -1$, so $e^{i\\pi} + 1 = 0$."
           ],
-          "explanation": "$e^{i\\pi} = \\cos\\pi + i\\sin\\pi = -1$, hence $e^{i\\pi} + 1 = 0$."
+          "hints_vi": [
+            "Nhớ công thức Euler (Euler's Formula): $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$.",
+            "Thay $\\theta = \\pi$: $\\cos\\pi = -1$ và $\\sin\\pi = 0$.",
+            "Suy ra $e^{i\\pi} = -1$, do đó $e^{i\\pi} + 1 = 0$."
+          ],
+          "explanation": "$e^{i\\pi} = \\cos\\pi + i\\sin\\pi = -1$, hence $e^{i\\pi} + 1 = 0$.",
+          "explanation_vi": "Vì $e^{i\\pi} = \\cos\\pi + i\\sin\\pi = -1$ nên $e^{i\\pi} + 1 = 0$."
         },
         {
           "id": "la-1-q3",
           "type": "mcq",
           "prompt": "Which of the following is the inverse $A^{-1}$ of $A = \\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix}$?",
+          "prompt_vi": "Ma trận nào dưới đây là ma trận nghịch đảo (Inverse) $A^{-1}$ của $A = \\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix}$?",
           "options": [
             "$\\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$",
             "$\\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}$",
@@ -73,31 +97,45 @@
             "Swap the diagonal entries ($2$ and $3$) and negate the off-diagonal entries ($1$ and $5$).",
             "Divide by $\\det(A) = 1$ to obtain $\\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$."
           ],
-          "explanation": "Since $\\det(A) = 6 - 5 = 1$, $A^{-1} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$."
+          "hints_vi": [
+            "Tính định thức (Determinant): $\\det(A) = (2)(3) - (1)(5) = 6 - 5 = 1$.",
+            "Đổi chỗ hai phần tử đường chéo chính ($2$ và $3$), đổi dấu hai phần tử đường chéo phụ ($1$ và $5$).",
+            "Chia cho $\\det(A) = 1$ ta được $\\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$."
+          ],
+          "explanation": "Since $\\det(A) = 6 - 5 = 1$, $A^{-1} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$.",
+          "explanation_vi": "Do $\\det(A) = 6 - 5 = 1$, ta thu được $A^{-1} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$."
         }
       ]
     },
     {
       "id": "la-lec-2",
       "title": "Lecture 2: Determinants & Cramer's Rule",
+      "title_vi": "Bài 2: Định thức & Quy tắc Cramer (Determinants & Cramer's Rule)",
       "summary": "Geometric area/volume scaling of determinants, cofactor expansion, determinant properties, and Cramer's rule.",
+      "summary_vi": "Ý nghĩa hình học về tỉ lệ diện tích/thể tích của Định thức (Determinant), khai triển phần bù đại số (Cofactor Expansion) và Quy tắc Cramer (Cramer's Rule).",
       "formulas": [
         {
           "title": "Cofactor Expansion (Laplace Expansion)",
+          "title_vi": "Khai triển Định thức theo Phần bù đại số (Cofactor Expansion)",
           "latex": "\\det(A) = \\sum_{j=1}^{n} (-1)^{i+j} a_{ij} M_{ij}",
           "explanation": "Expands an $n\\times n$ determinant along any row $i$ (or column) using minors $M_{ij}$. Geometrically, $|\\det(A)|$ is the area/volume scaling factor.",
+          "explanation_vi": "Khai triển định thức $n\\times n$ theo hàng $i$ (hoặc cột) bất kỳ bằng định thức con $M_{ij}$ (Minors). Về hình học, $|\\det(A)|$ là hệ số phóng đại diện tích/thể tích.",
           "tags": ["Determinant", "Cofactors"]
         },
         {
           "title": "Multiplicative & Inverse Properties",
+          "title_vi": "Tính chất Nhân & Nghịch đảo của Định thức (Determinant Properties)",
           "latex": "\\det(AB) = \\det(A)\\det(B), \\qquad \\det(A^T) = \\det(A), \\qquad \\det(A^{-1}) = \\frac{1}{\\det(A)}",
           "explanation": "A square matrix $A$ is singular (non-invertible) if and only if $\\det(A) = 0$. Scaling an $n\\times n$ matrix by $c$ scales $\\det(cA) = c^n \\det(A)$.",
+          "explanation_vi": "Ma trận vuông $A$ suy biến (Singular / không khả nghịch) khi và chỉ khi $\\det(A) = 0$. Nhân ma trận cỡ $n\\times n$ với hằng số $c$ thì $\\det(cA) = c^n \\det(A)$.",
           "tags": ["Properties", "Invertibility"]
         },
         {
           "title": "Cramer's Rule",
+          "title_vi": "Quy tắc Cramer (Cramer's Rule)",
           "latex": "x_k = \\frac{\\det(A_k)}{\\det(A)}, \\qquad \\det(A) \\ne 0",
           "explanation": "Solves $A\\vec{x} = \\vec{b}$ by replacing the $k$-th column of $A$ with $\\vec{b}$ to form $A_k$. Useful for symbolic $2\\times 2$ and $3\\times 3$ circuit equations.",
+          "explanation_vi": "Giải hệ $A\\vec{x} = \\vec{b}$ bằng cách thay cột thứ $k$ của $A$ bởi vector $\\vec{b}$ để tạo ma trận $A_k$. Rất hữu ích khi giải mạch điện $2\\times 2, 3\\times 3$ dạng tham số.",
           "tags": ["Cramer's Rule", "Linear Systems"]
         }
       ],
@@ -106,6 +144,7 @@
           "id": "la-2-q1",
           "type": "numeric",
           "prompt": "Compute the determinant of $A = \\begin{pmatrix} 4 & 2 \\\\ -3 & 5 \\end{pmatrix}$.",
+          "prompt_vi": "Tính định thức (Determinant) của ma trận $A = \\begin{pmatrix} 4 & 2 \\\\ -3 & 5 \\end{pmatrix}$.",
           "answer": 26,
           "tolerance": 0.01,
           "unit": "",
@@ -114,12 +153,19 @@
             "Substitute $a = 4, b = 2, c = -3, d = 5$.",
             "Compute $(4)(5) - (2)(-3) = 20 - (-6) = 26$."
           ],
-          "explanation": "$\\det(A) = (4)(5) - (2)(-3) = 20 + 6 = 26$."
+          "hints_vi": [
+            "Với ma trận $2\\times 2$, $\\det(A) = ad - bc$.",
+            "Thay $a = 4, b = 2, c = -3, d = 5$.",
+            "Tính $(4)(5) - (2)(-3) = 20 - (-6) = 26$."
+          ],
+          "explanation": "$\\det(A) = (4)(5) - (2)(-3) = 20 + 6 = 26$.",
+          "explanation_vi": "$\\det(A) = (4)(5) - (2)(-3) = 20 + 6 = 26$."
         },
         {
           "id": "la-2-q2",
           "type": "numeric",
           "prompt": "If $A$ is a $3\\times 3$ matrix with $\\det(A) = 4$, what is $\\det(2A)$?",
+          "prompt_vi": "Nếu $A$ là ma trận cỡ $3\\times 3$ có $\\det(A) = 4$, tính $\\det(2A)$.",
           "answer": 32,
           "tolerance": 0.01,
           "unit": "",
@@ -128,12 +174,19 @@
             "Here $n = 3$ and $c = 2$, so $c^n = 2^3 = 8$.",
             "Multiply: $\\det(2A) = 8 \\times 4 = 32$."
           ],
-          "explanation": "Scaling each of the $3$ rows by $2$ multiplies the determinant by $2^3 = 8$, giving $8 \\times 4 = 32$."
+          "hints_vi": [
+            "Áp dụng quy tắc nhân vô hướng với ma trận $n\\times n$: $\\det(cA) = c^n \\det(A)$.",
+            "Ở đây $n = 3$ và $c = 2$, suy ra $c^n = 2^3 = 8$.",
+            "Nhân lại: $\\det(2A) = 8 \\times 4 = 32$."
+          ],
+          "explanation": "Scaling each of the $3$ rows by $2$ multiplies the determinant by $2^3 = 8$, giving $8 \\times 4 = 32$.",
+          "explanation_vi": "Nhân cả $3$ hàng với $2$ làm định thức tăng lên $2^3 = 8$ lần, cho kết quả $8 \\times 4 = 32$."
         },
         {
           "id": "la-2-q3",
           "type": "mcq",
           "prompt": "Using Cramer's Rule for $2x + y = 5$ and $x - y = 1$, what is $x$?",
+          "prompt_vi": "Áp dụng Quy tắc Cramer (Cramer's Rule) cho hệ $2x + y = 5$ và $x - y = 1$, tìm $x$.",
           "options": ["$2$", "$1$", "$3$", "$-2$"],
           "answer": 0,
           "hints": [
@@ -141,31 +194,45 @@
             "Compute $\\det(A) = (2)(-1) - (1)(1) = -3$.",
             "Replace column 1 with $\\vec{b}$: $\\det(A_1) = \\begin{vmatrix} 5 & 1 \\\\ 1 & -1 \\end{vmatrix} = -5 - 1 = -6$, so $x = \\frac{-6}{-3} = 2$."
           ],
-          "explanation": "$\\det(A) = -3$ and $\\det(A_1) = -6$, so $x = \\det(A_1)/\\det(A) = 2$."
+          "hints_vi": [
+            "Viết ma trận $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & -1 \\end{pmatrix}$ và $\\vec{b} = \\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$.",
+            "Tính $\\det(A) = (2)(-1) - (1)(1) = -3$.",
+            "Thay cột 1 bằng $\\vec{b}$: $\\det(A_1) = \\begin{vmatrix} 5 & 1 \\\\ 1 & -1 \\end{vmatrix} = -5 - 1 = -6$, suy ra $x = \\frac{-6}{-3} = 2$."
+          ],
+          "explanation": "$\\det(A) = -3$ and $\\det(A_1) = -6$, so $x = \\det(A_1)/\\det(A) = 2$.",
+          "explanation_vi": "Ta có $\\det(A) = -3$ và $\\det(A_1) = -6$, suy ra $x = \\det(A_1)/\\det(A) = 2$."
         }
       ]
     },
     {
       "id": "la-lec-3",
       "title": "Lecture 3: Vector Spaces, Subspaces, Basis & Rank",
+      "title_vi": "Bài 3: Không gian Vector, Không gian con, Cơ sở & Hạng (Vector Spaces & Rank)",
       "summary": "Linear independence, spanning sets, basis & dimension, column/null spaces, and the Rank-Nullity Theorem.",
+      "summary_vi": "Độc lập tuyến tính (Linear Independence), tập sinh (Span), cơ sở & số chiều (Basis & Dimension), không gian cột/hạt nhân và Định lý Hạng–Số chiều hạt nhân (Rank-Nullity Theorem).",
       "formulas": [
         {
           "title": "Linear Independence Condition",
+          "title_vi": "Điều kiện Độc lập tuyến tính (Linear Independence)",
           "latex": "c_1\\vec{v}_1 + c_2\\vec{v}_2 + \\dots + c_k\\vec{v}_k = \\vec{0} \\implies c_1 = c_2 = \\dots = c_k = 0",
           "explanation": "A set of vectors is linearly independent if no vector in the set can be written as a linear combination of the others.",
+          "explanation_vi": "Hệ vector độc lập tuyến tính (Linearly Independent) nếu không có vector nào biểu diễn được dưới dạng tổ hợp tuyến tính của các vector còn lại.",
           "tags": ["Independence", "Basis"]
         },
         {
           "title": "Rank-Nullity Theorem",
+          "title_vi": "Định lý Hạng – Số chiều hạt nhân (Rank-Nullity Theorem)",
           "latex": "\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n \\quad (A \\in \\mathbb{R}^{m\\times n})",
           "explanation": "The number of pivot columns ($\\operatorname{rank}(A) = \\dim(\\operatorname{Col}(A))$) plus the number of free variables ($\\dim(\\operatorname{Null}(A))$) equals the total number of columns $n$.",
+          "explanation_vi": "Số cột trục ($\\operatorname{rank}(A) = \\dim(\\operatorname{Col}(A))$) cộng số ẩn tự do ($\\operatorname{nullity}(A) = \\dim(\\operatorname{Null}(A))$) luôn bằng tổng số cột $n$ của ma trận.",
           "tags": ["Rank-Nullity", "Subspaces"]
         },
         {
           "title": "Subspace Closure Axioms",
+          "title_vi": "Tiên đề đóng của Không gian con (Subspace Axioms)",
           "latex": "\\vec{0} \\in W, \\qquad \\vec{u}, \\vec{v} \\in W \\implies \\vec{u} + \\vec{v} \\in W, \\qquad c\\vec{u} \\in W",
           "explanation": "A non-empty subset $W$ of a vector space $V$ is a subspace if and only if it is closed under vector addition and scalar multiplication.",
+          "explanation_vi": "Tập con khác rỗng $W$ của $V$ là không gian con (Subspace) khi và chỉ khi nó đóng kín với phép cộng vector và phép nhân vô hướng.",
           "tags": ["Subspace", "Axioms"]
         }
       ],
@@ -174,6 +241,7 @@
           "id": "la-3-q1",
           "type": "numeric",
           "prompt": "A $4\\times 6$ matrix $A$ has $\\operatorname{rank}(A) = 3$. What is the dimension of its null space, $\\operatorname{nullity}(A)$?",
+          "prompt_vi": "Một ma trận $A$ cỡ $4\\times 6$ có hạng $\\operatorname{rank}(A) = 3$. Tìm số chiều của không gian hạt nhân (Null Space), tức $\\operatorname{nullity}(A)$.",
           "answer": 3,
           "tolerance": 0.01,
           "unit": "",
@@ -182,12 +250,19 @@
             "Here $n$ is the number of columns, which is $n = 6$.",
             "Solve: $\\operatorname{nullity}(A) = 6 - 3 = 3$."
           ],
-          "explanation": "Since $A$ has $n = 6$ columns and $\\operatorname{rank}(A) = 3$, $\\operatorname{nullity}(A) = 6 - 3 = 3$."
+          "hints_vi": [
+            "Áp dụng Định lý Rank-Nullity: $\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n$.",
+            "Ở đây $n$ là số cột của ma trận, tức $n = 6$.",
+            "Giải ra: $\\operatorname{nullity}(A) = 6 - 3 = 3$."
+          ],
+          "explanation": "Since $A$ has $n = 6$ columns and $\\operatorname{rank}(A) = 3$, $\\operatorname{nullity}(A) = 6 - 3 = 3$.",
+          "explanation_vi": "Vì $A$ có $n = 6$ cột và $\\operatorname{rank}(A) = 3$ nên $\\operatorname{nullity}(A) = 6 - 3 = 3$."
         },
         {
           "id": "la-3-q2",
           "type": "mcq",
           "prompt": "Which of the following subsets of $\\mathbb{R}^2$ is a valid subspace?",
+          "prompt_vi": "Tập con nào dưới đây của $\\mathbb{R}^2$ là một không gian con (Subspace) hợp lệ?",
           "options": [
             "$W = \\{(x, y) \\in \\mathbb{R}^2 : 2x - 3y = 0\\}$",
             "$W = \\{(x, y) \\in \\mathbb{R}^2 : x + y = 1\\}$",
@@ -200,12 +275,19 @@
             "A subspace must be closed under negative scalar multiplication — this eliminates the first quadrant $x \\ge 0, y \\ge 0$.",
             "A line through the origin ($2x - 3y = 0$) is homogeneous and linear, satisfying all subspace axioms."
           ],
-          "explanation": "Only $2x - 3y = 0$ passes through the origin and is closed under addition and scalar multiplication."
+          "hints_vi": [
+            "Mọi không gian con (Subspace) phải chứa vector không $(0, 0)$ — loại ngay $x + y = 1$.",
+            "Không gian con phải đóng với phép nhân số âm — loại góc phần tư thứ nhất $x \\ge 0, y \\ge 0$.",
+            "Đường thẳng đi qua gốc tọa độ ($2x - 3y = 0$) là thuần nhất và tuyến tính nên thỏa mãn mọi tiên đề."
+          ],
+          "explanation": "Only $2x - 3y = 0$ passes through the origin and is closed under addition and scalar multiplication.",
+          "explanation_vi": "Chỉ có đường thẳng $2x - 3y = 0$ đi qua gốc tọa độ và đóng kín với phép cộng vector cùng phép nhân vô hướng."
         },
         {
           "id": "la-3-q3",
           "type": "mcq",
           "prompt": "What is the rank of the matrix $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 0 & 1 & 1 \\end{pmatrix}$?",
+          "prompt_vi": "Tìm hạng (Rank) của ma trận $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 0 & 1 & 1 \\end{pmatrix}$.",
           "options": ["$2$", "$3$", "$1$", "$0$"],
           "answer": 0,
           "hints": [
@@ -213,31 +295,45 @@
             "Row 1 $(1, 2, 3)$ and Row 3 $(0, 1, 1)$ are linearly independent.",
             "With 2 non-zero rows in row-echelon form, $\\operatorname{rank}(A) = 2$."
           ],
-          "explanation": "Row 2 is a multiple of Row 1, leaving 2 independent pivot rows, so $\\operatorname{rank}(A) = 2$."
+          "hints_vi": [
+            "Nhận thấy Hàng 2 bằng đúng $2 \\times$ Hàng 1 nên khi khử Gauss, Hàng 2 triệt tiêu thành hàng toàn $0$.",
+            "Hàng 1 $(1, 2, 3)$ và Hàng 3 $(0, 1, 1)$ độc lập tuyến tính.",
+            "Có 2 hàng khác không ở dạng bậc thang nên $\\operatorname{rank}(A) = 2$."
+          ],
+          "explanation": "Row 2 is a multiple of Row 1, leaving 2 independent pivot rows, so $\\operatorname{rank}(A) = 2$.",
+          "explanation_vi": "Hàng 2 tỉ lệ với Hàng 1, chỉ còn lại 2 hàng trục độc lập tuyến tính nên $\\operatorname{rank}(A) = 2$."
         }
       ]
     },
     {
       "id": "la-lec-6",
       "title": "Lecture 6: Eigenvalues and Eigenvectors",
+      "title_vi": "Bài 6: Trị riêng & Vector riêng (Eigenvalues & Eigenvectors)",
       "summary": "Characteristic polynomial, eigenspaces, trace & determinant invariants, and diagonalization.",
+      "summary_vi": "Đa thức đặc trưng (Characteristic Polynomial), không gian riêng (Eigenspaces), bất biến vết/định thức và chéo hóa ma trận (Diagonalization).",
       "formulas": [
         {
           "title": "Eigenvalue Equation & Characteristic Polynomial",
+          "title_vi": "Phương trình Trị riêng & Đa thức đặc trưng (Eigenvalue Equation)",
           "latex": "A\\vec{v} = \\lambda\\vec{v} \\iff (A - \\lambda I)\\vec{v} = \\vec{0}, \\qquad \\det(A - \\lambda I) = 0",
           "explanation": "An eigenvector $\\vec{v} \\ne \\vec{0}$ only gets scaled (never rotated off its span) under the linear transformation $A$.",
+          "explanation_vi": "Vector riêng (Eigenvector) $\\vec{v} \\ne \\vec{0}$ chỉ bị co giãn (không đổi phương) dưới phép biến đổi tuyến tính $A$, với hệ số giãn là trị riêng (Eigenvalue) $\\lambda$.",
           "tags": ["Eigenvalues", "Characteristic Eq"]
         },
         {
           "title": "Trace & Determinant Invariants (2×2)",
+          "title_vi": "Bất biến Vết & Định thức (Trace & Determinant Invariants)",
           "latex": "\\lambda_1 + \\lambda_2 = \\operatorname{tr}(A) = a + d, \\qquad \\lambda_1 \\lambda_2 = \\det(A) = ad - bc",
           "explanation": "Quick sanity check for any $n\\times n$ matrix: the sum of eigenvalues equals the trace, and their product equals the determinant.",
+          "explanation_vi": "Mẹo kiểm tra nhanh khi đi thi: tổng các trị riêng (Eigenvalues) bằng vết ma trận $\\operatorname{tr}(A)$, còn tích các trị riêng bằng định thức $\\det(A)$.",
           "tags": ["Trace", "Determinant"]
         },
         {
           "title": "Matrix Diagonalization",
+          "title_vi": "Chéo hóa Ma trận (Matrix Diagonalization)",
           "latex": "A = P D P^{-1} \\implies A^k = P D^k P^{-1}",
           "explanation": "When $A$ has $n$ linearly independent eigenvectors (columns of $P$), $D$ is diagonal with eigenvalues $\\lambda_i$. Essential for solving state-space ECE differential systems.",
+          "explanation_vi": "Khi $A$ có đủ $n$ vector riêng độc lập tuyến tính (các cột của $P$), $D$ là ma trận chéo chứa các trị riêng $\\lambda_i$. Rất quan trọng khi giải hệ không gian trạng thái (State-Space) ngành ECE.",
           "tags": ["Diagonalization", "State-Space"]
         }
       ],
@@ -246,6 +342,7 @@
           "id": "la-6-q1",
           "type": "mcq",
           "prompt": "Find the eigenvalues of $A = \\begin{pmatrix} 3 & 1 \\\\ 0 & 5 \\end{pmatrix}$.",
+          "prompt_vi": "Tìm các trị riêng (Eigenvalues) của ma trận $A = \\begin{pmatrix} 3 & 1 \\\\ 0 & 5 \\end{pmatrix}$.",
           "options": ["$\\lambda_1 = 3, \\lambda_2 = 5$", "$\\lambda_1 = 1, \\lambda_2 = 5$", "$\\lambda_1 = -3, \\lambda_2 = -5$", "$\\lambda_1 = 0, \\lambda_2 = 8$"],
           "answer": 0,
           "hints": [
@@ -253,12 +350,19 @@
             "Set up $\\det(A - \\lambda I) = (3 - \\lambda)(5 - \\lambda) - (1)(0) = 0$.",
             "The eigenvalues of any triangular matrix are simply its main diagonal entries: $3$ and $5$."
           ],
-          "explanation": "For an upper triangular matrix, $\\det(A - \\lambda I) = (3-\\lambda)(5-\\lambda) = 0$, giving $\\lambda = 3, 5$."
+          "hints_vi": [
+            "Nhận thấy $A$ là ma trận tam giác trên (Upper Triangular Matrix).",
+            "Lập phương trình $\\det(A - \\lambda I) = (3 - \\lambda)(5 - \\lambda) = 0$.",
+            "Trị riêng (Eigenvalues) của mọi ma trận tam giác chính là các phần tử trên đường chéo chính: $3$ và $5$."
+          ],
+          "explanation": "For an upper triangular matrix, $\\det(A - \\lambda I) = (3-\\lambda)(5-\\lambda) = 0$, giving $\\lambda = 3, 5$.",
+          "explanation_vi": "Với ma trận tam giác trên, $\\det(A - \\lambda I) = (3-\\lambda)(5-\\lambda) = 0$, cho ra $\\lambda = 3, 5$."
         },
         {
           "id": "la-6-q2",
           "type": "numeric",
           "prompt": "A $2\\times 2$ matrix $A$ has trace $\\operatorname{tr}(A) = 7$ and one eigenvalue $\\lambda_1 = 2$. What is the other eigenvalue $\\lambda_2$?",
+          "prompt_vi": "Một ma trận $2\\times 2$ có vết $\\operatorname{tr}(A) = 7$ và một trị riêng (Eigenvalue) $\\lambda_1 = 2$. Tìm trị riêng còn lại $\\lambda_2$.",
           "answer": 5,
           "tolerance": 0.01,
           "unit": "",
@@ -267,12 +371,19 @@
             "Substitute $\\lambda_1 = 2$ and $\\operatorname{tr}(A) = 7$.",
             "Solve: $\\lambda_2 = 7 - 2 = 5$."
           ],
-          "explanation": "Since $\\lambda_1 + \\lambda_2 = \\operatorname{tr}(A) = 7$ and $\\lambda_1 = 2$, we get $\\lambda_2 = 5$."
+          "hints_vi": [
+            "Dùng bất biến vết (Trace Invariant): $\\lambda_1 + \\lambda_2 = \\operatorname{tr}(A)$.",
+            "Thay $\\lambda_1 = 2$ và $\\operatorname{tr}(A) = 7$.",
+            "Giải ra: $\\lambda_2 = 7 - 2 = 5$."
+          ],
+          "explanation": "Since $\\lambda_1 + \\lambda_2 = \\operatorname{tr}(A) = 7$ and $\\lambda_1 = 2$, we get $\\lambda_2 = 5$.",
+          "explanation_vi": "Vì $\\lambda_1 + \\lambda_2 = \\operatorname{tr}(A) = 7$ và $\\lambda_1 = 2$, suy ra $\\lambda_2 = 5$."
         },
         {
           "id": "la-6-q3",
           "type": "mcq",
           "prompt": "Which vector is an eigenvector of $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$ corresponding to $\\lambda = 3$?",
+          "prompt_vi": "Vector nào dưới đây là vector riêng (Eigenvector) của $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$ ứng với trị riêng $\\lambda = 3$?",
           "options": [
             "$\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$",
             "$\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$",
@@ -285,7 +396,13 @@
             "This yields $-v_1 + v_2 = 0 \\implies v_1 = v_2$.",
             "Choosing $v_1 = 1$ gives $\\vec{v} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ (check: $A\\vec{v} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} = 3\\vec{v}$)."
           ],
-          "explanation": "Multiplying $A\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} = 3\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ confirms it is an eigenvector for $\\lambda = 3$."
+          "hints_vi": [
+            "Lập hệ $(A - 3I)\\vec{v} = \\vec{0}$: $\\begin{pmatrix} -1 & 1 \\\\ 1 & -1 \\end{pmatrix}\\begin{pmatrix} v_1 \\\\ v_2 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$.",
+            "Thu được $-v_1 + v_2 = 0 \\implies v_1 = v_2$.",
+            "Chọn $v_1 = 1$ ta được $\\vec{v} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ (kiểm tra: $A\\vec{v} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} = 3\\vec{v}$)."
+          ],
+          "explanation": "Multiplying $A\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} = 3\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ confirms it is an eigenvector for $\\lambda = 3$.",
+          "explanation_vi": "Thử lại: $A\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} = 3\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$, xác nhận đây là vector riêng (Eigenvector) ứng với $\\lambda = 3$."
         }
       ]
     }

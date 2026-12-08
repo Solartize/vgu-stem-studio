@@ -50,42 +50,51 @@
         </div>
         <div class="brand-text">
           <h1>VGU STEM Studio</h1>
-          <span>ECE Engineering Hub</span>
+          <span data-i18n="brandSubtitle">ECE Engineering Hub</span>
         </div>
         <button id="btn-close-sidebar" class="icon-btn mobile-only" aria-label="Close menu">
           ✕
         </button>
       </div>
 
+      <!-- Language Switcher (EN / VI) -->
+      <div class="lang-bar">
+        <span class="lang-bar-label">Language / Ngôn ngữ</span>
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="vi">VI</button>
+        </div>
+      </div>
+
       <!-- Subject Switcher -->
       <div class="sidebar-section">
-        <div class="section-label">Subjects</div>
+        <div class="section-label" data-i18n="subjectsLabel">Subjects</div>
         <div class="subject-switcher" role="tablist" aria-label="Select Subject">
           <button class="subject-btn active" data-subject="physics" role="tab" aria-selected="true">
             <span class="subject-dot" style="--dot: #38bdf8"></span>
             <span class="subject-meta">
-              <strong>Physics 1</strong>
+              <strong data-i18n="subj_physics">Physics 1</strong>
               <small>ECE-PHY101</small>
             </span>
           </button>
           <button class="subject-btn" data-subject="linalg" role="tab" aria-selected="false">
             <span class="subject-dot" style="--dot: #a78bfa"></span>
             <span class="subject-meta">
-              <strong>Linear Algebra</strong>
+              <strong data-i18n="subj_linalg">Linear Algebra</strong>
               <small>ECE-MAT102</small>
             </span>
           </button>
           <button class="subject-btn" data-subject="calculus" role="tab" aria-selected="false">
             <span class="subject-dot" style="--dot: #34d399"></span>
             <span class="subject-meta">
-              <strong>Calculus 1</strong>
+              <strong data-i18n="subj_calculus">Calculus 1</strong>
               <small>ECE-MAT101</small>
             </span>
           </button>
           <button class="subject-btn" data-subject="english_eng" role="tab" aria-selected="false">
             <span class="subject-dot" style="--dot: #fbbf24"></span>
             <span class="subject-meta">
-              <strong>English for Engineering</strong>
+              <strong data-i18n="subj_english_eng">English for Engineering</strong>
               <small>ECE-EEN</small>
             </span>
           </button>
@@ -95,7 +104,7 @@
       <!-- Subject Mastery Progress -->
       <div class="sidebar-section">
         <div class="progress-header">
-          <span class="section-label">Subject Mastery</span>
+          <span class="section-label" data-i18n="subjectMastery">Subject Mastery</span>
           <span id="subject-progress-text" class="mono-stat">0%</span>
         </div>
         <div class="progress-track">
@@ -105,18 +114,18 @@
 
       <!-- Chapter List -->
       <div class="sidebar-section chapters-section">
-        <div class="section-label">Chapters &amp; Lectures</div>
+        <div class="section-label" data-i18n="chaptersLabel">Chapters &amp; Lectures</div>
         <nav id="chapter-list" class="chapter-list" aria-label="Chapters"></nav>
       </div>
 
       <!-- Sidebar Footer Actions -->
       <div class="sidebar-footer">
         <button id="btn-review-wrong-shortcut" class="sidebar-action-btn warning-outline">
-          <span>Review Mistakes</span>
+          <span data-i18n="reviewMistakes">Review Mistakes</span>
           <span id="wrong-count-badge" class="badge">0</span>
         </button>
         <button id="btn-open-json-modal" class="sidebar-action-btn">
-          <span>⇄ Import / Backup JSON</span>
+          <span data-i18n="importBackupBtn">⇄ Import / Backup JSON</span>
         </button>
       </div>
     </aside>
@@ -127,7 +136,13 @@
       <header class="mobile-topbar">
         <button id="btn-open-sidebar" class="icon-btn" aria-label="Open menu">☰</button>
         <span class="mobile-brand">VGU STEM Studio</span>
-        <button id="btn-mobile-json" class="icon-btn" aria-label="Import JSON">⇄</button>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <div class="lang-toggle compact" role="group" aria-label="Mobile Language Switcher">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="vi">VI</button>
+          </div>
+          <button id="btn-mobile-json" class="icon-btn" aria-label="Import JSON">⇄</button>
+        </div>
       </header>
 
       <!-- Active Chapter Header -->
@@ -197,7 +212,7 @@
 
           <!-- Dynamic Simulation Controls -->
           <aside class="lab-controls-card">
-            <h4 class="controls-heading">Parameters &amp; Controls</h4>
+            <h4 class="controls-heading" data-i18n="paramsControls">Parameters &amp; Controls</h4>
             <div id="lab-controls-body" class="controls-body"></div>
           </aside>
         </div>
@@ -210,11 +225,11 @@
       <section id="panel-quiz" class="tab-panel" role="tabpanel">
         <div class="quiz-header-bar">
           <div class="quiz-mode-pills">
-            <button id="btn-quiz-mode-chapter" class="pill-toggle active">
+            <button id="btn-quiz-mode-chapter" class="pill-toggle active" data-i18n="chapterPractice">
               Chapter Practice
             </button>
             <button id="btn-quiz-mode-wrong" class="pill-toggle">
-              Review Wrong Answers <span id="quiz-wrong-badge" class="badge small">0</span>
+              <span data-i18n="reviewWrongBtn">Review Wrong Answers</span> <span id="quiz-wrong-badge" class="badge small">0</span>
             </button>
           </div>
           <div id="quiz-progress-meta" class="mono-stat"></div>
@@ -233,8 +248,8 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h3 id="json-modal-title">Import / Update Curriculum JSON</h3>
-          <p class="muted-label">
+          <h3 id="json-modal-title" data-i18n="modalTitle">Import / Update Curriculum JSON</h3>
+          <p class="muted-label" data-i18n="modalSubtitle">
             Paste JSON exported from NotebookLM to add new chapters or practice questions without editing code.
           </p>
         </div>
@@ -244,9 +259,9 @@
       <div class="modal-body">
         <div class="modal-controls-row">
           <label class="field-group">
-            <span>Target Subject</span>
+            <span data-i18n="targetSubjectLabel">Target Subject</span>
             <select id="json-target-subject" class="input-select">
-              <option value="auto">Auto-detect from JSON</option>
+              <option value="auto" data-i18n="autoDetectOpt">Auto-detect from JSON</option>
               <option value="physics">Physics 1 (ECE-PHY101)</option>
               <option value="linalg">Linear Algebra (ECE-MAT102)</option>
               <option value="calculus">Calculus 1 (ECE-MAT101)</option>
@@ -254,13 +269,13 @@
             </select>
           </label>
           <div class="modal-quick-btns">
-            <button id="btn-insert-sample-json" class="btn btn-ghost">Load Sample Chapter JSON</button>
-            <button id="btn-export-backup" class="btn btn-secondary">Export Backup (.json)</button>
+            <button id="btn-insert-sample-json" class="btn btn-ghost" data-i18n="loadSampleBtn">Load Sample Chapter JSON</button>
+            <button id="btn-export-backup" class="btn btn-secondary" data-i18n="exportBackupBtn">Export Backup (.json)</button>
           </div>
         </div>
 
         <label class="field-group">
-          <span>JSON Payload (supports full subject, single chapter, chapter array, or <code>{ chapterId, questions }</code>)</span>
+          <span data-i18n="jsonPayloadLabel">JSON Payload (supports full subject, single chapter/session, array, or { chapterId, questions/mcqs })</span>
           <textarea
             id="json-input-area"
             class="json-textarea"
@@ -274,10 +289,10 @@
       </div>
 
       <div class="modal-footer">
-        <button id="btn-reset-curriculum" class="btn btn-danger-ghost">Reset to Default Data</button>
+        <button id="btn-reset-curriculum" class="btn btn-danger-ghost" data-i18n="resetDefaultBtn">Reset to Default Data</button>
         <div class="modal-footer-right">
-          <button id="btn-cancel-json" class="btn btn-ghost">Cancel</button>
-          <button id="btn-apply-json" class="btn btn-primary">Merge &amp; Save to LocalStorage</button>
+          <button id="btn-cancel-json" class="btn btn-ghost" data-i18n="cancelBtn">Cancel</button>
+          <button id="btn-apply-json" class="btn btn-primary" data-i18n="mergeSaveBtn">Merge &amp; Save to LocalStorage</button>
         </div>
       </div>
     </div>

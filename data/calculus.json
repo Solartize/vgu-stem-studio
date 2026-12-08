@@ -1,6 +1,7 @@
 {
   "id": "calculus",
   "name": "Calculus 1",
+  "name_vi": "Giải tích 1 (Calculus 1)",
   "code": "ECE-MAT101",
   "accent": "#34d399",
   "description": "Limits, Derivatives, Optimization, Riemann Integrals & Engineering Applications",
@@ -8,24 +9,32 @@
     {
       "id": "calc-ch-1",
       "title": "Chapter 1: Functions, Limits and Continuity",
+      "title_vi": "Chương 1: Hàm số, Giới hạn & Tính liên tục (Limits & Continuity)",
       "summary": "Limit laws, Squeeze Theorem, fundamental trigonometric limits, and continuity criteria.",
+      "summary_vi": "Các quy tắc giới hạn (Limit Laws), Định lý Kẹp (Squeeze Theorem), giới hạn lượng giác cơ bản và điều kiện liên tục (Continuity).",
       "formulas": [
         {
           "title": "Fundamental Trigonometric Limit",
+          "title_vi": "Giới hạn Lượng giác cơ bản (Trigonometric Limits)",
           "latex": "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1, \\qquad \\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0",
           "explanation": "Derived via the Squeeze Theorem (with $x$ in radians). The cornerstone for differentiating trigonometric functions and small-angle approximations.",
+          "explanation_vi": "Chứng minh bằng Định lý Kẹp (Squeeze Theorem, với $x$ tính bằng radian). Là nền tảng để lấy đạo hàm hàm lượng giác và xấp xỉ góc nhỏ.",
           "tags": ["Limits", "Trigonometry"]
         },
         {
           "title": "Euler's Number Limit Definition",
+          "title_vi": "Định nghĩa số Euler qua Giới hạn (Euler's Number)",
           "latex": "\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = e, \\qquad \\lim_{x \\to 0} \\frac{e^x - 1}{x} = 1",
           "explanation": "Defines continuous exponential growth/decay used in RC/RL transient circuit responses.",
+          "explanation_vi": "Định nghĩa hàm mũ tăng trưởng/suy giảm liên tục, xuất hiện xuyên suốt trong đáp ứng quá độ (Transient Response) mạch RC/RL.",
           "tags": ["Exponential", "Limits"]
         },
         {
           "title": "Continuity at a Point",
+          "title_vi": "Tính liên tục tại một điểm (Continuity at a Point)",
           "latex": "\\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = f(a)",
           "explanation": "A function is continuous at $x = a$ if $f(a)$ is defined, the two-sided limit exists, and they are equal.",
+          "explanation_vi": "Hàm số liên tục (Continuous) tại $x = a$ khi $f(a)$ xác định, giới hạn hai phía tồn tại và bằng đúng $f(a)$.",
           "tags": ["Continuity", "IVT"]
         }
       ],
@@ -34,6 +43,7 @@
           "id": "calc-1-q1",
           "type": "numeric",
           "prompt": "Evaluate the limit: $\\lim_{x \\to 0} \\frac{\\sin(5x)}{x}$.",
+          "prompt_vi": "Tính giới hạn (Limit): $\\lim_{x \\to 0} \\frac{\\sin(5x)}{x}$.",
           "answer": 5,
           "tolerance": 0.01,
           "unit": "",
@@ -42,12 +52,19 @@
             "$\\lim_{x \\to 0} 5 \\cdot \\frac{\\sin(5x)}{5x}$.",
             "Let $u = 5x \\to 0$: since $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$, the limit equals $5 \\times 1 = 5$."
           ],
-          "explanation": "$\\lim_{x \\to 0} \\frac{\\sin(5x)}{x} = 5 \\lim_{x \\to 0} \\frac{\\sin(5x)}{5x} = 5$."
+          "hints_vi": [
+            "Nhân cả tử và mẫu với $5$ để đưa về dạng chuẩn $\\frac{\\sin u}{u}$.",
+            "Viết lại thành $\\lim_{x \\to 0} 5 \\cdot \\frac{\\sin(5x)}{5x}$.",
+            "Đặt $u = 5x \\to 0$: vì $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$, giới hạn bằng $5 \\times 1 = 5$."
+          ],
+          "explanation": "$\\lim_{x \\to 0} \\frac{\\sin(5x)}{x} = 5 \\lim_{x \\to 0} \\frac{\\sin(5x)}{5x} = 5$.",
+          "explanation_vi": "$\\lim_{x \\to 0} \\frac{\\sin(5x)}{x} = 5 \\lim_{x \\to 0} \\frac{\\sin(5x)}{5x} = 5$."
         },
         {
           "id": "calc-1-q2",
           "type": "numeric",
           "prompt": "Evaluate $\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$.",
+          "prompt_vi": "Tính giới hạn $\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$.",
           "answer": 6,
           "tolerance": 0.01,
           "unit": "",
@@ -56,12 +73,19 @@
             "Factor the numerator as a difference of squares: $x^2 - 9 = (x - 3)(x + 3)$.",
             "Cancel $(x - 3)$ for $x \\ne 3$ and evaluate $\\lim_{x \\to 3}(x + 3) = 6$."
           ],
-          "explanation": "$\\frac{(x-3)(x+3)}{x-3} = x + 3 \\to 6$ as $x \\to 3$."
+          "hints_vi": [
+            "Thay trực tiếp cho dạng vô định (Indeterminate Form) $\\frac{0}{0}$.",
+            "Phân tích tử số theo hằng đẳng thức hiệu hai bình phương: $x^2 - 9 = (x - 3)(x + 3)$.",
+            "Rút gọn $(x - 3)$ với $x \\ne 3$ rồi tính $\\lim_{x \\to 3}(x + 3) = 6$."
+          ],
+          "explanation": "$\\frac{(x-3)(x+3)}{x-3} = x + 3 \\to 6$ as $x \\to 3$.",
+          "explanation_vi": "$\\frac{(x-3)(x+3)}{x-3} = x + 3 \\to 6$ khi $x \\to 3$."
         },
         {
           "id": "calc-1-q3",
           "type": "mcq",
           "prompt": "For what value of $k$ is $f(x) = \\begin{cases} x^2 + 1 & x \\le 2 \\\\ kx - 1 & x > 2 \\end{cases}$ continuous at $x = 2$?",
+          "prompt_vi": "Tìm giá trị $k$ để hàm số $f(x) = \\begin{cases} x^2 + 1 & x \\le 2 \\\\ kx - 1 & x > 2 \\end{cases}$ liên tục (Continuous) tại $x = 2$.",
           "options": ["$k = 3$", "$k = 2$", "$k = 5$", "$k = 2.5$"],
           "answer": 0,
           "hints": [
@@ -69,31 +93,45 @@
             "Left-hand limit: $\\lim_{x \\to 2^-}(x^2 + 1) = 4 + 1 = 5$.",
             "Set right-hand limit equal to $5$: $2k - 1 = 5 \\implies 2k = 6 \\implies k = 3$."
           ],
-          "explanation": "Matching left and right limits at $x = 2$: $2^2 + 1 = 2k - 1 \\implies 5 = 2k - 1 \\implies k = 3$."
+          "hints_vi": [
+            "Để hàm liên tục tại $x = 2$, giới hạn trái (Left-hand Limit) phải bằng giới hạn phải (Right-hand Limit).",
+            "Giới hạn trái: $\\lim_{x \\to 2^-}(x^2 + 1) = 4 + 1 = 5$.",
+            "Cho giới hạn phải bằng $5$: $2k - 1 = 5 \\implies 2k = 6 \\implies k = 3$."
+          ],
+          "explanation": "Matching left and right limits at $x = 2$: $2^2 + 1 = 2k - 1 \\implies 5 = 2k - 1 \\implies k = 3$.",
+          "explanation_vi": "Cân bằng giới hạn trái và phải tại $x = 2$: $2^2 + 1 = 2k - 1 \\implies 5 = 2k - 1 \\implies k = 3$."
         }
       ]
     },
     {
       "id": "calc-ch-2",
       "title": "Chapter 2: Differentiation & Related Rates",
+      "title_vi": "Chương 2: Đạo hàm & Tốc độ liên quan (Differentiation & Related Rates)",
       "summary": "Derivative definition, product/quotient/chain rules, implicit differentiation, and related rates.",
+      "summary_vi": "Định nghĩa Đạo hàm (Derivative), quy tắc tích/thương/hàm hợp (Chain Rule), đạo hàm hàm ẩn (Implicit Differentiation) và bài toán tốc độ liên quan (Related Rates).",
       "formulas": [
         {
           "title": "Limit Definition & Tangent Line",
+          "title_vi": "Định nghĩa Đạo hàm & Phương trình Tiếp tuyến (Tangent Line)",
           "latex": "f'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h}, \\qquad y = f(x_0) + f'(x_0)(x - x_0)",
           "explanation": "The derivative $f'(x_0)$ gives the instantaneous rate of change and the slope of the tangent line at $x_0$.",
+          "explanation_vi": "Đạo hàm $f'(x_0)$ biểu thị tốc độ biến thiên tức thời và hệ số góc (Slope) của đường tiếp tuyến (Tangent Line) tại $x_0$.",
           "tags": ["Derivative", "Tangent Line"]
         },
         {
           "title": "Product, Quotient & Chain Rules",
+          "title_vi": "Quy tắc Tích, Thương & Hàm hợp (Product, Quotient & Chain Rules)",
           "latex": "(fg)' = f'g + fg', \\qquad \\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}, \\qquad \\frac{d}{dx}f(g(x)) = f'(g(x))g'(x)",
           "explanation": "Core differentiation rules for composite and rational engineering functions.",
+          "explanation_vi": "Các quy tắc đạo hàm cốt lõi cho hàm hợp (Composite Functions) và hàm phân thức trong kỹ thuật.",
           "tags": ["Chain Rule", "Rules"]
         },
         {
           "title": "Related Rates (Chain Rule in Time)",
+          "title_vi": "Bài toán Tốc độ liên quan (Related Rates)",
           "latex": "\\frac{dV}{dt} = \\frac{dV}{dr} \\cdot \\frac{dr}{dt}",
           "explanation": "Differentiate geometric or physical constraints implicitly with respect to time $t$ before substituting instantaneous values.",
+          "explanation_vi": "Lấy đạo hàm hàm ẩn theo thời gian $t$ từ phương trình ràng buộc hình học/vật lý trước khi thay các giá trị tức thời.",
           "tags": ["Related Rates", "Implicit"]
         }
       ],
@@ -102,6 +140,7 @@
           "id": "calc-2-q1",
           "type": "mcq",
           "prompt": "Find the derivative of $f(x) = e^{3x}\\sin(x)$.",
+          "prompt_vi": "Tìm đạo hàm (Derivative) của hàm số $f(x) = e^{3x}\\sin(x)$.",
           "options": [
             "$e^{3x}(3\\sin x + \\cos x)$",
             "$3e^{3x}\\cos x$",
@@ -114,12 +153,19 @@
             "By the chain rule, $u' = 3e^{3x}$, and $v' = \\cos x$.",
             "Combine and factor out $e^{3x}$: $3e^{3x}\\sin x + e^{3x}\\cos x = e^{3x}(3\\sin x + \\cos x)$."
           ],
-          "explanation": "Product + chain rule gives $f'(x) = 3e^{3x}\\sin x + e^{3x}\\cos x = e^{3x}(3\\sin x + \\cos x)$."
+          "hints_vi": [
+            "Áp dụng quy tắc tích (Product Rule): $(uv)' = u'v + uv'$ với $u = e^{3x}$ và $v = \\sin x$.",
+            "Theo quy tắc hàm hợp (Chain Rule), $u' = 3e^{3x}$ và $v' = \\cos x$.",
+            "Đặt nhân tử chung $e^{3x}$: $3e^{3x}\\sin x + e^{3x}\\cos x = e^{3x}(3\\sin x + \\cos x)$."
+          ],
+          "explanation": "Product + chain rule gives $f'(x) = 3e^{3x}\\sin x + e^{3x}\\cos x = e^{3x}(3\\sin x + \\cos x)$.",
+          "explanation_vi": "Kết hợp quy tắc tích và hàm hợp cho $f'(x) = e^{3x}(3\\sin x + \\cos x)$."
         },
         {
           "id": "calc-2-q2",
           "type": "numeric",
           "prompt": "What is the slope of the tangent line to $f(x) = x^3 - 2x + 5$ at $x_0 = 2$?",
+          "prompt_vi": "Tìm hệ số góc (Slope) của tiếp tuyến với đồ thị $f(x) = x^3 - 2x + 5$ tại $x_0 = 2$.",
           "answer": 10,
           "tolerance": 0.01,
           "unit": "",
@@ -128,12 +174,19 @@
             "Evaluate $f'(x)$ at $x_0 = 2$.",
             "$f'(2) = 3(2^2) - 2 = 12 - 2 = 10$."
           ],
-          "explanation": "$f'(x) = 3x^2 - 2$, so at $x_0 = 2$ the slope is $3(4) - 2 = 10$."
+          "hints_vi": [
+            "Lấy đạo hàm từng hạng tử: $f'(x) = 3x^2 - 2$.",
+            "Thay $x_0 = 2$ vào $f'(x)$.",
+            "$f'(2) = 3(2^2) - 2 = 12 - 2 = 10$."
+          ],
+          "explanation": "$f'(x) = 3x^2 - 2$, so at $x_0 = 2$ the slope is $3(4) - 2 = 10$.",
+          "explanation_vi": "Ta có $f'(x) = 3x^2 - 2$, tại $x_0 = 2$ hệ số góc là $3(4) - 2 = 10$."
         },
         {
           "id": "calc-2-q3",
           "type": "numeric",
           "prompt": "The radius of a circle increases at $\\frac{dr}{dt} = 2\\text{ cm/s}$. Find $\\frac{dA}{dt}$ (in $\\text{cm}^2\\text{/s}$, round to 2 decimals) when $r = 5\\text{ cm}$ (use $\\pi \\approx 3.1416$).",
+          "prompt_vi": "Bán kính hình tròn tăng với tốc độ $\\frac{dr}{dt} = 2\\text{ cm/s}$. Tính tốc độ tăng diện tích $\\frac{dA}{dt}$ (đơn vị $\\text{cm}^2\\text{/s}$, làm tròn 2 chữ số thập phân) khi $r = 5\\text{ cm}$ ($\\pi \\approx 3.1416$).",
           "answer": 62.83,
           "tolerance": 0.2,
           "unit": "cm²/s",
@@ -142,31 +195,45 @@
             "Differentiate with respect to $t$: $\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt}$.",
             "Substitute $r = 5$ and $\\frac{dr}{dt} = 2$: $\\frac{dA}{dt} = 2\\pi(5)(2) = 20\\pi \\approx 62.83\\text{ cm}^2\\text{/s}$."
           ],
-          "explanation": "$\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt} = 2\\pi(5)(2) = 20\\pi \\approx 62.83\\text{ cm}^2\\text{/s}$."
+          "hints_vi": [
+            "Lập công thức liên hệ diện tích và bán kính: $A = \\pi r^2$.",
+            "Lấy đạo hàm hai vế theo thời gian $t$: $\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt}$.",
+            "Thay $r = 5$ và $\\frac{dr}{dt} = 2$: $\\frac{dA}{dt} = 2\\pi(5)(2) = 20\\pi \\approx 62.83\\text{ cm}^2\\text{/s}$."
+          ],
+          "explanation": "$\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt} = 2\\pi(5)(2) = 20\\pi \\approx 62.83\\text{ cm}^2\\text{/s}$.",
+          "explanation_vi": "$\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt} = 2\\pi(5)(2) = 20\\pi \\approx 62.83\\text{ cm}^2\\text{/s}$."
         }
       ]
     },
     {
       "id": "calc-ch-3",
       "title": "Chapter 3: Applications of Differentiation & L'Hopital's Rule",
+      "title_vi": "Chương 3: Ứng dụng Đạo hàm & Quy tắc L'Hopital (L'Hopital's Rule)",
       "summary": "Critical points, Mean Value Theorem, concavity, optimization, and L'Hopital's Rule for indeterminate forms.",
+      "summary_vi": "Điểm tới hạn (Critical Points), Định lý Giá trị Trung bình (MVT), tính lồi lõm, tối ưu hóa (Optimization) và Quy tắc L'Hopital cho dạng vô định.",
       "formulas": [
         {
           "title": "L'Hopital's Rule",
+          "title_vi": "Quy tắc L'Hopital (L'Hopital's Rule)",
           "latex": "\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)} \\quad \\left(\\text{for } \\frac{0}{0} \\text{ or } \\frac{\\infty}{\\infty}\\right)",
           "explanation": "Applies strictly when the limit yields an indeterminate form $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$ and the differentiated limit exists.",
+          "explanation_vi": "Chỉ áp dụng khi giới hạn có dạng vô định (Indeterminate Form) $\\frac{0}{0}$ hoặc $\\frac{\\infty}{\\infty}$ và giới hạn sau khi đạo hàm tồn tại.",
           "tags": ["L'Hopital", "Indeterminate"]
         },
         {
           "title": "Mean Value Theorem (MVT)",
+          "title_vi": "Định lý Giá trị Trung bình (Mean Value Theorem — MVT)",
           "latex": "f'(c) = \\frac{f(b) - f(a)}{b - a} \\quad \\text{for some } c \\in (a, b)",
           "explanation": "If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, some point $c$ has an instantaneous slope equal to the average rate of change.",
+          "explanation_vi": "Nếu $f$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$ thì tồn tại ít nhất một điểm $c$ có hệ số góc tiếp tuyến bằng tốc độ biến thiên trung bình.",
           "tags": ["MVT", "Theorems"]
         },
         {
           "title": "Second Derivative Test for Extrema",
+          "title_vi": "Kiểm tra Cực trị bằng Đạo hàm cấp hai (Second Derivative Test)",
           "latex": "f'(c) = 0 \\text{ and } f''(c) > 0 \\implies \\text{Local Min}; \\qquad f''(c) < 0 \\implies \\text{Local Max}",
           "explanation": "Uses concavity ($f''$) at a stationary point to classify local minima and maxima in optimization problems.",
+          "explanation_vi": "Dùng dấu đạo hàm cấp hai (Concavity) tại điểm dừng $f'(c) = 0$ để phân loại cực tiểu (Local Min) hay cực đại (Local Max) trong bài toán tối ưu.",
           "tags": ["Optimization", "Concavity"]
         }
       ],
@@ -175,6 +242,7 @@
           "id": "calc-3-q1",
           "type": "numeric",
           "prompt": "Use L'Hopital's Rule to evaluate $\\lim_{x \\to 0} \\frac{e^{2x} - 1}{x}$.",
+          "prompt_vi": "Dùng Quy tắc L'Hopital (L'Hopital's Rule) tính $\\lim_{x \\to 0} \\frac{e^{2x} - 1}{x}$.",
           "answer": 2,
           "tolerance": 0.01,
           "unit": "",
@@ -183,25 +251,40 @@
             "Differentiate numerator and denominator separately: $\\frac{d}{dx}(e^{2x}-1) = 2e^{2x}$ and $\\frac{d}{dx}(x) = 1$.",
             "Evaluate $\\lim_{x \\to 0} \\frac{2e^{2x}}{1} = 2e^0 = 2$."
           ],
-          "explanation": "By L'Hopital's Rule, $\\lim_{x \\to 0} \\frac{2e^{2x}}{1} = 2$."
+          "hints_vi": [
+            "Kiểm tra dạng vô định: khi $x \\to 0$, tử $\\to 0$ và mẫu $\\to 0$ (dạng $\\frac{0}{0}$).",
+            "Đạo hàm riêng tử và mẫu: $(e^{2x}-1)' = 2e^{2x}$ và $(x)' = 1$.",
+            "Tính giới hạn: $\\lim_{x \\to 0} \\frac{2e^{2x}}{1} = 2e^0 = 2$."
+          ],
+          "explanation": "By L'Hopital's Rule, $\\lim_{x \\to 0} \\frac{2e^{2x}}{1} = 2$.",
+          "explanation_vi": "Theo Quy tắc L'Hopital, $\\lim_{x \\to 0} \\frac{2e^{2x}}{1} = 2$."
         },
         {
           "id": "calc-3-q2",
           "type": "mcq",
           "prompt": "Find the local minimum of $f(x) = x^2 - 6x + 10$.",
+          "prompt_vi": "Tìm cực tiểu địa phương (Local Minimum) của hàm số $f(x) = x^2 - 6x + 10$.",
           "options": ["$x = 3$, value $f(3) = 1$", "$x = 3$, value $f(3) = 10$", "$x = -3$, value $f(-3) = 37$", "$x = 6$, value $f(6) = 10$"],
+          "options_vi": ["$x = 3$, giá trị $f(3) = 1$", "$x = 3$, giá trị $f(3) = 10$", "$x = -3$, giá trị $f(-3) = 37$", "$x = 6$, giá trị $f(6) = 10$"],
           "answer": 0,
           "hints": [
             "Set $f'(x) = 2x - 6 = 0 \\implies x = 3$.",
             "Check concavity: $f''(x) = 2 > 0$, confirming a local minimum.",
             "Evaluate $f(3) = 3^2 - 6(3) + 10 = 9 - 18 + 10 = 1$."
           ],
-          "explanation": "$f'(x) = 2x - 6 = 0$ at $x = 3$ with $f''(3) = 2 > 0$, giving minimum $f(3) = 1$."
+          "hints_vi": [
+            "Giải $f'(x) = 2x - 6 = 0 \\implies x = 3$.",
+            "Kiểm tra đạo hàm cấp hai: $f''(x) = 2 > 0$, xác nhận là cực tiểu (Local Min).",
+            "Tính $f(3) = 3^2 - 6(3) + 10 = 9 - 18 + 10 = 1$."
+          ],
+          "explanation": "$f'(x) = 2x - 6 = 0$ at $x = 3$ with $f''(3) = 2 > 0$, giving minimum $f(3) = 1$.",
+          "explanation_vi": "$f'(x) = 2x - 6 = 0$ tại $x = 3$ với $f''(3) = 2 > 0$, cho giá trị cực tiểu $f(3) = 1$."
         },
         {
           "id": "calc-3-q3",
           "type": "numeric",
           "prompt": "Evaluate $\\lim_{x \\to \\infty} \\frac{3x^2 + 5x}{x^2 - 1}$.",
+          "prompt_vi": "Tính giới hạn $\\lim_{x \\to \\infty} \\frac{3x^2 + 5x}{x^2 - 1}$.",
           "answer": 3,
           "tolerance": 0.01,
           "unit": "",
@@ -210,31 +293,45 @@
             "Apply L'Hopital's Rule twice (or divide top and bottom by $x^2$).",
             "First derivative: $\\frac{6x + 5}{2x}$; second derivative: $\\frac{6}{2} = 3$."
           ],
-          "explanation": "Dividing by $x^2$ (or applying L'Hopital's Rule twice) yields $3$."
+          "hints_vi": [
+            "Đây là dạng vô định $\\frac{\\infty}{\\infty}$.",
+            "Áp dụng L'Hopital 2 lần (hoặc chia cả tử và mẫu cho $x^2$).",
+            "Đạo hàm lần 1: $\\frac{6x + 5}{2x}$; lần 2: $\\frac{6}{2} = 3$."
+          ],
+          "explanation": "Dividing by $x^2$ (or applying L'Hopital's Rule twice) yields $3$.",
+          "explanation_vi": "Chia tử và mẫu cho $x^2$ (hoặc dùng L'Hopital 2 lần) cho kết quả bằng $3$."
         }
       ]
     },
     {
       "id": "calc-ch-4",
       "title": "Chapter 4: Integration & Fundamental Theorem of Calculus",
+      "title_vi": "Chương 4: Tích phân & Định lý Cơ bản Giải tích (Integration & FTC)",
       "summary": "Riemann sums, definite integrals, FTC Parts 1 & 2, u-substitution, and integration by parts.",
+      "summary_vi": "Tổng Riemann (Riemann Sums), tích phân xác định (Definite Integrals), Định lý Cơ bản Giải tích (FTC), phương pháp đổi biến và tích phân từng phần.",
       "formulas": [
         {
           "title": "Riemann Sum Definition of Definite Integral",
+          "title_vi": "Định nghĩa Tích phân qua Tổng Riemann (Riemann Sum)",
           "latex": "\\int_a^b f(x)\\,dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i^*)\\,\\Delta x, \\qquad \\Delta x = \\frac{b - a}{n}",
           "explanation": "Approximates net signed area under $f(x)$ using $n$ rectangles of width $\\Delta x$ (Left, Right, or Midpoint sampling).",
+          "explanation_vi": "Xấp xỉ diện tích đại số dưới đường cong $f(x)$ bằng $n$ hình chữ nhật rộng $\\Delta x$ (lấy mẫu Trái, Phải hoặc Điểm giữa — Midpoint).",
           "tags": ["Riemann Sum", "Integral"]
         },
         {
           "title": "Fundamental Theorem of Calculus (FTC)",
+          "title_vi": "Định lý Cơ bản của Giải tích (Fundamental Theorem of Calculus — FTC)",
           "latex": "\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x), \\qquad \\int_a^b f(x)\\,dx = F(b) - F(a)",
           "explanation": "Connects differentiation and integration as inverse processes, where $F'(x) = f(x)$ is any antiderivative of $f$.",
+          "explanation_vi": "Liên kết đạo hàm và tích phân là hai phép toán ngược nhau, trong đó $F(x)$ là nguyên hàm (Antiderivative) của $f(x)$.",
           "tags": ["FTC", "Antiderivative"]
         },
         {
           "title": "u-Substitution & Integration by Parts",
+          "title_vi": "Đổi biến u (u-Substitution) & Tích phân từng phần (Integration by Parts)",
           "latex": "\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du, \\qquad \\int u\\,dv = uv - \\int v\\,du",
           "explanation": "Substitution reverses the Chain Rule; Integration by Parts reverses the Product Rule (LIATE guideline).",
+          "explanation_vi": "Đổi biến $u$ là phép đảo ngược của Chain Rule; Tích phân từng phần là phép đảo ngược của Product Rule (mẹo chọn $u$ theo thứ tự LIATE).",
           "tags": ["Techniques", "Integration"]
         }
       ],
@@ -243,6 +340,7 @@
           "id": "calc-4-q1",
           "type": "numeric",
           "prompt": "Compute the definite integral $\\int_0^3 (2x + 1)\\,dx$.",
+          "prompt_vi": "Tính tích phân xác định (Definite Integral) $\\int_0^3 (2x + 1)\\,dx$.",
           "answer": 12,
           "tolerance": 0.01,
           "unit": "",
@@ -251,12 +349,19 @@
             "Apply FTC Part 2: $F(3) - F(0)$.",
             "Evaluate $(3^2 + 3) - (0) = 9 + 3 = 12$."
           ],
-          "explanation": "$\\left[x^2 + x\\right]_0^3 = (9 + 3) - 0 = 12$."
+          "hints_vi": [
+            "Tìm nguyên hàm (Antiderivative): $F(x) = x^2 + x$.",
+            "Áp dụng FTC phần 2: $F(3) - F(0)$.",
+            "Tính $(3^2 + 3) - (0) = 9 + 3 = 12$."
+          ],
+          "explanation": "$\\left[x^2 + x\\right]_0^3 = (9 + 3) - 0 = 12$.",
+          "explanation_vi": "$\\left[x^2 + x\\right]_0^3 = (9 + 3) - 0 = 12$."
         },
         {
           "id": "calc-4-q2",
           "type": "mcq",
           "prompt": "Using FTC Part 1, what is $\\frac{d}{dx} \\int_1^x \\cos(t^2)\\,dt$?",
+          "prompt_vi": "Áp dụng Định lý Cơ bản Giải tích phần 1 (FTC Part 1), tính $\\frac{d}{dx} \\int_1^x \\cos(t^2)\\,dt$.",
           "options": ["$\\cos(x^2)$", "$\\sin(x^2)$", "$-2x\\sin(x^2)$", "$\\cos(x^2) - \\cos(1)$"],
           "answer": 0,
           "hints": [
@@ -264,12 +369,19 @@
             "Here the integrand is $f(t) = \\cos(t^2)$ and the upper bound is simply $x$.",
             "Replace $t$ with $x$ directly: $\\cos(x^2)$."
           ],
-          "explanation": "By FTC Part 1, differentiating an integral with upper limit $x$ recovers the integrand evaluated at $x$: $\\cos(x^2)$."
+          "hints_vi": [
+            "Nhớ FTC phần 1: $\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$.",
+            "Hàm dưới dấu tích phân là $f(t) = \\cos(t^2)$ và cận trên đúng bằng $x$.",
+            "Thay trực tiếp $t$ bằng $x$: $\\cos(x^2)$."
+          ],
+          "explanation": "By FTC Part 1, differentiating an integral with upper limit $x$ recovers the integrand evaluated at $x$: $\\cos(x^2)$.",
+          "explanation_vi": "Theo FTC phần 1, đạo hàm của tích phân có cận trên $x$ trả về đúng hàm dưới dấu tích phân tại $x$: $\\cos(x^2)$."
         },
         {
           "id": "calc-4-q3",
           "type": "numeric",
           "prompt": "Evaluate $\\int_0^1 2x e^{x^2}\\,dx$ (round to 2 decimal places; $e \\approx 2.7183$).",
+          "prompt_vi": "Tính tích phân $\\int_0^1 2x e^{x^2}\\,dx$ (làm tròn 2 chữ số thập phân; $e \\approx 2.7183$).",
           "answer": 1.72,
           "tolerance": 0.03,
           "unit": "",
@@ -278,31 +390,45 @@
             "Update bounds: $x = 0 \\implies u = 0$, and $x = 1 \\implies u = 1$.",
             "Compute $\\int_0^1 e^u\\,du = e^1 - e^0 = e - 1 \\approx 1.72$."
           ],
-          "explanation": "With $u = x^2$, $\\int_0^1 e^u\\,du = e - 1 \\approx 1.7183$."
+          "hints_vi": [
+            "Đổi biến $u$ (u-Substitution): đặt $u = x^2 \\implies du = 2x\\,dx$.",
+            "Đổi cận: $x = 0 \\implies u = 0$, và $x = 1 \\implies u = 1$.",
+            "Tính $\\int_0^1 e^u\\,du = e^1 - e^0 = e - 1 \\approx 1.72$."
+          ],
+          "explanation": "With $u = x^2$, $\\int_0^1 e^u\\,du = e - 1 \\approx 1.7183$.",
+          "explanation_vi": "Đặt $u = x^2$, ta có $\\int_0^1 e^u\\,du = e - 1 \\approx 1.7183$."
         }
       ]
     },
     {
       "id": "calc-ch-5",
       "title": "Chapter 5: Applications of Integration (Area & Volume)",
+      "title_vi": "Chương 5: Ứng dụng Tích phân — Diện tích & Thể tích (Area & Volume)",
       "summary": "Area between curves, disk/washer volumes of revolution, cylindrical shells, and average value of a function.",
+      "summary_vi": "Diện tích giữa hai đường cong (Area Between Curves), thể tích khối tròn xoay phương pháp đĩa/vòng đệm (Disk/Washer), ống trụ (Shells) và giá trị trung bình hàm số.",
       "formulas": [
         {
           "title": "Area Between Two Curves",
+          "title_vi": "Diện tích giữa hai đường cong (Area Between Two Curves)",
           "latex": "A = \\int_a^b \\big(f_{\\text{top}}(x) - g_{\\text{bottom}}(x)\\big)\\,dx",
           "explanation": "Integrate the vertical gap between the upper and lower bounding curves over their intersection interval $[a, b]$.",
+          "explanation_vi": "Lấy tích phân hiệu giữa đường cong phía trên ($f_{\\text{top}}$) và đường cong phía dưới ($g_{\\text{bottom}}$) trên đoạn giao điểm $[a, b]$.",
           "tags": ["Area", "Curves"]
         },
         {
           "title": "Volume of Revolution (Disk & Washer Method)",
+          "title_vi": "Thể tích Khối tròn xoay — Phương pháp Đĩa & Vòng đệm (Disk & Washer)",
           "latex": "V = \\pi \\int_a^b \\left([R(x)]^2 - [r(x)]^2\\right)\\,dx",
           "explanation": "Slices perpendicular to the axis of rotation form disks (when $r(x)=0$) or washers with outer radius $R(x)$ and inner radius $r(x)$.",
+          "explanation_vi": "Cắt vuông góc trục quay tạo thành hình đĩa (Disk, khi $r(x)=0$) hoặc vòng đệm (Washer) với bán kính ngoài $R(x)$ và bán kính trong $r(x)$.",
           "tags": ["Volume", "Disk/Washer"]
         },
         {
           "title": "Cylindrical Shells & Average Value",
+          "title_vi": "Phương pháp Ống trụ (Cylindrical Shells) & Giá trị Trung bình (Average Value)",
           "latex": "V = 2\\pi \\int_a^b x\\,f(x)\\,dx, \\qquad f_{\\text{avg}} = \\frac{1}{b - a}\\int_a^b f(x)\\,dx",
           "explanation": "Shells slice parallel to the rotation axis. The average value formula is widely used in ECE to find DC and RMS signal values.",
+          "explanation_vi": "Ống trụ cắt song song trục quay. Công thức giá trị trung bình (Average Value) được dùng rộng rãi trong ngành ECE để tính giá trị DC và hiệu dụng RMS của tín hiệu.",
           "tags": ["Shells", "Average Value"]
         }
       ],
@@ -311,6 +437,7 @@
           "id": "calc-5-q1",
           "type": "numeric",
           "prompt": "Find the area enclosed between $y = x$ and $y = x^2$ on $[0, 1]$ (enter as a decimal rounded to 3 decimal places).",
+          "prompt_vi": "Tính diện tích hình phẳng giới hạn bởi $y = x$ và $y = x^2$ trên $[0, 1]$ (nhập số thập phân làm tròn 3 chữ số).",
           "answer": 0.167,
           "tolerance": 0.005,
           "unit": "",
@@ -319,12 +446,19 @@
             "Set up $A = \\int_0^1 (x - x^2)\\,dx = \\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1$.",
             "Evaluate $\\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.167$."
           ],
-          "explanation": "$A = \\int_0^1 (x - x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.167$."
+          "hints_vi": [
+            "Trên $[0, 1]$, $x \\ge x^2$ nên đường nằm trên là $x$, đường nằm dưới là $x^2$.",
+            "Lập tích phân $A = \\int_0^1 (x - x^2)\\,dx = \\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1$.",
+            "Tính kết quả: $\\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.167$."
+          ],
+          "explanation": "$A = \\int_0^1 (x - x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.167$.",
+          "explanation_vi": "$A = \\int_0^1 (x - x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6} \\approx 0.167$."
         },
         {
           "id": "calc-5-q2",
           "type": "mcq",
           "prompt": "The region under $y = \\sqrt{x}$ on $[0, 4]$ is rotated about the $x$-axis. What is the exact volume of the solid?",
+          "prompt_vi": "Quay miền dưới đường cong $y = \\sqrt{x}$ trên $[0, 4]$ quanh trục $Ox$. Tính thể tích chính xác của khối tròn xoay (Volume of Revolution).",
           "options": ["$8\\pi$", "$16\\pi$", "$4\\pi$", "$\\frac{16}{3}\\pi$"],
           "answer": 0,
           "hints": [
@@ -332,12 +466,19 @@
             "Simplify $[\\sqrt{x}]^2 = x$, so $V = \\pi \\int_0^4 x\\,dx$.",
             "Evaluate $\\pi \\left[\\frac{x^2}{2}\\right]_0^4 = \\pi \\cdot \\frac{16}{2} = 8\\pi$."
           ],
-          "explanation": "$V = \\pi \\int_0^4 (\\sqrt{x})^2\\,dx = \\pi \\left[\\frac{x^2}{2}\\right]_0^4 = 8\\pi$."
+          "hints_vi": [
+            "Dùng phương pháp đĩa (Disk Method): $V = \\pi \\int_0^4 [R(x)]^2\\,dx$ với $R(x) = \\sqrt{x}$.",
+            "Rút gọn $[\\sqrt{x}]^2 = x$, ta có $V = \\pi \\int_0^4 x\\,dx$.",
+            "Tính $\\pi \\left[\\frac{x^2}{2}\\right]_0^4 = \\pi \\cdot \\frac{16}{2} = 8\\pi$."
+          ],
+          "explanation": "$V = \\pi \\int_0^4 (\\sqrt{x})^2\\,dx = \\pi \\left[\\frac{x^2}{2}\\right]_0^4 = 8\\pi$.",
+          "explanation_vi": "$V = \\pi \\int_0^4 (\\sqrt{x})^2\\,dx = \\pi \\left[\\frac{x^2}{2}\\right]_0^4 = 8\\pi$."
         },
         {
           "id": "calc-5-q3",
           "type": "numeric",
           "prompt": "Find the average value $f_{\\text{avg}}$ of $f(x) = 3x^2$ on the interval $[0, 2]$.",
+          "prompt_vi": "Tìm giá trị trung bình (Average Value) $f_{\\text{avg}}$ của hàm $f(x) = 3x^2$ trên đoạn $[0, 2]$.",
           "answer": 4,
           "tolerance": 0.01,
           "unit": "",
@@ -346,7 +487,13 @@
             "Compute the integral: $\\int_0^2 3x^2\\,dx = [x^3]_0^2 = 8$.",
             "Divide by the interval width $2$: $f_{\\text{avg}} = \\frac{8}{2} = 4$."
           ],
-          "explanation": "$f_{\\text{avg}} = \\frac{1}{2}[x^3]_0^2 = \\frac{8}{2} = 4$."
+          "hints_vi": [
+            "Dùng công thức $f_{\\text{avg}} = \\frac{1}{b-a}\\int_a^b f(x)\\,dx = \\frac{1}{2-0}\\int_0^2 3x^2\\,dx$.",
+            "Tính tích phân: $\\int_0^2 3x^2\\,dx = [x^3]_0^2 = 8$.",
+            "Chia cho độ dài đoạn $b - a = 2$: $f_{\\text{avg}} = \\frac{8}{2} = 4$."
+          ],
+          "explanation": "$f_{\\text{avg}} = \\frac{1}{2}[x^3]_0^2 = \\frac{8}{2} = 4$.",
+          "explanation_vi": "$f_{\\text{avg}} = \\frac{1}{2}[x^3]_0^2 = \\frac{8}{2} = 4$."
         }
       ]
     }

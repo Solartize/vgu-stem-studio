@@ -1,6 +1,7 @@
 {
   "id": "physics",
   "name": "Physics 1",
+  "name_vi": "Vật lý 1 (Physics 1)",
   "code": "ECE-PHY101",
   "accent": "#38bdf8",
   "description": "Classical Mechanics, Kinematics, Newton's Laws & Energy for ECE Students",
@@ -8,30 +9,40 @@
     {
       "id": "phy-lec-1",
       "title": "Lecture 1: Units, Physical Quantities & Vectors",
+      "title_vi": "Bài 1: Đơn vị, Đại lượng Vật lý & Vector (Units & Vectors)",
       "summary": "SI units, dimensional consistency, Cartesian vector decomposition, dot product, and cross product.",
+      "summary_vi": "Hệ đơn vị SI, phân tích thứ nguyên (Dimensional Analysis), phân tích vector theo hệ trục Descartes, tích vô hướng (Dot Product) và tích có hướng (Cross Product).",
       "formulas": [
         {
           "title": "Vector Magnitude & Direction (2D)",
+          "title_vi": "Độ lớn & Góc phương của Vector 2D (Vector Magnitude & Direction)",
           "latex": "|\\vec{A}| = \\sqrt{A_x^2 + A_y^2}, \\qquad \\theta = \\operatorname{atan2}(A_y, A_x)",
           "explanation": "Any 2D vector can be expressed in Cartesian components $\\vec{A} = A_x\\hat{i} + A_y\\hat{j}$, making vector addition and equilibrium analysis algebraic.",
+          "explanation_vi": "Mọi vector 2D đều có thể phân tích thành các thành phần vuông góc $\\vec{A} = A_x\\hat{i} + A_y\\hat{j}$ (Cartesian Components), giúp cộng vector và phân tích cân bằng lực bằng đại số dễ dàng.",
           "tags": ["Vectors", "Decomposition"]
         },
         {
           "title": "Scalar (Dot) Product",
+          "title_vi": "Tích vô hướng (Scalar / Dot Product)",
           "latex": "\\vec{A} \\cdot \\vec{B} = |\\vec{A}||\\vec{B}|\\cos\\phi = A_x B_x + A_y B_y + A_z B_z",
           "explanation": "Measures the projection of one vector onto another. Essential in physics for computing mechanical work ($W = \\vec{F}\\cdot\\vec{s}$) and electric flux.",
+          "explanation_vi": "Đo hình chiếu (Projection) của một vector lên vector kia. Rất quan trọng khi tính Công cơ học ($W = \\vec{F}\\cdot\\vec{s}$, Work) và thông lượng điện trường (Electric Flux).",
           "tags": ["Dot Product", "Projection"]
         },
         {
           "title": "Vector (Cross) Product",
+          "title_vi": "Tích có hướng (Vector / Cross Product)",
           "latex": "|\\vec{A} \\times \\vec{B}| = |\\vec{A}||\\vec{B}|\\sin\\phi, \\qquad \\vec{A} \\times \\vec{B} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ A_x & A_y & A_z \\\\ B_x & B_y & B_z \\end{vmatrix}",
           "explanation": "Produces a vector perpendicular to both $\\vec{A}$ and $\\vec{B}$ following the right-hand rule. Used for torque and magnetic Lorentz force.",
+          "explanation_vi": "Tạo ra một vector vuông góc với cả $\\vec{A}$ và $\\vec{B}$ theo quy tắc bàn tay phải (Right-hand Rule). Dùng để tính mô-men lực (Torque) và lực từ Lorentz.",
           "tags": ["Cross Product", "3D Vectors"]
         },
         {
           "title": "Unit Vector Normalization",
+          "title_vi": "Chuẩn hóa Vector đơn vị (Unit Vector Normalization)",
           "latex": "\\hat{u}_A = \\frac{\\vec{A}}{|\\vec{A}|}",
           "explanation": "A dimensionless vector of length $1$ pointing solely in the direction of $\\vec{A}$.",
+          "explanation_vi": "Vector không thứ nguyên có độ dài bằng $1$ (Unit Vector), chỉ dùng để biểu diễn hướng của vector $\\vec{A}$.",
           "tags": ["Unit Vector", "Direction"]
         }
       ],
@@ -40,6 +51,7 @@
           "id": "phy-1-q1",
           "type": "mcq",
           "prompt": "Given $\\vec{A} = 3\\hat{i} - 4\\hat{j}$ and $\\vec{B} = 2\\hat{i} + 5\\hat{j}$, what is the scalar (dot) product $\\vec{A} \\cdot \\vec{B}$?",
+          "prompt_vi": "Cho hai vector $\\vec{A} = 3\\hat{i} - 4\\hat{j}$ và $\\vec{B} = 2\\hat{i} + 5\\hat{j}$. Tính tích vô hướng (Dot Product) $\\vec{A} \\cdot \\vec{B}$.",
           "options": ["$-14$", "$26$", "$14$", "$-26$"],
           "answer": 0,
           "hints": [
@@ -47,12 +59,19 @@
             "Identify the components: $A_x = 3, A_y = -4$ and $B_x = 2, B_y = 5$.",
             "Multiply and sum: $(3)(2) + (-4)(5) = 6 - 20 = -14$."
           ],
-          "explanation": "The dot product is $\\vec{A} \\cdot \\vec{B} = (3)(2) + (-4)(5) = 6 - 20 = -14$."
+          "hints_vi": [
+            "Dùng công thức tọa độ của tích vô hướng (Dot Product): $\\vec{A} \\cdot \\vec{B} = A_x B_x + A_y B_y$.",
+            "Xác định các thành phần: $A_x = 3, A_y = -4$ và $B_x = 2, B_y = 5$.",
+            "Nhân và cộng lại: $(3)(2) + (-4)(5) = 6 - 20 = -14$."
+          ],
+          "explanation": "The dot product is $\\vec{A} \\cdot \\vec{B} = (3)(2) + (-4)(5) = 6 - 20 = -14$.",
+          "explanation_vi": "Tích vô hướng (Dot Product) bằng $\\vec{A} \\cdot \\vec{B} = (3)(2) + (-4)(5) = 6 - 20 = -14$."
         },
         {
           "id": "phy-1-q2",
           "type": "numeric",
           "prompt": "A displacement vector has components $A_x = 6\\text{ m}$ and $A_y = 8\\text{ m}$. Calculate its magnitude $|\\vec{A}|$ in meters.",
+          "prompt_vi": "Một vector độ dời (Displacement Vector) có các thành phần $A_x = 6\\text{ m}$ và $A_y = 8\\text{ m}$. Tính độ lớn (Magnitude) $|\\vec{A}|$ theo đơn vị mét.",
           "answer": 10,
           "tolerance": 0.05,
           "unit": "m",
@@ -61,12 +80,19 @@
             "Square each component: $6^2 + 8^2 = 36 + 64 = 100$.",
             "Take the square root: $\\sqrt{100} = 10\\text{ m}$."
           ],
-          "explanation": "By the Pythagorean theorem, $|\\vec{A}| = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\text{ m}$."
+          "hints_vi": [
+            "Áp dụng công thức độ lớn vector 2D (Euclidean Norm): $|\\vec{A}| = \\sqrt{A_x^2 + A_y^2}$.",
+            "Bình phương từng thành phần: $6^2 + 8^2 = 36 + 64 = 100$.",
+            "Khai căn: $\\sqrt{100} = 10\\text{ m}$."
+          ],
+          "explanation": "By the Pythagorean theorem, $|\\vec{A}| = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\text{ m}$.",
+          "explanation_vi": "Theo định lý Pythagore, $|\\vec{A}| = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\text{ m}$."
         },
         {
           "id": "phy-1-q3",
           "type": "mcq",
           "prompt": "If $\\vec{A} = 2\\hat{i}$ and $\\vec{B} = 3\\hat{j}$, what is the cross product $\\vec{A} \\times \\vec{B}$?",
+          "prompt_vi": "Cho $\\vec{A} = 2\\hat{i}$ và $\\vec{B} = 3\\hat{j}$. Tính tích có hướng (Cross Product) $\\vec{A} \\times \\vec{B}$.",
           "options": ["$6\\hat{k}$", "$-6\\hat{k}$", "$6$", "$0$"],
           "answer": 0,
           "hints": [
@@ -74,31 +100,45 @@
             "Factor out the scalar magnitudes: $(2\\hat{i}) \\times (3\\hat{j}) = (2 \\cdot 3)(\\hat{i} \\times \\hat{j})$.",
             "This gives $6\\hat{k}$, pointing along the $+z$ axis."
           ],
-          "explanation": "Since $\\hat{i} \\times \\hat{j} = \\hat{k}$, we have $(2\\hat{i}) \\times (3\\hat{j}) = 6\\hat{k}$."
+          "hints_vi": [
+            "Nhớ quy tắc vòng của vector đơn vị (Unit Vectors): $\\hat{i} \\times \\hat{j} = \\hat{k}$.",
+            "Đưa các hệ số vô hướng ra ngoài: $(2\\hat{i}) \\times (3\\hat{j}) = (2 \\cdot 3)(\\hat{i} \\times \\hat{j})$.",
+            "Kết quả là $6\\hat{k}$, hướng dọc theo trục $+z$."
+          ],
+          "explanation": "Since $\\hat{i} \\times \\hat{j} = \\hat{k}$, we have $(2\\hat{i}) \\times (3\\hat{j}) = 6\\hat{k}$.",
+          "explanation_vi": "Vì $\\hat{i} \\times \\hat{j} = \\hat{k}$ nên $(2\\hat{i}) \\times (3\\hat{j}) = 6\\hat{k}$."
         }
       ]
     },
     {
       "id": "phy-lec-2",
       "title": "Lecture 2: Particle Kinematics (1D & 2D Projectile Motion)",
+      "title_vi": "Bài 2: Động học chất điểm (1D & Chuyển động Ném xiên 2D)",
       "summary": "Position, velocity, acceleration relations, constant-acceleration SUVAT equations, and 2D projectile trajectories.",
+      "summary_vi": "Quan hệ vị trí, vận tốc, gia tốc (Acceleration), phương trình chuyển động biến đổi đều 1D và quỹ đạo ném xiên 2D (Projectile Motion).",
       "formulas": [
         {
           "title": "1D Constant-Acceleration Equations",
+          "title_vi": "Phương trình Chuyển động biến đổi đều 1D (Constant Acceleration)",
           "latex": "v = v_0 + at, \\qquad x = x_0 + v_0 t + \\frac{1}{2}at^2, \\qquad v^2 = v_0^2 + 2a(x - x_0)",
           "explanation": "Valid whenever acceleration $a$ is constant over the time interval $t$.",
+          "explanation_vi": "Áp dụng khi gia tốc $a$ không đổi (Constant Acceleration) trong suốt khoảng thời gian $t$.",
           "tags": ["1D Kinematics", "Constant Acceleration"]
         },
         {
           "title": "2D Projectile Equations of Motion",
+          "title_vi": "Phương trình Chuyển động Ném xiên 2D (Projectile Motion)",
           "latex": "x(t) = (v_0 \\cos\\theta)t, \\qquad y(t) = (v_0 \\sin\\theta)t - \\frac{1}{2}gt^2",
           "explanation": "Horizontal velocity $v_x = v_0\\cos\\theta$ remains constant (ignoring air drag), while vertical motion experiences constant downward acceleration $-g$.",
+          "explanation_vi": "Vận tốc ngang $v_x = v_0\\cos\\theta$ không đổi (bỏ qua sức cản không khí), trong khi phương thẳng đứng chịu gia tốc trọng trường hướng xuống $-g$ (Gravity).",
           "tags": ["Projectile Motion", "2D Kinematics"]
         },
         {
           "title": "Maximum Height & Horizontal Range",
+          "title_vi": "Độ cao cực đại (Max Height) & Tầm xa (Horizontal Range)",
           "latex": "H_{\\max} = \\frac{v_0^2 \\sin^2\\theta}{2g}, \\qquad R = \\frac{v_0^2 \\sin(2\\theta)}{g}, \\qquad T_{\\text{flight}} = \\frac{2 v_0 \\sin\\theta}{g}",
           "explanation": "Applies to projectiles launched from and landing on the same horizontal elevation ($y_0 = y_f = 0$). Maximum range occurs at $\\theta = 45^\\circ$.",
+          "explanation_vi": "Áp dụng khi điểm ném và điểm chạm đất cùng độ cao ($y_0 = y_f = 0$). Tầm xa (Range) đạt cực đại khi góc ném $\\theta = 45^\\circ$.",
           "tags": ["Range", "Trajectory"]
         }
       ],
@@ -107,6 +147,7 @@
           "id": "phy-2-q1",
           "type": "numeric",
           "prompt": "A projectile is launched from level ground with $v_0 = 20\\text{ m/s}$ at $\\theta = 30^\\circ$. Using $g = 9.8\\text{ m/s}^2$, find its maximum height $H_{\\max}$ (in meters, round to 2 decimals).",
+          "prompt_vi": "Một vật được ném xiên từ mặt đất với vận tốc đầu $v_0 = 20\\text{ m/s}$ ở góc $\\theta = 30^\\circ$. Lấy $g = 9.8\\text{ m/s}^2$, tính độ cao cực đại (Maximum Height) $H_{\\max}$ (đơn vị mét, làm tròn 2 chữ số thập phân).",
           "answer": 5.1,
           "tolerance": 0.1,
           "unit": "m",
@@ -115,17 +156,30 @@
             "Compute the vertical launch speed: $v_{0y} = v_0 \\sin(30^\\circ) = 20 \\times 0.5 = 10\\text{ m/s}$.",
             "Evaluate $H_{\\max} = \\frac{10^2}{2 \\times 9.8} = \\frac{100}{19.6} \\approx 5.10\\text{ m}$."
           ],
-          "explanation": "With $v_{0y} = 20\\sin(30^\\circ) = 10\\text{ m/s}$, $H_{\\max} = \\frac{v_{0y}^2}{2g} = \\frac{100}{19.6} \\approx 5.10\\text{ m}$."
+          "hints_vi": [
+            "Dùng công thức độ cao cực đại (Maximum Height): $H_{\\max} = \\frac{v_0^2 \\sin^2\\theta}{2g}$.",
+            "Tính thành phần vận tốc đứng ban đầu: $v_{0y} = v_0 \\sin(30^\\circ) = 20 \\times 0.5 = 10\\text{ m/s}$.",
+            "Thay số: $H_{\\max} = \\frac{10^2}{2 \\times 9.8} = \\frac{100}{19.6} \\approx 5.10\\text{ m}$."
+          ],
+          "explanation": "With $v_{0y} = 20\\sin(30^\\circ) = 10\\text{ m/s}$, $H_{\\max} = \\frac{v_{0y}^2}{2g} = \\frac{100}{19.6} \\approx 5.10\\text{ m}$.",
+          "explanation_vi": "Với $v_{0y} = 20\\sin(30^\\circ) = 10\\text{ m/s}$, ta có $H_{\\max} = \\frac{v_{0y}^2}{2g} = \\frac{100}{19.6} \\approx 5.10\\text{ m}$."
         },
         {
           "id": "phy-2-q2",
           "type": "mcq",
           "prompt": "At the highest point of a 2D projectile's trajectory (launched at $0^\\circ < \\theta < 90^\\circ$, no air resistance), which statement is true?",
+          "prompt_vi": "Tại điểm cao nhất (Apex) trên quỹ đạo ném xiên 2D ($0^\\circ < \\theta < 90^\\circ$, bỏ qua lực cản không khí), phát biểu nào sau đây đúng?",
           "options": [
             "$v_y = 0$, $v_x = v_0\\cos\\theta$, and $a_y = -g$",
             "$v_y = 0$, $v_x = 0$, and $a_y = 0$",
             "$v_y = 0$, $v_x = v_0\\cos\\theta$, and $a_y = 0$",
             "$v_y = v_0\\sin\\theta$, $v_x = 0$, and $a_y = -g$"
+          ],
+          "options_vi": [
+            "$v_y = 0$, $v_x = v_0\\cos\\theta$, và $a_y = -g$",
+            "$v_y = 0$, $v_x = 0$, và $a_y = 0$",
+            "$v_y = 0$, $v_x = v_0\\cos\\theta$, và $a_y = 0$",
+            "$v_y = v_0\\sin\\theta$, $v_x = 0$, và $a_y = -g$"
           ],
           "answer": 0,
           "hints": [
@@ -133,12 +187,19 @@
             "Horizontal acceleration is zero, so $v_x = v_0\\cos\\theta$ is unchanged.",
             "Gravity acts continuously throughout the flight, so $a_y = -g$ even at the peak."
           ],
-          "explanation": "At the apex, only the vertical velocity is zero ($v_y = 0$). The horizontal velocity stays $v_0\\cos\\theta$ and gravity still produces $a_y = -g$."
+          "hints_vi": [
+            "Tại đỉnh quỹ đạo (Apex), thành phần vận tốc thẳng đứng tạm thời bằng $0$ ($v_y = 0$).",
+            "Gia tốc ngang bằng $0$ nên $v_x = v_0\\cos\\theta$ giữ nguyên không đổi.",
+            "Trọng lực tác dụng liên tục suốt quá trình bay nên gia tốc vẫn là $a_y = -g$."
+          ],
+          "explanation": "At the apex, only the vertical velocity is zero ($v_y = 0$). The horizontal velocity stays $v_0\\cos\\theta$ and gravity still produces $a_y = -g$.",
+          "explanation_vi": "Tại đỉnh (Apex), chỉ có vận tốc đứng $v_y = 0$, còn vận tốc ngang vẫn là $v_0\\cos\\theta$ và gia tốc trọng trường vẫn là $a_y = -g$."
         },
         {
           "id": "phy-2-q3",
           "type": "numeric",
           "prompt": "A car accelerates uniformly from rest ($v_0 = 0$) at $a = 4\\text{ m/s}^2$ for $t = 5\\text{ s}$. How far does it travel (in meters)?",
+          "prompt_vi": "Một xe ô tô bắt đầu tăng tốc đều từ trạng thái nghỉ ($v_0 = 0$) với gia tốc $a = 4\\text{ m/s}^2$ trong $t = 5\\text{ s}$. Tính quãng đường xe đi được (đơn vị mét).",
           "answer": 50,
           "tolerance": 0.1,
           "unit": "m",
@@ -147,37 +208,53 @@
             "Since $v_0 = 0$, this simplifies to $\\Delta x = \\frac{1}{2}at^2$.",
             "Substitute $a = 4$ and $t = 5$: $\\Delta x = 0.5 \\times 4 \\times 25 = 50\\text{ m}$."
           ],
-          "explanation": "Starting from rest, $\\Delta x = \\frac{1}{2}(4)(5^2) = 50\\text{ m}$."
+          "hints_vi": [
+            "Dùng phương trình độ dời (Displacement): $\\Delta x = v_0 t + \\frac{1}{2}at^2$.",
+            "Vì xe xuất phát từ trạng thái nghỉ ($v_0 = 0$), phương trình rút gọn thành $\\Delta x = \\frac{1}{2}at^2$.",
+            "Thay $a = 4$ và $t = 5$: $\\Delta x = 0.5 \\times 4 \\times 25 = 50\\text{ m}$."
+          ],
+          "explanation": "Starting from rest, $\\Delta x = \\frac{1}{2}(4)(5^2) = 50\\text{ m}$.",
+          "explanation_vi": "Bắt đầu từ trạng thái nghỉ, $\\Delta x = \\frac{1}{2}(4)(5^2) = 50\\text{ m}$."
         }
       ]
     },
     {
       "id": "phy-lec-3-4",
       "title": "Lecture 3 & 4: Force, Motion & Newton's Laws",
+      "title_vi": "Bài 3 & 4: Lực, Chuyển động & Các định luật Newton (Newton's Laws)",
       "summary": "Inertial frames, Newton's three laws, free-body diagrams, static/kinetic friction, and centripetal dynamics.",
+      "summary_vi": "Hệ quy chiếu quán tính (Inertial Frames), 3 định luật Newton, giản đồ lực (Free-Body Diagrams), ma sát nghỉ/trượt (Friction) và lực hướng tâm (Centripetal Force).",
       "formulas": [
         {
           "title": "Newton's Second Law",
+          "title_vi": "Định luật II Newton (Newton's Second Law)",
           "latex": "\\sum \\vec{F} = m\\vec{a} = \\frac{d\\vec{p}}{dt}",
           "explanation": "The net external force acting on a particle equals its mass times acceleration (or rate of change of linear momentum).",
+          "explanation_vi": "Hợp lực ngoài (Net External Force) tác dụng lên chất điểm bằng tích khối lượng với gia tốc (hoặc đạo hàm động lượng tuyến tính $\\vec{p}$ theo thời gian).",
           "tags": ["Dynamics", "Newton's Laws"]
         },
         {
           "title": "Static & Kinetic Friction",
+          "title_vi": "Ma sát nghỉ & Ma sát trượt (Static & Kinetic Friction)",
           "latex": "f_s \\le \\mu_s N, \\qquad f_k = \\mu_k N",
           "explanation": "Static friction adjusts up to $\\mu_s N$ to prevent slipping; once sliding begins, kinetic friction opposes relative motion with magnitude $\\mu_k N$.",
+          "explanation_vi": "Ma sát nghỉ (Static Friction) tự điều chỉnh tối đa đến $\\mu_s N$ để chống trượt; khi vật đã trượt, ma sát trượt (Kinetic Friction) ngược chiều chuyển động với độ lớn $\\mu_k N$.",
           "tags": ["Friction", "Contact Forces"]
         },
         {
           "title": "Inclined Plane Force Decomposition",
+          "title_vi": "Phân tích lực trên Mặt phẳng nghiêng (Inclined Plane)",
           "latex": "F_{\\parallel} = mg\\sin\\theta, \\qquad N = mg\\cos\\theta",
           "explanation": "Rotating the coordinate axes along an incline of angle $\\theta$ decouples normal equilibrium from downslope acceleration.",
+          "explanation_vi": "Xoay hệ trục tọa độ dọc theo mặt phẳng nghiêng góc $\\theta$ giúp tách riêng phương pháp tuyến (Normal) cân bằng và phương trượt xuống dốc.",
           "tags": ["Free-Body Diagram", "Incline"]
         },
         {
           "title": "Uniform Circular Motion (Centripetal Force)",
+          "title_vi": "Chuyển động tròn đều & Lực hướng tâm (Centripetal Force)",
           "latex": "F_c = m a_c = \\frac{mv^2}{r} = m\\omega^2 r",
           "explanation": "Any net inward radial force required to keep an object of mass $m$ moving along a circular path of radius $r$ at speed $v$.",
+          "explanation_vi": "Hợp lực hướng vào tâm (Centripetal Force) cần thiết để giữ vật khối lượng $m$ chuyển động trên quỹ đạo tròn bán kính $r$ với tốc độ $v$.",
           "tags": ["Circular Motion", "Centripetal"]
         }
       ],
@@ -186,6 +263,7 @@
           "id": "phy-34-q1",
           "type": "numeric",
           "prompt": "A $5\\text{ kg}$ block rests on a horizontal floor with $\\mu_k = 0.2$. A horizontal pull of $F = 25\\text{ N}$ is applied. Using $g = 9.8\\text{ m/s}^2$, find the block's acceleration $a$ (in $\\text{m/s}^2$, round to 2 decimals).",
+          "prompt_vi": "Một khối hộp $5\\text{ kg}$ đặt trên sàn ngang có hệ số ma sát trượt $\\mu_k = 0.2$. Tác dụng lực kéo ngang $F = 25\\text{ N}$. Lấy $g = 9.8\\text{ m/s}^2$, tính gia tốc (Acceleration) $a$ của khối hộp (đơn vị $\\text{m/s}^2$, làm tròn 2 chữ số thập phân).",
           "answer": 3.04,
           "tolerance": 0.08,
           "unit": "m/s²",
@@ -194,12 +272,19 @@
             "Compute kinetic friction: $f_k = \\mu_k N = 0.2 \\times 49 = 9.8\\text{ N}$.",
             "Apply Newton's 2nd Law: $a = \\frac{F - f_k}{m} = \\frac{25 - 9.8}{5} = \\frac{15.2}{5} = 3.04\\text{ m/s}^2$."
           ],
-          "explanation": "$N = 49\\text{ N}$, $f_k = 0.2(49) = 9.8\\text{ N}$, so $a = (25 - 9.8)/5 = 3.04\\text{ m/s}^2$."
+          "hints_vi": [
+            "Tìm phản lực pháp tuyến (Normal Force) trên sàn ngang: $N = mg = 5 \\times 9.8 = 49\\text{ N}$.",
+            "Tính lực ma sát trượt (Kinetic Friction): $f_k = \\mu_k N = 0.2 \\times 49 = 9.8\\text{ N}$.",
+            "Áp dụng Định luật II Newton: $a = \\frac{F - f_k}{m} = \\frac{25 - 9.8}{5} = \\frac{15.2}{5} = 3.04\\text{ m/s}^2$."
+          ],
+          "explanation": "$N = 49\\text{ N}$, $f_k = 0.2(49) = 9.8\\text{ N}$, so $a = (25 - 9.8)/5 = 3.04\\text{ m/s}^2$.",
+          "explanation_vi": "$N = 49\\text{ N}$, $f_k = 0.2(49) = 9.8\\text{ N}$, suy ra $a = (25 - 9.8)/5 = 3.04\\text{ m/s}^2$."
         },
         {
           "id": "phy-34-q2",
           "type": "mcq",
           "prompt": "A block slides down a frictionless incline of angle $\\theta = 30^\\circ$. What is its acceleration along the ramp?",
+          "prompt_vi": "Một vật trượt xuống mặt phẳng nghiêng không ma sát (Frictionless Incline) có góc nghiêng $\\theta = 30^\\circ$. Gia tốc của vật dọc theo mặt nghiêng là bao nhiêu?",
           "options": ["$g\\sin(30^\\circ) = 0.5g$", "$g\\cos(30^\\circ) \\approx 0.866g$", "$g\\tan(30^\\circ) \\approx 0.577g$", "$g$"],
           "answer": 0,
           "hints": [
@@ -207,12 +292,19 @@
             "With no friction, $ma = mg\\sin\\theta$.",
             "Mass cancels out: $a = g\\sin(30^\\circ) = 0.5g$."
           ],
-          "explanation": "Along a frictionless incline, $ma = mg\\sin\\theta \\implies a = g\\sin(30^\\circ) = 0.5g$."
+          "hints_vi": [
+            "Chiếu trọng lực $mg$ song song với mặt phẳng nghiêng: $F_{\\parallel} = mg\\sin\\theta$.",
+            "Không có ma sát nên $ma = mg\\sin\\theta$.",
+            "Triệt tiêu khối lượng $m$: $a = g\\sin(30^\\circ) = 0.5g$."
+          ],
+          "explanation": "Along a frictionless incline, $ma = mg\\sin\\theta \\implies a = g\\sin(30^\\circ) = 0.5g$.",
+          "explanation_vi": "Trên mặt phẳng nghiêng không ma sát, $ma = mg\\sin\\theta \\implies a = g\\sin(30^\\circ) = 0.5g$."
         },
         {
           "id": "phy-34-q3",
           "type": "numeric",
           "prompt": "A $2\\text{ kg}$ ball is whirled in a horizontal circle of radius $r = 0.5\\text{ m}$ at constant speed $v = 4\\text{ m/s}$. What is the required centripetal force $F_c$ (in Newtons)?",
+          "prompt_vi": "Một quả cầu $2\\text{ kg}$ quay tròn đều trong mặt phẳng ngang với bán kính $r = 0.5\\text{ m}$ và tốc độ $v = 4\\text{ m/s}$. Tính lực hướng tâm (Centripetal Force) $F_c$ (đơn vị Newton).",
           "answer": 64,
           "tolerance": 0.1,
           "unit": "N",
@@ -221,31 +313,45 @@
             "Substitute $m = 2$, $v = 4$, and $r = 0.5$.",
             "Compute: $F_c = \\frac{2 \\times 16}{0.5} = 64\\text{ N}$."
           ],
-          "explanation": "$F_c = \\frac{mv^2}{r} = \\frac{2(4^2)}{0.5} = 64\\text{ N}$."
+          "hints_vi": [
+            "Dùng công thức lực hướng tâm (Centripetal Force): $F_c = \\frac{mv^2}{r}$.",
+            "Thay $m = 2$, $v = 4$, và $r = 0.5$.",
+            "Tính kết quả: $F_c = \\frac{2 \\times 16}{0.5} = 64\\text{ N}$."
+          ],
+          "explanation": "$F_c = \\frac{mv^2}{r} = \\frac{2(4^2)}{0.5} = 64\\text{ N}$.",
+          "explanation_vi": "Áp dụng công thức: $F_c = \\frac{mv^2}{r} = \\frac{2(4^2)}{0.5} = 64\\text{ N}$."
         }
       ]
     },
     {
       "id": "phy-lec-5",
       "title": "Lecture 5: Work, Power, and Kinetic Energy",
+      "title_vi": "Bài 5: Công, Công suất & Động năng (Work, Power & Kinetic Energy)",
       "summary": "Mechanical work by constant and variable forces, Work-Kinetic Energy Theorem, Hooke's law springs, and instantaneous power.",
+      "summary_vi": "Công cơ học (Work) của lực không đổi và lực biến thiên, Định lý Công–Động năng (Work-Kinetic Energy Theorem), lò xo định luật Hooke và Công suất tức thời (Power).",
       "formulas": [
         {
           "title": "Mechanical Work (General & Constant Force)",
+          "title_vi": "Công cơ học (Mechanical Work)",
           "latex": "W = \\int_{r_1}^{r_2} \\vec{F} \\cdot d\\vec{r}, \\qquad W_{\\text{const}} = \\vec{F} \\cdot \\Delta\\vec{r} = F\\Delta r\\cos\\phi",
           "explanation": "Only the force component parallel to the displacement does mechanical work. Measured in Joules ($1\\text{ J} = 1\\text{ N}\\cdot\\text{m}$).",
+          "explanation_vi": "Chỉ thành phần lực song song với độ dời mới sinh công (Work). Đơn vị đo là Joule ($1\\text{ J} = 1\\text{ N}\\cdot\\text{m}$).",
           "tags": ["Work", "Line Integral"]
         },
         {
           "title": "Work-Kinetic Energy Theorem",
+          "title_vi": "Định lý Công – Động năng (Work-Kinetic Energy Theorem)",
           "latex": "W_{\\text{net}} = \\Delta K = K_f - K_i = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2",
           "explanation": "The total work done by all forces acting on a particle equals the change in its kinetic energy.",
+          "explanation_vi": "Tổng công của tất cả các lực tác dụng lên chất điểm ($W_{\\text{net}}$) bằng độ biến thiên Động năng (Kinetic Energy) của vật.",
           "tags": ["Kinetic Energy", "Energy Theorem"]
         },
         {
           "title": "Work Done by a Spring & Instantaneous Power",
+          "title_vi": "Công của Lực đàn hồi (Spring) & Công suất tức thời (Power)",
           "latex": "W_s = \\frac{1}{2}k x_i^2 - \\frac{1}{2}k x_f^2, \\qquad P = \\frac{dW}{dt} = \\vec{F} \\cdot \\vec{v}",
           "explanation": "A linear spring obeys Hooke's law $F_s = -kx$. Instantaneous mechanical power (in Watts) is the dot product of force and velocity.",
+          "explanation_vi": "Lò xo tuyến tính tuân theo định luật Hooke ($F_s = -kx$). Công suất tức thời (Instantaneous Power, đơn vị Watt) bằng tích vô hướng của lực và vận tốc.",
           "tags": ["Spring", "Power"]
         }
       ],
@@ -254,6 +360,7 @@
           "id": "phy-5-q1",
           "type": "numeric",
           "prompt": "A constant force of $40\\text{ N}$ pulls a sled $10\\text{ m}$ horizontally at an angle of $60^\\circ$ above the ground. How much work (in Joules) does this force do?",
+          "prompt_vi": "Một lực kéo không đổi $40\\text{ N}$ kéo xe trượt đi $10\\text{ m}$ theo phương ngang, hợp với mặt đất một góc $60^\\circ$. Tính công (Work) do lực này thực hiện (đơn vị Joule).",
           "answer": 200,
           "tolerance": 0.5,
           "unit": "J",
@@ -262,12 +369,19 @@
             "Recall $\\cos(60^\\circ) = 0.5$.",
             "Compute $W = 40 \\times 10 \\times 0.5 = 200\\text{ J}$."
           ],
-          "explanation": "$W = F d \\cos(60^\\circ) = 40 \\times 10 \\times 0.5 = 200\\text{ J}$."
+          "hints_vi": [
+            "Dùng công thức công của lực không đổi: $W = F d \\cos\\phi$.",
+            "Nhớ giá trị $\\cos(60^\\circ) = 0.5$.",
+            "Tính $W = 40 \\times 10 \\times 0.5 = 200\\text{ J}$."
+          ],
+          "explanation": "$W = F d \\cos(60^\\circ) = 40 \\times 10 \\times 0.5 = 200\\text{ J}$.",
+          "explanation_vi": "$W = F d \\cos(60^\\circ) = 40 \\times 10 \\times 0.5 = 200\\text{ J}$."
         },
         {
           "id": "phy-5-q2",
           "type": "numeric",
           "prompt": "A $4\\text{ kg}$ object starts from rest and has $W_{\\text{net}} = 72\\text{ J}$ of net work done on it. What is its final speed $v_f$ (in $\\text{m/s}$)?",
+          "prompt_vi": "Một vật $4\\text{ kg}$ bắt đầu từ trạng thái nghỉ nhận tổng công $W_{\\text{net}} = 72\\text{ J}$. Tính tốc độ cuối $v_f$ của vật (đơn vị $\\text{m/s}$).",
           "answer": 6,
           "tolerance": 0.05,
           "unit": "m/s",
@@ -276,12 +390,19 @@
             "Solve for $v_f$: $v_f = \\sqrt{\\frac{2 W_{\\text{net}}}{m}}$.",
             "Substitute $W_{\\text{net}} = 72$ and $m = 4$: $v_f = \\sqrt{\\frac{144}{4}} = \\sqrt{36} = 6\\text{ m/s}$."
           ],
-          "explanation": "From $72 = \\frac{1}{2}(4)v_f^2 = 2v_f^2$, we get $v_f^2 = 36 \\implies v_f = 6\\text{ m/s}$."
+          "hints_vi": [
+            "Áp dụng Định lý Công–Động năng (Work-Kinetic Energy Theorem): $W_{\\text{net}} = \\frac{1}{2}mv_f^2 - 0$.",
+            "Rút ra $v_f = \\sqrt{\\frac{2 W_{\\text{net}}}{m}}$.",
+            "Thay $W_{\\text{net}} = 72$ và $m = 4$: $v_f = \\sqrt{\\frac{144}{4}} = \\sqrt{36} = 6\\text{ m/s}$."
+          ],
+          "explanation": "From $72 = \\frac{1}{2}(4)v_f^2 = 2v_f^2$, we get $v_f^2 = 36 \\implies v_f = 6\\text{ m/s}$.",
+          "explanation_vi": "Từ $72 = \\frac{1}{2}(4)v_f^2 = 2v_f^2$, suy ra $v_f^2 = 36 \\implies v_f = 6\\text{ m/s}$."
         },
         {
           "id": "phy-5-q3",
           "type": "mcq",
           "prompt": "An electric motor applies a constant forward force of $150\\text{ N}$ to keep a cart moving at a steady speed of $4\\text{ m/s}$. What is the motor's output power?",
+          "prompt_vi": "Một động cơ điện tạo lực đẩy không đổi $150\\text{ N}$ giữ xe chuyển động đều với tốc độ $4\\text{ m/s}$. Công suất (Power) đầu ra của động cơ là bao nhiêu?",
           "options": ["$600\\text{ W}$", "$37.5\\text{ W}$", "$300\\text{ W}$", "$1200\\text{ W}$"],
           "answer": 0,
           "hints": [
@@ -289,7 +410,13 @@
             "Since force and velocity are in the same direction, $P = Fv$.",
             "Calculate $P = 150 \\times 4 = 600\\text{ W}$."
           ],
-          "explanation": "Instantaneous power is $P = Fv = (150\\text{ N})(4\\text{ m/s}) = 600\\text{ W}$."
+          "hints_vi": [
+            "Dùng công thức công suất tức thời (Instantaneous Power): $P = \\vec{F} \\cdot \\vec{v}$.",
+            "Vì lực và vận tốc cùng chiều nên $P = Fv$.",
+            "Tính $P = 150 \\times 4 = 600\\text{ W}$."
+          ],
+          "explanation": "Instantaneous power is $P = Fv = (150\\text{ N})(4\\text{ m/s}) = 600\\text{ W}$.",
+          "explanation_vi": "Công suất tức thời (Instantaneous Power) là $P = Fv = (150\\text{ N})(4\\text{ m/s}) = 600\\text{ W}$."
         }
       ]
     }

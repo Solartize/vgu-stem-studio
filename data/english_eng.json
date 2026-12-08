@@ -1,6 +1,7 @@
 {
   "id": "english_eng",
   "name": "English for Engineering",
+  "name_vi": "English for Engineering (ECE-EEN)",
   "code": "ECE-EEN",
   "accent": "#fbbf24",
   "description": "Technical Vocabulary, Datasheets, Embedded Process Descriptions & VGU Exam Prep (A1–A4)",
@@ -8,13 +9,16 @@
     {
       "id": "een-s1-3",
       "title": "Session 1-3: Basic Engineering & Circuits",
+      "title_vi": "Session 1-3: Kỹ thuật Cơ bản & Mạch điện (Basic Engineering & Circuits)",
       "summary": "Core electrical circuit terminology, Ohm's/Kirchhoff's verbal descriptions, tolerance/rating qualifiers, and formal safety requirements.",
+      "summary_vi": "Thuật ngữ mạch điện cốt lõi, cách diễn đạt định luật Ohm/Kirchhoff bằng tiếng Anh kỹ thuật, từ khóa điều kiện (shall, provided that, at least, at most) và yêu cầu an toàn.",
       "vocabulary": [
         {
           "id": "een-v-1",
           "term": "Impedance",
           "pos": "noun",
           "definition": "The total opposition that an electrical circuit presents to alternating current (AC), combining resistance and reactance.",
+          "definition_vi": "Trở kháng — tổng sự cản trở của mạch điện đối với dòng xoay chiều (AC), kết hợp giữa điện trở (Resistance) và điện kháng (Reactance).",
           "example": "The input impedance of the operational amplifier shall be at least $1\\text{ M}\\Omega$ to prevent loading the sensor stage.",
           "conditionKeywords": ["shall", "at least"]
         },
@@ -23,6 +27,7 @@
           "term": "Voltage Drop",
           "pos": "noun",
           "definition": "The reduction in electrical potential along the path of a current flowing through a passive component or conductor.",
+          "definition_vi": "Độ sụt áp — sự giảm điện thế dọc theo đường đi của dòng điện khi chạy qua linh kiện thụ động hoặc dây dẫn.",
           "example": "The forward voltage drop across the silicon diode is approximately $0.7\\text{ V}$, provided that the diode is forward-biased.",
           "conditionKeywords": ["provided that"]
         },
@@ -31,6 +36,7 @@
           "term": "Short Circuit",
           "pos": "noun",
           "definition": "An abnormal low-resistance connection between two nodes of an electrical circuit intended to be at different voltages, causing excessive current.",
+          "definition_vi": "Ngắn mạch — kết nối có điện trở cực thấp bất thường giữa hai nút mạch có điện áp khác nhau, gây dòng điện tăng vọt nguy hiểm.",
           "example": "The fuse interrupts power flow only if the fault current exceeds its rated threshold for at least $20\\text{ ms}$.",
           "conditionKeywords": ["only if", "at least"]
         },
@@ -39,6 +45,7 @@
           "term": "Power Dissipation",
           "pos": "noun",
           "definition": "The rate at which electrical energy is converted into heat by a resistive or active electronic component.",
+          "definition_vi": "Công suất tiêu tán (tỏa nhiệt) — tốc độ điện năng chuyển hóa thành nhiệt năng trên linh kiện điện tử.",
           "example": "Continuous power dissipation across the $100\\,\\Omega$ resistor shall be at most $0.25\\text{ W}$ to avoid thermal failure.",
           "conditionKeywords": ["shall", "at most"]
         },
@@ -47,6 +54,7 @@
           "term": "Provided that",
           "pos": "conjunction",
           "definition": "A formal engineering conditional phrase meaning 'on the condition that' or 'if and only if a prerequisite is satisfied'.",
+          "definition_vi": "Liên từ điều kiện trang trọng ('với điều kiện là'), thường dùng trong tài liệu kỹ thuật/Datasheet để nêu điều kiện tiên quyết bắt buộc.",
           "example": "The linear voltage regulator outputs a stable $5.0\\text{ V}$, provided that the input voltage remains at least $7.0\\text{ V}$.",
           "conditionKeywords": ["provided that", "at least"]
         }
@@ -63,7 +71,12 @@
             "Look for the term that combines resistive ($R$) and reactive ($X$) opposition.",
             "Conductance is the reciprocal of resistance, while capacitance and inductance are component properties."
           ],
-          "explanation": "Impedance ($Z = R + jX$) represents the total opposition to AC current combining resistance and reactance."
+          "hints_vi": [
+            "Tìm thuật ngữ kết hợp cả điện trở ($R$) và điện kháng ($X$) trong mạch xoay chiều AC.",
+            "Conductance là điện dẫn ($1/R$), còn Capacitance (điện dung) và Inductance (độ tự cảm) là tính chất linh kiện."
+          ],
+          "explanation": "Impedance ($Z = R + jX$) represents the total opposition to AC current combining resistance and reactance.",
+          "explanation_vi": "Impedance (Trở kháng, $Z = R + jX$) là tổng trở cản trở dòng AC gồm cả điện trở và điện kháng."
         },
         {
           "id": "een-1-q2",
@@ -81,7 +94,12 @@
             "'at least $200\\text{ mA}$' means $\\ge 200\\text{ mA}$.",
             "'at most $2.0\\text{ A}$' means $\\le 2.0\\text{ A}$."
           ],
-          "explanation": "'Provided that' introduces a mandatory operating window: $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$."
+          "hints_vi": [
+            "Mẹo đọc thông số: 'at least $200\\text{ mA}$' nghĩa là tối thiểu ($\\ge 200\\text{ mA}$).",
+            "'at most $2.0\\text{ A}$' nghĩa là tối đa ($\\le 2.0\\text{ A}$)."
+          ],
+          "explanation": "'Provided that' introduces a mandatory operating window: $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$.",
+          "explanation_vi": "'Provided that' đặt ra vùng làm việc bắt buộc: $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$."
         },
         {
           "id": "een-1-q3",
@@ -99,7 +117,12 @@
             "In IEEE/IEC standards, 'shall', 'should', and 'may' have distinct legal/technical meanings.",
             "'Shall' denotes strict compliance; 'should' is a recommendation; 'may' is permission."
           ],
-          "explanation": "In engineering standards and datasheets, 'shall' indicates a binding, mandatory requirement."
+          "hints_vi": [
+            "Mẹo ngữ pháp chuẩn IEEE/IEC: phân biệt 3 động từ khuyết thiếu 'shall', 'should' và 'may'.",
+            "'Shall' = yêu cầu bắt buộc (Mandatory); 'should' = khuyến nghị; 'may' = cho phép tùy chọn."
+          ],
+          "explanation": "In engineering standards and datasheets, 'shall' indicates a binding, mandatory requirement.",
+          "explanation_vi": "Trong tiêu chuẩn kỹ thuật và Datasheet, 'shall' luôn biểu thị yêu cầu bắt buộc (Mandatory Requirement)."
         },
         {
           "id": "een-1-q4",
@@ -117,7 +140,12 @@
             "Formal technical writing avoids personal pronouns ('we', 'you') and slang ('fry', 'stick', 'kind of').",
             "Passive voice ('is limited by') keeps the focus on the physical component and mechanism."
           ],
-          "explanation": "Formal technical communication uses objective passive voice, precise terminology, and exact values with units."
+          "hints_vi": [
+            "Văn phong kỹ thuật trang trọng tránh đại từ nhân xưng ('we', 'you') và từ lóng ('fry', 'stick', 'kind of').",
+            "Dùng câu bị động ('is limited by') để giữ tính khách quan, tập trung vào linh kiện và cơ chế vật lý."
+          ],
+          "explanation": "Formal technical communication uses objective passive voice, precise terminology, and exact values with units.",
+          "explanation_vi": "Câu A dùng thể bị động khách quan, thuật ngữ chính xác và ghi rõ giá trị kèm đơn vị ($220\\,\\Omega$)."
         }
       ],
       "processTasks": [
@@ -125,6 +153,7 @@
           "id": "een-p-1",
           "title": "DC Power Supply Regulation & Overcurrent Protection",
           "scenario": "Describe how a regulated DC power supply steps down AC mains ($220\\text{ V AC}$), rectifies it, regulates it to $5.0\\text{ V DC}$, and protects a load against currents above $1.5\\text{ A}$.",
+          "scenario_vi": "Hãy sắp xếp trình tự và viết đoạn mô tả (bằng tiếng Anh kỹ thuật) cách bộ nguồn DC hạ áp lưới điện $220\\text{ V AC}$, chỉnh lưu (rectify), ổn áp về $5.0\\text{ V DC}$ và ngắt bảo vệ khi dòng vượt quá $1.5\\text{ A}$.",
           "keySpecs": ["220 V", "5.0 V", "1.5 A", "rectifier"],
           "steps": [
             "First, the $220\\text{ V}$ AC mains voltage is stepped down to $9\\text{ V}$ AC by a step-down transformer.",
@@ -140,13 +169,16 @@
     {
       "id": "een-s4",
       "title": "Session 4: Microcontroller Systems & Technical Paraphrasing",
+      "title_vi": "Session 4: Hệ thống Vi điều khiển & Diễn giải Kỹ thuật (Microcontrollers & Paraphrasing)",
       "summary": "MCU peripherals (ADC, PWM, GPIO, interrupts), precision paraphrasing without losing numeric constraints, and technical definitions.",
+      "summary_vi": "Ngoại vi vi điều khiển (ADC, PWM, GPIO, Interrupt), kỹ năng viết lại câu kỹ thuật (Paraphrasing) giữ nguyên ràng buộc số và định nghĩa chuẩn.",
       "vocabulary": [
         {
           "id": "een-v-6",
           "term": "Analog-to-Digital Converter (ADC)",
           "pos": "noun",
           "definition": "A peripheral circuit that samples a continuous analog voltage and quantizes it into a discrete binary number.",
+          "definition_vi": "Bộ chuyển đổi Tương tự – Số (ADC): mạch ngoại vi lấy mẫu điện áp tương tự liên tục và lượng tử hóa thành số nhị phân rời rạc.",
           "example": "The 12-bit ADC samples the thermistor voltage every $100\\text{ ms}$, provided that the input stays within $0\\text{ V}$ to $3.3\\text{ V}$.",
           "conditionKeywords": ["provided that"]
         },
@@ -155,6 +187,7 @@
           "term": "Pulse-Width Modulation (PWM)",
           "pos": "noun",
           "definition": "A modulation technique that controls average power delivered to a load by varying the duty cycle of a fixed-frequency square wave.",
+          "definition_vi": "Điều chế độ rộng xung (PWM): kỹ thuật điều khiển công suất trung bình cấp cho tải bằng cách thay đổi hệ số chu kỳ (Duty Cycle) của sóng vuông tần số cố định.",
           "example": "Motor speed is adjusted by varying the PWM duty cycle from $0\\%$ to $100\\%$ at a carrier frequency of at least $20\\text{ kHz}$.",
           "conditionKeywords": ["at least"]
         },
@@ -163,6 +196,7 @@
           "term": "Interrupt Service Routine (ISR)",
           "pos": "noun",
           "definition": "A specialized software function executed immediately by a microcontroller when a hardware or software interrupt event occurs.",
+          "definition_vi": "Trình phục vụ ngắt (ISR): hàm phần mềm đặc biệt được vi điều khiển thực thi ngay lập tức khi có sự kiện ngắt phần cứng/phần mềm.",
           "example": "The ISR execution time shall be kept at most $50\\,\\mu\\text{s}$ so that real-time communication packets are not dropped.",
           "conditionKeywords": ["shall", "at most"]
         },
@@ -171,6 +205,7 @@
           "term": "Pull-Up Resistor",
           "pos": "noun",
           "definition": "A resistor connected between a signal line and the supply rail ($V_{CC}$) to ensure a defined logic HIGH state when no active device drives the line.",
+          "definition_vi": "Điện trở kéo lên (Pull-Up): điện trở nối giữa đường tín hiệu và nguồn $V_{CC}$ để đảm bảo mức logic CAO (HIGH) xác định khi đường truyền thả nổi.",
           "example": "An external $10\\text{ k}\\Omega$ pull-up resistor is required only if the internal GPIO pull-up is disabled in firmware.",
           "conditionKeywords": ["only if"]
         }
@@ -187,7 +222,12 @@
             "Think of the mechanism associated with an ISR (Interrupt Service Routine).",
             "It eliminates the need for continuous CPU polling."
           ],
-          "explanation": "A hardware interrupt immediately suspends the main loop to execute an Interrupt Service Routine (ISR)."
+          "hints_vi": [
+            "Liên hệ với cơ chế kích hoạt ISR (Interrupt Service Routine).",
+            "Cơ chế này giúp CPU không phải liên tục thăm dò (polling) tín hiệu ngoài."
+          ],
+          "explanation": "A hardware interrupt immediately suspends the main loop to execute an Interrupt Service Routine (ISR).",
+          "explanation_vi": "Hardware Interrupt (Ngắt phần cứng) tạm dừng vòng lặp chính ngay lập tức để chạy trình phục vụ ngắt (ISR)."
         },
         {
           "id": "een-4-q2",
@@ -205,7 +245,12 @@
             "'only if' establishes a necessary condition.",
             "'at least 5 seconds' translates to 'a minimum 5-second period'."
           ],
-          "explanation": "Accurate technical paraphrasing preserves both the logical qualifier ('only if' = necessary condition) and the numeric bound ('at least 5 s' = minimum 5 s)."
+          "hints_vi": [
+            "Mẹo Paraphrasing: 'only if' tương đương với 'necessary condition' (điều kiện cần).",
+            "'at least 5 seconds' được diễn đạt lại chuẩn xác thành 'a minimum 5-second period'."
+          ],
+          "explanation": "Accurate technical paraphrasing preserves both the logical qualifier ('only if' = necessary condition) and the numeric bound ('at least 5 s' = minimum 5 s).",
+          "explanation_vi": "Câu A giữ nguyên hoàn hảo cả logic điều kiện cần ('only if') và cận dưới thời gian ('at least 5 s' = minimum 5 s)."
         },
         {
           "id": "een-4-q3",
@@ -218,7 +263,12 @@
             "Substitute $V_{\\text{REF}} = 3.3\\text{ V}$ into $V_{\\text{REF}} + 0.3\\text{ V}$.",
             "'shall not exceed' means the maximum allowed value is $3.3 + 0.3 = 3.6\\text{ V}$."
           ],
-          "explanation": "$V_{\\max} = 3.3\\text{ V} + 0.3\\text{ V} = 3.6\\text{ V}$."
+          "hints_vi": [
+            "Thay $V_{\\text{REF}} = 3.3\\text{ V}$ vào biểu thức $V_{\\text{REF}} + 0.3\\text{ V}$.",
+            "'shall not exceed' nghĩa là không được vượt quá giá trị trần $3.3 + 0.3 = 3.6\\text{ V}$."
+          ],
+          "explanation": "$V_{\\max} = 3.3\\text{ V} + 0.3\\text{ V} = 3.6\\text{ V}$.",
+          "explanation_vi": "Điện áp ngõ vào tối đa cho phép là $V_{\\max} = 3.3\\text{ V} + 0.3\\text{ V} = 3.6\\text{ V}$."
         },
         {
           "id": "een-4-q4",
@@ -236,7 +286,12 @@
             "Use Present Simple Passive (`is + past participle`) for standard system behavior.",
             "Avoid personal pronouns and use precise verbs ('sampled', 'activated')."
           ],
-          "explanation": "Present Simple Passive ('is sampled', 'is activated') with formal connectors ('First', 'subsequently') is the gold standard for engineering descriptions."
+          "hints_vi": [
+            "Dùng thì Hiện tại đơn dạng Bị động (`is + V3/ed`) để mô tả hoạt động thường quy của hệ thống.",
+            "Tránh đại từ nhân xưng ('we', 'you') và dùng động từ kỹ thuật chuẩn ('sampled', 'activated')."
+          ],
+          "explanation": "Present Simple Passive ('is sampled', 'is activated') with formal connectors ('First', 'subsequently') is the gold standard for engineering descriptions.",
+          "explanation_vi": "Câu A chuẩn văn phong kỹ thuật nhất: dùng bị động hiện tại đơn ('is sampled', 'is activated') cùng từ nối trang trọng ('First', 'subsequently')."
         }
       ],
       "processTasks": [
@@ -244,6 +299,7 @@
           "id": "een-p-2",
           "title": "Microcontroller Temperature Monitoring & Fan Control",
           "scenario": "Describe the closed-loop operation of an STM32/Arduino temperature monitoring system that samples an analog sensor via a 10-bit ADC every 500 ms and triggers a 12 V PWM cooling fan when temperature exceeds 45 °C.",
+          "scenario_vi": "Sắp xếp trình tự và viết đoạn mô tả quy trình (bằng tiếng Anh kỹ thuật) cho hệ thống giám sát nhiệt độ dùng vi điều khiển lấy mẫu cảm biến qua 10-bit ADC mỗi 500 ms và điều khiển quạt PWM khi nhiệt độ vượt quá 45 °C.",
           "keySpecs": ["10-bit ADC", "500 ms", "45 °C", "PWM"],
           "steps": [
             "First, ambient temperature is converted into a proportional analog voltage by the temperature sensor.",
@@ -259,13 +315,16 @@
     {
       "id": "een-s5",
       "title": "Session 5: Datasheets & Specifications",
+      "title_vi": "Session 5: Đọc hiểu Datasheet & Thông số Kỹ thuật (Datasheets & Specs)",
       "summary": "Reading Absolute Maximum Ratings, Recommended Operating Conditions, Electrical Characteristics tables, and timing diagrams.",
+      "summary_vi": "Kỹ năng đọc bảng Absolute Maximum Ratings, Recommended Operating Conditions, Electrical Characteristics và giản đồ thời gian (Timing Diagrams).",
       "vocabulary": [
         {
           "id": "een-v-10",
           "term": "Absolute Maximum Ratings",
           "pos": "noun phrase",
           "definition": "Stress limits beyond which permanent physical damage to an integrated circuit may occur; functional operation is not implied at these limits.",
+          "definition_vi": "Giới hạn chịu đựng tối đa tuyệt đối — vượt quá ngưỡng này IC có thể hỏng vĩnh viễn; không dùng làm điều kiện vận hành thường xuyên.",
           "example": "Junction temperature shall remain at most $125\\,^\\circ\\text{C}$ under all operating conditions.",
           "conditionKeywords": ["shall", "at most"]
         },
@@ -274,6 +333,7 @@
           "term": "Quiescent Current ($I_Q$)",
           "pos": "noun phrase",
           "definition": "The small standby supply current drawn by an IC when it is powered on but delivering no load current.",
+          "definition_vi": "Dòng tĩnh (Quiescent Current) — dòng tiêu thụ ở chế độ chờ rất nhỏ mà IC tự dùng khi bật nguồn nhưng chưa cấp dòng ra tải.",
           "example": "The low-dropout regulator consumes a quiescent current of at most $15\\,\\mu\\text{A}$ at no load.",
           "conditionKeywords": ["at most"]
         },
@@ -282,6 +342,7 @@
           "term": "Slew Rate",
           "pos": "noun phrase",
           "definition": "The maximum rate of change of an amplifier's output voltage per unit time, typically expressed in $\\text{V}/\\mu\\text{s}$.",
+          "definition_vi": "Tốc độ biến thiên điện áp (Slew Rate) — tốc độ thay đổi điện áp ngõ ra tối đa của bộ khuếch đại theo thời gian, thường tính bằng $\\text{V}/\\mu\\text{s}$.",
           "example": "The op-amp slew rate shall be at least $5\\text{ V}/\\mu\\text{s}$ to reproduce the high-frequency square wave without distortion.",
           "conditionKeywords": ["shall", "at least"]
         },
@@ -290,6 +351,7 @@
           "term": "Derating",
           "pos": "noun",
           "definition": "The intentional reduction of a component's maximum allowable electrical rating as ambient temperature increases.",
+          "definition_vi": "Giảm định mức (Derating) — việc chủ động giảm công suất/dòng điện tối đa cho phép của linh kiện khi nhiệt độ môi trường tăng cao.",
           "example": "Above $70\\,^\\circ\\text{C}$, the maximum power rating is derated linearly, provided that airflow remains natural convection.",
           "conditionKeywords": ["provided that"]
         }
@@ -306,7 +368,12 @@
             "'Quiescent' literally means 'at rest' or 'idle'.",
             "It is a critical spec for battery-powered IoT/ECE devices."
           ],
-          "explanation": "Quiescent current ($I_Q$) is the idle current drawn by the IC itself when no external load current is supplied."
+          "hints_vi": [
+            "Từ 'Quiescent' có nghĩa là 'ở trạng thái nghỉ/tĩnh' (idle).",
+            "Đây là thông số cực quan trọng cho các thiết bị IoT dùng pin."
+          ],
+          "explanation": "Quiescent current ($I_Q$) is the idle current drawn by the IC itself when no external load current is supplied.",
+          "explanation_vi": "Quiescent Current ($I_Q$, dòng tĩnh) là dòng tiêu thụ không tải của chính bản thân IC ổn áp."
         },
         {
           "id": "een-5-q2",
@@ -323,7 +390,11 @@
           "hints": [
             "Distinguish 'Absolute Maximum Ratings' (survival limits) from 'Recommended Operating Conditions' (normal design range)."
           ],
-          "explanation": "Absolute Maximum Ratings are stress limits; prolonged exposure causes reliability degradation or permanent damage."
+          "hints_vi": [
+            "Phân biệt rõ 'Absolute Maximum Ratings' (ngưỡng sinh tồn) với 'Recommended Operating Conditions' (vùng thiết kế bình thường)."
+          ],
+          "explanation": "Absolute Maximum Ratings are stress limits; prolonged exposure causes reliability degradation or permanent damage.",
+          "explanation_vi": "Absolute Maximum Ratings là ngưỡng chịu đựng cực hạn; vận hành liên tục ở mức này sẽ làm giảm độ tin cậy hoặc hỏng IC vĩnh viễn."
         },
         {
           "id": "een-5-q3",
@@ -336,7 +407,12 @@
             "For an LDO to stay in regulation, $V_{\\text{IN}} \\ge V_{\\text{OUT}} + V_{\\text{dropout}}$.",
             "Add $3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
           ],
-          "explanation": "$V_{\\text{IN(min)}} = V_{\\text{OUT}} + V_{\\text{DO}} = 3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
+          "hints_vi": [
+            "Để IC ổn áp LDO hoạt động ổn định: $V_{\\text{IN}} \\ge V_{\\text{OUT}} + V_{\\text{dropout}}$.",
+            "Cộng trực tiếp: $3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
+          ],
+          "explanation": "$V_{\\text{IN(min)}} = V_{\\text{OUT}} + V_{\\text{DO}} = 3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$.",
+          "explanation_vi": "Điện áp ngõ vào tối thiểu cần thiết là $V_{\\text{IN(min)}} = 3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
         },
         {
           "id": "een-5-q4",
@@ -354,7 +430,12 @@
             "Always preserve exact min/max/typical values and explicit SI units ($\\text{V}$, $\\text{mA}$).",
             "Avoid vague quantifiers like 'around', 'very little', or 'basically'."
           ],
-          "explanation": "Precise reporting retains exact numeric boundaries, qualifier type ('typical'), and explicit SI units."
+          "hints_vi": [
+            "Nguyên tắc viết báo cáo kỹ thuật: luôn giữ nguyên cận min/max/typical chính xác và ghi đầy đủ đơn vị SI ($\\text{V}$, $\\text{mA}$).",
+            "Tránh từ mơ hồ như 'around', 'very little', 'basically' hoặc bỏ quên đơn vị."
+          ],
+          "explanation": "Precise reporting retains exact numeric boundaries, qualifier type ('typical'), and explicit SI units.",
+          "explanation_vi": "Câu A giữ chính xác khoảng điện áp, nêu rõ loại thông số ('typical') và đầy đủ đơn vị SI."
         }
       ],
       "processTasks": [
@@ -362,6 +443,7 @@
           "id": "een-p-3",
           "title": "IC Datasheet Verification & Thermal Check Workflow",
           "scenario": "Describe the standard engineering verification workflow for selecting a 3.3 V LDO regulator supplying 400 mA from a 5.0 V rail while keeping junction temperature below 125 °C.",
+          "scenario_vi": "Sắp xếp trình tự và viết đoạn mô tả quy trình kiểm tra Datasheet khi chọn IC ổn áp LDO 3.3 V cấp dòng 400 mA từ nguồn 5.0 V sao cho nhiệt độ tiếp giáp luôn dưới 125 °C.",
           "keySpecs": ["3.3 V", "400 mA", "5.0 V", "125 °C"],
           "steps": [
             "First, the required output voltage of 3.3 V and maximum load current of 400 mA are identified from the system budget.",
@@ -377,13 +459,16 @@
     {
       "id": "een-s7",
       "title": "Session 7: Embedded Systems & Process Description",
+      "title_vi": "Session 7: Hệ thống Nhúng & Mô tả Quy trình (Embedded Systems & Process)",
       "summary": "End-to-end IoT/embedded data pipelines, passive-voice process writing, sequence connectors, and sensor-to-cloud telemetry.",
+      "summary_vi": "Luồng xử lý dữ liệu hệ thống nhúng/IoT từ cảm biến lên đám mây, kỹ thuật viết đoạn mô tả quy trình dùng câu bị động và từ nối trình tự.",
       "vocabulary": [
         {
           "id": "een-v-14",
           "term": "Signal Conditioning",
           "pos": "noun phrase",
           "definition": "Analog processing (amplification, filtering, level shifting) applied to a raw sensor output before digitization by an ADC.",
+          "definition_vi": "Điều hòa tín hiệu (Signal Conditioning) — bước xử lý tương tự (khuếch đại, lọc nhiễu, dịch mức áp) cho tín hiệu cảm biến thô trước khi đưa vào ADC.",
           "example": "Raw millivolt signals from the pH probe are amplified and low-pass filtered during signal conditioning before sampling.",
           "conditionKeywords": ["before"]
         },
@@ -392,6 +477,7 @@
           "term": "Telemetry",
           "pos": "noun",
           "definition": "The automated measurement and wireless transmission of sensor data from remote embedded nodes to a central monitoring station.",
+          "definition_vi": "Đo lường từ xa (Telemetry) — quá trình tự động thu thập và truyền không dây dữ liệu cảm biến từ nút nhúng từ xa về trạm giám sát trung tâm.",
           "example": "Encrypted telemetry packets are transmitted over Wi-Fi every $10\\text{ s}$, provided that network connectivity is available.",
           "conditionKeywords": ["provided that"]
         },
@@ -400,6 +486,7 @@
           "term": "Watchdog Timer (WDT)",
           "pos": "noun phrase",
           "definition": "A hardware timer that automatically resets an embedded microcontroller if firmware hangs and fails to refresh it within a set interval.",
+          "definition_vi": "Bộ định thời giám sát (Watchdog Timer) — mạch timer phần cứng tự động reset vi điều khiển nếu firmware bị treo và không làm mới đúng hạn.",
           "example": "The system shall be reset automatically by the watchdog timer if firmware fails to respond within at most $2.0\\text{ s}$.",
           "conditionKeywords": ["shall", "at most"]
         },
@@ -408,6 +495,7 @@
           "term": "Threshold",
           "pos": "noun",
           "definition": "A predefined boundary value that triggers an alert, state transition, or actuation when crossed by a measured variable.",
+          "definition_vi": "Ngưỡng kích hoạt (Threshold) — giá trị biên định trước mà khi đại lượng đo vượt qua sẽ kích hoạt cảnh báo hoặc cơ cấu chấp hành.",
           "example": "An alarm is triggered only if the water turbidity remains above the $5\\text{ NTU}$ threshold for at least $3$ consecutive readings.",
           "conditionKeywords": ["only if", "at least"]
         }
@@ -424,7 +512,12 @@
             "Raw sensors often output tiny voltages with high-frequency noise.",
             "This front-end stage prepares ('conditions') the signal for the ADC."
           ],
-          "explanation": "Signal conditioning prepares raw analog sensor outputs (via amplification, filtering, and impedance matching) for accurate ADC conversion."
+          "hints_vi": [
+            "Cảm biến thô thường cho điện áp rất nhỏ và lẫn nhiễu tần số cao.",
+            "Tầng tiền xử lý này 'điều hòa' (condition) tín hiệu trước khi đưa vào ADC."
+          ],
+          "explanation": "Signal conditioning prepares raw analog sensor outputs (via amplification, filtering, and impedance matching) for accurate ADC conversion.",
+          "explanation_vi": "Signal Conditioning (Điều hòa tín hiệu) khuếch đại, lọc nhiễu và phối hợp trở kháng cho tín hiệu cảm biến trước khi số hóa bằng ADC."
         },
         {
           "id": "een-7-q2",
@@ -442,7 +535,12 @@
             "'buffered in local flash memory' means temporarily saved on-device.",
             "'only if connectivity is restored' specifies when the upload resumes."
           ],
-          "explanation": "During an outage, records are buffered locally in flash memory and transmitted once Wi-Fi connectivity returns."
+          "hints_vi": [
+            "'buffered in local flash memory' nghĩa là lưu đệm tạm thời vào bộ nhớ Flash trên thiết bị.",
+            "'only if connectivity is restored' cho biết dữ liệu chỉ được tải lên khi mạng kết nối lại."
+          ],
+          "explanation": "During an outage, records are buffered locally in flash memory and transmitted once Wi-Fi connectivity returns.",
+          "explanation_vi": "Khi mất Wi-Fi, dữ liệu được lưu đệm tại bộ nhớ Flash cục bộ và gửi lên lại ngay khi kết nối được khôi phục."
         },
         {
           "id": "een-7-q3",
@@ -460,7 +558,12 @@
             "Compare charge $Q = I \\cdot t$: Sleep = $20\\,\\mu\\text{A} \\times 58\\text{ s} = 1.16\\text{ mC}$.",
             "Transmit = $100\\text{ mA} \\times 2\\text{ s} = 200\\text{ mC}$ — over $170\\times$ larger!"
           ],
-          "explanation": "Transmission consumes $200\\text{ mC}$ per cycle versus only $1.16\\text{ mC}$ during sleep, so active transmission dominates battery usage."
+          "hints_vi": [
+            "So sánh điện lượng tiêu thụ $Q = I \\cdot t$: Ngủ = $20\\,\\mu\\text{A} \\times 58\\text{ s} = 1.16\\text{ mC}$.",
+            "Truyền tin = $100\\text{ mA} \\times 2\\text{ s} = 200\\text{ mC}$ — lớn hơn gấp hơn $170$ lần!"
+          ],
+          "explanation": "Transmission consumes $200\\text{ mC}$ per cycle versus only $1.16\\text{ mC}$ during sleep, so active transmission dominates battery usage.",
+          "explanation_vi": "Pha truyền Wi-Fi $2\\text{ s}$ tiêu thụ $200\\text{ mC}$ so với chỉ $1.16\\text{ mC}$ lúc ngủ, nên chiếm gần như toàn bộ năng lượng pin."
         },
         {
           "id": "een-7-q4",
@@ -477,7 +580,11 @@
           "hints": [
             "Process descriptions require chronological/sequential transitions, not contrast ('However') or casual speech ('Anyway')."
           ],
-          "explanation": "'First, Next, Then, After that, Finally' clearly signpost chronological stages in an embedded workflow."
+          "hints_vi": [
+            "Mô tả quy trình cần từ nối trình tự thời gian (Sequence Connectors), không dùng từ tương phản ('However') hay văn nói ('Anyway')."
+          ],
+          "explanation": "'First, Next, Then, After that, Finally' clearly signpost chronological stages in an embedded workflow.",
+          "explanation_vi": "Bộ từ nối 'First, Next, Then, After that, Finally' đánh dấu mạch lạc từng công đoạn theo thứ tự thời gian."
         }
       ],
       "processTasks": [
@@ -485,6 +592,7 @@
           "id": "een-p-4",
           "title": "IoT Water Quality Monitoring System (pH & Turbidity)",
           "scenario": "Write a technical process description explaining how an ESP32-based water quality node reads pH and turbidity sensors, digitizes them with a 12-bit ADC, evaluates a 5 NTU turbidity threshold, and transmits JSON telemetry over Wi-Fi every 10 s.",
+          "scenario_vi": "Sắp xếp trình tự và viết đoạn mô tả quy trình (bằng tiếng Anh kỹ thuật) cho nút IoT ESP32 đo pH & độ đục (turbidity), số hóa bằng 12-bit ADC, so sánh ngưỡng 5 NTU và gửi gói JSON qua Wi-Fi mỗi 10 s.",
           "keySpecs": ["pH", "12-bit ADC", "5 NTU", "10 s"],
           "steps": [
             "First, water parameters are measured continuously by the submerged pH and turbidity probes.",

@@ -9,7 +9,7 @@
  *  - "Review Wrong Answers" mode backed by DataManager + localStorage
  */
 
-import { renderMath } from './dataManager.js';
+import { renderMath, t, loc } from './dataManager.js';
 
 export class QuizEngine {
   constructor({ stageEl, progressMetaEl, btnModeChapter, btnModeWrong, eenBarEl, dataManager, onProgressChanged }) {
@@ -56,11 +56,21 @@ export class QuizEngine {
     this.subjectId = subjectId;
     this.chapter = chapter;
     this.btnModeChapter.textContent =
-      subjectId === 'english_eng' ? 'Exam Practice (A1–A4)' : 'Chapter Practice';
+      subjectId === 'english_eng' ? t('examPracticeBtn') : t('chapterPractice');
     if (this.mode === 'chapter') {
       this.resetQueue();
     }
     this.renderEenExamBar();
+  }
+
+  /**
+   * Re-render UI text & KaTeX after EN <-> VI switch without losing quiz progress.
+   */
+  refreshLanguage() {
+    this.btnModeChapter.textContent =
+      this.subjectId === 'english_eng' ? t('examPracticeBtn') : t('chapterPractice');
+    this.renderEenExamBar();
+    this.render();
   }
 
   setMode(mode) {
@@ -157,11 +167,11 @@ export class QuizEngine {
     if (!visible) return;
 
     const sections = [
-      { id: 'ALL', label: 'All (A1–A4)' },
-      { id: 'A1', label: 'A1: Vocab' },
-      { id: 'A2', label: 'A2: Reading' },
-      { id: 'A3', label: 'A3: Datasheet' },
-      { id: 'A4', label: 'A4: Tech Comm' },
+      { id: 'ALL', label: t('eenAllSec') },
+      { id: 'A1', label: t('eenA1') },
+      { id: 'A2', label: t('eenA2') },
+      { id: 'A3', label: t('eenA3') },
+      { id: 'A4', label: t('eenA4') },
     ];
 
     this.eenBarEl.innerHTML = `
@@ -178,19 +188,19 @@ export class QuizEngine {
             .join('')}
         </div>
         <select id="een-exam-scope" class="input-select" style="width:auto; padding:6px 10px; font-size:0.8rem;">
-          <option value="session" ${this.eenScope === 'session' ? 'selected' : ''}>Current Session Only</option>
-          <option value="full_exam" ${this.eenScope === 'full_exam' ? 'selected' : ''}>Full VGU Mock Exam (All Sessions)</option>
+          <option value="session" ${this.eenScope === 'session' ? 'selected' : ''}>${t('eenScopeSession')}</option>
+          <option value="full_exam" ${this.eenScope === 'full_exam' ? 'selected' : ''}>${t('eenScopeFull')}</option>
         </select>
       </div>
 
       <div class="een-exam-timer">
-        <span class="timer-label">90-Min Exam</span>
+        <span class="timer-label">${t('eenTimerLabel')}</span>
         <span id="een-timer-display" class="timer-clock">${this.formatExamTime(this.examSecondsLeft)}</span>
         <button id="een-timer-toggle" class="btn btn-secondary" style="padding:5px 10px; font-size:0.78rem;">
-          ${this.examTimerRunning ? 'Pause' : 'Start'}
+          ${this.examTimerRunning ? t('pauseBtn') : t('startBtn')}
         </button>
         <button id="een-timer-reset" class="btn btn-ghost" style="padding:5px 9px; font-size:0.78rem;">
-          Reset
+          ${t('resetBtn')}
         </button>
       </div>
     `;
@@ -234,17 +244,17 @@ export class QuizEngine {
         this.mode === 'wrong'
           ? `
             <div class="empty-state">
-              <h3>No wrong answers to review!</h3>
-              <p>You have cleared all mistakes. Practice a chapter quiz to test your skills.</p>
+              <h3>${t('noWrongTitle')}</h3>
+              <p>${t('noWrongDesc')}</p>
               <button id="btn-back-chapter-quiz" class="btn btn-primary" style="margin-top:12px">
-                Go to Chapter Practice
+                ${t('goToChapterQuiz')}
               </button>
             </div>
           `
           : `
             <div class="empty-state">
-              <h3>No practice questions in this chapter</h3>
-              <p>Use "Import / Backup JSON" in the sidebar to add questions from NotebookLM.</p>
+              <h3>${t('noQuestionsTitle')}</h3>
+              <p>${t('noQuestionsDesc')}</p>
             </div>
           `;
 
@@ -262,9 +272,12 @@ export class QuizEngine {
     const item = this.queue[this.currentIndex];
     const q = item.question;
     const total = this.queue.length;
-    this.progressMetaEl.textContent = `Question ${this.currentIndex + 1} / ${total}`;
+    this.progressMetaEl.textContent = t('questionCounter', { cur: this.currentIndex + 1, total });
 
-    const hints = q.hints || [];
+    const hints = loc(q, 'hints') || [];
+    const options = loc(q, 'options') || [];
+    const promptText = loc(q, 'prompt') || '';
+    const explanationText = loc(q, 'explanation') || '';
     const hasMoreHints = this.revealedHints < hints.length;
 
     const hintsHtml =
@@ -276,7 +289,7 @@ export class QuizEngine {
               .map(
                 (h, i) => `
                   <div class="hint-step">
-                    <strong>STEP ${i + 1}</strong> ${h}
+                    <strong>${t('stepLabel', { n: i + 1 })}</strong> ${h}
                   </div>
                 `
               )
@@ -289,7 +302,7 @@ export class QuizEngine {
       q.type === 'mcq'
         ? `
           <div class="quiz-options">
-            ${(q.options || [])
+            ${options
               .map((opt, idx) => {
                 const letter = String.fromCharCode(65 + idx);
                 let cls = 'quiz-option-btn';
@@ -316,7 +329,7 @@ export class QuizEngine {
               class="input-number"
               type="text"
               inputmode="decimal"
-              placeholder="Enter numeric value..."
+              placeholder="${t('numericPlaceholder')}"
               value="${this.escapeAttr(this.numericDraft)}"
               ${this.submitted ? 'disabled' : ''}
             />
@@ -327,29 +340,34 @@ export class QuizEngine {
     const feedbackHtml = this.submitted
       ? `
         <div class="feedback-banner ${this.lastResultCorrect ? 'correct' : 'wrong'}">
-          <strong>${this.lastResultCorrect ? '✓ Correct!' : '✕ Not quite right.'}</strong>
+          <strong>${this.lastResultCorrect ? t('correctBanner') : t('wrongBanner')}</strong>
           ${
             !this.lastResultCorrect && q.type === 'numeric'
-              ? ` Expected: <code>${q.answer}${q.unit ? ' ' + q.unit : ''}</code>.`
+              ? ` ${t('expectedLabel')} <code>${q.answer}${q.unit ? ' ' + q.unit : ''}</code>.`
               : ''
           }
-          <div style="margin-top:6px">${q.explanation || ''}</div>
+          <div style="margin-top:6px">${explanationText}</div>
         </div>
       `
       : '';
 
+    const chObj = this.dataManager.getChapter(item.subjectId, item.chapterId);
+    const chLabel = chObj ? loc(chObj, 'title') : item.chapterTitle || '';
+    const subjObj = this.dataManager.getSubject(item.subjectId);
+    const subjLabel = subjObj ? loc(subjObj, 'name') : item.subjectName || '';
+
     this.stageEl.innerHTML = `
       <article class="quiz-card">
         <div class="quiz-card-top">
-          <span class="quiz-type-badge">${q.section ? `Section ${q.section} · ` : ''}${q.type === 'mcq' ? 'Multiple Choice' : 'Numeric Answer'}</span>
+          <span class="quiz-type-badge">${q.section ? t('sectionPrefix', { sec: q.section }) : ''}${q.type === 'mcq' ? t('mcqLabel') : t('numericLabel')}</span>
           ${
             this.mode === 'wrong' || (this.subjectId === 'english_eng' && this.eenScope === 'full_exam')
-              ? `<span class="muted-label">${this.escapeHtml(item.subjectName || 'ECE-EEN')} · ${this.escapeHtml(item.chapterTitle || '')}</span>`
-              : `<span class="muted-label">Score: ${this.sessionCorrect}/${this.sessionAnswered}</span>`
+              ? `<span class="muted-label">${this.escapeHtml(subjLabel)} · ${this.escapeHtml(chLabel)}</span>`
+              : `<span class="muted-label">${t('scoreLabel', { c: this.sessionCorrect, a: this.sessionAnswered })}</span>`
           }
         </div>
 
-        <div class="quiz-prompt">${q.prompt}</div>
+        <div class="quiz-prompt">${promptText}</div>
 
         ${answerInputHtml}
         ${hintsHtml}
@@ -363,8 +381,8 @@ export class QuizEngine {
                   <button id="btn-show-hint" class="btn btn-ghost" ${!hasMoreHints ? 'disabled' : ''}>
                     ${
                       hasMoreHints
-                        ? `Show Step-by-Step Hint (${this.revealedHints}/${hints.length})`
-                        : `All ${hints.length} Hints Shown`
+                        ? t('showHint', { cur: this.revealedHints, total: hints.length })
+                        : t('allHintsShown', { total: hints.length })
                     }
                   </button>
                 `
@@ -375,9 +393,9 @@ export class QuizEngine {
           <div style="display:flex; gap:10px;">
             ${
               !this.submitted
-                ? `<button id="btn-submit-answer" class="btn btn-primary">Check Answer</button>`
+                ? `<button id="btn-submit-answer" class="btn btn-primary">${t('checkAnswer')}</button>`
                 : `<button id="btn-next-question" class="btn btn-primary">
-                     ${this.currentIndex + 1 < total ? 'Next Question →' : 'View Summary'}
+                     ${this.currentIndex + 1 < total ? t('nextQuestion') : t('viewSummary')}
                    </button>`
             }
           </div>
@@ -473,23 +491,19 @@ export class QuizEngine {
     const pct = total > 0 ? Math.round((this.sessionCorrect / total) * 100) : 0;
     const wrongCount = this.dataManager.getWrongQuestionEntries().length;
 
-    this.progressMetaEl.textContent = 'Session Complete';
+    this.progressMetaEl.textContent = t('sessionComplete');
     this.stageEl.innerHTML = `
       <div class="quiz-card" style="text-align:center; align-items:center; padding:36px 24px;">
-        <span class="pill">${this.mode === 'wrong' ? 'Mistake Review Complete' : 'Chapter Practice Complete'}</span>
-        <h3 style="margin:6px 0 0; font-size:1.5rem;">Score: ${this.sessionCorrect} / ${total} (${pct}%)</h3>
+        <span class="pill">${this.mode === 'wrong' ? t('mistakeReviewComplete') : t('chapterPracticeComplete')}</span>
+        <h3 style="margin:6px 0 0; font-size:1.5rem;">${t('scoreLabel', { c: this.sessionCorrect, a: total })} (${pct}%)</h3>
         <p class="muted-label" style="max-width:480px">
-          ${
-            pct === 100
-              ? 'Outstanding work! Every problem in this set was solved accurately.'
-              : 'Any missed problems were automatically saved to your "Review Wrong Answers" queue.'
-          }
+          ${pct === 100 ? t('summaryPerfect') : t('summaryMissed')}
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
-          <button id="btn-retry-quiz" class="btn btn-primary">Practice Again</button>
+          <button id="btn-retry-quiz" class="btn btn-primary">${t('practiceAgain')}</button>
           ${
             wrongCount > 0 && this.mode === 'chapter'
-              ? `<button id="btn-go-review-wrong" class="btn btn-secondary">Review Wrong Answers (${wrongCount})</button>`
+              ? `<button id="btn-go-review-wrong" class="btn btn-secondary">${t('reviewWrongCount', { n: wrongCount })}</button>`
               : ''
           }
         </div>
