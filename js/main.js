@@ -3,14 +3,15 @@
  * ---------------------------------------------------------------------------
  * Application controller for VGU STEM Studio.
  * Coordinates subject/chapter navigation, Formula Vault rendering, Interactive
- * Lab lifecycle, Practice Quiz engine, and NotebookLM JSON import/export modal.
+ * Lab lifecycle, Random Exercises, Mock Exam, and Cloud Sync / JSON modal.
  */
 
 import { DataManager, renderMath, t, loc, getLang, setLang } from './dataManager.js';
 import { VisualizerController } from './visualizer.js';
-import { QuizEngine, RandomPracticeEngine, MockExamEngine } from './quiz.js';
+import { RandomPracticeEngine, MockExamEngine } from './quiz.js';
 
 const STATE_KEY = 'vgu_stem_studio_nav_state_v1';
+const VALID_TABS = new Set(['formulas', 'lab', 'random-practice', 'mock-exam']);
 
 class StemStudioApp {
   constructor() {
@@ -24,7 +25,6 @@ class StemStudioApp {
     this.subjectProgressText = document.getElementById('subject-progress-text');
     this.subjectProgressFill = document.getElementById('subject-progress-fill');
     this.wrongCountBadge = document.getElementById('wrong-count-badge');
-    this.quizWrongBadge = document.getElementById('quiz-wrong-badge');
 
     this.subjectCodePill = document.getElementById('subject-code-pill');
     this.subjectNameCrumb = document.getElementById('subject-name-crumb');
@@ -85,18 +85,9 @@ class StemStudioApp {
       controlsEl: document.getElementById('lab-controls-body'),
     });
 
-    this.quizEngine = new QuizEngine({
-      stageEl: document.getElementById('quiz-stage'),
-      progressMetaEl: document.getElementById('quiz-progress-meta'),
-      btnModeChapter: document.getElementById('btn-quiz-mode-chapter'),
-      btnModeWrong: document.getElementById('btn-quiz-mode-wrong'),
-      eenBarEl: document.getElementById('een-exam-bar'),
-      dataManager: this.dataManager,
-      onProgressChanged: () => this.refreshProgressUI(),
-    });
-
     this.randomPractice = new RandomPracticeEngine({
       controlsEl: document.getElementById('random-controls-bar'),
+      eenBarEl: document.getElementById('random-een-bar'),
       stageEl: document.getElementById('random-stage'),
       progressMetaEl: document.getElementById('random-progress-meta'),
       dataManager: this.dataManager,
@@ -120,7 +111,11 @@ class StemStudioApp {
     try {
       const raw = localStorage.getItem(STATE_KEY);
       if (!raw) return fallback;
-      return { ...fallback, ...JSON.parse(raw) };
+      const merged = { ...fallback, ...JSON.parse(raw) };
+      if (!VALID_TABS.has(merged.activeTab)) {
+        merged.activeTab = 'formulas';
+      }
+      return merged;
     } catch {
       return fallback;
     }
@@ -171,8 +166,7 @@ class StemStudioApp {
       this.visualizer.refreshLanguage();
     }
 
-    // Re-render Quiz, Random Practice, and Mock Exam in place without losing state
-    this.quizEngine.refreshLanguage();
+    // Re-render Random Practice and Mock Exam in place without losing state
     this.randomPractice.refreshLanguage();
     this.mockExam.refreshLanguage();
 
@@ -222,7 +216,7 @@ class StemStudioApp {
       });
     });
 
-    // Studio Mode Tabs (Formulas / Lab / Quiz)
+    // Studio Mode Tabs (Formulas / Lab / Random Exercises / Mock Exam)
     document.querySelectorAll('.mode-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         this.switchTab(tab.dataset.tab);
@@ -237,10 +231,10 @@ class StemStudioApp {
       this.showToast(reviewed ? t('toastChapterMarked') : t('toastChapterCleared'));
     });
 
-    // Review Mistakes sidebar shortcut
+    // Review Mistakes sidebar shortcut -> Random Exercises in Review Mistakes mode
     document.getElementById('btn-review-wrong-shortcut').addEventListener('click', () => {
-      this.switchTab('quiz');
-      this.quizEngine.setMode('wrong');
+      this.switchTab('random-practice');
+      this.randomPractice.enterWrongReviewMode();
       this.closeMobileSidebar();
     });
 
@@ -429,7 +423,6 @@ class StemStudioApp {
     const isEen = this.state.subjectId === 'english_eng';
     const tab1 = document.getElementById('tab-btn-1');
     const tab2 = document.getElementById('tab-btn-2');
-    const tab3 = document.getElementById('tab-btn-3');
     const tab4 = document.getElementById('tab-btn-4');
     const tab5 = document.getElementById('tab-btn-5');
 
@@ -440,10 +433,6 @@ class StemStudioApp {
     if (tab2) {
       tab2.querySelector('.tab-icon').textContent = isEen ? '⇄' : '◎';
       tab2.querySelector('.tab-label').textContent = isEen ? t('tabProcess') : t('tabLab');
-    }
-    if (tab3) {
-      tab3.querySelector('.tab-icon').textContent = '✓';
-      tab3.querySelector('.tab-label').textContent = isEen ? t('tabExam') : t('tabQuiz');
     }
     if (tab4) {
       tab4.querySelector('.tab-label').textContent = t('tabRandom');
@@ -469,22 +458,23 @@ class StemStudioApp {
   }
 
   switchTab(tabName) {
-    this.state.activeTab = tabName;
+    const safeTab = VALID_TABS.has(tabName) ? tabName : 'formulas';
+    this.state.activeTab = safeTab;
     this.saveNavState();
 
     document.querySelectorAll('.mode-tab').forEach((btn) => {
-      const active = btn.dataset.tab === tabName;
+      const active = btn.dataset.tab === safeTab;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', String(active));
     });
 
     document.querySelectorAll('.tab-panel').forEach((panel) => {
-      panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+      panel.classList.toggle('active', panel.id === `panel-${safeTab}`);
     });
 
     const isEen = this.state.subjectId === 'english_eng';
 
-    if (tabName === 'lab') {
+    if (safeTab === 'lab') {
       if (isEen) {
         this.visualizer.pause();
         const chapter = this.dataManager.getChapter(this.state.subjectId, this.state.chapterId);
@@ -496,13 +486,11 @@ class StemStudioApp {
       this.visualizer.pause();
     }
 
-    if (tabName === 'formulas') {
+    if (safeTab === 'formulas') {
       renderMath(isEen ? this.eenGlossaryView : this.formulaGridEl);
-    } else if (tabName === 'quiz') {
-      this.quizEngine.render();
-    } else if (tabName === 'random-practice') {
+    } else if (safeTab === 'random-practice') {
       this.randomPractice.setContext(this.state.subjectId, this.state.chapterId, { reshuffle: false });
-    } else if (tabName === 'mock-exam') {
+    } else if (safeTab === 'mock-exam') {
       this.mockExam.setSubject(this.state.subjectId);
     }
   }
@@ -553,12 +541,8 @@ class StemStudioApp {
       this.updateChapterReviewedButton();
     }
 
-    // Only initialize new Quiz / Random / Mock sessions when actually changing subject/chapter
+    // Only initialize new Random / Mock sessions when actually changing subject/chapter
     if (!preserveQuizState) {
-      this.quizEngine.loadChapter(subject.id, chapter);
-      if (this.state.activeTab === 'quiz') {
-        this.quizEngine.render();
-      }
       this.randomPractice.setContext(subject.id, chapter.id, { reshuffle: true });
       this.mockExam.setSubject(subject.id);
     }
@@ -1200,7 +1184,7 @@ class StemStudioApp {
 
     const wrongTotal = this.dataManager.getWrongQuestionEntries().length;
     this.wrongCountBadge.textContent = String(wrongTotal);
-    this.quizWrongBadge.textContent = String(wrongTotal);
+    this.randomPractice.updateWrongBadge();
 
     // Update chapter list counters without losing scroll position
     const subject = this.dataManager.getSubject(this.state.subjectId);
@@ -1322,10 +1306,12 @@ class StemStudioApp {
     try {
       await this.dataManager.pullFromGist();
       this.updateGistStatusDisplay();
-      // Refresh active subject, chapters, quiz, progress & KaTeX math
+      // Refresh active subject, chapters, random practice, mock exam, progress & KaTeX math
       this.selectSubject(this.state.subjectId, this.state.chapterId);
-      if (this.state.activeTab === 'quiz') {
-        this.quizEngine.refreshLanguage();
+      if (this.state.activeTab === 'random-practice') {
+        this.randomPractice.refreshLanguage();
+      } else if (this.state.activeTab === 'mock-exam') {
+        this.mockExam.refreshLanguage();
       }
       renderMath(document.querySelector('.main-content'));
 

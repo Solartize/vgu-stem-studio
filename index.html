@@ -164,9 +164,6 @@
           <button id="tab-btn-2" class="mode-tab" data-tab="lab" role="tab" aria-selected="false">
             <span class="tab-icon">◎</span> <span class="tab-label">Interactive Lab</span>
           </button>
-          <button id="tab-btn-3" class="mode-tab" data-tab="quiz" role="tab" aria-selected="false">
-            <span class="tab-icon">✓</span> <span class="tab-label">Practice Quiz</span>
-          </button>
           <button id="tab-btn-4" class="mode-tab" data-tab="random-practice" role="tab" aria-selected="false">
             <span class="tab-icon">⇄</span> <span class="tab-label">Random Exercises</span>
           </button>
@@ -227,36 +224,18 @@
         <div id="een-process-view" hidden></div>
       </section>
 
-      <!-- ==================== TAB 3: PRACTICE QUIZ / EEN EXAM (A1-A4) ==================== -->
-      <section id="panel-quiz" class="tab-panel" role="tabpanel">
-        <div class="quiz-header-bar">
-          <div class="quiz-mode-pills">
-            <button id="btn-quiz-mode-chapter" class="pill-toggle active" data-i18n="chapterPractice">
-              Chapter Practice
-            </button>
-            <button id="btn-quiz-mode-wrong" class="pill-toggle">
-              <span data-i18n="reviewWrongBtn">Review Wrong Answers</span> <span id="quiz-wrong-badge" class="badge small">0</span>
-            </button>
-          </div>
-          <div id="quiz-progress-meta" class="mono-stat"></div>
-        </div>
-
-        <!-- EEN 4-Section Filter & 90-Min Timer Bar -->
-        <div id="een-exam-bar" class="een-exam-bar" hidden></div>
-
-        <div id="quiz-stage" class="quiz-stage"></div>
-      </section>
-
-      <!-- ==================== TAB 4: RANDOM EXERCISES ==================== -->
+      <!-- ==================== TAB 3: RANDOM EXERCISES ==================== -->
       <section id="panel-random-practice" class="tab-panel" role="tabpanel">
         <div class="rnd-header-row">
           <div id="random-controls-bar" class="rnd-controls-bar"></div>
           <div id="random-progress-meta" class="mono-stat"></div>
         </div>
+        <!-- EEN 4-Section Filter Bar (A1–A4) -->
+        <div id="random-een-bar" class="een-exam-bar" hidden></div>
         <div id="random-stage" class="quiz-stage"></div>
       </section>
 
-      <!-- ==================== TAB 5: MOCK EXAM ==================== -->
+      <!-- ==================== TAB 4: MOCK EXAM ==================== -->
       <section id="panel-mock-exam" class="tab-panel" role="tabpanel">
         <div id="mock-exam-root" class="mock-exam-root"></div>
       </section>
