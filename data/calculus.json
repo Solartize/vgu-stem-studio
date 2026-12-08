@@ -1837,688 +1837,732 @@
                                              ]
                      }
                  ],
-    "mockExamPool":  [
-                         {
-                             "id":  "calc-mock-24-q1",
-                             "hints_vi":  [
-                                              "Điều kiện $(x-1)(x-2) \u003e 0 \\implies (-\\infty, 1) \\cup (2, \\infty)$.",
-                                              "Tính $g(\\sqrt{2}) = 2\\sqrt{2} + 3\\sqrt{2} + 1 = 5\\sqrt{2} + 1$."
-                                          ],
-                             "options_vi":  [
-                                                "$(-\\infty, 1) \\cup (2, \\infty)$ và $5\\sqrt{2} + 1$",
-                                                "$(1, 2)$ và $5\\sqrt{2} + 1$",
-                                                "$(-\\infty, 1] \\cup [2, \\infty)$ và $3\\sqrt{2} + 1$",
-                                                "$(-\\infty, 1) \\cup (2, \\infty)$ và $15$"
-                                            ],
-                             "explanation_vi":  "Tập xác định là $(-\\infty, 1) \\cup (2, \\infty)$ và $(g \\circ h)(2) = 5\\sqrt{2} + 1$.",
-                             "slot":  1,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q1",
-                             "prompt":  "Find the domain of $f(x) = \\frac{1}{\\sqrt{x^2 - 3x + 2}}$ and evaluate $(g \\circ h)(2)$ where $g(x) = x^3 + 3x + 1$ and $h(x) = \\sqrt{x}$.",
-                             "hints":  [
-                                           "$x^2 - 3x + 2 = (x-1)(x-2) \u003e 0 \\implies (-\\infty, 1) \\cup (2, \\infty)$.",
-                                           "$g(\\sqrt{2}) = (\\sqrt{2})^3 + 3\\sqrt{2} + 1 = 2\\sqrt{2} + 3\\sqrt{2} + 1 = 5\\sqrt{2} + 1$."
-                                       ],
-                             "options":  [
-                                             "$(-\\infty, 1) \\cup (2, \\infty)$ and $5\\sqrt{2} + 1$",
-                                             "$(1, 2)$ and $5\\sqrt{2} + 1$",
-                                             "$(-\\infty, 1] \\cup [2, \\infty)$ and $3\\sqrt{2} + 1$",
-                                             "$(-\\infty, 1) \\cup (2, \\infty)$ and $15$"
-                                         ],
-                             "explanation":  "Domain is $(-\\infty, 1) \\cup (2, \\infty)$ and $(g \\circ h)(2) = 5\\sqrt{2} + 1$.",
-                             "prompt_vi":  "Tìm tập xác định (Domain) của $f(x) = \\frac{1}{\\sqrt{x^2 - 3x + 2}}$ và tính $(g \\circ h)(2)$ với $g(x) = x^3 + 3x + 1,\\; h(x) = \\sqrt{x}$."
-                         },
-                         {
-                             "id":  "calc-mock-24-q2",
-                             "hints_vi":  [
-                                              "Giới hạn hai phía đều bằng $0 = f(1)$ nên liên tục.",
-                                              "Đạo hàm trái $-2 \\ne$ đạo hàm phải $3$ nên không khả vi tại $x = 1$."
-                                          ],
-                             "options_vi":  [
-                                                "Liên tục tại $x = 1$, nhưng KHÔNG khả vi (đạo hàm trái $-2 \\ne$ đạo hàm phải $3$)",
-                                                "Vừa liên tục vừa khả vi tại $x = 1$",
-                                                "Gián đoạn tại $x = 1$",
-                                                "Khả vi tại $x = 1$ với $f\u0027(1) = 1$"
-                                            ],
-                             "explanation_vi":  "Hàm liên tục tại $x = 1$ (đều bằng $0$) nhưng không khả vi vì $-2 \\ne 3$.",
-                             "slot":  2,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q2",
-                             "prompt":  "Let $f(x) = \\begin{cases} -x^2 + 1 \u0026 x \u003c 1 \\\\ x^3 - 1 \u0026 x \\ge 1 \\end{cases}$. Which statement is true at $x = 1$?",
-                             "hints":  [
-                                           "Check limits: $\\lim_{x\\to 1^-}(-x^2+1) = 0 = \\lim_{x\\to 1^+}(x^3-1) = f(1)$ (continuous).",
-                                           "Compare derivatives: $f\u0027_-(1) = -2(1) = -2$ vs $f\u0027_+(1) = 3(1)^2 = 3$ (not differentiable)."
-                                       ],
-                             "options":  [
-                                             "Continuous at $x = 1$, but NOT differentiable ($f\u0027_-(1) = -2 \\ne f\u0027_+(1) = 3$)",
-                                             "Both continuous and differentiable at $x = 1$",
-                                             "Discontinuous at $x = 1$",
-                                             "Differentiable at $x = 1$ with $f\u0027(1) = 1$"
-                                         ],
-                             "explanation":  "Both one-sided limits equal $0$, so $f$ is continuous at $1$, but $-2 \\ne 3$ makes it non-differentiable.",
-                             "prompt_vi":  "Cho hàm số $f(x) = \\begin{cases} -x^2 + 1 \u0026 x \u003c 1 \\\\ x^3 - 1 \u0026 x \\ge 1 \\end{cases}$. Phát biểu nào đúng tại $x = 1$?"
-                         },
-                         {
-                             "id":  "calc-mock-24-q3",
-                             "hints_vi":  [
-                                              "Trên $[0, 2]$, đoạn thẳng từ $(0,3)$ đến $(2,1)$ có $f(1) = 2$ và hệ số góc $f\u0027(1) = -1$.",
-                                              "Tính $g(1) = 3(2) = 6$ và $g\u0027(1) = 3(2) + 3(-1) = 3$."
-                                          ],
-                             "options_vi":  [
-                                                "$g(1) = 6$ và $g\u0027(1) = 3$",
-                                                "$g(1) = 6$ và $g\u0027(1) = 9$",
-                                                "$g(1) = 3$ và $g\u0027(1) = 3$",
-                                                "$g(1) = 6$ và $g\u0027(1) = 0$"
-                                            ],
-                             "explanation_vi":  "Với $f(1) = 2, f\u0027(1) = -1$ suy ra $g(1) = 6$ và $g\u0027(1) = 3$.",
-                             "slot":  3,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q3",
-                             "prompt":  "A piecewise-linear graph of $f$ passes through $(-3, 0),\\; (0, 3),\\; (2, 1),\\; (4, 2)$. Let $g(x) = (x^2 + x + 1)f(x)$. Find $g(1)$ and $g\u0027(1)$.",
-                             "hints":  [
-                                           "On $[0, 2]$, the segment from $(0,3)$ to $(2,1)$ has slope $f\u0027(1) = -1$ and value $f(1) = 2$.",
-                                           "$g(1) = (3)(2) = 6$; $g\u0027(1) = (2(1)+1)f(1) + (3)f\u0027(1) = 3(2) + 3(-1) = 3$."
-                                       ],
-                             "options":  [
-                                             "$g(1) = 6$ and $g\u0027(1) = 3$",
-                                             "$g(1) = 6$ and $g\u0027(1) = 9$",
-                                             "$g(1) = 3$ and $g\u0027(1) = 3$",
-                                             "$g(1) = 6$ and $g\u0027(1) = 0$"
-                                         ],
-                             "explanation":  "With $f(1) = 2$ and $f\u0027(1) = -1$, we get $g(1) = 6$ and $g\u0027(1) = 3$.",
-                             "prompt_vi":  "Cho đồ thị $f$ là đường gấp khúc đi qua $(-3, 0),\\; (0, 3),\\; (2, 1),\\; (4, 2)$ và $g(x) = (x^2 + x + 1)f(x)$. Tính $g(1)$ và $g\u0027(1)$."
-                         },
-                         {
-                             "id":  "calc-mock-24-q4",
-                             "hints_vi":  [
-                                              "Dùng Product + Chain Rule tìm $f\u0027(x)$.",
-                                              "Tính $h\u0027(-1) = \\frac{f\u0027(-1)}{2\\sqrt{1 + f(-1)}} = \\frac{3}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{2}$."
-                                          ],
-                             "options_vi":  [
-                                                "$f\u0027(x) = \\sin(x^2+x+5) + x(2x+1)\\cos(x^2+x+5)$ và $h\u0027(-1) = \\frac{\\sqrt{3}}{2}$",
-                                                "$f\u0027(x) = (2x+1)\\cos(x^2+x+5)$ và $h\u0027(-1) = \\frac{\\sqrt{3}}{2}$",
-                                                "$f\u0027(x) = \\sin(x^2+x+5) + x(2x+1)\\cos(x^2+x+5)$ và $h\u0027(-1) = \\frac{3}{2}$",
-                                                "$f\u0027(x) = \\sin(x^2+x+5) + x\\cos(x^2+x+5)$ và $h\u0027(-1) = \\frac{1}{\\sqrt{3}}$"
-                                            ],
-                             "explanation_vi":  "Áp dụng quy tắc tích và hàm hợp cho $h\u0027(-1) = \\frac{\\sqrt{3}}{2}$.",
-                             "slot":  4,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q4",
-                             "prompt":  "Let $f(x) = x\\sin(x^2 + x + 5)$. Also let $h(x) = \\sqrt{1 + f(x)}$ where $f(-1) = 2$ and $f\u0027(-1) = 3$. Find $f\u0027(x)$ and $h\u0027(-1)$.",
-                             "hints":  [
-                                           "Product + Chain Rule gives $f\u0027(x) = \\sin(x^2+x+5) + x(2x+1)\\cos(x^2+x+5)$.",
-                                           "$h\u0027(-1) = \\frac{f\u0027(-1)}{2\\sqrt{1 + f(-1)}} = \\frac{3}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{2}$."
-                                       ],
-                             "options":  [
-                                             "$f\u0027(x) = \\sin(x^2+x+5) + x(2x+1)\\cos(x^2+x+5)$ and $h\u0027(-1) = \\frac{\\sqrt{3}}{2}$",
-                                             "$f\u0027(x) = (2x+1)\\cos(x^2+x+5)$ and $h\u0027(-1) = \\frac{\\sqrt{3}}{2}$",
-                                             "$f\u0027(x) = \\sin(x^2+x+5) + x(2x+1)\\cos(x^2+x+5)$ and $h\u0027(-1) = \\frac{3}{2}$",
-                                             "$f\u0027(x) = \\sin(x^2+x+5) + x\\cos(x^2+x+5)$ and $h\u0027(-1) = \\frac{1}{\\sqrt{3}}$"
-                                         ],
-                             "explanation":  "By Product and Chain Rules, $h\u0027(-1) = \\frac{3}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{2}$.",
-                             "prompt_vi":  "Cho $f(x) = x\\sin(x^2 + x + 5)$ và $h(x) = \\sqrt{1 + f(x)}$ với $f(-1) = 2,\\; f\u0027(-1) = 3$. Tìm $f\u0027(x)$ và $h\u0027(-1)$."
-                         },
-                         {
-                             "id":  "calc-mock-24-q5",
-                             "hints_vi":  [
-                                              "Điểm dừng $x = -1.5 \\implies f(-1.5) = -1.25$; đầu mút $f(4) = 29$.",
-                                              "Dùng L\u0027Hopital: $\\frac{4}{\\sqrt{x}} \\to 0$."
-                                          ],
-                             "options_vi":  [
-                                                "$\\text{Max} = 29,\\; \\text{Min} = -1.25$ và $\\text{Giới hạn} = 0$",
-                                                "$\\text{Max} = 29,\\; \\text{Min} = 1$ và $\\text{Giới hạn} = 0$",
-                                                "$\\text{Max} = 29,\\; \\text{Min} = -1.25$ và $\\text{Giới hạn} = \\infty$",
-                                                "$\\text{Max} = 5,\\; \\text{Min} = -1.25$ và $\\text{Giới hạn} = 2$"
-                                            ],
-                             "explanation_vi":  "Max = $29$, Min = $-1.25$ và giới hạn bằng $0$.",
-                             "slot":  5,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q5",
-                             "prompt":  "Find the absolute maximum and minimum of $f(x) = x^2 + 3x + 1$ on $[-4, 4]$, and evaluate $\\lim_{x \\to \\infty} \\frac{\\ln(x^2)}{\\sqrt{x}}$.",
-                             "hints":  [
-                                           "Critical point at $x = -1.5$: $f(-1.5) = -1.25$; endpoints $f(-4) = 5,\\; f(4) = 29$.",
-                                           "By L\u0027Hopital\u0027s Rule: $\\lim_{x\\to\\infty}\\frac{2/x}{1/(2\\sqrt{x})} = \\lim_{x\\to\\infty}\\frac{4}{\\sqrt{x}} = 0$."
-                                       ],
-                             "options":  [
-                                             "$\\text{Max} = 29,\\; \\text{Min} = -1.25$ and $\\text{Limit} = 0$",
-                                             "$\\text{Max} = 29,\\; \\text{Min} = 1$ and $\\text{Limit} = 0$",
-                                             "$\\text{Max} = 29,\\; \\text{Min} = -1.25$ and $\\text{Limit} = \\infty$",
-                                             "$\\text{Max} = 5,\\; \\text{Min} = -1.25$ and $\\text{Limit} = 2$"
-                                         ],
-                             "explanation":  "Absolute Max is $29$, Min is $-1.25$, and the limit is $0$.",
-                             "prompt_vi":  "Tìm giá trị lớn nhất, nhỏ nhất của $f(x) = x^2 + 3x + 1$ trên $[-4, 4]$ và tính $\\lim_{x \\to \\infty} \\frac{\\ln(x^2)}{\\sqrt{x}}$."
-                         },
-                         {
-                             "id":  "calc-mock-24-q6",
-                             "hints_vi":  [
-                                              "Đặt $u = \\cos(2x)$ thu được $\\frac{5}{48}$.",
-                                              "Nguyên hàm $\\frac{1}{2}\\sqrt{1+2x^2} \\to \\infty$ nên phân kỳ (Divergent)."
-                                          ],
-                             "options_vi":  [
-                                                "$\\frac{5}{48}$ và Phân kỳ (Divergent)",
-                                                "$\\frac{5}{24}$ và Phân kỳ (Divergent)",
-                                                "$\\frac{5}{48}$ và Hội tụ về $\\frac{1}{2}$",
-                                                "$\\frac{1}{12}$ và Phân kỳ (Divergent)"
-                                            ],
-                             "explanation_vi":  "Tích phân lượng giác bằng $\\frac{5}{48}$ và tích phân suy rộng phân kỳ.",
-                             "slot":  6,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q6",
-                             "prompt":  "Evaluate $\\int_0^{\\pi/6} \\sin^3(2x)\\,dx$ and determine the convergence of $\\int_0^{\\infty} \\frac{x}{\\sqrt{1 + 2x^2}}\\,dx$.",
-                             "hints":  [
-                                           "Let $u = \\cos(2x)$: $\\frac{1}{2}\\int_{1/2}^1 (1 - u^2)\\,du = \\frac{1}{2}\\left[\\left(1 - \\frac{1}{3}\\right) - \\left(\\frac{1}{2} - \\frac{1}{24}\\right)\\right] = \\frac{5}{48}$.",
-                                           "Antiderivative of $\\frac{x}{\\sqrt{1+2x^2}}$ is $\\frac{1}{2}\\sqrt{1+2x^2} \\to \\infty$ (Divergent)."
-                                       ],
-                             "options":  [
-                                             "$\\frac{5}{48}$ and Divergent",
-                                             "$\\frac{5}{24}$ and Divergent",
-                                             "$\\frac{5}{48}$ and Convergent to $\\frac{1}{2}$",
-                                             "$\\frac{1}{12}$ and Divergent"
-                                         ],
-                             "explanation":  "The trigonometric integral equals $\\frac{5}{48}$ and the improper integral diverges.",
-                             "prompt_vi":  "Tính $\\int_0^{\\pi/6} \\sin^3(2x)\\,dx$ và xét hội tụ của tích phân suy rộng $\\int_0^{\\infty} \\frac{x}{\\sqrt{1 + 2x^2}}\\,dx$."
-                         },
-                         {
-                             "id":  "calc-mock-24-q7",
-                             "hints_vi":  [
-                                              "Diện tích $= \\int_0^1 (3x^2 - 3x^3)\\,dx = \\frac{1}{4}$.",
-                                              "Thể tích vòng đệm $= \\pi\\int_0^1 (9x^4 - 9x^6)\\,dx = \\frac{18\\pi}{35}$."
-                                          ],
-                             "options_vi":  [
-                                                "$\\text{Diện tích} = \\frac{1}{4}$ và $V = \\frac{18\\pi}{35}$",
-                                                "$\\text{Diện tích} = \\frac{1}{2}$ và $V = \\frac{18\\pi}{35}$",
-                                                "$\\text{Diện tích} = \\frac{1}{4}$ và $V = \\frac{9\\pi}{35}$",
-                                                "$\\text{Diện tích} = \\frac{1}{3}$ và $V = \\frac{8\\pi}{15}$"
-                                            ],
-                             "explanation_vi":  "Diện tích bằng $\\frac{1}{4}$ và thể tích bằng $\\frac{18\\pi}{35}$.",
-                             "slot":  7,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q7",
-                             "prompt":  "For the region $R$ enclosed by $y = 3x^2$ and $y = 3x^3$, find its Area and the Volume obtained by rotating $R$ about the $x$-axis.",
-                             "hints":  [
-                                           "Area $= \\int_0^1 (3x^2 - 3x^3)\\,dx = 1 - \\frac{3}{4} = \\frac{1}{4}$.",
-                                           "Washer Volume $= \\pi\\int_0^1 (9x^4 - 9x^6)\\,dx = \\pi\\left(\\frac{9}{5} - \\frac{9}{7}\\right) = \\frac{18\\pi}{35}$."
-                                       ],
-                             "options":  [
-                                             "$\\text{Area} = \\frac{1}{4}$ and $V = \\frac{18\\pi}{35}$",
-                                             "$\\text{Area} = \\frac{1}{2}$ and $V = \\frac{18\\pi}{35}$",
-                                             "$\\text{Area} = \\frac{1}{4}$ and $V = \\frac{9\\pi}{35}$",
-                                             "$\\text{Area} = \\frac{1}{3}$ and $V = \\frac{8\\pi}{15}$"
-                                         ],
-                             "explanation":  "Area is $\\frac{1}{4}$ and volume of revolution is $\\frac{18\\pi}{35}$.",
-                             "prompt_vi":  "Cho miền $R$ giới hạn bởi $y = 3x^2$ và $y = 3x^3$. Tính diện tích (Area) và thể tích (Volume) khi quay $R$ quanh trục $Ox$."
-                         },
-                         {
-                             "id":  "calc-mock-24-q8",
-                             "hints_vi":  [
-                                              "$f(1) = -3,\\; f\u0027(1) = 9 \\implies (f^{-1})\u0027(-3) = \\frac{1}{9}$.",
-                                              "$s(2) = 3 + \\int_0^2 (2t+1)\\,dt = 3 + 6 = 9$."
-                                          ],
-                             "options_vi":  [
-                                                "$(f^{-1})\u0027(-3) = \\frac{1}{9}$ và $s(2) = 9$",
-                                                "$(f^{-1})\u0027(-3) = \\frac{1}{5}$ và $s(2) = 9$",
-                                                "$(f^{-1})\u0027(-3) = \\frac{1}{9}$ và $s(2) = 6$",
-                                                "$(f^{-1})\u0027(-3) = 9$ và $s(2) = 9$"
-                                            ],
-                             "explanation_vi":  "Kết quả là $\\frac{1}{9}$ và $s(2) = 9$.",
-                             "slot":  8,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q8",
-                             "prompt":  "Let $f(x) = x^5 + 4x - 8$. Find $(f^{-1})\u0027(-3)$. Also, a particle has velocity $v(t) = 2t + 1$ with $s(0) = 3$; find its position $s(2)$.",
-                             "hints":  [
-                                           "$f(1) = -3$ and $f\u0027(1) = 9 \\implies (f^{-1})\u0027(-3) = \\frac{1}{9}$.",
-                                           "$s(2) = s(0) + \\int_0^2 (2t+1)\\,dt = 3 + [t^2 + t]_0^2 = 3 + 6 = 9$."
-                                       ],
-                             "options":  [
-                                             "$(f^{-1})\u0027(-3) = \\frac{1}{9}$ and $s(2) = 9$",
-                                             "$(f^{-1})\u0027(-3) = \\frac{1}{5}$ and $s(2) = 9$",
-                                             "$(f^{-1})\u0027(-3) = \\frac{1}{9}$ and $s(2) = 6$",
-                                             "$(f^{-1})\u0027(-3) = 9$ and $s(2) = 9$"
-                                         ],
-                             "explanation":  "$(f^{-1})\u0027(-3) = \\frac{1}{9}$ and $s(2) = 9$.",
-                             "prompt_vi":  "Cho $f(x) = x^5 + 4x - 8$, tính $(f^{-1})\u0027(-3)$. Đồng thời, chất điểm có $v(t) = 2t + 1,\\; s(0) = 3$, tìm vị trí $s(2)$."
-                         },
-                         {
-                             "id":  "calc-mock-24-q9",
-                             "hints_vi":  [
-                                              "FTC + Chain Rule: $F\u0027(1) = 3(1)^2\\sqrt{1+1} = 3\\sqrt{2}$.",
-                                              "Với $\\Delta x = 0.2$ và các điểm giữa $0.1, 0.3, 0.5, 0.7, 0.9 \\implies M_5 \\approx 1.110$."
-                                          ],
-                             "options_vi":  [
-                                                "$F\u0027(1) = 3\\sqrt{2}$ và $M_5 \\approx 1.110$",
-                                                "$F\u0027(1) = \\sqrt{2}$ và $M_5 \\approx 1.110$",
-                                                "$F\u0027(1) = 3\\sqrt{2}$ và $M_5 \\approx 1.414$",
-                                                "$F\u0027(1) = 6\\sqrt{2}$ và $M_5 \\approx 0.950$"
-                                            ],
-                             "explanation_vi":  "$F\u0027(1) = 3\\sqrt{2}$ và $M_5 \\approx 1.110$.",
-                             "slot":  9,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q9",
-                             "prompt":  "Let $F(x) = \\int_1^{x^3} \\sqrt{t^3 + 1}\\,dt$. Find $F\u0027(1)$ and the Midpoint Rule ($n = 5$) approximation of $\\int_0^1 \\sqrt{1 + x^3}\\,dx$.",
-                             "hints":  [
-                                           "By FTC + Chain Rule: $F\u0027(x) = 3x^2\\sqrt{x^9 + 1} \\implies F\u0027(1) = 3\\sqrt{2}$.",
-                                           "With $\\Delta x = 0.2$ and midpoints $0.1, 0.3, 0.5, 0.7, 0.9$, $M_5 \\approx 1.110$."
-                                       ],
-                             "options":  [
-                                             "$F\u0027(1) = 3\\sqrt{2}$ and $M_5 \\approx 1.110$",
-                                             "$F\u0027(1) = \\sqrt{2}$ and $M_5 \\approx 1.110$",
-                                             "$F\u0027(1) = 3\\sqrt{2}$ and $M_5 \\approx 1.414$",
-                                             "$F\u0027(1) = 6\\sqrt{2}$ and $M_5 \\approx 0.950$"
-                                         ],
-                             "explanation":  "$F\u0027(1) = 3\\sqrt{2}$ and $M_5 \\approx 1.110$.",
-                             "prompt_vi":  "Cho $F(x) = \\int_1^{x^3} \\sqrt{t^3 + 1}\\,dt$. Tính $F\u0027(1)$ và xấp xỉ $\\int_0^1 \\sqrt{1 + x^3}\\,dx$ bằng quy tắc Midpoint Rule với $n = 5$."
-                         },
-                         {
-                             "id":  "calc-mock-24-q10",
-                             "hints_vi":  [
-                                              "Giải $C\u0027(t) = 0 \\implies t^2 = 0.81$.",
-                                              "Với $t \\ge 0 \\implies t = 0.9$ giờ."
-                                          ],
-                             "options_vi":  [
-                                                "$t = 0.9$ giờ",
-                                                "$t = 0.81$ giờ",
-                                                "$t = 0.7$ giờ",
-                                                "$t = 1.8$ giờ"
-                                            ],
-                             "explanation_vi":  "Đặt $C\u0027(t) = 0$ thu được $t = 0.9$ giờ.",
-                             "slot":  10,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q10",
-                             "prompt":  "The concentration of a drug $t$ hours after injection is $C(t) = \\frac{0.7t}{t^2 + 0.81}$ ($t \\ge 0$). When does maximum concentration occur?",
-                             "hints":  [
-                                           "$C\u0027(t) = \\frac{0.7(0.81 - t^2)}{(t^2 + 0.81)^2} = 0 \\implies t^2 = 0.81$.",
-                                           "Since $t \\ge 0$, $t = 0.9$ hours."
-                                       ],
-                             "options":  [
-                                             "$t = 0.9$ hours",
-                                             "$t = 0.81$ hours",
-                                             "$t = 0.7$ hours",
-                                             "$t = 1.8$ hours"
-                                         ],
-                             "explanation":  "Setting $C\u0027(t) = 0$ gives $t = \\sqrt{0.81} = 0.9$ hours.",
-                             "prompt_vi":  "Nồng độ thuốc sau $t$ giờ tiêm là $C(t) = \\frac{0.7t}{t^2 + 0.81}$ ($t \\ge 0$). Nồng độ đạt cực đại vào thời điểm nào?"
-                         },
-                         {
-                             "id":  "calc-mock-24-q11",
-                             "hints_vi":  [
-                                              "$x = \\frac{\\ln(100) - 2}{5} \\approx 0.5210$.",
-                                              "Xét hàm hiệu $h(t) = s_1(t) - s_2(t)$ thỏa $h(0) = h(T) = 0$, áp dụng Định lý Rolle."
-                                          ],
-                             "options_vi":  [
-                                                "$x \\approx 0.5210$ và Định lý Rolle (Rolle\u0027s Theorem)",
-                                                "$x \\approx 0.9210$ và Định lý Rolle",
-                                                "$x \\approx 0.5210$ và Định lý Kẹp",
-                                                "$x \\approx 1.3210$ và Định lý Giá trị Trung gian"
-                                            ],
-                             "explanation_vi":  "Nghiệm $x \\approx 0.5210$ và dùng Định lý Rolle (Rolle\u0027s Theorem).",
-                             "slot":  11,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2024 · Q11",
-                             "prompt":  "Solve $e^{2 + 5x} = 100$ (rounded to 4 decimals), and name the theorem proving two runners who start and finish tied must share the same speed at some instant.",
-                             "hints":  [
-                                           "$2 + 5x = \\ln(100) \\approx 4.6052 \\implies x = \\frac{\\ln(100) - 2}{5} \\approx 0.5210$.",
-                                           "Apply Rolle\u0027s Theorem to $h(t) = s_1(t) - s_2(t)$ since $h(0) = h(T) = 0$."
-                                       ],
-                             "options":  [
-                                             "$x \\approx 0.5210$ and Rolle\u0027s Theorem",
-                                             "$x \\approx 0.9210$ and Rolle\u0027s Theorem",
-                                             "$x \\approx 0.5210$ and Squeeze Theorem",
-                                             "$x \\approx 1.3210$ and Intermediate Value Theorem"
-                                         ],
-                             "explanation":  "$x = (\\ln 100 - 2)/5 \\approx 0.5210$, and Rolle\u0027s Theorem guarantees $h\u0027(c) = 0 \\implies v_1(c) = v_2(c)$.",
-                             "prompt_vi":  "Giải phương trình $e^{2 + 5x} = 100$ (làm tròn 4 chữ số thập phân) và nêu định lý chứng minh 2 vận động viên xuất phát và về đích hòa nhau phải có lúc cùng vận tốc."
-                         },
-                         {
-                             "id":  "calc-mock-25-q1",
-                             "hints_vi":  [
-                                              "$(x-1)(x-3) \u003e 0 \\implies (-\\infty, 1) \\cup (3, \\infty)$.",
-                                              "$h(2) = 8 \\implies g(8) = 2\\sqrt{2}$."
-                                          ],
-                             "options_vi":  [
-                                                "$(-\\infty, 1) \\cup (3, \\infty)$ và $2\\sqrt{2}$",
-                                                "$(1, 3)$ và $2\\sqrt{2}$",
-                                                "$(-\\infty, 1] \\cup [3, \\infty)$ và $8$",
-                                                "$(-\\infty, 1) \\cup (3, \\infty)$ và $4$"
-                                            ],
-                             "explanation_vi":  "Tập xác định là $(-\\infty, 1) \\cup (3, \\infty)$ và $(g \\circ h)(2) = 2\\sqrt{2}$.",
-                             "slot":  1,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q1",
-                             "prompt":  "Find the domain of $f(x) = \\ln(x^2 - 4x + 3)$ and evaluate $(g \\circ h)(2)$ where $g(x) = \\sqrt{x}$ and $h(x) = x^2 + x + 2$.",
-                             "hints":  [
-                                           "$(x-1)(x-3) \u003e 0 \\implies (-\\infty, 1) \\cup (3, \\infty)$.",
-                                           "$h(2) = 8 \\implies g(8) = 2\\sqrt{2}$."
-                                       ],
-                             "options":  [
-                                             "$(-\\infty, 1) \\cup (3, \\infty)$ and $2\\sqrt{2}$",
-                                             "$(1, 3)$ and $2\\sqrt{2}$",
-                                             "$(-\\infty, 1] \\cup [3, \\infty)$ and $8$",
-                                             "$(-\\infty, 1) \\cup (3, \\infty)$ and $4$"
-                                         ],
-                             "explanation":  "Domain is $(-\\infty, 1) \\cup (3, \\infty)$ and $(g \\circ h)(2) = 2\\sqrt{2}$.",
-                             "prompt_vi":  "Tìm tập xác định (Domain) của $f(x) = \\ln(x^2 - 4x + 3)$ và tính $(g \\circ h)(2)$ với $g(x) = \\sqrt{x},\\; h(x) = x^2 + x + 2$."
-                         },
-                         {
-                             "id":  "calc-mock-25-q2",
-                             "hints_vi":  [
-                                              "Giới hạn hai phía đều bằng $4$ nên liên tục tại $x = 2$.",
-                                              "Đạo hàm trái $4 \\ne$ đạo hàm phải $3$ nên không khả vi."
-                                          ],
-                             "options_vi":  [
-                                                "Liên tục tại $x = 2$, nhưng KHÔNG khả vi (đạo hàm trái $4 \\ne$ đạo hàm phải $3$)",
-                                                "Vừa liên tục vừa khả vi tại $x = 2$",
-                                                "Gián đoạn tại $x = 2$",
-                                                "Khả vi với $f\u0027(2) = 4$"
-                                            ],
-                             "explanation_vi":  "Liên tục tại $x = 2$ nhưng không khả vi vì $4 \\ne 3$.",
-                             "slot":  2,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q2",
-                             "prompt":  "Let $f(x) = \\begin{cases} x^2 \u0026 x \u003c 2 \\\\ 3x - 2 \u0026 x \\ge 2 \\end{cases}$. Which statement is true at $x = 2$?",
-                             "hints":  [
-                                           "Limits at $x = 2$: $2^2 = 4$ and $3(2) - 2 = 4$ (continuous).",
-                                           "Derivatives: $f\u0027_-(2) = 2(2) = 4$ vs $f\u0027_+(2) = 3$ (not differentiable)."
-                                       ],
-                             "options":  [
-                                             "Continuous at $x = 2$, but NOT differentiable ($f\u0027_-(2) = 4 \\ne f\u0027_+(2) = 3$)",
-                                             "Both continuous and differentiable at $x = 2$",
-                                             "Discontinuous at $x = 2$",
-                                             "Differentiable with $f\u0027(2) = 4$"
-                                         ],
-                             "explanation":  "Continuous at $x = 2$ (both sides equal $4$), but non-differentiable since $4 \\ne 3$.",
-                             "prompt_vi":  "Cho hàm số $f(x) = \\begin{cases} x^2 \u0026 x \u003c 2 \\\\ 3x - 2 \u0026 x \\ge 2 \\end{cases}$. Phát biểu nào đúng tại $x = 2$?"
-                         },
-                         {
-                             "id":  "calc-mock-25-q3",
-                             "hints_vi":  [
-                                              "Trên $[-3, 0]$, $f(x) = x + 3 \\implies f(-2) = 1,\\; f\u0027(-2) = 1$.",
-                                              "Tính $g(-2) = 3(1) = 3$ và $g\u0027(-2) = (-3)(1) + 3(1) = 0$."
-                                          ],
-                             "options_vi":  [
-                                                "$g(-2) = 3$ và $g\u0027(-2) = 0$",
-                                                "$g(-2) = 3$ và $g\u0027(-2) = 6$",
-                                                "$g(-2) = 1$ và $g\u0027(-2) = 0$",
-                                                "$g(-2) = 3$ và $g\u0027(-2) = -3$"
-                                            ],
-                             "explanation_vi":  "Với $f(-2) = 1, f\u0027(-2) = 1$ thu được $g(-2) = 3$ và $g\u0027(-2) = 0$.",
-                             "slot":  3,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q3",
-                             "prompt":  "A piecewise-linear graph of $f$ passes through $(-3, 0),\\; (0, 3),\\; (2, 1),\\; (4, 2)$. Let $g(x) = (x^2 + x + 1)f(x)$. Find $g(-2)$ and $g\u0027(-2)$.",
-                             "hints":  [
-                                           "On $[-3, 0]$, the line from $(-3,0)$ to $(0,3)$ is $f(x) = x + 3$, so $f(-2) = 1,\\; f\u0027(-2) = 1$.",
-                                           "$g(-2) = (4 - 2 + 1)(1) = 3$; $g\u0027(-2) = (2(-2)+1)(1) + (3)(1) = -3 + 3 = 0$."
-                                       ],
-                             "options":  [
-                                             "$g(-2) = 3$ and $g\u0027(-2) = 0$",
-                                             "$g(-2) = 3$ and $g\u0027(-2) = 6$",
-                                             "$g(-2) = 1$ and $g\u0027(-2) = 0$",
-                                             "$g(-2) = 3$ and $g\u0027(-2) = -3$"
-                                         ],
-                             "explanation":  "With $f(-2) = 1$ and $f\u0027(-2) = 1$, $g(-2) = 3$ and $g\u0027(-2) = 0$.",
-                             "prompt_vi":  "Cho đồ thị $f$ gấp khúc qua $(-3, 0),\\; (0, 3),\\; (2, 1),\\; (4, 2)$ và $g(x) = (x^2 + x + 1)f(x)$. Tính $g(-2)$ và $g\u0027(-2)$."
-                         },
-                         {
-                             "id":  "calc-mock-25-q4",
-                             "hints_vi":  [
-                                              "Áp dụng Product + Chain Rule tìm $f\u0027(x)$.",
-                                              "Giải $y(x+1) = 2x - 3 \\implies h^{-1}(x) = \\frac{x + 3}{2 - x}$."
-                                          ],
-                             "options_vi":  [
-                                                "$f\u0027(x) = 2x\\sin(x^2+x+1) + (x^2+1)(2x+1)\\cos(x^2+x+1)$ và $h^{-1}(x) = \\frac{x + 3}{2 - x}$",
-                                                "$f\u0027(x) = 2x\\cos(x^2+x+1)$ và $h^{-1}(x) = \\frac{x + 3}{2 - x}$",
-                                                "$f\u0027(x) = 2x\\sin(x^2+x+1) + (x^2+1)(2x+1)\\cos(x^2+x+1)$ và $h^{-1}(x) = \\frac{x - 3}{2 + x}$",
-                                                "$f\u0027(x) = (x^2+1)(2x+1)\\cos(x^2+x+1)$ và $h^{-1}(x) = \\frac{3 - x}{x - 2}$"
-                                            ],
-                             "explanation_vi":  "Kết quả đạo hàm theo Product/Chain Rule và hàm ngược là $\\frac{x+3}{2-x}$.",
-                             "slot":  4,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q4",
-                             "prompt":  "Find $f\u0027(x)$ for $f(x) = (x^2 + 1)\\sin(x^2 + x + 1)$, and find the inverse $h^{-1}(x)$ of $h(x) = \\frac{2x - 3}{x + 1}$.",
-                             "hints":  [
-                                           "Apply Product + Chain Rule for $f\u0027(x)$.",
-                                           "Solve $y(x+1) = 2x - 3 \\implies x(2 - y) = y + 3 \\implies h^{-1}(x) = \\frac{x + 3}{2 - x}$."
-                                       ],
-                             "options":  [
-                                             "$f\u0027(x) = 2x\\sin(x^2+x+1) + (x^2+1)(2x+1)\\cos(x^2+x+1)$ and $h^{-1}(x) = \\frac{x + 3}{2 - x}$",
-                                             "$f\u0027(x) = 2x\\cos(x^2+x+1)$ and $h^{-1}(x) = \\frac{x + 3}{2 - x}$",
-                                             "$f\u0027(x) = 2x\\sin(x^2+x+1) + (x^2+1)(2x+1)\\cos(x^2+x+1)$ and $h^{-1}(x) = \\frac{x - 3}{2 + x}$",
-                                             "$f\u0027(x) = (x^2+1)(2x+1)\\cos(x^2+x+1)$ and $h^{-1}(x) = \\frac{3 - x}{x - 2}$"
-                                         ],
-                             "explanation":  "Product + Chain Rule yields $f\u0027(x)$ and solving for $x$ yields $h^{-1}(x) = \\frac{x+3}{2-x}$.",
-                             "prompt_vi":  "Tìm $f\u0027(x)$ của $f(x) = (x^2 + 1)\\sin(x^2 + x + 1)$ và hàm ngược $h^{-1}(x)$ của $h(x) = \\frac{2x - 3}{x + 1}$."
-                         },
-                         {
-                             "id":  "calc-mock-25-q5",
-                             "hints_vi":  [
-                                              "Đỉnh parabol $x = 2 \\implies f(2) = 1$; hai đầu mút đều bằng $10$.",
-                                              "Dùng L\u0027Hopital cho giới hạn bằng $0$."
-                                          ],
-                             "options_vi":  [
-                                                "$\\text{Max} = 10,\\; \\text{Min} = 1$ và $\\text{Giới hạn} = 0$",
-                                                "$\\text{Max} = 10,\\; \\text{Min} = 5$ và $\\text{Giới hạn} = 0$",
-                                                "$\\text{Max} = 10,\\; \\text{Min} = 1$ và $\\text{Giới hạn} = 3$",
-                                                "$\\text{Max} = 5,\\; \\text{Min} = 1$ và $\\text{Giới hạn} = 0$"
-                                            ],
-                             "explanation_vi":  "Max = $10$, Min = $1$ và giới hạn bằng $0$.",
-                             "slot":  5,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q5",
-                             "prompt":  "Find the absolute max and min of $f(x) = x^2 - 4x + 5$ on $[-1, 5]$, and evaluate $\\lim_{x \\to \\infty} \\frac{\\ln(x^3)}{x}$.",
-                             "hints":  [
-                                           "Vertex at $x = 2$: $f(2) = 1$; endpoints $f(-1) = 10,\\; f(5) = 10$.",
-                                           "By L\u0027Hopital: $\\lim_{x\\to\\infty}\\frac{3/x}{1} = 0$."
-                                       ],
-                             "options":  [
-                                             "$\\text{Max} = 10,\\; \\text{Min} = 1$ and $\\text{Limit} = 0$",
-                                             "$\\text{Max} = 10,\\; \\text{Min} = 5$ and $\\text{Limit} = 0$",
-                                             "$\\text{Max} = 10,\\; \\text{Min} = 1$ and $\\text{Limit} = 3$",
-                                             "$\\text{Max} = 5,\\; \\text{Min} = 1$ and $\\text{Limit} = 0$"
-                                         ],
-                             "explanation":  "Absolute Max $= 10$, Min $= 1$, and $\\lim_{x\\to\\infty}\\frac{3\\ln x}{x} = 0$.",
-                             "prompt_vi":  "Tìm giá trị lớn nhất, nhỏ nhất của $f(x) = x^2 - 4x + 5$ trên $[-1, 5]$ và tính $\\lim_{x \\to \\infty} \\frac{\\ln(x^3)}{x}$."
-                         },
-                         {
-                             "id":  "calc-mock-25-q6",
-                             "hints_vi":  [
-                                              "Hạ bậc $\\sin^2(2x) = \\frac{1 - \\cos(4x)}{2}$ thu được $\\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$.",
-                                              "Giới hạn $\\frac{1}{2}\\ln(1+b^2) \\to \\infty$ nên phân kỳ (Divergent)."
-                                          ],
-                             "options_vi":  [
-                                                "$\\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$ và Phân kỳ (Divergent)",
-                                                "$\\frac{\\pi}{12} + \\frac{\\sqrt{3}}{16}$ và Phân kỳ (Divergent)",
-                                                "$\\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$ và Hội tụ về $\\frac{1}{2}$",
-                                                "$\\frac{\\pi}{6} - \\frac{\\sqrt{3}}{8}$ và Phân kỳ (Divergent)"
-                                            ],
-                             "explanation_vi":  "Kết quả tích phân là $\\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$ và tích phân suy rộng phân kỳ.",
-                             "slot":  6,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q6",
-                             "prompt":  "Evaluate $\\int_0^{\\pi/6} \\sin^2(2x)\\,dx$ and determine the convergence of $\\int_0^{\\infty} \\frac{x}{1 + x^2}\\,dx$.",
-                             "hints":  [
-                                           "Use half-angle identity $\\sin^2(2x) = \\frac{1 - \\cos(4x)}{2}$: $\\left[\\frac{x}{2} - \\frac{\\sin(4x)}{8}\\right]_0^{\\pi/6} = \\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$.",
-                                           "$\\lim_{b\\to\\infty}\\frac{1}{2}\\ln(1+b^2) = \\infty$ (Divergent)."
-                                       ],
-                             "options":  [
-                                             "$\\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$ and Divergent",
-                                             "$\\frac{\\pi}{12} + \\frac{\\sqrt{3}}{16}$ and Divergent",
-                                             "$\\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$ and Convergent to $\\frac{1}{2}$",
-                                             "$\\frac{\\pi}{6} - \\frac{\\sqrt{3}}{8}$ and Divergent"
-                                         ],
-                             "explanation":  "The definite integral is $\\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$ and the improper integral diverges.",
-                             "prompt_vi":  "Tính $\\int_0^{\\pi/6} \\sin^2(2x)\\,dx$ và xét hội tụ của tích phân suy rộng $\\int_0^{\\infty} \\frac{x}{1 + x^2}\\,dx$."
-                         },
-                         {
-                             "id":  "calc-mock-25-q7",
-                             "hints_vi":  [
-                                              "Diện tích $= \\int_0^1 (2x - 2x^2)\\,dx = \\frac{1}{3}$.",
-                                              "Thể tích vòng đệm $= \\pi\\int_0^1 (4x^2 - 4x^4)\\,dx = \\frac{8\\pi}{15}$."
-                                          ],
-                             "options_vi":  [
-                                                "$\\text{Diện tích} = \\frac{1}{3}$ và $V = \\frac{8\\pi}{15}$",
-                                                "$\\text{Diện tích} = \\frac{1}{6}$ và $V = \\frac{8\\pi}{15}$",
-                                                "$\\text{Diện tích} = \\frac{1}{3}$ và $V = \\frac{4\\pi}{15}$",
-                                                "$\\text{Diện tích} = \\frac{2}{3}$ và $V = \\frac{8\\pi}{3}$"
-                                            ],
-                             "explanation_vi":  "Diện tích bằng $\\frac{1}{3}$ và thể tích bằng $\\frac{8\\pi}{15}$.",
-                             "slot":  7,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q7",
-                             "prompt":  "For the region $R$ enclosed by $y = 2x$ and $y = 2x^2$, find its Area and the Volume obtained by rotating $R$ about the $x$-axis.",
-                             "hints":  [
-                                           "Area $= \\int_0^1 (2x - 2x^2)\\,dx = 1 - \\frac{2}{3} = \\frac{1}{3}$.",
-                                           "Washer Volume $= \\pi\\int_0^1 (4x^2 - 4x^4)\\,dx = \\frac{8\\pi}{15}$."
-                                       ],
-                             "options":  [
-                                             "$\\text{Area} = \\frac{1}{3}$ and $V = \\frac{8\\pi}{15}$",
-                                             "$\\text{Area} = \\frac{1}{6}$ and $V = \\frac{8\\pi}{15}$",
-                                             "$\\text{Area} = \\frac{1}{3}$ and $V = \\frac{4\\pi}{15}$",
-                                             "$\\text{Area} = \\frac{2}{3}$ and $V = \\frac{8\\pi}{3}$"
-                                         ],
-                             "explanation":  "Area is $\\frac{1}{3}$ and volume is $\\frac{8\\pi}{15}$.",
-                             "prompt_vi":  "Cho miền $R$ giới hạn bởi $y = 2x$ và $y = 2x^2$. Tính diện tích (Area) và thể tích (Volume) khi quay $R$ quanh trục $Ox$."
-                         },
-                         {
-                             "id":  "calc-mock-25-q8",
-                             "hints_vi":  [
-                                              "$f\u0027(1) = 5 \\implies (f^{-1})\u0027(1) = \\frac{1}{5}$.",
-                                              "$s(1) = 1 + \\int_0^1 (3t^2+2)\\,dt = 1 + 3 = 4$."
-                                          ],
-                             "options_vi":  [
-                                                "$(f^{-1})\u0027(1) = \\frac{1}{5}$ và $s(1) = 4$",
-                                                "$(f^{-1})\u0027(1) = \\frac{1}{2}$ và $s(1) = 4$",
-                                                "$(f^{-1})\u0027(1) = \\frac{1}{5}$ và $s(1) = 3$",
-                                                "$(f^{-1})\u0027(1) = 5$ và $s(1) = 4$"
-                                            ],
-                             "explanation_vi":  "Kết quả là $\\frac{1}{5}$ và $s(1) = 4$.",
-                             "slot":  8,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q8",
-                             "prompt":  "For $f(x) = x^3 + 2x - 1$, find $(f^{-1})\u0027(1)$ (via $1/f\u0027(1)$). Also, a particle has $v(t) = 3t^2 + 2$ with $s(0) = 1$; find $s(1)$.",
-                             "hints":  [
-                                           "$f\u0027(x) = 3x^2 + 2 \\implies f\u0027(1) = 5 \\implies 1/f\u0027(1) = \\frac{1}{5}$.",
-                                           "$s(1) = 1 + \\int_0^1 (3t^2 + 2)\\,dt = 1 + [t^3 + 2t]_0^1 = 1 + 3 = 4$."
-                                       ],
-                             "options":  [
-                                             "$(f^{-1})\u0027(1) = \\frac{1}{5}$ and $s(1) = 4$",
-                                             "$(f^{-1})\u0027(1) = \\frac{1}{2}$ and $s(1) = 4$",
-                                             "$(f^{-1})\u0027(1) = \\frac{1}{5}$ and $s(1) = 3$",
-                                             "$(f^{-1})\u0027(1) = 5$ and $s(1) = 4$"
-                                         ],
-                             "explanation":  "$(f^{-1})\u0027(1) = \\frac{1}{5}$ and $s(1) = 4$.",
-                             "prompt_vi":  "Cho $f(x) = x^3 + 2x - 1$, tính $(f^{-1})\u0027(1)$ (theo công thức $1/f\u0027(1)$). Đồng thời, chất điểm có $v(t) = 3t^2 + 2,\\; s(0) = 1$, tìm $s(1)$."
-                         },
-                         {
-                             "id":  "calc-mock-25-q9",
-                             "hints_vi":  [
-                                              "$F\u0027(2) = 4\\sqrt{20} = 8\\sqrt{5}$.",
-                                              "Với $\\Delta x = 0.5$ và các điểm giữa $0.25, 0.75, 1.25, 1.75 \\implies M_4 \\approx 3.22$."
-                                          ],
-                             "options_vi":  [
-                                                "$F\u0027(2) = 8\\sqrt{5}$ và $M_4 \\approx 3.22$",
-                                                "$F\u0027(2) = 4\\sqrt{5}$ và $M_4 \\approx 3.22$",
-                                                "$F\u0027(2) = 8\\sqrt{5}$ và $M_4 \\approx 4.50$",
-                                                "$F\u0027(2) = 2\\sqrt{5}$ và $M_4 \\approx 2.15$"
-                                            ],
-                             "explanation_vi":  "$F\u0027(2) = 8\\sqrt{5}$ và $M_4 \\approx 3.22$.",
-                             "slot":  9,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q9",
-                             "prompt":  "Let $F(x) = \\int_0^{x^2} \\sqrt{t^2 + 4}\\,dt$. Find $F\u0027(2)$ and the Midpoint Rule ($n = 4$) approximation of $\\int_0^2 \\sqrt{1 + x^3}\\,dx$.",
-                             "hints":  [
-                                           "$F\u0027(x) = 2x\\sqrt{x^4 + 4} \\implies F\u0027(2) = 4\\sqrt{20} = 8\\sqrt{5}$.",
-                                           "With $\\Delta x = 0.5$ and midpoints $0.25, 0.75, 1.25, 1.75$, $M_4 \\approx 3.22$."
-                                       ],
-                             "options":  [
-                                             "$F\u0027(2) = 8\\sqrt{5}$ and $M_4 \\approx 3.22$",
-                                             "$F\u0027(2) = 4\\sqrt{5}$ and $M_4 \\approx 3.22$",
-                                             "$F\u0027(2) = 8\\sqrt{5}$ and $M_4 \\approx 4.50$",
-                                             "$F\u0027(2) = 2\\sqrt{5}$ and $M_4 \\approx 2.15$"
-                                         ],
-                             "explanation":  "$F\u0027(2) = 8\\sqrt{5}$ and $M_4 \\approx 3.22$.",
-                             "prompt_vi":  "Cho $F(x) = \\int_0^{x^2} \\sqrt{t^2 + 4}\\,dt$. Tính $F\u0027(2)$ và xấp xỉ $\\int_0^2 \\sqrt{1 + x^3}\\,dx$ bằng Midpoint Rule với $n = 4$."
-                         },
-                         {
-                             "id":  "calc-mock-25-q10",
-                             "hints_vi":  [
-                                              "Giải $F\u0027(t) = 0 \\implies t = 5$ giờ (11:00 sáng).",
-                                              "Tính $F(5) = \\frac{600}{50} = 12$."
-                                          ],
-                             "options_vi":  [
-                                                "$t = 5$ giờ (11:00 sáng), $\\max = 12$",
-                                                "$t = 25$ giờ, $\\max = 60$",
-                                                "$t = 5$ giờ (11:00 sáng), $\\max = 24$",
-                                                "$t = 10$ giờ, $\\max = 9.6$"
-                                            ],
-                             "explanation_vi":  "Cực đại bằng $12$ đạt tại $t = 5$ giờ (11:00 sáng).",
-                             "slot":  10,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q10",
-                             "prompt":  "Highway traffic flow is $F(t) = \\frac{120t}{t^2 + 25}$ ($t \\ge 0$ hours after 6:00 a.m.). Find when flow is maximized and the maximum value.",
-                             "hints":  [
-                                           "$F\u0027(t) = \\frac{120(25 - t^2)}{(t^2 + 25)^2} = 0 \\implies t = 5$ hours (11:00 a.m.).",
-                                           "$F(5) = \\frac{600}{50} = 12$."
-                                       ],
-                             "options":  [
-                                             "$t = 5$ hours (11:00 a.m.), $\\max = 12$",
-                                             "$t = 25$ hours, $\\max = 60$",
-                                             "$t = 5$ hours (11:00 a.m.), $\\max = 24$",
-                                             "$t = 10$ hours, $\\max = 9.6$"
-                                         ],
-                             "explanation":  "Maximum traffic flow of $12$ occurs at $t = 5$ hours (11:00 a.m.).",
-                             "prompt_vi":  "Lưu lượng giao thông $F(t) = \\frac{120t}{t^2 + 25}$ ($t \\ge 0$ giờ sau 6:00 sáng). Tìm thời điểm lưu lượng cực đại và giá trị cực đại."
-                         },
-                         {
-                             "id":  "calc-mock-25-q11",
-                             "hints_vi":  [
-                                              "Đặt $g(x) = x - e^{-x},\\; g\u0027(x) = 1 + e^{-x}$. Lặp $x_{n+1} = x_n - \\frac{g(x_n)}{g\u0027(x_n)}$.",
-                                              "Tính được $x_1 \\approx 0.5663,\\; x_2 \\approx 0.5671 \\implies 0.567$."
-                                          ],
-                             "options_vi":  [
-                                                "$x_1 \\approx 0.5663,\\; x_2 \\approx 0.5671 \\implies 0.567$",
-                                                "$x_1 \\approx 0.6065,\\; x_2 \\approx 0.5452 \\implies 0.545$",
-                                                "$x_1 \\approx 0.5000,\\; x_2 \\approx 0.5500 \\implies 0.550$",
-                                                "$x_1 \\approx 0.6321,\\; x_2 \\approx 0.6321 \\implies 0.632$"
-                                            ],
-                             "explanation_vi":  "Lặp Newton cho $x_1 \\approx 0.5663,\\; x_2 \\approx 0.5671$, nghiệm là $0.567$.",
-                             "slot":  11,
-                             "answer":  0,
-                             "type":  "mcq",
-                             "source":  "ECE 2025 · Q11",
-                             "prompt":  "Use Newton\u0027s Method to solve $x = e^{-x}$ starting at $x_0 = 0.5$. What are $x_1$, $x_2$, and the root rounded to 3 decimal places?",
-                             "hints":  [
-                                           "Let $g(x) = x - e^{-x}$, $g\u0027(x) = 1 + e^{-x}$. Iterate $x_{n+1} = x_n - \\frac{x_n - e^{-x_n}}{1 + e^{-x_n}}$.",
-                                           "$x_1 \\approx 0.5663,\\; x_2 \\approx 0.5671$, converging to $0.567$."
-                                       ],
-                             "options":  [
-                                             "$x_1 \\approx 0.5663,\\; x_2 \\approx 0.5671 \\implies 0.567$",
-                                             "$x_1 \\approx 0.6065,\\; x_2 \\approx 0.5452 \\implies 0.545$",
-                                             "$x_1 \\approx 0.5000,\\; x_2 \\approx 0.5500 \\implies 0.550$",
-                                             "$x_1 \\approx 0.6321,\\; x_2 \\approx 0.6321 \\implies 0.632$"
-                                         ],
-                             "explanation":  "Newton\u0027s iterations give $x_1 \\approx 0.5663$ and $x_2 \\approx 0.5671$, so the root is $0.567$.",
-                             "prompt_vi":  "Dùng phương pháp Newton (Newton\u0027s Method) giải $x = e^{-x}$ với $x_0 = 0.5$. Tìm $x_1,\\; x_2$ và nghiệm làm tròn 3 chữ số thập phân."
-                         }
-                     ]
+    "mockExamPool": [
+      {
+        "id": "calc-mock-24-q1",
+        "slot": 1,
+        "source": "VGU ECE 2024 - Q1",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q1] (a) Find the domain of the function $f(x) = \\frac{1}{\\sqrt{x^2 - 3x + 2}}$. (b) Let $g(x) = x^3 + 3x + 1$ and $h(x) = \\sqrt{x}$. Find $(g \\circ h)(2)$.",
+        "prompt_vi": "[VGU ECE 2024 - Q1] (a) Tìm tập xác định (Domain) của hàm số $f(x) = \\frac{1}{\\sqrt{x^2 - 3x + 2}}$. (b) Cho $g(x) = x^3 + 3x + 1$ và $h(x) = \\sqrt{x}$. Tính $(g \\circ h)(2)$.",
+        "options": [
+          "$(a)\\; (-\\infty, 1) \\cup (2, \\infty);\\quad (b)\\; 5\\sqrt{2} + 1$",
+          "$(a)\\; (1, 2);\\quad (b)\\; 5\\sqrt{2} + 1$",
+          "$(a)\\; (-\\infty, 1] \\cup [2, \\infty);\\quad (b)\\; 3\\sqrt{2} + 1$",
+          "$(a)\\; (-\\infty, 1) \\cup (2, \\infty);\\quad (b)\\; 15$"
+        ],
+        "options_vi": [
+          "$(a)\\; (-\\infty, 1) \\cup (2, \\infty);\\quad (b)\\; 5\\sqrt{2} + 1$",
+          "$(a)\\; (1, 2);\\quad (b)\\; 5\\sqrt{2} + 1$",
+          "$(a)\\; (-\\infty, 1] \\cup [2, \\infty);\\quad (b)\\; 3\\sqrt{2} + 1$",
+          "$(a)\\; (-\\infty, 1) \\cup (2, \\infty);\\quad (b)\\; 15$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), the expression inside the square root in the denominator must be strictly positive: $x^2 - 3x + 2 = (x - 1)(x - 2) > 0$.",
+          "Solving $(x - 1)(x - 2) > 0$ gives $x < 1$ or $x > 2$, i.e., $(-\\infty, 1) \\cup (2, \\infty)$.",
+          "For (b), $h(2) = \\sqrt{2}$, so $(g \\circ h)(2) = g(\\sqrt{2}) = (\\sqrt{2})^3 + 3\\sqrt{2} + 1 = 2\\sqrt{2} + 3\\sqrt{2} + 1 = 5\\sqrt{2} + 1$."
+        ],
+        "hints_vi": [
+          "Với câu (a), biểu thức dưới căn ở mẫu phải dương ngặt: $x^2 - 3x + 2 = (x - 1)(x - 2) > 0$.",
+          "Giải $(x - 1)(x - 2) > 0$ ta được $x < 1$ hoặc $x > 2$, tức tập xác định $(-\\infty, 1) \\cup (2, \\infty)$.",
+          "Với câu (b), $h(2) = \\sqrt{2}$, suy ra $(g \\circ h)(2) = g(\\sqrt{2}) = (\\sqrt{2})^3 + 3\\sqrt{2} + 1 = 2\\sqrt{2} + 3\\sqrt{2} + 1 = 5\\sqrt{2} + 1$."
+        ],
+        "explanation": "Since $x^2 - 3x + 2 = (x - 1)(x - 2) > 0$, the domain is $(-\\infty, 1) \\cup (2, \\infty)$. For the composition, $(g \\circ h)(2) = g(\\sqrt{2}) = 2\\sqrt{2} + 3\\sqrt{2} + 1 = 5\\sqrt{2} + 1$.",
+        "explanation_vi": "Vì $x^2 - 3x + 2 = (x - 1)(x - 2) > 0$ nên tập xác định là $(-\\infty, 1) \\cup (2, \\infty)$. Hàm hợp $(g \\circ h)(2) = g(\\sqrt{2}) = 2\\sqrt{2} + 3\\sqrt{2} + 1 = 5\\sqrt{2} + 1$."
+      },
+      {
+        "id": "calc-mock-24-q2",
+        "slot": 2,
+        "source": "VGU ECE 2024 - Q2",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q2] Let $f(x) = \\begin{cases} -x^2 + 1 & \\text{if } x < 1 \\\\ x^3 - 1 & \\text{if } x \\ge 1. \\end{cases}$ (a) Prove that $f$ is continuous at $x = 1$. (b) Is $f$ differentiable at $x = 1$? Please explain why.",
+        "prompt_vi": "[VGU ECE 2024 - Q2] Cho $f(x) = \\begin{cases} -x^2 + 1 & \\text{nếu } x < 1 \\\\ x^3 - 1 & \\text{nếu } x \\ge 1. \\end{cases}$ (a) Chứng minh $f$ liên tục tại $x = 1$. (b) Hàm $f$ có khả vi tại $x = 1$ không? Giải thích vì sao.",
+        "options": [
+          "Continuous at $x = 1$ (limits equal $f(1) = 0$), but NOT differentiable since $f'_-(1) = -2 \\ne f'_+(1) = 3$",
+          "Both continuous and differentiable at $x = 1$ with $f'(1) = 0$",
+          "Discontinuous at $x = 1$ because the left- and right-hand limits differ",
+          "Continuous and differentiable at $x = 1$ with $f'(1) = 1$"
+        ],
+        "options_vi": [
+          "Liên tục tại $x = 1$ (giới hạn hai phía bằng $f(1) = 0$), nhưng KHÔNG khả vi vì $f'_-(1) = -2 \\ne f'_+(1) = 3$",
+          "Vừa liên tục vừa khả vi tại $x = 1$ với $f'(1) = 0$",
+          "Gián đoạn tại $x = 1$ vì giới hạn trái và phải khác nhau",
+          "Liên tục và khả vi tại $x = 1$ với $f'(1) = 1$"
+        ],
+        "answer": 0,
+        "hints": [
+          "Check continuity at $x = 1$: $\\lim_{x \\to 1^-} (-x^2 + 1) = 0$, $\\lim_{x \\to 1^+} (x^3 - 1) = 0$, and $f(1) = 1^3 - 1 = 0$.",
+          "Check one-sided derivatives: for $x < 1$, $f'(x) = -2x \\implies f'_-(1) = -2$.",
+          "For $x > 1$, $f'(x) = 3x^2 \\implies f'_+(1) = 3$. Since $-2 \\ne 3$, $f'(1)$ does not exist."
+        ],
+        "hints_vi": [
+          "Kiểm tra tính liên tục tại $x = 1$: $\\lim_{x \\to 1^-} (-x^2 + 1) = 0$, $\\lim_{x \\to 1^+} (x^3 - 1) = 0$, và $f(1) = 1^3 - 1 = 0$.",
+          "Tính đạo hàm một phía: với $x < 1$, $f'(x) = -2x \\implies f'_-(1) = -2$.",
+          "Với $x > 1$, $f'(x) = 3x^2 \\implies f'_+(1) = 3$. Vì $-2 \\ne 3$ nên $f'(1)$ không tồn tại."
+        ],
+        "explanation": "Because $\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^+} f(x) = f(1) = 0$, $f$ is continuous at $x = 1$. However, $f'_-(1) = -2 \\ne 3 = f'_+(1)$, so $f$ is not differentiable at $x = 1$.",
+        "explanation_vi": "Vì $\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^+} f(x) = f(1) = 0$ nên $f$ liên tục tại $x = 1$. Tuy nhiên $f'_-(1) = -2 \\ne 3 = f'_+(1)$ nên $f$ không khả vi tại $x = 1$."
+      },
+      {
+        "id": "calc-mock-24-q3",
+        "slot": 3,
+        "source": "VGU ECE 2024 - Q3",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q3] The graph of a function $f$ is piecewise-linear passing through $(-3, 0)$, $(0, 3)$, $(2, 1)$, and $(4, 2)$. Define $g(x) = (x^2 + x + 1)f(x)$. (a) Find $g(1)$. (b) Find $g'(1)$.",
+        "prompt_vi": "[VGU ECE 2024 - Q3] Đồ thị hàm số $f$ là đường gấp khúc đi qua các điểm $(-3, 0)$, $(0, 3)$, $(2, 1)$ và $(4, 2)$. Đặt $g(x) = (x^2 + x + 1)f(x)$. (a) Tính $g(1)$. (b) Tính $g'(1)$.",
+        "options": [
+          "$(a)\\; g(1) = 6;\\quad (b)\\; g'(1) = 3$",
+          "$(a)\\; g(1) = 6;\\quad (b)\\; g'(1) = 9$",
+          "$(a)\\; g(1) = 3;\\quad (b)\\; g'(1) = 3$",
+          "$(a)\\; g(1) = 6;\\quad (b)\\; g'(1) = 0$"
+        ],
+        "options_vi": [
+          "$(a)\\; g(1) = 6;\\quad (b)\\; g'(1) = 3$",
+          "$(a)\\; g(1) = 6;\\quad (b)\\; g'(1) = 9$",
+          "$(a)\\; g(1) = 3;\\quad (b)\\; g'(1) = 3$",
+          "$(a)\\; g(1) = 6;\\quad (b)\\; g'(1) = 0$"
+        ],
+        "answer": 0,
+        "hints": [
+          "On $[0, 2]$, the segment connects $(0, 3)$ to $(2, 1)$, so $f(x) = 3 - x$, giving $f(1) = 2$ and $f'(1) = -1$.",
+          "For (a): $g(1) = (1^2 + 1 + 1)f(1) = 3(2) = 6$.",
+          "For (b), apply the Product Rule: $g'(1) = (2(1) + 1)f(1) + (1^2 + 1 + 1)f'(1) = 3(2) + 3(-1) = 3$."
+        ],
+        "hints_vi": [
+          "Trên $[0, 2]$, đoạn thẳng nối $(0, 3)$ đến $(2, 1)$ có phương trình $f(x) = 3 - x$, nên $f(1) = 2$ và $f'(1) = -1$.",
+          "Câu (a): $g(1) = (1^2 + 1 + 1)f(1) = 3(2) = 6$.",
+          "Câu (b), áp dụng quy tắc đạo hàm tích (Product Rule): $g'(1) = (2(1) + 1)f(1) + (1^2 + 1 + 1)f'(1) = 3(2) + 3(-1) = 3$."
+        ],
+        "explanation": "From the linear segment between $(0, 3)$ and $(2, 1)$, $f(1) = 2$ and $f'(1) = -1$. Hence $g(1) = 3 \\cdot 2 = 6$ and $g'(1) = 3f(1) + 3f'(1) = 6 - 3 = 3$.",
+        "explanation_vi": "Từ đoạn thẳng nối $(0, 3)$ và $(2, 1)$, ta có $f(1) = 2$ và $f'(1) = -1$. Suy ra $g(1) = 3 \\cdot 2 = 6$ và $g'(1) = 3f(1) + 3f'(1) = 6 - 3 = 3$."
+      },
+      {
+        "id": "calc-mock-24-q4",
+        "slot": 4,
+        "source": "VGU ECE 2024 - Q4",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q4] (a) Let $f(x) = x\\sin(x^2 + x + 5)$. Find $f'(x)$. (b) Let $h(x) = \\sqrt{1 + f(x)}$, $f(-1) = 2$ and $f'(-1) = 3$. Find $h'(-1)$.",
+        "prompt_vi": "[VGU ECE 2024 - Q4] (a) Cho $f(x) = x\\sin(x^2 + x + 5)$. Tìm $f'(x)$. (b) Cho $h(x) = \\sqrt{1 + f(x)}$ với $f(-1) = 2$ và $f'(-1) = 3$. Tính $h'(-1)$.",
+        "options": [
+          "$(a)\\; f'(x) = \\sin(x^2 + x + 5) + x(2x + 1)\\cos(x^2 + x + 5);\\quad (b)\\; h'(-1) = \\frac{\\sqrt{3}}{2}$",
+          "$(a)\\; f'(x) = (2x + 1)\\cos(x^2 + x + 5);\\quad (b)\\; h'(-1) = \\frac{\\sqrt{3}}{2}$",
+          "$(a)\\; f'(x) = \\sin(x^2 + x + 5) + x(2x + 1)\\cos(x^2 + x + 5);\\quad (b)\\; h'(-1) = \\frac{3}{2}$",
+          "$(a)\\; f'(x) = \\sin(x^2 + x + 5) + x\\cos(x^2 + x + 5);\\quad (b)\\; h'(-1) = \\frac{1}{\\sqrt{3}}$"
+        ],
+        "options_vi": [
+          "$(a)\\; f'(x) = \\sin(x^2 + x + 5) + x(2x + 1)\\cos(x^2 + x + 5);\\quad (b)\\; h'(-1) = \\frac{\\sqrt{3}}{2}$",
+          "$(a)\\; f'(x) = (2x + 1)\\cos(x^2 + x + 5);\\quad (b)\\; h'(-1) = \\frac{\\sqrt{3}}{2}$",
+          "$(a)\\; f'(x) = \\sin(x^2 + x + 5) + x(2x + 1)\\cos(x^2 + x + 5);\\quad (b)\\; h'(-1) = \\frac{3}{2}$",
+          "$(a)\\; f'(x) = \\sin(x^2 + x + 5) + x\\cos(x^2 + x + 5);\\quad (b)\\; h'(-1) = \\frac{1}{\\sqrt{3}}$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), apply Product Rule and Chain Rule: $(x)'\\sin(x^2+x+5) + x\\cos(x^2+x+5)(2x+1)$.",
+          "For (b), differentiate using Chain Rule: $h'(x) = \\frac{f'(x)}{2\\sqrt{1 + f(x)}}$.",
+          "Substitute $x = -1$: $h'(-1) = \\frac{3}{2\\sqrt{1 + 2}} = \\frac{3}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{2}$."
+        ],
+        "hints_vi": [
+          "Câu (a), dùng quy tắc tích và hàm hợp: $(x)'\\sin(x^2+x+5) + x\\cos(x^2+x+5)(2x+1)$.",
+          "Câu (b), lấy đạo hàm hàm hợp: $h'(x) = \\frac{f'(x)}{2\\sqrt{1 + f(x)}}$.",
+          "Thay $x = -1$: $h'(-1) = \\frac{3}{2\\sqrt{1 + 2}} = \\frac{3}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{2}$."
+        ],
+        "explanation": "By Product and Chain Rules, $f'(x) = \\sin(x^2 + x + 5) + x(2x + 1)\\cos(x^2 + x + 5)$ and $h'(-1) = \\frac{f'(-1)}{2\\sqrt{1 + f(-1)}} = \\frac{3}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{2}$.",
+        "explanation_vi": "Theo quy tắc tích và hàm hợp, $f'(x) = \\sin(x^2 + x + 5) + x(2x + 1)\\cos(x^2 + x + 5)$ và $h'(-1) = \\frac{f'(-1)}{2\\sqrt{1 + f(-1)}} = \\frac{3}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{2}$."
+      },
+      {
+        "id": "calc-mock-24-q5",
+        "slot": 5,
+        "source": "VGU ECE 2024 - Q5",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q5] (a) Find the absolute maximum and the absolute minimum values of the function $f(x) = x^2 + 3x + 1$ on the interval $[-4, 4]$. (b) Evaluate $\\lim_{x \\to \\infty} \\frac{\\ln(x^2)}{\\sqrt{x}}$.",
+        "prompt_vi": "[VGU ECE 2024 - Q5] (a) Tìm giá trị lớn nhất và nhỏ nhất tuyệt đối của hàm số $f(x) = x^2 + 3x + 1$ trên đoạn $[-4, 4]$. (b) Tính giới hạn $\\lim_{x \\to \\infty} \\frac{\\ln(x^2)}{\\sqrt{x}}$.",
+        "options": [
+          "$(a)\\; \\text{Max} = 29,\\; \\text{Min} = -\\frac{5}{4};\\quad (b)\\; 0$",
+          "$(a)\\; \\text{Max} = 29,\\; \\text{Min} = 1;\\quad (b)\\; 0$",
+          "$(a)\\; \\text{Max} = 29,\\; \\text{Min} = -\\frac{5}{4};\\quad (b)\\; \\infty$",
+          "$(a)\\; \\text{Max} = 5,\\; \\text{Min} = -\\frac{5}{4};\\quad (b)\\; 2$"
+        ],
+        "options_vi": [
+          "$(a)\\; \\text{Max} = 29,\\; \\text{Min} = -\\frac{5}{4};\\quad (b)\\; 0$",
+          "$(a)\\; \\text{Max} = 29,\\; \\text{Min} = 1;\\quad (b)\\; 0$",
+          "$(a)\\; \\text{Max} = 29,\\; \\text{Min} = -\\frac{5}{4};\\quad (b)\\; \\infty$",
+          "$(a)\\; \\text{Max} = 5,\\; \\text{Min} = -\\frac{5}{4};\\quad (b)\\; 2$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), find critical points: $f'(x) = 2x + 3 = 0 \\implies x = -\\frac{3}{2} \\in [-4, 4]$.",
+          "Evaluate $f$ at critical point and endpoints: $f(-4) = 5$, $f(-3/2) = -\\frac{5}{4} = -1.25$, $f(4) = 29$.",
+          "For (b), apply L'Hopital's Rule ($\\frac{\\infty}{\\infty}$): $\\lim_{x \\to \\infty} \\frac{2/x}{1/(2\\sqrt{x})} = \\lim_{x \\to \\infty} \\frac{4}{\\sqrt{x}} = 0$."
+        ],
+        "hints_vi": [
+          "Câu (a), tìm điểm dừng: $f'(x) = 2x + 3 = 0 \\implies x = -\\frac{3}{2} \\in [-4, 4]$.",
+          "Tính giá trị tại điểm dừng và hai đầu mút: $f(-4) = 5$, $f(-3/2) = -\\frac{5}{4} = -1.25$, $f(4) = 29$.",
+          "Câu (b), áp dụng quy tắc L'Hopital (dạng $\\frac{\\infty}{\\infty}$): $\\lim_{x \\to \\infty} \\frac{2/x}{1/(2\\sqrt{x})} = \\lim_{x \\to \\infty} \\frac{4}{\\sqrt{x}} = 0$."
+        ],
+        "explanation": "On $[-4, 4]$, the absolute maximum is $f(4) = 29$ and the absolute minimum is $f(-3/2) = -\\frac{5}{4}$. By L'Hopital's Rule, $\\lim_{x \\to \\infty} \\frac{\\ln(x^2)}{\\sqrt{x}} = \\lim_{x \\to \\infty} \\frac{4}{\\sqrt{x}} = 0$.",
+        "explanation_vi": "Trên $[-4, 4]$, giá trị lớn nhất là $f(4) = 29$ và nhỏ nhất là $f(-3/2) = -\\frac{5}{4}$. Theo L'Hopital, $\\lim_{x \\to \\infty} \\frac{\\ln(x^2)}{\\sqrt{x}} = \\lim_{x \\to \\infty} \\frac{4}{\\sqrt{x}} = 0$."
+      },
+      {
+        "id": "calc-mock-24-q6",
+        "slot": 6,
+        "source": "VGU ECE 2024 - Q6",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q6] Evaluate (a) $\\int_0^{\\pi/6} \\sin^3(2x)\\,dx$ and (b) $\\int_0^{\\infty} \\frac{x}{\\sqrt{1 + 2x^2}}\\,dx$.",
+        "prompt_vi": "[VGU ECE 2024 - Q6] Tính các tích phân sau: (a) $\\int_0^{\\pi/6} \\sin^3(2x)\\,dx$ và (b) $\\int_0^{\\infty} \\frac{x}{\\sqrt{1 + 2x^2}}\\,dx$.",
+        "options": [
+          "$(a)\\; \\frac{5}{48};\\quad (b)\\; \\text{Divergent } (\\infty)$",
+          "$(a)\\; \\frac{5}{24};\\quad (b)\\; \\text{Divergent } (\\infty)$",
+          "$(a)\\; \\frac{5}{48};\\quad (b)\\; \\frac{1}{2}$",
+          "$(a)\\; \\frac{1}{12};\\quad (b)\\; \\text{Divergent } (\\infty)$"
+        ],
+        "options_vi": [
+          "$(a)\\; \\frac{5}{48};\\quad (b)\\; \\text{Phân kỳ } (\\infty)$",
+          "$(a)\\; \\frac{5}{24};\\quad (b)\\; \\text{Phân kỳ } (\\infty)$",
+          "$(a)\\; \\frac{5}{48};\\quad (b)\\; \\frac{1}{2}$",
+          "$(a)\\; \\frac{1}{12};\\quad (b)\\; \\text{Phân kỳ } (\\infty)$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), write $\\sin^3(2x) = (1 - \\cos^2(2x))\\sin(2x)$ and substitute $u = \\cos(2x),\\; du = -2\\sin(2x)\\,dx$.",
+          "Then $\\frac{1}{2}\\int_{1/2}^1 (1 - u^2)\\,du = \\frac{1}{2}\\left[\\left(1 - \\frac{1}{3}\\right) - \\left(\\frac{1}{2} - \\frac{1}{24}\\right)\\right] = \\frac{5}{48}$.",
+          "For (b), let $w = 1 + 2x^2$: $\\lim_{b \\to \\infty}\\left[\\frac{1}{2}\\sqrt{1 + 2x^2}\\right]_0^b = \\lim_{b \\to \\infty}\\left(\\frac{1}{2}\\sqrt{1 + 2b^2} - \\frac{1}{2}\\right) = \\infty$ (Divergent)."
+        ],
+        "hints_vi": [
+          "Câu (a), tách $\\sin^3(2x) = (1 - \\cos^2(2x))\\sin(2x)$ và đặt $u = \\cos(2x),\\; du = -2\\sin(2x)\\,dx$.",
+          "Ta có $\\frac{1}{2}\\int_{1/2}^1 (1 - u^2)\\,du = \\frac{1}{2}\\left[\\left(1 - \\frac{1}{3}\\right) - \\left(\\frac{1}{2} - \\frac{1}{24}\\right)\\right] = \\frac{5}{48}$.",
+          "Câu (b), đặt $w = 1 + 2x^2$: $\\lim_{b \\to \\infty}\\left[\\frac{1}{2}\\sqrt{1 + 2x^2}\\right]_0^b = \\infty$ (Phân kỳ)."
+        ],
+        "explanation": "Substitution $u = \\cos(2x)$ gives $\\frac{5}{48}$ for (a). For (b), the antiderivative $\\frac{1}{2}\\sqrt{1 + 2x^2}$ grows without bound as $x \\to \\infty$, so the improper integral diverges.",
+        "explanation_vi": "Đổi biến $u = \\cos(2x)$ cho kết quả câu (a) là $\\frac{5}{48}$. Ở câu (b), nguyên hàm $\\frac{1}{2}\\sqrt{1 + 2x^2} \\to \\infty$ khi $x \\to \\infty$ nên tích phân suy rộng phân kỳ."
+      },
+      {
+        "id": "calc-mock-24-q7",
+        "slot": 7,
+        "source": "VGU ECE 2024 - Q7",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q7] The region $R$ is enclosed by the curves $y = 3x^2$ and $y = 3x^3$. (a) Find the area of $R$. (b) The region $R$ is rotated about the $x$-axis. Find the volume of the resulting solid.",
+        "prompt_vi": "[VGU ECE 2024 - Q7] Miền $R$ được giới hạn bởi hai đường cong $y = 3x^2$ và $y = 3x^3$. (a) Tính diện tích miền $R$. (b) Quay miền $R$ quanh trục $Ox$, tính thể tích khối tròn xoay tạo thành.",
+        "options": [
+          "$(a)\\; \\text{Area} = \\frac{1}{4};\\quad (b)\\; V = \\frac{18\\pi}{35}$",
+          "$(a)\\; \\text{Area} = \\frac{1}{2};\\quad (b)\\; V = \\frac{18\\pi}{35}$",
+          "$(a)\\; \\text{Area} = \\frac{1}{4};\\quad (b)\\; V = \\frac{9\\pi}{35}$",
+          "$(a)\\; \\text{Area} = \\frac{1}{3};\\quad (b)\\; V = \\frac{8\\pi}{15}$"
+        ],
+        "options_vi": [
+          "$(a)\\; \\text{Diện tích} = \\frac{1}{4};\\quad (b)\\; V = \\frac{18\\pi}{35}$",
+          "$(a)\\; \\text{Diện tích} = \\frac{1}{2};\\quad (b)\\; V = \\frac{18\\pi}{35}$",
+          "$(a)\\; \\text{Diện tích} = \\frac{1}{4};\\quad (b)\\; V = \\frac{9\\pi}{35}$",
+          "$(a)\\; \\text{Diện tích} = \\frac{1}{3};\\quad (b)\\; V = \\frac{8\\pi}{15}$"
+        ],
+        "answer": 0,
+        "hints": [
+          "Find intersections: $3x^2 = 3x^3 \\implies x = 0$ and $x = 1$. On $[0, 1]$, $3x^2 \\ge 3x^3$.",
+          "Area: $A = \\int_0^1 (3x^2 - 3x^3)\\,dx = \\left[x^3 - \\frac{3}{4}x^4\\right]_0^1 = \\frac{1}{4}$.",
+          "Washer Method about the $x$-axis: $V = \\pi\\int_0^1 \\left((3x^2)^2 - (3x^3)^2\\right)\\,dx = 9\\pi\\left(\\frac{1}{5} - \\frac{1}{7}\\right) = \\frac{18\\pi}{35}$."
+        ],
+        "hints_vi": [
+          "Tìm giao điểm: $3x^2 = 3x^3 \\implies x = 0$ và $x = 1$. Trên $[0, 1]$, $3x^2 \\ge 3x^3$.",
+          "Diện tích: $A = \\int_0^1 (3x^2 - 3x^3)\\,dx = \\left[x^3 - \\frac{3}{4}x^4\\right]_0^1 = \\frac{1}{4}$.",
+          "Thể tích vòng đệm quanh trục $Ox$: $V = \\pi\\int_0^1 \\left((3x^2)^2 - (3x^3)^2\\right)\\,dx = 9\\pi\\left(\\frac{1}{5} - \\frac{1}{7}\\right) = \\frac{18\\pi}{35}$."
+        ],
+        "explanation": "Integrating from $x = 0$ to $x = 1$ gives $A = \\int_0^1 (3x^2 - 3x^3)\\,dx = \\frac{1}{4}$ and $V = \\pi\\int_0^1 (9x^4 - 9x^6)\\,dx = \\frac{18\\pi}{35}$.",
+        "explanation_vi": "Lấy tích phân từ $x = 0$ đến $x = 1$ thu được $A = \\int_0^1 (3x^2 - 3x^3)\\,dx = \\frac{1}{4}$ và $V = \\pi\\int_0^1 (9x^4 - 9x^6)\\,dx = \\frac{18\\pi}{35}$."
+      },
+      {
+        "id": "calc-mock-24-q8",
+        "slot": 8,
+        "source": "VGU ECE 2024 - Q8",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q8] (a) Let $f(x) = x^5 + 4x - 8$. Find $(f^{-1})'(-3)$. (b) A particle moves in a straight line and its velocity is given by $v(t) = 2t + 1$ and its initial position is $s(0) = 3$. Find its position function when $t = 2$, i.e., find $s(2)$.",
+        "prompt_vi": "[VGU ECE 2024 - Q8] (a) Cho $f(x) = x^5 + 4x - 8$. Tính $(f^{-1})'(-3)$. (b) Một chất điểm chuyển động thẳng với vận tốc $v(t) = 2t + 1$ và vị trí ban đầu $s(0) = 3$. Tìm vị trí của chất điểm tại $t = 2$, tức tìm $s(2)$.",
+        "options": [
+          "$(a)\\; (f^{-1})'(-3) = \\frac{1}{9};\\quad (b)\\; s(2) = 9$",
+          "$(a)\\; (f^{-1})'(-3) = \\frac{1}{5};\\quad (b)\\; s(2) = 9$",
+          "$(a)\\; (f^{-1})'(-3) = \\frac{1}{9};\\quad (b)\\; s(2) = 6$",
+          "$(a)\\; (f^{-1})'(-3) = 9;\\quad (b)\\; s(2) = 9$"
+        ],
+        "options_vi": [
+          "$(a)\\; (f^{-1})'(-3) = \\frac{1}{9};\\quad (b)\\; s(2) = 9$",
+          "$(a)\\; (f^{-1})'(-3) = \\frac{1}{5};\\quad (b)\\; s(2) = 9$",
+          "$(a)\\; (f^{-1})'(-3) = \\frac{1}{9};\\quad (b)\\; s(2) = 6$",
+          "$(a)\\; (f^{-1})'(-3) = 9;\\quad (b)\\; s(2) = 9$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), solve $f(a) = -3$: $1^5 + 4(1) - 8 = -3 \\implies a = 1$.",
+          "Compute $f'(x) = 5x^4 + 4 \\implies f'(1) = 9$, so $(f^{-1})'(-3) = \\frac{1}{f'(1)} = \\frac{1}{9}$.",
+          "For (b), $s(2) = s(0) + \\int_0^2 (2t + 1)\\,dt = 3 + [t^2 + t]_0^2 = 3 + 6 = 9$."
+        ],
+        "hints_vi": [
+          "Câu (a), giải $f(a) = -3$: $1^5 + 4(1) - 8 = -3 \\implies a = 1$.",
+          "Tính $f'(x) = 5x^4 + 4 \\implies f'(1) = 9$, suy ra $(f^{-1})'(-3) = \\frac{1}{f'(1)} = \\frac{1}{9}$.",
+          "Câu (b), $s(2) = s(0) + \\int_0^2 (2t + 1)\\,dt = 3 + [t^2 + t]_0^2 = 3 + 6 = 9$."
+        ],
+        "explanation": "Since $f(1) = -3$ and $f'(1) = 9$, $(f^{-1})'(-3) = \\frac{1}{9}$. Integrating velocity gives $s(t) = t^2 + t + 3$, so $s(2) = 9$.",
+        "explanation_vi": "Do $f(1) = -3$ và $f'(1) = 9$ nên $(f^{-1})'(-3) = \\frac{1}{9}$. Tích phân vận tốc cho $s(t) = t^2 + t + 3$, nên $s(2) = 9$."
+      },
+      {
+        "id": "calc-mock-24-q9",
+        "slot": 9,
+        "source": "VGU ECE 2024 - Q9",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q9] (a) Given $F(x) = \\int_1^{x^3} \\sqrt{t^3 + 1}\\,dt$, find the value of $F'(1)$. (b) Use the Midpoint Rule by dividing the interval $[0, 1]$ into $5$ equal subintervals to evaluate the integral $\\int_0^1 \\sqrt{1 + x^3}\\,dx$.",
+        "prompt_vi": "[VGU ECE 2024 - Q9] (a) Cho $F(x) = \\int_1^{x^3} \\sqrt{t^3 + 1}\\,dt$, tìm giá trị $F'(1)$. (b) Dùng quy tắc Trung điểm (Midpoint Rule) chia đoạn $[0, 1]$ thành $5$ đoạn bằng nhau để xấp xỉ tích phân $\\int_0^1 \\sqrt{1 + x^3}\\,dx$.",
+        "options": [
+          "$(a)\\; F'(1) = 3\\sqrt{2};\\quad (b)\\; M_5 \\approx 1.1097$",
+          "$(a)\\; F'(1) = \\sqrt{2};\\quad (b)\\; M_5 \\approx 1.1097$",
+          "$(a)\\; F'(1) = 3\\sqrt{2};\\quad (b)\\; M_5 \\approx 1.4142$",
+          "$(a)\\; F'(1) = 6\\sqrt{2};\\quad (b)\\; M_5 \\approx 0.9504$"
+        ],
+        "options_vi": [
+          "$(a)\\; F'(1) = 3\\sqrt{2};\\quad (b)\\; M_5 \\approx 1.1097$",
+          "$(a)\\; F'(1) = \\sqrt{2};\\quad (b)\\; M_5 \\approx 1.1097$",
+          "$(a)\\; F'(1) = 3\\sqrt{2};\\quad (b)\\; M_5 \\approx 1.4142$",
+          "$(a)\\; F'(1) = 6\\sqrt{2};\\quad (b)\\; M_5 \\approx 0.9504$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), apply FTC Part 1 with Chain Rule: $F'(x) = \\sqrt{(x^3)^3 + 1} \\cdot 3x^2 = 3x^2\\sqrt{x^9 + 1} \\implies F'(1) = 3\\sqrt{2}$.",
+          "For (b), $\\Delta x = \\frac{1 - 0}{5} = 0.2$ with midpoints $0.1,\\; 0.3,\\; 0.5,\\; 0.7,\\; 0.9$.",
+          "Sum: $M_5 = 0.2(\\sqrt{1.001} + \\sqrt{1.027} + \\sqrt{1.125} + \\sqrt{1.343} + \\sqrt{1.729}) \\approx 1.1097$."
+        ],
+        "hints_vi": [
+          "Câu (a), áp dụng Định lý Cơ bản Giải tích (FTC) và quy tắc hàm hợp: $F'(x) = 3x^2\\sqrt{x^9 + 1} \\implies F'(1) = 3\\sqrt{2}$.",
+          "Câu (b), $\\Delta x = \\frac{1 - 0}{5} = 0.2$ với các trung điểm $0.1,\\; 0.3,\\; 0.5,\\; 0.7,\\; 0.9$.",
+          "Tính tổng: $M_5 = 0.2(\\sqrt{1.001} + \\sqrt{1.027} + \\sqrt{1.125} + \\sqrt{1.343} + \\sqrt{1.729}) \\approx 1.1097$."
+        ],
+        "explanation": "By FTC and Chain Rule, $F'(1) = 3\\sqrt{2}$. The 5-subinterval Midpoint Rule gives $M_5 \\approx 1.1097$.",
+        "explanation_vi": "Theo FTC và quy tắc hàm hợp, $F'(1) = 3\\sqrt{2}$. Quy tắc Trung điểm với $n = 5$ cho $M_5 \\approx 1.1097$."
+      },
+      {
+        "id": "calc-mock-24-q10",
+        "slot": 10,
+        "source": "VGU ECE 2024 - Q10",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q10] The concentration of a drug $t$ hours after being injected into the arm of a patient is given by $C(t) = \\frac{0.7t}{t^2 + 0.81}$, $t \\ge 0$. When does the maximum concentration occur?",
+        "prompt_vi": "[VGU ECE 2024 - Q10] Nồng độ của một loại thuốc sau $t$ giờ tiêm vào cánh tay bệnh nhân được cho bởi $C(t) = \\frac{0.7t}{t^2 + 0.81}$, $t \\ge 0$. Nồng độ đạt cực đại vào thời điểm nào?",
+        "options": [
+          "$t = 0.9$ hours",
+          "$t = 0.81$ hours",
+          "$t = 0.7$ hours",
+          "$t = 1.8$ hours"
+        ],
+        "options_vi": [
+          "$t = 0.9$ giờ",
+          "$t = 0.81$ giờ",
+          "$t = 0.7$ giờ",
+          "$t = 1.8$ giờ"
+        ],
+        "answer": 0,
+        "hints": [
+          "Differentiate using the Quotient Rule: $C'(t) = \\frac{0.7(t^2 + 0.81) - 0.7t(2t)}{(t^2 + 0.81)^2} = \\frac{0.7(0.81 - t^2)}{(t^2 + 0.81)^2}$.",
+          "Set $C'(t) = 0 \\implies t^2 = 0.81 \\implies t = 0.9$ (since $t \\ge 0$).",
+          "Since $C'(t) > 0$ for $0 \\le t < 0.9$ and $C'(t) < 0$ for $t > 0.9$, $t = 0.9$ hours is the global maximum."
+        ],
+        "hints_vi": [
+          "Lấy đạo hàm theo quy tắc thương: $C'(t) = \\frac{0.7(0.81 - t^2)}{(t^2 + 0.81)^2}$.",
+          "Giải $C'(t) = 0 \\implies t^2 = 0.81 \\implies t = 0.9$ (vì $t \\ge 0$).",
+          "Do $C'(t) > 0$ khi $0 \\le t < 0.9$ và $C'(t) < 0$ khi $t > 0.9$, nồng độ đạt cực đại tại $t = 0.9$ giờ."
+        ],
+        "explanation": "Setting $C'(t) = \\frac{0.7(0.81 - t^2)}{(t^2 + 0.81)^2} = 0$ for $t \\ge 0$ yields $t = \\sqrt{0.81} = 0.9$ hours.",
+        "explanation_vi": "Giải $C'(t) = \\frac{0.7(0.81 - t^2)}{(t^2 + 0.81)^2} = 0$ với $t \\ge 0$ thu được $t = \\sqrt{0.81} = 0.9$ giờ."
+      },
+      {
+        "id": "calc-mock-24-q11",
+        "slot": 11,
+        "source": "VGU ECE 2024 - Q11",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2024 - Q11] (a) Find the solution of the equation correct to four decimal places: $e^{2 + 5x} = 100$. (b) Two runners start a race at the same time and finish in a tie. Which theorem proves that at some time during the race they have the same speed?",
+        "prompt_vi": "[VGU ECE 2024 - Q11] (a) Tìm nghiệm của phương trình chính xác đến 4 chữ số thập phân: $e^{2 + 5x} = 100$. (b) Hai vận động viên xuất phát cùng lúc và về đích hòa nhau. Định lý nào chứng minh có một thời điểm trong cuộc đua họ có cùng vận tốc?",
+        "options": [
+          "$(a)\\; x \\approx 0.5210;\\quad (b)\\; \\text{Rolle's Theorem / Mean Value Theorem on } h(t) = s_1(t) - s_2(t)$",
+          "$(a)\\; x \\approx 0.9210;\\quad (b)\\; \\text{Rolle's Theorem on } h(t) = s_1(t) - s_2(t)$",
+          "$(a)\\; x \\approx 0.5210;\\quad (b)\\; \\text{Squeeze Theorem}$",
+          "$(a)\\; x \\approx 1.3210;\\quad (b)\\; \\text{Intermediate Value Theorem}$"
+        ],
+        "options_vi": [
+          "$(a)\\; x \\approx 0.5210;\\quad (b)\\; \\text{Định lý Rolle / Giá trị Trung bình (MVT) cho } h(t) = s_1(t) - s_2(t)$",
+          "$(a)\\; x \\approx 0.9210;\\quad (b)\\; \\text{Định lý Rolle cho } h(t) = s_1(t) - s_2(t)$",
+          "$(a)\\; x \\approx 0.5210;\\quad (b)\\; \\text{Định lý Kẹp (Squeeze Theorem)}$",
+          "$(a)\\; x \\approx 1.3210;\\quad (b)\\; \\text{Định lý Giá trị Trung gian (IVT)}$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), take natural log of both sides: $2 + 5x = \\ln(100) \\approx 4.60517$.",
+          "Solve for $x$: $x = \\frac{\\ln(100) - 2}{5} \\approx 0.5210$.",
+          "For (b), define $h(t) = s_1(t) - s_2(t)$ on $[0, T]$. Since $h(0) = h(T) = 0$, Rolle's Theorem guarantees $h'(c) = 0 \\implies v_1(c) = v_2(c)$."
+        ],
+        "hints_vi": [
+          "Câu (a), lấy $\\ln$ hai vế: $2 + 5x = \\ln(100) \\approx 4.60517$.",
+          "Giải tìm $x$: $x = \\frac{\\ln(100) - 2}{5} \\approx 0.5210$.",
+          "Câu (b), đặt $h(t) = s_1(t) - s_2(t)$ trên $[0, T]$. Vì $h(0) = h(T) = 0$, Định lý Rolle đảm bảo tồn tại $c \\in (0, T)$ sao cho $h'(c) = 0 \\implies v_1(c) = v_2(c)$."
+        ],
+        "explanation": "$x = \\frac{\\ln(100) - 2}{5} \\approx 0.5210$. Applying Rolle's Theorem (a special case of MVT) to $h(t) = s_1(t) - s_2(t)$ with $h(0) = h(T) = 0$ yields $v_1(c) = v_2(c)$ for some $c \\in (0, T)$.",
+        "explanation_vi": "$x = \\frac{\\ln(100) - 2}{5} \\approx 0.5210$. Áp dụng Định lý Rolle (trường hợp riêng của MVT) cho $h(t) = s_1(t) - s_2(t)$ với $h(0) = h(T) = 0$ suy ra $v_1(c) = v_2(c)$ tại một thời điểm $c \\in (0, T)$."
+      },
+      {
+        "id": "calc-mock-25-q1",
+        "slot": 1,
+        "source": "VGU ECE 2025 - Q1",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q1] (a) Find the domain of the function $f(x) = \\ln(x^2 - 4x + 3)$. (b) Let $g(x) = \\sqrt{x}$ and $h(x) = x^2 + x + 2$. Find $(g \\circ h)(2)$.",
+        "prompt_vi": "[VGU ECE 2025 - Q1] (a) Tìm tập xác định (Domain) của hàm số $f(x) = \\ln(x^2 - 4x + 3)$. (b) Cho $g(x) = \\sqrt{x}$ và $h(x) = x^2 + x + 2$. Tính $(g \\circ h)(2)$.",
+        "options": [
+          "$(a)\\; (-\\infty, 1) \\cup (3, \\infty);\\quad (b)\\; 2\\sqrt{2}$",
+          "$(a)\\; (1, 3);\\quad (b)\\; 2\\sqrt{2}$",
+          "$(a)\\; (-\\infty, 1] \\cup [3, \\infty);\\quad (b)\\; 8$",
+          "$(a)\\; (-\\infty, 1) \\cup (3, \\infty);\\quad (b)\\; 4$"
+        ],
+        "options_vi": [
+          "$(a)\\; (-\\infty, 1) \\cup (3, \\infty);\\quad (b)\\; 2\\sqrt{2}$",
+          "$(a)\\; (1, 3);\\quad (b)\\; 2\\sqrt{2}$",
+          "$(a)\\; (-\\infty, 1] \\cup [3, \\infty);\\quad (b)\\; 8$",
+          "$(a)\\; (-\\infty, 1) \\cup (3, \\infty);\\quad (b)\\; 4$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), the argument of $\\ln$ must be strictly positive: $x^2 - 4x + 3 = (x - 1)(x - 3) > 0$.",
+          "This gives $x < 1$ or $x > 3$, so the domain is $(-\\infty, 1) \\cup (3, \\infty)$.",
+          "For (b), $h(2) = 2^2 + 2 + 2 = 8$, hence $(g \\circ h)(2) = g(8) = \\sqrt{8} = 2\\sqrt{2}$."
+        ],
+        "hints_vi": [
+          "Câu (a), biểu thức bên trong $\\ln$ phải dương ngặt: $x^2 - 4x + 3 = (x - 1)(x - 3) > 0$.",
+          "Suy ra $x < 1$ hoặc $x > 3$, tức tập xác định là $(-\\infty, 1) \\cup (3, \\infty)$.",
+          "Câu (b), $h(2) = 2^2 + 2 + 2 = 8$, suy ra $(g \\circ h)(2) = g(8) = \\sqrt{8} = 2\\sqrt{2}$."
+        ],
+        "explanation": "Since $(x - 1)(x - 3) > 0 \\iff x \\in (-\\infty, 1) \\cup (3, \\infty)$, and $g(h(2)) = \\sqrt{8} = 2\\sqrt{2}$.",
+        "explanation_vi": "Vì $(x - 1)(x - 3) > 0 \\iff x \\in (-\\infty, 1) \\cup (3, \\infty)$, và $g(h(2)) = \\sqrt{8} = 2\\sqrt{2}$."
+      },
+      {
+        "id": "calc-mock-25-q2",
+        "slot": 2,
+        "source": "VGU ECE 2025 - Q2",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q2] Let $f(x) = \\begin{cases} x^2, & \\text{if } x < 2, \\\\ 3x - 2, & \\text{if } x \\ge 2. \\end{cases}$ (a) Prove that $f$ is continuous at $x = 2$. (b) Is $f$ differentiable at $x = 2$? Justify your answer.",
+        "prompt_vi": "[VGU ECE 2025 - Q2] Cho $f(x) = \\begin{cases} x^2, & \\text{nếu } x < 2, \\\\ 3x - 2, & \\text{nếu } x \\ge 2. \\end{cases}$ (a) Chứng minh $f$ liên tục tại $x = 2$. (b) Hàm $f$ có khả vi tại $x = 2$ không? Giải thích.",
+        "options": [
+          "Continuous at $x = 2$ (limits equal $f(2) = 4$), but NOT differentiable since $f'_-(2) = 4 \\ne f'_+(2) = 3$",
+          "Both continuous and differentiable at $x = 2$",
+          "Discontinuous at $x = 2$ because $f(2)$ does not match the left-hand limit",
+          "Continuous and differentiable at $x = 2$ with $f'(2) = 4$"
+        ],
+        "options_vi": [
+          "Liên tục tại $x = 2$ (giới hạn hai phía bằng $f(2) = 4$), nhưng KHÔNG khả vi vì $f'_-(2) = 4 \\ne f'_+(2) = 3$",
+          "Vừa liên tục vừa khả vi tại $x = 2$",
+          "Gián đoạn tại $x = 2$ vì $f(2)$ khác giới hạn trái",
+          "Liên tục và khả vi tại $x = 2$ với $f'(2) = 4$"
+        ],
+        "answer": 0,
+        "hints": [
+          "Check continuity at $x = 2$: $\\lim_{x \\to 2^-} x^2 = 4$, $\\lim_{x \\to 2^+} (3x - 2) = 4$, and $f(2) = 4$.",
+          "Left-hand derivative: $f'_-(2) = \\left.2x\\right|_{x=2} = 4$.",
+          "Right-hand derivative: $f'_+(2) = 3$. Since $4 \\ne 3$, $f$ is not differentiable at $x = 2$."
+        ],
+        "hints_vi": [
+          "Kiểm tra tính liên tục tại $x = 2$: $\\lim_{x \\to 2^-} x^2 = 4$, $\\lim_{x \\to 2^+} (3x - 2) = 4$, và $f(2) = 4$.",
+          "Đạo hàm trái: $f'_-(2) = \\left.2x\\right|_{x=2} = 4$.",
+          "Đạo hàm phải: $f'_+(2) = 3$. Vì $4 \\ne 3$ nên $f$ không khả vi tại $x = 2$."
+        ],
+        "explanation": "Both one-sided limits equal $f(2) = 4$, so $f$ is continuous at $x = 2$. However, $f'_-(2) = 4 \\ne 3 = f'_+(2)$, so $f$ is not differentiable at $x = 2$.",
+        "explanation_vi": "Cả hai giới hạn một phía đều bằng $f(2) = 4$ nên $f$ liên tục tại $x = 2$. Tuy nhiên $f'_-(2) = 4 \\ne 3 = f'_+(2)$ nên $f$ không khả vi tại $x = 2$."
+      },
+      {
+        "id": "calc-mock-25-q3",
+        "slot": 3,
+        "source": "VGU ECE 2025 - Q3",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q3] The graph of a function $f$ is piecewise-linear passing through $(-3, 0)$, $(0, 3)$, $(2, 1)$, and $(4, 2)$. Define $g(x) = (x^2 + x + 1)f(x)$. (a) Find $g(-2)$. (b) Find $g'(-2)$.",
+        "prompt_vi": "[VGU ECE 2025 - Q3] Đồ thị hàm số $f$ là đường gấp khúc đi qua các điểm $(-3, 0)$, $(0, 3)$, $(2, 1)$ và $(4, 2)$. Đặt $g(x) = (x^2 + x + 1)f(x)$. (a) Tính $g(-2)$. (b) Tính $g'(-2)$.",
+        "options": [
+          "$(a)\\; g(-2) = 3;\\quad (b)\\; g'(-2) = 0$",
+          "$(a)\\; g(-2) = 3;\\quad (b)\\; g'(-2) = 6$",
+          "$(a)\\; g(-2) = 1;\\quad (b)\\; g'(-2) = 0$",
+          "$(a)\\; g(-2) = 3;\\quad (b)\\; g'(-2) = -3$"
+        ],
+        "options_vi": [
+          "$(a)\\; g(-2) = 3;\\quad (b)\\; g'(-2) = 0$",
+          "$(a)\\; g(-2) = 3;\\quad (b)\\; g'(-2) = 6$",
+          "$(a)\\; g(-2) = 1;\\quad (b)\\; g'(-2) = 0$",
+          "$(a)\\; g(-2) = 3;\\quad (b)\\; g'(-2) = -3$"
+        ],
+        "answer": 0,
+        "hints": [
+          "On $[-3, 0]$, the segment connects $(-3, 0)$ to $(0, 3)$, so $f(x) = x + 3$, giving $f(-2) = 1$ and $f'(-2) = 1$.",
+          "For (a): $g(-2) = ((-2)^2 + (-2) + 1)f(-2) = 3(1) = 3$.",
+          "For (b), by Product Rule: $g'(-2) = (2(-2) + 1)f(-2) + 3f'(-2) = (-3)(1) + 3(1) = 0$."
+        ],
+        "hints_vi": [
+          "Trên $[-3, 0]$, đoạn thẳng nối $(-3, 0)$ và $(0, 3)$ có phương trình $f(x) = x + 3$, nên $f(-2) = 1$ và $f'(-2) = 1$.",
+          "Câu (a): $g(-2) = ((-2)^2 + (-2) + 1)f(-2) = 3(1) = 3$.",
+          "Câu (b), theo quy tắc tích: $g'(-2) = (2(-2) + 1)f(-2) + 3f'(-2) = (-3)(1) + 3(1) = 0$."
+        ],
+        "explanation": "Since $f(-2) = 1$ and $f'(-2) = 1$, we obtain $g(-2) = 3 \\cdot 1 = 3$ and $g'(-2) = (-3)(1) + 3(1) = 0$.",
+        "explanation_vi": "Với $f(-2) = 1$ và $f'(-2) = 1$, ta tính được $g(-2) = 3 \\cdot 1 = 3$ và $g'(-2) = (-3)(1) + 3(1) = 0$."
+      },
+      {
+        "id": "calc-mock-25-q4",
+        "slot": 4,
+        "source": "VGU ECE 2025 - Q4",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q4] (a) Let $f(x) = (x^2 + 1)\\sin(x^2 + x + 1)$. Find $f'(x)$. (b) Let $f(x) = \\frac{2x - 3}{x + 1}$, $x \\ne -1$. Find the inverse function $f^{-1}$.",
+        "prompt_vi": "[VGU ECE 2025 - Q4] (a) Cho $f(x) = (x^2 + 1)\\sin(x^2 + x + 1)$. Tìm $f'(x)$. (b) Cho $f(x) = \\frac{2x - 3}{x + 1}$, $x \\ne -1$. Tìm hàm ngược $f^{-1}$.",
+        "options": [
+          "$(a)\\; f'(x) = 2x\\sin(x^2 + x + 1) + (x^2 + 1)(2x + 1)\\cos(x^2 + x + 1);\\quad (b)\\; f^{-1}(x) = \\frac{x + 3}{2 - x}$",
+          "$(a)\\; f'(x) = 2x\\cos(x^2 + x + 1);\\quad (b)\\; f^{-1}(x) = \\frac{x + 3}{2 - x}$",
+          "$(a)\\; f'(x) = 2x\\sin(x^2 + x + 1) + (x^2 + 1)(2x + 1)\\cos(x^2 + x + 1);\\quad (b)\\; f^{-1}(x) = \\frac{x - 3}{2 + x}$",
+          "$(a)\\; f'(x) = (x^2 + 1)(2x + 1)\\cos(x^2 + x + 1);\\quad (b)\\; f^{-1}(x) = \\frac{3 - x}{x - 2}$"
+        ],
+        "options_vi": [
+          "$(a)\\; f'(x) = 2x\\sin(x^2 + x + 1) + (x^2 + 1)(2x + 1)\\cos(x^2 + x + 1);\\quad (b)\\; f^{-1}(x) = \\frac{x + 3}{2 - x}$",
+          "$(a)\\; f'(x) = 2x\\cos(x^2 + x + 1);\\quad (b)\\; f^{-1}(x) = \\frac{x + 3}{2 - x}$",
+          "$(a)\\; f'(x) = 2x\\sin(x^2 + x + 1) + (x^2 + 1)(2x + 1)\\cos(x^2 + x + 1);\\quad (b)\\; f^{-1}(x) = \\frac{x - 3}{2 + x}$",
+          "$(a)\\; f'(x) = (x^2 + 1)(2x + 1)\\cos(x^2 + x + 1);\\quad (b)\\; f^{-1}(x) = \\frac{3 - x}{x - 2}$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), apply Product Rule and Chain Rule: $(x^2+1)'\\sin(x^2+x+1) + (x^2+1)\\cos(x^2+x+1)(2x+1)$.",
+          "For (b), set $y = \\frac{2x - 3}{x + 1} \\implies y(x + 1) = 2x - 3 \\implies x(2 - y) = y + 3$.",
+          "Swap $x$ and $y$: $f^{-1}(x) = \\frac{x + 3}{2 - x}$ ($x \\ne 2$)."
+        ],
+        "hints_vi": [
+          "Câu (a), dùng quy tắc tích và hàm hợp: $(x^2+1)'\\sin(x^2+x+1) + (x^2+1)\\cos(x^2+x+1)(2x+1)$.",
+          "Câu (b), đặt $y = \\frac{2x - 3}{x + 1} \\implies y(x + 1) = 2x - 3 \\implies x(2 - y) = y + 3$.",
+          "Đổi vai trò $x$ và $y$: $f^{-1}(x) = \\frac{x + 3}{2 - x}$ ($x \\ne 2$)."
+        ],
+        "explanation": "Product and Chain Rules give $f'(x) = 2x\\sin(x^2 + x + 1) + (x^2 + 1)(2x + 1)\\cos(x^2 + x + 1)$. Solving $y = \\frac{2x - 3}{x + 1}$ for $x$ yields $f^{-1}(x) = \\frac{x + 3}{2 - x}$.",
+        "explanation_vi": "Quy tắc tích và hàm hợp cho $f'(x) = 2x\\sin(x^2 + x + 1) + (x^2 + 1)(2x + 1)\\cos(x^2 + x + 1)$. Giải $y = \\frac{2x - 3}{x + 1}$ theo $x$ cho $f^{-1}(x) = \\frac{x + 3}{2 - x}$."
+      },
+      {
+        "id": "calc-mock-25-q5",
+        "slot": 5,
+        "source": "VGU ECE 2025 - Q5",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q5] (a) Find the absolute maximum and the absolute minimum values of the function $f(x) = x^2 - 4x + 5$ on the interval $[-1, 5]$. (b) Evaluate $\\lim_{x \\to \\infty} \\frac{\\ln(x^3)}{x}$.",
+        "prompt_vi": "[VGU ECE 2025 - Q5] (a) Tìm giá trị lớn nhất và nhỏ nhất tuyệt đối của hàm số $f(x) = x^2 - 4x + 5$ trên đoạn $[-1, 5]$. (b) Tính giới hạn $\\lim_{x \\to \\infty} \\frac{\\ln(x^3)}{x}$.",
+        "options": [
+          "$(a)\\; \\text{Max} = 10,\\; \\text{Min} = 1;\\quad (b)\\; 0$",
+          "$(a)\\; \\text{Max} = 10,\\; \\text{Min} = 5;\\quad (b)\\; 0$",
+          "$(a)\\; \\text{Max} = 10,\\; \\text{Min} = 1;\\quad (b)\\; 3$",
+          "$(a)\\; \\text{Max} = 5,\\; \\text{Min} = 1;\\quad (b)\\; 0$"
+        ],
+        "options_vi": [
+          "$(a)\\; \\text{Max} = 10,\\; \\text{Min} = 1;\\quad (b)\\; 0$",
+          "$(a)\\; \\text{Max} = 10,\\; \\text{Min} = 5;\\quad (b)\\; 0$",
+          "$(a)\\; \\text{Max} = 10,\\; \\text{Min} = 1;\\quad (b)\\; 3$",
+          "$(a)\\; \\text{Max} = 5,\\; \\text{Min} = 1;\\quad (b)\\; 0$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), $f'(x) = 2x - 4 = 0 \\implies x = 2 \\in [-1, 5]$.",
+          "Evaluate: $f(-1) = 10$, $f(2) = 1$, $f(5) = 10$, so $\\text{Max} = 10$ and $\\text{Min} = 1$.",
+          "For (b), by L'Hopital's Rule: $\\lim_{x \\to \\infty} \\frac{3\\ln x}{x} = \\lim_{x \\to \\infty} \\frac{3/x}{1} = 0$."
+        ],
+        "hints_vi": [
+          "Câu (a), $f'(x) = 2x - 4 = 0 \\implies x = 2 \\in [-1, 5]$.",
+          "Tính giá trị: $f(-1) = 10$, $f(2) = 1$, $f(5) = 10$, nên $\\text{Max} = 10$ và $\\text{Min} = 1$.",
+          "Câu (b), áp dụng L'Hopital: $\\lim_{x \\to \\infty} \\frac{3\\ln x}{x} = \\lim_{x \\to \\infty} \\frac{3/x}{1} = 0$."
+        ],
+        "explanation": "On $[-1, 5]$, $f$ attains its absolute maximum $10$ at $x = -1, 5$ and absolute minimum $1$ at $x = 2$. By L'Hopital's Rule, $\\lim_{x \\to \\infty} \\frac{\\ln(x^3)}{x} = 0$.",
+        "explanation_vi": "Trên $[-1, 5]$, hàm đạt giá trị lớn nhất bằng $10$ tại $x = -1, 5$ và nhỏ nhất bằng $1$ tại $x = 2$. Theo L'Hopital, $\\lim_{x \\to \\infty} \\frac{\\ln(x^3)}{x} = 0$."
+      },
+      {
+        "id": "calc-mock-25-q6",
+        "slot": 6,
+        "source": "VGU ECE 2025 - Q6",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q6] Evaluate (a) $\\int_0^{\\pi/6} \\sin^2(2x)\\,dx$ and (b) $\\int_0^{\\infty} \\frac{x}{1 + x^2}\\,dx$.",
+        "prompt_vi": "[VGU ECE 2025 - Q6] Tính các tích phân sau: (a) $\\int_0^{\\pi/6} \\sin^2(2x)\\,dx$ và (b) $\\int_0^{\\infty} \\frac{x}{1 + x^2}\\,dx$.",
+        "options": [
+          "$(a)\\; \\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16};\\quad (b)\\; \\text{Divergent } (\\infty)$",
+          "$(a)\\; \\frac{\\pi}{12} + \\frac{\\sqrt{3}}{16};\\quad (b)\\; \\text{Divergent } (\\infty)$",
+          "$(a)\\; \\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16};\\quad (b)\\; \\frac{1}{2}$",
+          "$(a)\\; \\frac{\\pi}{6} - \\frac{\\sqrt{3}}{8};\\quad (b)\\; \\text{Divergent } (\\infty)$"
+        ],
+        "options_vi": [
+          "$(a)\\; \\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16};\\quad (b)\\; \\text{Phân kỳ } (\\infty)$",
+          "$(a)\\; \\frac{\\pi}{12} + \\frac{\\sqrt{3}}{16};\\quad (b)\\; \\text{Phân kỳ } (\\infty)$",
+          "$(a)\\; \\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16};\\quad (b)\\; \\frac{1}{2}$",
+          "$(a)\\; \\frac{\\pi}{6} - \\frac{\\sqrt{3}}{8};\\quad (b)\\; \\text{Phân kỳ } (\\infty)$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), use the half-angle identity $\\sin^2(2x) = \\frac{1 - \\cos(4x)}{2}$.",
+          "Integrate: $\\left[\\frac{x}{2} - \\frac{\\sin(4x)}{8}\\right]_0^{\\pi/6} = \\frac{\\pi}{12} - \\frac{\\sin(2\\pi/3)}{8} = \\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$.",
+          "For (b), $\\lim_{b \\to \\infty} \\left[\\frac{1}{2}\\ln(1 + x^2)\\right]_0^b = \\lim_{b \\to \\infty} \\frac{1}{2}\\ln(1 + b^2) = \\infty$ (Divergent)."
+        ],
+        "hints_vi": [
+          "Câu (a), dùng công thức hạ bậc $\\sin^2(2x) = \\frac{1 - \\cos(4x)}{2}$.",
+          "Tính nguyên hàm: $\\left[\\frac{x}{2} - \\frac{\\sin(4x)}{8}\\right]_0^{\\pi/6} = \\frac{\\pi}{12} - \\frac{\\sin(2\\pi/3)}{8} = \\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$.",
+          "Câu (b), $\\lim_{b \\to \\infty} \\left[\\frac{1}{2}\\ln(1 + x^2)\\right]_0^b = \\infty$ (Phân kỳ)."
+        ],
+        "explanation": "Using $\\sin^2(2x) = \\frac{1 - \\cos(4x)}{2}$ gives $\\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$. The improper integral diverges since $\\frac{1}{2}\\ln(1 + b^2) \\to \\infty$.",
+        "explanation_vi": "Hạ bậc $\\sin^2(2x) = \\frac{1 - \\cos(4x)}{2}$ cho $\\frac{\\pi}{12} - \\frac{\\sqrt{3}}{16}$. Tích phân suy rộng phân kỳ vì $\\frac{1}{2}\\ln(1 + b^2) \\to \\infty$."
+      },
+      {
+        "id": "calc-mock-25-q7",
+        "slot": 7,
+        "source": "VGU ECE 2025 - Q7",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q7] The region $R$ is enclosed by the curves $y = 2x$ and $y = 2x^2$. (a) Find the area of $R$. (b) The region $R$ is rotated about the $x$-axis. Find the volume of the resulting solid.",
+        "prompt_vi": "[VGU ECE 2025 - Q7] Miền $R$ được giới hạn bởi hai đường cong $y = 2x$ và $y = 2x^2$. (a) Tính diện tích miền $R$. (b) Quay miền $R$ quanh trục $Ox$, tính thể tích khối tròn xoay tạo thành.",
+        "options": [
+          "$(a)\\; \\text{Area} = \\frac{1}{3};\\quad (b)\\; V = \\frac{8\\pi}{15}$",
+          "$(a)\\; \\text{Area} = \\frac{1}{6};\\quad (b)\\; V = \\frac{8\\pi}{15}$",
+          "$(a)\\; \\text{Area} = \\frac{1}{3};\\quad (b)\\; V = \\frac{4\\pi}{15}$",
+          "$(a)\\; \\text{Area} = \\frac{2}{3};\\quad (b)\\; V = \\frac{8\\pi}{3}$"
+        ],
+        "options_vi": [
+          "$(a)\\; \\text{Diện tích} = \\frac{1}{3};\\quad (b)\\; V = \\frac{8\\pi}{15}$",
+          "$(a)\\; \\text{Diện tích} = \\frac{1}{6};\\quad (b)\\; V = \\frac{8\\pi}{15}$",
+          "$(a)\\; \\text{Diện tích} = \\frac{1}{3};\\quad (b)\\; V = \\frac{4\\pi}{15}$",
+          "$(a)\\; \\text{Diện tích} = \\frac{2}{3};\\quad (b)\\; V = \\frac{8\\pi}{3}$"
+        ],
+        "answer": 0,
+        "hints": [
+          "Intersections: $2x = 2x^2 \\implies x = 0$ and $x = 1$. On $[0, 1]$, $2x \\ge 2x^2$.",
+          "Area: $A = \\int_0^1 (2x - 2x^2)\\,dx = \\left[x^2 - \\frac{2}{3}x^3\\right]_0^1 = \\frac{1}{3}$.",
+          "Washer Method: $V = \\pi\\int_0^1 \\left((2x)^2 - (2x^2)^2\\right)\\,dx = 4\\pi\\left(\\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{8\\pi}{15}$."
+        ],
+        "hints_vi": [
+          "Giao điểm: $2x = 2x^2 \\implies x = 0$ và $x = 1$. Trên $[0, 1]$, $2x \\ge 2x^2$.",
+          "Diện tích: $A = \\int_0^1 (2x - 2x^2)\\,dx = \\left[x^2 - \\frac{2}{3}x^3\\right]_0^1 = \\frac{1}{3}$.",
+          "Thể tích vòng đệm: $V = \\pi\\int_0^1 \\left((2x)^2 - (2x^2)^2\\right)\\,dx = 4\\pi\\left(\\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{8\\pi}{15}$."
+        ],
+        "explanation": "On $[0, 1]$, $A = \\int_0^1 (2x - 2x^2)\\,dx = \\frac{1}{3}$ and $V = \\pi\\int_0^1 (4x^2 - 4x^4)\\,dx = \\frac{8\\pi}{15}$.",
+        "explanation_vi": "Trên $[0, 1]$, ta có $A = \\int_0^1 (2x - 2x^2)\\,dx = \\frac{1}{3}$ và $V = \\pi\\int_0^1 (4x^2 - 4x^4)\\,dx = \\frac{8\\pi}{15}$."
+      },
+      {
+        "id": "calc-mock-25-q8",
+        "slot": 8,
+        "source": "VGU ECE 2025 - Q8",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q8] (a) Let $f(x) = x^3 + 2x - 1$. Find $(f^{-1})'(1)$. (b) A particle moves in a straight line with velocity $v(t) = 3t^2 + 2$, and initial position $s(0) = 1$. Find $s(1)$.",
+        "prompt_vi": "[VGU ECE 2025 - Q8] (a) Cho $f(x) = x^3 + 2x - 1$. Tính $(f^{-1})'(1)$. (b) Một chất điểm chuyển động thẳng với vận tốc $v(t) = 3t^2 + 2$ và vị trí ban đầu $s(0) = 1$. Tìm $s(1)$.",
+        "options": [
+          "$(a)\\; (f^{-1})'(1) \\approx 0.2643\\; (\\text{at } a \\approx 0.7709);\\quad (b)\\; s(1) = 4$",
+          "$(a)\\; (f^{-1})'(1) = \\frac{1}{5};\\quad (b)\\; s(1) = 4$",
+          "$(a)\\; (f^{-1})'(1) \\approx 0.2643;\\quad (b)\\; s(1) = 3$",
+          "$(a)\\; (f^{-1})'(1) = 5;\\quad (b)\\; s(1) = 4$"
+        ],
+        "options_vi": [
+          "$(a)\\; (f^{-1})'(1) \\approx 0.2643\\; (\\text{tại } a \\approx 0.7709);\\quad (b)\\; s(1) = 4$",
+          "$(a)\\; (f^{-1})'(1) = \\frac{1}{5};\\quad (b)\\; s(1) = 4$",
+          "$(a)\\; (f^{-1})'(1) \\approx 0.2643;\\quad (b)\\; s(1) = 3$",
+          "$(a)\\; (f^{-1})'(1) = 5;\\quad (b)\\; s(1) = 4$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), find $a = f^{-1}(1)$ by solving $a^3 + 2a - 1 = 1 \\iff a^3 + 2a - 2 = 0$ (note $f(1) = 2 \\ne 1$).",
+          "The unique real root is $a \\approx 0.7709$, so $(f^{-1})'(1) = \\frac{1}{f'(a)} = \\frac{1}{3a^2 + 2} \\approx 0.2643$.",
+          "For (b), $s(1) = s(0) + \\int_0^1 (3t^2 + 2)\\,dt = 1 + [t^3 + 2t]_0^1 = 1 + 3 = 4$."
+        ],
+        "hints_vi": [
+          "Câu (a), tìm $a = f^{-1}(1)$ bằng cách giải $a^3 + 2a - 1 = 1 \\iff a^3 + 2a - 2 = 0$ (chú ý $f(1) = 2 \\ne 1$).",
+          "Nghiệm thực duy nhất là $a \\approx 0.7709$, nên $(f^{-1})'(1) = \\frac{1}{f'(a)} = \\frac{1}{3a^2 + 2} \\approx 0.2643$.",
+          "Câu (b), $s(1) = s(0) + \\int_0^1 (3t^2 + 2)\\,dt = 1 + [t^3 + 2t]_0^1 = 1 + 3 = 4$."
+        ],
+        "explanation": "Solving $a^3 + 2a - 2 = 0$ gives $a \\approx 0.7709$, so $(f^{-1})'(1) = \\frac{1}{3a^2 + 2} \\approx 0.2643$. For (b), $s(t) = t^3 + 2t + 1$, giving $s(1) = 4$.",
+        "explanation_vi": "Giải $a^3 + 2a - 2 = 0$ được $a \\approx 0.7709$, suy ra $(f^{-1})'(1) = \\frac{1}{3a^2 + 2} \\approx 0.2643$. Ở câu (b), $s(t) = t^3 + 2t + 1 \\implies s(1) = 4$."
+      },
+      {
+        "id": "calc-mock-25-q9",
+        "slot": 9,
+        "source": "VGU ECE 2025 - Q9",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q9] (a) Given $F(x) = \\int_0^{x^2} \\sqrt{t^2 + 4}\\,dt$, find $F'(2)$. (b) Use the Midpoint Rule by dividing the interval $[0, 2]$ into $4$ equal subintervals to approximate $\\int_0^2 \\sqrt{1 + x^3}\\,dx$.",
+        "prompt_vi": "[VGU ECE 2025 - Q9] (a) Cho $F(x) = \\int_0^{x^2} \\sqrt{t^2 + 4}\\,dt$, tìm $F'(2)$. (b) Dùng quy tắc Trung điểm (Midpoint Rule) chia đoạn $[0, 2]$ thành $4$ đoạn bằng nhau để xấp xỉ $\\int_0^2 \\sqrt{1 + x^3}\\,dx$.",
+        "options": [
+          "$(a)\\; F'(2) = 8\\sqrt{5};\\quad (b)\\; M_4 \\approx 3.2202$",
+          "$(a)\\; F'(2) = 4\\sqrt{5};\\quad (b)\\; M_4 \\approx 3.2202$",
+          "$(a)\\; F'(2) = 8\\sqrt{5};\\quad (b)\\; M_4 \\approx 4.5012$",
+          "$(a)\\; F'(2) = 2\\sqrt{5};\\quad (b)\\; M_4 \\approx 2.1540$"
+        ],
+        "options_vi": [
+          "$(a)\\; F'(2) = 8\\sqrt{5};\\quad (b)\\; M_4 \\approx 3.2202$",
+          "$(a)\\; F'(2) = 4\\sqrt{5};\\quad (b)\\; M_4 \\approx 3.2202$",
+          "$(a)\\; F'(2) = 8\\sqrt{5};\\quad (b)\\; M_4 \\approx 4.5012$",
+          "$(a)\\; F'(2) = 2\\sqrt{5};\\quad (b)\\; M_4 \\approx 2.1540$"
+        ],
+        "answer": 0,
+        "hints": [
+          "For (a), by FTC and Chain Rule: $F'(x) = \\sqrt{(x^2)^2 + 4} \\cdot 2x = 2x\\sqrt{x^4 + 4} \\implies F'(2) = 4\\sqrt{20} = 8\\sqrt{5}$.",
+          "For (b), $\\Delta x = \\frac{2 - 0}{4} = 0.5$ with midpoints $0.25,\\; 0.75,\\; 1.25,\\; 1.75$.",
+          "Compute $M_4 = 0.5\\left(\\sqrt{1 + 0.25^3} + \\sqrt{1 + 0.75^3} + \\sqrt{1 + 1.25^3} + \\sqrt{1 + 1.75^3}\\right) \\approx 3.2202$."
+        ],
+        "hints_vi": [
+          "Câu (a), theo FTC và quy tắc hàm hợp: $F'(x) = 2x\\sqrt{x^4 + 4} \\implies F'(2) = 4\\sqrt{20} = 8\\sqrt{5}$.",
+          "Câu (b), $\\Delta x = \\frac{2 - 0}{4} = 0.5$ với các trung điểm $0.25,\\; 0.75,\\; 1.25,\\; 1.75$.",
+          "Tính $M_4 = 0.5\\left(\\sqrt{1 + 0.25^3} + \\sqrt{1 + 0.75^3} + \\sqrt{1 + 1.25^3} + \\sqrt{1 + 1.75^3}\\right) \\approx 3.2202$."
+        ],
+        "explanation": "$F'(2) = 4\\sqrt{20} = 8\\sqrt{5}$, and the 4-subinterval Midpoint Rule gives $M_4 \\approx 3.2202$.",
+        "explanation_vi": "$F'(2) = 4\\sqrt{20} = 8\\sqrt{5}$ và quy tắc Trung điểm với $n = 4$ cho $M_4 \\approx 3.2202$."
+      },
+      {
+        "id": "calc-mock-25-q10",
+        "slot": 10,
+        "source": "VGU ECE 2025 - Q10",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q10] The traffic flow rate on a highway is modeled by $F(t) = \\frac{120t}{t^2 + 25}$, $t \\ge 0$, where $t$ is measured in hours after 6:00 a.m. Determine when the traffic flow reaches its maximum value.",
+        "prompt_vi": "[VGU ECE 2025 - Q10] Lưu lượng giao thông trên đường cao tốc được mô hình hóa bởi $F(t) = \\frac{120t}{t^2 + 25}$, $t \\ge 0$, trong đó $t$ tính bằng giờ sau 6:00 sáng. Xác định thời điểm lưu lượng giao thông đạt giá trị cực đại.",
+        "options": [
+          "$t = 5$ hours after 6:00 a.m. (11:00 a.m.), with maximum flow $F(5) = 12$",
+          "$t = 25$ hours after 6:00 a.m., with maximum flow $60$",
+          "$t = 5$ hours after 6:00 a.m. (11:00 a.m.), with maximum flow $24$",
+          "$t = 10$ hours after 6:00 a.m. (4:00 p.m.), with maximum flow $9.6$"
+        ],
+        "options_vi": [
+          "$t = 5$ giờ sau 6:00 sáng (11:00 sáng), lưu lượng cực đại $F(5) = 12$",
+          "$t = 25$ giờ sau 6:00 sáng, lưu lượng cực đại $60$",
+          "$t = 5$ giờ sau 6:00 sáng (11:00 sáng), lưu lượng cực đại $24$",
+          "$t = 10$ giờ sau 6:00 sáng (4:00 chiều), lưu lượng cực đại $9.6$"
+        ],
+        "answer": 0,
+        "hints": [
+          "Differentiate using Quotient Rule: $F'(t) = \\frac{120(t^2 + 25) - 120t(2t)}{(t^2 + 25)^2} = \\frac{120(25 - t^2)}{(t^2 + 25)^2}$.",
+          "Set $F'(t) = 0$ for $t \\ge 0 \\implies t^2 = 25 \\implies t = 5$ hours (i.e., 11:00 a.m.).",
+          "Evaluate $F(5) = \\frac{120(5)}{25 + 25} = 12$."
+        ],
+        "hints_vi": [
+          "Lấy đạo hàm theo quy tắc thương: $F'(t) = \\frac{120(25 - t^2)}{(t^2 + 25)^2}$.",
+          "Giải $F'(t) = 0$ với $t \\ge 0 \\implies t^2 = 25 \\implies t = 5$ giờ (tức 11:00 sáng).",
+          "Tính $F(5) = \\frac{120(5)}{25 + 25} = 12$."
+        ],
+        "explanation": "Since $F'(t) = \\frac{120(25 - t^2)}{(t^2 + 25)^2}$ changes from positive to negative at $t = 5$, maximum traffic flow ($12$) occurs at $t = 5$ hours after 6:00 a.m., i.e., 11:00 a.m.",
+        "explanation_vi": "Vì $F'(t) = \\frac{120(25 - t^2)}{(t^2 + 25)^2}$ đổi dấu từ dương sang âm tại $t = 5$, lưu lượng giao thông đạt cực đại ($12$) sau $5$ giờ kể từ 6:00 sáng, tức 11:00 sáng."
+      },
+      {
+        "id": "calc-mock-25-q11",
+        "slot": 11,
+        "source": "VGU ECE 2025 - Q11",
+        "type": "mcq",
+        "prompt": "[VGU ECE 2025 - Q11] Use Newton's method to approximate the positive solution of $x = e^{-x}$. (a) Rewrite in the form $f(x) = 0$. (b) Derive the Newton iteration formula. (c) Starting with $x_0 = 0.5$, compute $x_1$ and $x_2$. (d) Approximate the solution correct to three decimal places.",
+        "prompt_vi": "[VGU ECE 2025 - Q11] Dùng phương pháp Newton (Newton's method) xấp xỉ nghiệm dương của $x = e^{-x}$. (a) Viết lại dạng $f(x) = 0$. (b) Lập công thức lặp Newton. (c) Với $x_0 = 0.5$, tính $x_1$ và $x_2$. (d) Xấp xỉ nghiệm chính xác đến 3 chữ số thập phân.",
+        "options": [
+          "$f(x) = x - e^{-x} = 0,\\; x_{n+1} = x_n - \\frac{x_n - e^{-x_n}}{1 + e^{-x_n}},\\; x_1 \\approx 0.5663,\\; x_2 \\approx 0.5671 \\implies 0.567$",
+          "$f(x) = x - e^{-x} = 0,\\; x_{n+1} = x_n - \\frac{x_n - e^{-x_n}}{1 - e^{-x_n}},\\; x_1 \\approx 0.6065,\\; x_2 \\approx 0.5452 \\implies 0.545$",
+          "$f(x) = x + e^{-x} = 0,\\; x_{n+1} = x_n - \\frac{x_n + e^{-x_n}}{1 - e^{-x_n}},\\; x_1 \\approx 0.5000,\\; x_2 \\approx 0.5500 \\implies 0.550$",
+          "$f(x) = x - e^{-x} = 0,\\; x_{n+1} = x_n + \\frac{x_n - e^{-x_n}}{1 + e^{-x_n}},\\; x_1 \\approx 0.6321,\\; x_2 \\approx 0.6321 \\implies 0.632$"
+        ],
+        "options_vi": [
+          "$f(x) = x - e^{-x} = 0,\\; x_{n+1} = x_n - \\frac{x_n - e^{-x_n}}{1 + e^{-x_n}},\\; x_1 \\approx 0.5663,\\; x_2 \\approx 0.5671 \\implies 0.567$",
+          "$f(x) = x - e^{-x} = 0,\\; x_{n+1} = x_n - \\frac{x_n - e^{-x_n}}{1 - e^{-x_n}},\\; x_1 \\approx 0.6065,\\; x_2 \\approx 0.5452 \\implies 0.545$",
+          "$f(x) = x + e^{-x} = 0,\\; x_{n+1} = x_n - \\frac{x_n + e^{-x_n}}{1 - e^{-x_n}},\\; x_1 \\approx 0.5000,\\; x_2 \\approx 0.5500 \\implies 0.550$",
+          "$f(x) = x - e^{-x} = 0,\\; x_{n+1} = x_n + \\frac{x_n - e^{-x_n}}{1 + e^{-x_n}},\\; x_1 \\approx 0.6321,\\; x_2 \\approx 0.6321 \\implies 0.632$"
+        ],
+        "answer": 0,
+        "hints": [
+          "Rewrite as $f(x) = x - e^{-x} = 0$, so $f'(x) = 1 + e^{-x}$.",
+          "Newton iteration formula: $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)} = x_n - \\frac{x_n - e^{-x_n}}{1 + e^{-x_n}}$.",
+          "Starting at $x_0 = 0.5$: $x_1 = 0.5 - \\frac{0.5 - e^{-0.5}}{1 + e^{-0.5}} \\approx 0.5663$, $x_2 \\approx 0.5671$, so the root to 3 decimal places is $0.567$."
+        ],
+        "hints_vi": [
+          "Viết lại thành $f(x) = x - e^{-x} = 0$, suy ra $f'(x) = 1 + e^{-x}$.",
+          "Công thức lặp Newton: $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)} = x_n - \\frac{x_n - e^{-x_n}}{1 + e^{-x_n}}$.",
+          "Với $x_0 = 0.5$: $x_1 = 0.5 - \\frac{0.5 - e^{-0.5}}{1 + e^{-0.5}} \\approx 0.5663$, $x_2 \\approx 0.5671$, làm tròn 3 chữ số thập phân được $0.567$."
+        ],
+        "explanation": "With $f(x) = x - e^{-x}$ and $f'(x) = 1 + e^{-x}$, Newton's method gives $x_1 \\approx 0.5663$ and $x_2 \\approx 0.5671$, converging to $0.567$ (correct to 3 decimal places).",
+        "explanation_vi": "Với $f(x) = x - e^{-x}$ và $f'(x) = 1 + e^{-x}$, phương pháp Newton cho $x_1 \\approx 0.5663$ và $x_2 \\approx 0.5671$, hội tụ về nghiệm $0.567$ (chính xác đến 3 chữ số thập phân)."
+      }
+    ]
 }

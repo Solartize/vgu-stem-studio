@@ -6,8 +6,11 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
+const CURRICULUM_VERSION = 2;
+
 const STORAGE_KEYS = {
   CURRICULUM: 'vgu_stem_studio_curriculum_v1',
+  CURRICULUM_VERSION: 'vgu_stem_studio_curriculum_version',
   PROGRESS: 'vgu_stem_studio_progress_v1',
   LANG: 'vgu_stem_studio_lang_v1',
   GIST_CONFIG: 'vgu_stem_studio_gist_config_v1',
@@ -702,6 +705,17 @@ export class DataManager {
       this.defaults[key] = structuredClone(data);
     }
 
+    // Clear stale localStorage curriculum cache when CURRICULUM_VERSION is incremented
+    try {
+      const storedVersion = localStorage.getItem(STORAGE_KEYS.CURRICULUM_VERSION);
+      if (storedVersion !== String(CURRICULUM_VERSION)) {
+        localStorage.removeItem(STORAGE_KEYS.CURRICULUM);
+        localStorage.setItem(STORAGE_KEYS.CURRICULUM_VERSION, String(CURRICULUM_VERSION));
+      }
+    } catch {
+      // ignore storage errors
+    }
+
     const saved = this.loadSavedCurriculum();
     if (saved) {
       // Ensure every subject key exists and backfill new mockExamPool / summerExercises if missing
@@ -744,6 +758,7 @@ export class DataManager {
 
   saveCurriculum() {
     localStorage.setItem(STORAGE_KEYS.CURRICULUM, JSON.stringify(this.curriculum));
+    localStorage.setItem(STORAGE_KEYS.CURRICULUM_VERSION, String(CURRICULUM_VERSION));
   }
 
   loadProgress() {
