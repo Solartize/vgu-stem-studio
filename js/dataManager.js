@@ -6,10 +6,11 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 3;
+const CURRICULUM_VERSION = 4;
 
 const STORAGE_KEYS = {
-  CURRICULUM: 'vgu_stem_studio_curriculum_v1',
+  CURRICULUM: 'vgu_stem_studio_curriculum_v1', // legacy key (cleared automatically on version bump)
+  CUSTOM_ADDITIONS: 'vgu_stem_studio_custom_additions_v1',
   CURRICULUM_VERSION: 'vgu_stem_studio_curriculum_version',
   PROGRESS: 'vgu_stem_studio_progress_v1',
   LANG: 'vgu_stem_studio_lang_v1',
@@ -681,12 +682,15 @@ export class DataManager {
   constructor() {
     this.defaults = {};
     this.curriculum = {};
+    this.customCurriculumAdditions = this.loadCustomAdditions();
     this.progress = this.loadProgress();
     this.gistConfig = this.loadGistConfig();
   }
 
   /**
-   * Load default JSON files and overlay any saved custom curriculum from localStorage.
+   * Always load fresh static curriculum from repo ./data/*.json,
+   * clear any stale legacy curriculum cache on version bump, and
+   * overlay only the user's manual customCurriculumAdditions.
    */
   async init() {
     const entries = Object.entries(SUBJECT_FILES);
@@ -705,7 +709,7 @@ export class DataManager {
       this.defaults[key] = structuredClone(data);
     }
 
-    // Clear stale localStorage curriculum cache when CURRICULUM_VERSION is incremented
+    // Clear stale legacy localStorage curriculum cache when CURRICULUM_VERSION is incremented
     try {
       const storedVersion = localStorage.getItem(STORAGE_KEYS.CURRICULUM_VERSION);
       if (storedVersion !== String(CURRICULUM_VERSION)) {
@@ -716,49 +720,206 @@ export class DataManager {
       // ignore storage errors
     }
 
-    const saved = this.loadSavedCurriculum();
-    if (saved) {
-      // Ensure every subject key exists and backfill new mockExamPool / summerExercises if missing
-      this.curriculum = {};
-      for (const key of ALL_SUBJECT_KEYS) {
-        if (saved[key]) {
-          const subj = saved[key];
-          if (!Array.isArray(subj.mockExamPool) && Array.isArray(this.defaults[key]?.mockExamPool)) {
-            subj.mockExamPool = structuredClone(this.defaults[key].mockExamPool);
-          }
-          if (Array.isArray(subj.chapters) && Array.isArray(this.defaults[key]?.chapters)) {
-            for (const defCh of this.defaults[key].chapters) {
-              const targetCh = subj.chapters.find((c) => c.id === defCh.id);
-              if (targetCh && !Array.isArray(targetCh.summerExercises) && Array.isArray(defCh.summerExercises)) {
-                targetCh.summerExercises = structuredClone(defCh.summerExercises);
-              }
-            }
-          }
-          this.curriculum[key] = subj;
-        } else {
-          this.curriculum[key] = structuredClone(this.defaults[key]);
-        }
-      }
-    } else {
-      this.curriculum = structuredClone(this.defaults);
-    }
+    // Static curriculum ALWAYS starts fresh from repo data/*.json
+    this.curriculum = structuredClone(this.defaults);
+
+    // Overlay any user-imported chapters/questions stored in customCurriculumAdditions
+    this.customCurriculumAdditions = this.loadCustomAdditions();
+    this.applyCustomAdditions();
 
     return this.curriculum;
   }
 
-  loadSavedCurriculum() {
+  loadCustomAdditions() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.CURRICULUM);
-      return raw ? JSON.parse(raw) : null;
+      const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_ADDITIONS);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
     } catch (err) {
-      console.warn('Could not parse saved curriculum in localStorage:', err);
-      return null;
+      console.warn('Could not parse customCurriculumAdditions in localStorage:', err);
+      return {};
     }
   }
 
-  saveCurriculum() {
-    localStorage.setItem(STORAGE_KEYS.CURRICULUM, JSON.stringify(this.curriculum));
+  saveCustomAdditions() {
+    localStorage.setItem(
+      STORAGE_KEYS.CUSTOM_ADDITIONS,
+      JSON.stringify(this.customCurriculumAdditions)
+    );
     localStorage.setItem(STORAGE_KEYS.CURRICULUM_VERSION, String(CURRICULUM_VERSION));
+  }
+
+  /**
+   * Merge a single chapter/patch object into a subject inside this.curriculum.
+   * Returns { added, updated, questionsAdded, normalizedChapter }.
+   */
+  mergeChapterIntoSubject(subjectKey, rawChapter) {
+    const subject = this.curriculum[subjectKey];
+    if (!subject) throw new Error(`Unknown subject "${subjectKey}".`);
+    if (!rawChapter.title && !rawChapter.id) {
+      throw new Error('Each chapter must have at least a "title" or "id".');
+    }
+
+    const chapterId =
+      rawChapter.id ||
+      `${subjectKey}-custom-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+
+    const normalizedFormulas = Array.isArray(rawChapter.formulas) ? rawChapter.formulas : [];
+    const rawQuestions = Array.isArray(rawChapter.questions)
+      ? rawChapter.questions
+      : Array.isArray(rawChapter.mcqs)
+      ? rawChapter.mcqs
+      : [];
+    const normalizedQuestions = rawQuestions.map((q, idx) => ({
+      ...q,
+      id: q.id || `${chapterId}-q-${Date.now()}-${idx}`,
+      type: q.type || (Array.isArray(q.options) ? 'mcq' : 'numeric'),
+      hints: Array.isArray(q.hints) ? q.hints : [],
+    }));
+    const normalizedVocab = (Array.isArray(rawChapter.vocabulary) ? rawChapter.vocabulary : []).map(
+      (v, idx) => ({
+        ...v,
+        id: v.id || `${chapterId}-v-${Date.now()}-${idx}`,
+        conditionKeywords: Array.isArray(v.conditionKeywords) ? v.conditionKeywords : [],
+      })
+    );
+    const normalizedTasks = (
+      Array.isArray(rawChapter.processTasks) ? rawChapter.processTasks : []
+    ).map((t, idx) => ({
+      ...t,
+      id: t.id || `${chapterId}-p-${Date.now()}-${idx}`,
+      keySpecs: Array.isArray(t.keySpecs) ? t.keySpecs : [],
+      steps: Array.isArray(t.steps) ? t.steps : [],
+    }));
+
+    const isEen = subjectKey === 'english_eng';
+    const existing = subject.chapters.find((c) => c.id === chapterId);
+    let added = 0;
+    let updated = 0;
+    let questionsAdded = 0;
+
+    if (existing) {
+      if (rawChapter.title) existing.title = rawChapter.title;
+      if (rawChapter.summary) existing.summary = rawChapter.summary;
+
+      if (normalizedFormulas.length) {
+        existing.formulas = existing.formulas || [];
+        for (const f of normalizedFormulas) {
+          if (!existing.formulas.some((ef) => ef.title === f.title)) {
+            existing.formulas.push(structuredClone(f));
+          }
+        }
+      }
+
+      if (normalizedVocab.length) {
+        existing.vocabulary = existing.vocabulary || [];
+        for (const v of normalizedVocab) {
+          if (!existing.vocabulary.some((ev) => ev.term === v.term)) {
+            existing.vocabulary.push(structuredClone(v));
+          }
+        }
+      }
+
+      if (normalizedTasks.length) {
+        existing.processTasks = existing.processTasks || [];
+        for (const t of normalizedTasks) {
+          if (!existing.processTasks.some((et) => et.title === t.title)) {
+            existing.processTasks.push(structuredClone(t));
+          }
+        }
+      }
+
+      const qKey = isEen ? 'mcqs' : 'questions';
+      existing[qKey] = existing[qKey] || [];
+      for (const q of normalizedQuestions) {
+        if (!existing[qKey].some((eq) => eq.id === q.id)) {
+          existing[qKey].push(structuredClone(q));
+          questionsAdded += 1;
+        }
+      }
+      updated = 1;
+    } else {
+      const newEntry = {
+        id: chapterId,
+        title: rawChapter.title || chapterId,
+        summary: rawChapter.summary || 'Imported session/chapter notes and practice problems.',
+      };
+      if (isEen) {
+        newEntry.vocabulary = structuredClone(normalizedVocab);
+        newEntry.mcqs = structuredClone(normalizedQuestions);
+        newEntry.processTasks = structuredClone(normalizedTasks);
+      } else {
+        newEntry.formulas = structuredClone(normalizedFormulas);
+        newEntry.questions = structuredClone(normalizedQuestions);
+      }
+      subject.chapters.push(newEntry);
+      added = 1;
+      questionsAdded = normalizedQuestions.length;
+    }
+
+    const normalizedChapter = {
+      id: chapterId,
+      ...(rawChapter.title ? { title: rawChapter.title } : {}),
+      ...(rawChapter.summary ? { summary: rawChapter.summary } : {}),
+      ...(normalizedFormulas.length ? { formulas: normalizedFormulas } : {}),
+      ...(normalizedQuestions.length
+        ? { [isEen ? 'mcqs' : 'questions']: normalizedQuestions }
+        : {}),
+      ...(normalizedVocab.length ? { vocabulary: normalizedVocab } : {}),
+      ...(normalizedTasks.length ? { processTasks: normalizedTasks } : {}),
+    };
+
+    return { added, updated, questionsAdded, normalizedChapter };
+  }
+
+  /**
+   * Re-apply all user-imported customCurriculumAdditions on top of fresh repo defaults.
+   */
+  applyCustomAdditions() {
+    for (const key of ALL_SUBJECT_KEYS) {
+      const additions = this.customCurriculumAdditions?.[key];
+      if (!Array.isArray(additions) || additions.length === 0) continue;
+      for (const rawChapter of additions) {
+        try {
+          this.mergeChapterIntoSubject(key, rawChapter);
+        } catch (err) {
+          console.warn(`Skipping invalid custom addition in ${key}:`, err);
+        }
+      }
+    }
+  }
+
+  /**
+   * Record a manually imported chapter/patch into customCurriculumAdditions.
+   */
+  recordCustomAddition(subjectKey, normalizedChapter) {
+    if (!Array.isArray(this.customCurriculumAdditions[subjectKey])) {
+      this.customCurriculumAdditions[subjectKey] = [];
+    }
+    const list = this.customCurriculumAdditions[subjectKey];
+    const existing = list.find((c) => c.id === normalizedChapter.id);
+    if (!existing) {
+      list.push(structuredClone(normalizedChapter));
+      return;
+    }
+    if (normalizedChapter.title) existing.title = normalizedChapter.title;
+    if (normalizedChapter.summary) existing.summary = normalizedChapter.summary;
+
+    const appendUnique = (arrKey, idField) => {
+      if (!Array.isArray(normalizedChapter[arrKey])) return;
+      existing[arrKey] = existing[arrKey] || [];
+      for (const item of normalizedChapter[arrKey]) {
+        if (!existing[arrKey].some((e) => e[idField] === item[idField])) {
+          existing[arrKey].push(structuredClone(item));
+        }
+      }
+    };
+    appendUnique('formulas', 'title');
+    appendUnique('questions', 'id');
+    appendUnique('mcqs', 'id');
+    appendUnique('vocabulary', 'term');
+    appendUnique('processTasks', 'title');
   }
 
   loadProgress() {
@@ -774,13 +935,32 @@ export class DataManager {
       if (!raw) return fallback;
       const parsed = JSON.parse(raw);
       return {
-        reviewedChapters: Array.isArray(parsed.reviewedChapters) ? parsed.reviewedChapters : [],
+        reviewedChapters: Array.isArray(parsed.reviewedChapters)
+          ? parsed.reviewedChapters
+          : Array.isArray(parsed.completedChapters)
+          ? parsed.completedChapters
+          : [],
         correctQuestions: Array.isArray(parsed.correctQuestions) ? parsed.correctQuestions : [],
-        wrongQuestions: Array.isArray(parsed.wrongQuestions) ? parsed.wrongQuestions : [],
-        vocabStatus: parsed.vocabStatus && typeof parsed.vocabStatus === 'object' ? parsed.vocabStatus : {},
+        wrongQuestions: Array.isArray(parsed.wrongQuestions)
+          ? parsed.wrongQuestions
+          : Array.isArray(parsed.wrongAnswers)
+          ? parsed.wrongAnswers
+          : [],
+        vocabStatus:
+          parsed.vocabStatus && typeof parsed.vocabStatus === 'object'
+            ? parsed.vocabStatus
+            : parsed.flashcardProgress && typeof parsed.flashcardProgress === 'object'
+            ? parsed.flashcardProgress
+            : {},
         completedProcessTasks: Array.isArray(parsed.completedProcessTasks)
           ? parsed.completedProcessTasks
           : [],
+        ...(Array.isArray(parsed.masteredFormulas)
+          ? { masteredFormulas: parsed.masteredFormulas }
+          : {}),
+        ...(parsed.quizStats && typeof parsed.quizStats === 'object'
+          ? { quizStats: parsed.quizStats }
+          : {}),
       };
     } catch {
       return fallback;
@@ -1089,108 +1269,11 @@ export class DataManager {
     };
 
     const mergeChapterIntoSubject = (subjectKey, rawChapter) => {
-      const subject = this.curriculum[subjectKey];
-      if (!subject) throw new Error(`Unknown subject "${subjectKey}".`);
-      if (!rawChapter.title && !rawChapter.id) {
-        throw new Error('Each chapter must have at least a "title" or "id".');
-      }
-
-      const chapterId =
-        rawChapter.id ||
-        `${subjectKey}-custom-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-
-      const normalizedFormulas = Array.isArray(rawChapter.formulas) ? rawChapter.formulas : [];
-      const rawQuestions = Array.isArray(rawChapter.questions)
-        ? rawChapter.questions
-        : Array.isArray(rawChapter.mcqs)
-        ? rawChapter.mcqs
-        : [];
-      const normalizedQuestions = rawQuestions.map((q, idx) => ({
-        ...q,
-        id: q.id || `${chapterId}-q-${Date.now()}-${idx}`,
-        type: q.type || (Array.isArray(q.options) ? 'mcq' : 'numeric'),
-        hints: Array.isArray(q.hints) ? q.hints : [],
-      }));
-      const normalizedVocab = (Array.isArray(rawChapter.vocabulary) ? rawChapter.vocabulary : []).map(
-        (v, idx) => ({
-          ...v,
-          id: v.id || `${chapterId}-v-${Date.now()}-${idx}`,
-          conditionKeywords: Array.isArray(v.conditionKeywords) ? v.conditionKeywords : [],
-        })
-      );
-      const normalizedTasks = (
-        Array.isArray(rawChapter.processTasks) ? rawChapter.processTasks : []
-      ).map((t, idx) => ({
-        ...t,
-        id: t.id || `${chapterId}-p-${Date.now()}-${idx}`,
-        keySpecs: Array.isArray(t.keySpecs) ? t.keySpecs : [],
-        steps: Array.isArray(t.steps) ? t.steps : [],
-      }));
-
-      const isEen = subjectKey === 'english_eng';
-      const existing = subject.chapters.find((c) => c.id === chapterId);
-      if (existing) {
-        if (rawChapter.title) existing.title = rawChapter.title;
-        if (rawChapter.summary) existing.summary = rawChapter.summary;
-
-        // Append unique formulas by title
-        if (normalizedFormulas.length) {
-          existing.formulas = existing.formulas || [];
-          for (const f of normalizedFormulas) {
-            if (!existing.formulas.some((ef) => ef.title === f.title)) {
-              existing.formulas.push(f);
-            }
-          }
-        }
-
-        // Append unique vocabulary by term
-        if (normalizedVocab.length) {
-          existing.vocabulary = existing.vocabulary || [];
-          for (const v of normalizedVocab) {
-            if (!existing.vocabulary.some((ev) => ev.term === v.term)) {
-              existing.vocabulary.push(v);
-            }
-          }
-        }
-
-        // Append unique process tasks by title
-        if (normalizedTasks.length) {
-          existing.processTasks = existing.processTasks || [];
-          for (const t of normalizedTasks) {
-            if (!existing.processTasks.some((et) => et.title === t.title)) {
-              existing.processTasks.push(t);
-            }
-          }
-        }
-
-        // Append unique questions/mcqs by id
-        const qKey = isEen ? 'mcqs' : 'questions';
-        existing[qKey] = existing[qKey] || [];
-        for (const q of normalizedQuestions) {
-          if (!existing[qKey].some((eq) => eq.id === q.id)) {
-            existing[qKey].push(q);
-            questionsAdded += 1;
-          }
-        }
-        chaptersUpdated += 1;
-      } else {
-        const newEntry = {
-          id: chapterId,
-          title: rawChapter.title || chapterId,
-          summary: rawChapter.summary || 'Imported session/chapter notes and practice problems.',
-        };
-        if (isEen) {
-          newEntry.vocabulary = normalizedVocab;
-          newEntry.mcqs = normalizedQuestions;
-          newEntry.processTasks = normalizedTasks;
-        } else {
-          newEntry.formulas = normalizedFormulas;
-          newEntry.questions = normalizedQuestions;
-        }
-        subject.chapters.push(newEntry);
-        chaptersAdded += 1;
-        questionsAdded += normalizedQuestions.length;
-      }
+      const res = this.mergeChapterIntoSubject(subjectKey, rawChapter);
+      this.recordCustomAddition(subjectKey, res.normalizedChapter);
+      chaptersAdded += res.added;
+      chaptersUpdated += res.updated;
+      questionsAdded += res.questionsAdded;
     };
 
     // Case 1: Full backup containing any subject keys
@@ -1250,7 +1333,7 @@ export class DataManager {
       );
     }
 
-    this.saveCurriculum();
+    this.saveCustomAdditions();
     return { chaptersAdded, chaptersUpdated, questionsAdded };
   }
 
@@ -1258,6 +1341,8 @@ export class DataManager {
     const payload = {
       exportedAt: new Date().toISOString(),
       app: 'VGU STEM Studio',
+      customCurriculumAdditions: this.customCurriculumAdditions,
+      progress: this.progress,
       ...this.curriculum,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -1276,6 +1361,8 @@ export class DataManager {
 
   resetToDefaults() {
     localStorage.removeItem(STORAGE_KEYS.CURRICULUM);
+    localStorage.removeItem(STORAGE_KEYS.CUSTOM_ADDITIONS);
+    this.customCurriculumAdditions = {};
     this.curriculum = structuredClone(this.defaults);
     return this.curriculum;
   }
@@ -1332,14 +1419,20 @@ export class DataManager {
     )}/${date.getFullYear()}`;
   }
 
+  /**
+   * Build cloud sync payload containing ONLY personal user progress & settings.
+   * Static repo curriculum (data/*.json) is NEVER uploaded to Gist.
+   */
   buildUnifiedCloudPayload() {
     return {
       app: 'VGU STEM Studio',
-      schemaVersion: 1,
+      schemaVersion: 2,
       updatedAt: new Date().toISOString(),
-      curriculum: this.curriculum,
       progress: this.progress,
       wrongAnswers: this.progress.wrongQuestions,
+      userSettings: {
+        lang: getLang(),
+      },
     };
   }
 
@@ -1351,7 +1444,7 @@ export class DataManager {
   }
 
   /**
-   * Push unified curriculum (all 4 subjects) + progress + wrongAnswers to GitHub Gist.
+   * Push personal user progress + wrongAnswers + userSettings to GitHub Gist.
    * Creates a new Secret Gist automatically if gistId is blank.
    */
   async pushToGist() {
@@ -1365,7 +1458,7 @@ export class DataManager {
       : `https://api.github.com/gists/${encodeURIComponent(existingId)}`;
 
     const body = {
-      description: 'VGU STEM Studio — Curriculum & Progress Sync',
+      description: 'VGU STEM Studio — Personal Progress Sync',
       files: {
         [GIST_FILENAME]: {
           content: JSON.stringify(this.buildUnifiedCloudPayload(), null, 2),
@@ -1408,7 +1501,9 @@ export class DataManager {
   }
 
   /**
-   * Pull unified payload from GitHub Gist (cache-busted) and apply to localStorage.
+   * Pull ONLY personal user progress & settings from GitHub Gist (cache-busted).
+   * Static curriculum from repo data/*.json (chapters, formulas, questions,
+   * summerExercises, mockExamPool) is NEVER overwritten by Gist data.
    */
   async pullFromGist() {
     const token = this.gistConfig.token.trim();
@@ -1458,35 +1553,69 @@ export class DataManager {
       throw new Error(t('gistErrBadJson'));
     }
 
-    if (!payload || typeof payload !== 'object' || !payload.curriculum) {
+    if (!payload || typeof payload !== 'object') {
       throw new Error(t('gistErrBadJson'));
     }
 
-    // Restore curriculum cleanly for all 4 subjects
-    const nextCurriculum = {};
-    for (const key of ALL_SUBJECT_KEYS) {
-      nextCurriculum[key] = payload.curriculum[key] || structuredClone(this.defaults[key]);
-    }
-    this.curriculum = nextCurriculum;
-    this.saveCurriculum();
+    const p = payload.progress && typeof payload.progress === 'object' ? payload.progress : payload;
+    const hasProgressData =
+      Array.isArray(p.reviewedChapters) ||
+      Array.isArray(p.completedChapters) ||
+      Array.isArray(p.correctQuestions) ||
+      Array.isArray(p.wrongQuestions) ||
+      Array.isArray(p.wrongAnswers) ||
+      Array.isArray(payload.wrongAnswers) ||
+      (p.vocabStatus && typeof p.vocabStatus === 'object') ||
+      (p.flashcardProgress && typeof p.flashcardProgress === 'object') ||
+      Array.isArray(p.completedProcessTasks);
 
-    // Restore progress & wrong answers
-    if (payload.progress && typeof payload.progress === 'object') {
-      const p = payload.progress;
-      this.progress = {
-        reviewedChapters: Array.isArray(p.reviewedChapters) ? p.reviewedChapters : [],
-        correctQuestions: Array.isArray(p.correctQuestions) ? p.correctQuestions : [],
-        wrongQuestions: Array.isArray(p.wrongQuestions)
-          ? p.wrongQuestions
-          : Array.isArray(payload.wrongAnswers)
-          ? payload.wrongAnswers
-          : [],
-        vocabStatus: p.vocabStatus && typeof p.vocabStatus === 'object' ? p.vocabStatus : {},
-        completedProcessTasks: Array.isArray(p.completedProcessTasks)
-          ? p.completedProcessTasks
-          : [],
-      };
-      this.saveProgress();
+    if (!hasProgressData) {
+      throw new Error(t('gistErrBadJson'));
+    }
+
+    // Restore ONLY user progress fields — strictly ignore payload.curriculum
+    const nextProgress = {
+      reviewedChapters: Array.isArray(p.reviewedChapters)
+        ? p.reviewedChapters
+        : Array.isArray(p.completedChapters)
+        ? p.completedChapters
+        : [],
+      correctQuestions: Array.isArray(p.correctQuestions) ? p.correctQuestions : [],
+      wrongQuestions: Array.isArray(p.wrongQuestions)
+        ? p.wrongQuestions
+        : Array.isArray(p.wrongAnswers)
+        ? p.wrongAnswers
+        : Array.isArray(payload.wrongAnswers)
+        ? payload.wrongAnswers
+        : [],
+      vocabStatus:
+        p.vocabStatus && typeof p.vocabStatus === 'object'
+          ? p.vocabStatus
+          : p.flashcardProgress && typeof p.flashcardProgress === 'object'
+          ? p.flashcardProgress
+          : {},
+      completedProcessTasks: Array.isArray(p.completedProcessTasks)
+        ? p.completedProcessTasks
+        : [],
+    };
+
+    // Preserve optional personal stats fields if present in cloud backup
+    if (Array.isArray(p.masteredFormulas)) {
+      nextProgress.masteredFormulas = p.masteredFormulas;
+    }
+    if (p.quizStats && typeof p.quizStats === 'object') {
+      nextProgress.quizStats = p.quizStats;
+    }
+
+    this.progress = nextProgress;
+    this.saveProgress();
+
+    // Restore personal userSettings (e.g., language preference) if present
+    const settings = payload.userSettings;
+    if (settings && typeof settings === 'object') {
+      if (settings.lang === 'en' || settings.lang === 'vi') {
+        setLang(settings.lang);
+      }
     }
 
     const syncedTime = this.formatSyncTimestamp();
