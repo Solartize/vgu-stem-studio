@@ -148,14 +148,15 @@ class StemStudioApp {
     this.syncStaticI18n();
     this.updateModeTabLabels();
     this.renderChapterList();
-    this.renderActiveChapter();
+    // Preserve active Quiz / Flashcards / Process Builder state — only re-render text & KaTeX
+    this.renderActiveChapter({ preserveQuizState: true });
 
     // Update Canvas Lab without losing parameters
     if (this.state.activeTab === 'lab' && this.state.subjectId !== 'english_eng') {
       this.visualizer.refreshLanguage();
     }
 
-    // Update Quiz without losing active question / hints / timer
+    // Re-render Quiz in place without resetting currentIndex, score, selected option, or hints
     this.quizEngine.refreshLanguage();
 
     // Guarantee KaTeX re-renders cleanly across the active workspace
@@ -505,7 +506,7 @@ class StemStudioApp {
     this.refreshProgressUI();
   }
 
-  renderActiveChapter() {
+  renderActiveChapter({ preserveQuizState = false } = {}) {
     const subject = this.dataManager.getSubject(this.state.subjectId);
     const chapter = this.dataManager.getChapter(this.state.subjectId, this.state.chapterId);
     if (!subject || !chapter) return;
@@ -523,10 +524,12 @@ class StemStudioApp {
       this.updateChapterReviewedButton();
     }
 
-    // Load chapter into Quiz Engine
-    this.quizEngine.loadChapter(subject.id, chapter);
-    if (this.state.activeTab === 'quiz') {
-      this.quizEngine.render();
+    // Only initialize a new Quiz session when actually changing subject/chapter
+    if (!preserveQuizState) {
+      this.quizEngine.loadChapter(subject.id, chapter);
+      if (this.state.activeTab === 'quiz') {
+        this.quizEngine.render();
+      }
     }
   }
 

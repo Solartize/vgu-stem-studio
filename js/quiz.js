@@ -64,7 +64,9 @@ export class QuizEngine {
   }
 
   /**
-   * Re-render UI text & KaTeX after EN <-> VI switch without losing quiz progress.
+   * Re-render UI text & KaTeX after EN <-> VI switch without losing quiz progress:
+   * preserves currentIndex, mode, score, selectedOption, numericDraft,
+   * revealedHints, submitted status, EEN section filter, and 90-min timer.
    */
   refreshLanguage() {
     this.btnModeChapter.textContent =
