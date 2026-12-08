@@ -125,7 +125,7 @@
           <span id="wrong-count-badge" class="badge">0</span>
         </button>
         <button id="btn-open-json-modal" class="sidebar-action-btn">
-          <span data-i18n="importBackupBtn">⇄ Import / Backup JSON</span>
+          <span data-i18n="dataSyncBtn">☁ Cloud Sync / JSON</span>
         </button>
       </div>
     </aside>
@@ -243,7 +243,7 @@
     </main>
   </div>
 
-  <!-- ==================== JSON IMPORT / BACKUP MODAL ==================== -->
+  <!-- ==================== DATA & CLOUD SYNC MODAL ==================== -->
   <div id="json-modal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="json-modal-title">
     <div class="modal-card">
       <div class="modal-header">
@@ -256,43 +256,148 @@
         <button id="btn-close-json-modal" class="icon-btn" aria-label="Close modal">✕</button>
       </div>
 
-      <div class="modal-body">
-        <div class="modal-controls-row">
-          <label class="field-group">
-            <span data-i18n="targetSubjectLabel">Target Subject</span>
-            <select id="json-target-subject" class="input-select">
-              <option value="auto" data-i18n="autoDetectOpt">Auto-detect from JSON</option>
-              <option value="physics">Physics 1 (ECE-PHY101)</option>
-              <option value="linalg">Linear Algebra (ECE-MAT102)</option>
-              <option value="calculus">Calculus 1 (ECE-MAT101)</option>
-              <option value="english_eng">English for Engineering (ECE-EEN)</option>
-            </select>
-          </label>
-          <div class="modal-quick-btns">
-            <button id="btn-insert-sample-json" class="btn btn-ghost" data-i18n="loadSampleBtn">Load Sample Chapter JSON</button>
-            <button id="btn-export-backup" class="btn btn-secondary" data-i18n="exportBackupBtn">Export Backup (.json)</button>
-          </div>
-        </div>
-
-        <label class="field-group">
-          <span data-i18n="jsonPayloadLabel">JSON Payload (supports full subject, single chapter/session, array, or { chapterId, questions/mcqs })</span>
-          <textarea
-            id="json-input-area"
-            class="json-textarea"
-            rows="12"
-            spellcheck="false"
-            placeholder='{ "id": "phy-lec-6", "title": "Lecture 6: Potential Energy & Conservation", "summary": "...", "formulas": [...], "questions": [...] }'
-          ></textarea>
-        </label>
-
-        <div id="json-feedback" class="json-feedback" hidden></div>
+      <!-- Modal Sub-Tabs: Cloud Sync vs Local JSON -->
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-modal-tab="cloud" role="tab" aria-selected="true" data-i18n="modalTabCloud">
+          ☁ GitHub Gist Cloud Sync
+        </button>
+        <button class="modal-tab" data-modal-tab="local" role="tab" aria-selected="false" data-i18n="modalTabLocal">
+          ⇄ Local JSON Import / Backup
+        </button>
       </div>
 
-      <div class="modal-footer">
-        <button id="btn-reset-curriculum" class="btn btn-danger-ghost" data-i18n="resetDefaultBtn">Reset to Default Data</button>
-        <div class="modal-footer-right">
-          <button id="btn-cancel-json" class="btn btn-ghost" data-i18n="cancelBtn">Cancel</button>
-          <button id="btn-apply-json" class="btn btn-primary" data-i18n="mergeSaveBtn">Merge &amp; Save to LocalStorage</button>
+      <!-- TAB A: GITHUB GIST CLOUD SYNC -->
+      <div id="modal-panel-cloud" class="modal-panel active">
+        <div class="modal-body">
+          <p class="muted-label" data-i18n="gistDesc">
+            Sync all 4 subjects, progress, flashcards, and wrong-answer history across devices using a private GitHub Secret Gist.
+          </p>
+
+          <!-- Sync Status & Timestamp Banner -->
+          <div class="sync-status-bar">
+            <div class="sync-status-left">
+              <span id="gist-spinner" class="spinner" hidden aria-hidden="true"></span>
+              <span id="gist-status-dot" class="sync-dot"></span>
+              <span id="gist-last-synced-text" class="mono-stat">Not synced yet</span>
+            </div>
+            <span class="pill" style="font-size:0.68rem;">vgu-stem-studio-data.json</span>
+          </div>
+
+          <!-- Personal Access Token -->
+          <label class="field-group">
+            <span data-i18n="gistTokenLabel">GitHub Personal Access Token (requires "gist" scope)</span>
+            <div class="password-input-wrap">
+              <input
+                id="gist-token-input"
+                class="input-text"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+              />
+              <button
+                id="btn-toggle-token-vis"
+                type="button"
+                class="icon-btn eye-btn"
+                aria-label="Toggle token visibility"
+                title="Show / Hide Token"
+              >👁</button>
+            </div>
+          </label>
+
+          <!-- Gist ID -->
+          <label class="field-group">
+            <span data-i18n="gistIdLabel">Gist ID (optional — leave blank to auto-create on first Push)</span>
+            <input
+              id="gist-id-input"
+              class="input-text"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Auto-created on first Push, or paste existing Gist ID"
+            />
+          </label>
+
+          <!-- Auto-Pull Switch -->
+          <div class="switch-row">
+            <div>
+              <strong class="switch-title" data-i18n="gistAutoPullLabel">Auto-Pull on Startup</strong>
+              <p class="muted-label" style="font-size:0.78rem" data-i18n="gistAutoPullHint">
+                Automatically download latest cloud data when opening VGU STEM Studio.
+              </p>
+            </div>
+            <label class="toggle-switch">
+              <input id="gist-autopull-toggle" type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Push / Pull Primary Cloud Actions -->
+          <div class="cloud-actions-grid">
+            <button id="btn-gist-push" class="btn btn-primary" data-i18n="gistPushBtn">
+              ↑ Push to Gist (Upload)
+            </button>
+            <button id="btn-gist-pull" class="btn btn-secondary" data-i18n="gistPullBtn">
+              ↓ Pull from Gist (Download)
+            </button>
+          </div>
+
+          <div id="gist-feedback" class="json-feedback" hidden></div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-gist-clear" class="btn btn-danger-ghost" data-i18n="gistClearBtn">
+            Disconnect / Clear Token
+          </button>
+          <div class="modal-footer-right">
+            <button id="btn-gist-save-config" class="btn btn-secondary" data-i18n="gistSaveConfigBtn">
+              Save Config
+            </button>
+            <button id="btn-cancel-cloud" class="btn btn-ghost" data-i18n="cancelBtn">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB B: LOCAL JSON IMPORT / BACKUP -->
+      <div id="modal-panel-local" class="modal-panel" hidden>
+        <div class="modal-body">
+          <div class="modal-controls-row">
+            <label class="field-group">
+              <span data-i18n="targetSubjectLabel">Target Subject</span>
+              <select id="json-target-subject" class="input-select">
+                <option value="auto" data-i18n="autoDetectOpt">Auto-detect from JSON</option>
+                <option value="physics">Physics 1 (ECE-PHY101)</option>
+                <option value="linalg">Linear Algebra (ECE-MAT102)</option>
+                <option value="calculus">Calculus 1 (ECE-MAT101)</option>
+                <option value="english_eng">English for Engineering (ECE-EEN)</option>
+              </select>
+            </label>
+            <div class="modal-quick-btns">
+              <button id="btn-insert-sample-json" class="btn btn-ghost" data-i18n="loadSampleBtn">Load Sample Chapter JSON</button>
+              <button id="btn-export-backup" class="btn btn-secondary" data-i18n="exportBackupBtn">Export Backup (.json)</button>
+            </div>
+          </div>
+
+          <label class="field-group">
+            <span data-i18n="jsonPayloadLabel">JSON Payload (supports full subject, single chapter/session, array, or { chapterId, questions/mcqs })</span>
+            <textarea
+              id="json-input-area"
+              class="json-textarea"
+              rows="11"
+              spellcheck="false"
+              placeholder='{ "id": "phy-lec-6", "title": "Lecture 6: Potential Energy & Conservation", "summary": "...", "formulas": [...], "questions": [...] }'
+            ></textarea>
+          </label>
+
+          <div id="json-feedback" class="json-feedback" hidden></div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-reset-curriculum" class="btn btn-danger-ghost" data-i18n="resetDefaultBtn">Reset to Default Data</button>
+          <div class="modal-footer-right">
+            <button id="btn-cancel-json" class="btn btn-ghost" data-i18n="cancelBtn">Cancel</button>
+            <button id="btn-apply-json" class="btn btn-primary" data-i18n="mergeSaveBtn">Merge &amp; Save to LocalStorage</button>
+          </div>
         </div>
       </div>
     </div>

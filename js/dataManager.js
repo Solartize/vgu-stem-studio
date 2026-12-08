@@ -10,7 +10,10 @@ const STORAGE_KEYS = {
   CURRICULUM: 'vgu_stem_studio_curriculum_v1',
   PROGRESS: 'vgu_stem_studio_progress_v1',
   LANG: 'vgu_stem_studio_lang_v1',
+  GIST_CONFIG: 'vgu_stem_studio_gist_config_v1',
 };
+
+const GIST_FILENAME = 'vgu-stem-studio-data.json';
 
 /* ==========================================================================
    BILINGUAL I18N ENGINE (EN / VI)
@@ -248,6 +251,39 @@ export const I18N = {
     calcTelRiemann: 'Riemann Sum (n={n})',
     calcTelExact: 'Exact Integral ∫',
     calcTelErr: 'Approx. Error |Δ|',
+    // GitHub Gist Cloud Sync
+    dataSyncBtn: '☁ Cloud Sync / JSON',
+    modalTabCloud: '☁ GitHub Gist Cloud Sync',
+    modalTabLocal: '⇄ Local JSON Import / Backup',
+    gistDesc: 'Sync all 4 subjects, progress, flashcards, and wrong-answer history across devices using a private GitHub Secret Gist.',
+    gistTokenLabel: 'GitHub Personal Access Token (requires "gist" scope)',
+    gistTokenPlaceholder: 'ghp_xxxxxxxxxxxxxxxxxxxx',
+    gistIdLabel: 'Gist ID (optional — leave blank to auto-create on first Push)',
+    gistIdPlaceholder: 'Auto-created on first Push, or paste existing Gist ID',
+    gistAutoPullLabel: 'Auto-Pull on Startup',
+    gistAutoPullHint: 'Automatically download latest cloud data when opening VGU STEM Studio.',
+    gistSaveConfigBtn: 'Save Config',
+    gistClearBtn: 'Disconnect / Clear Token',
+    gistPushBtn: '↑ Push to Gist (Upload)',
+    gistPullBtn: '↓ Pull from Gist (Download)',
+    gistLastSynced: 'Last synced: {time}',
+    gistNeverSynced: 'Not synced yet',
+    gistSyncingPush: 'Uploading to GitHub Gist...',
+    gistSyncingPull: 'Downloading from GitHub Gist...',
+    gistConfigSaved: 'GitHub Gist configuration saved locally.',
+    gistDisconnected: 'Disconnected. Token & Gist config cleared from this browser.',
+    gistPushCreated: 'Secret Gist created & synced! Gist ID saved automatically.',
+    gistPushSuccess: 'Successfully pushed all 4 subjects & progress to GitHub Gist!',
+    gistPullSuccess: 'Successfully pulled latest data & progress from GitHub Gist!',
+    gistAutoPullToast: 'Cloud Sync: Latest data pulled from GitHub Gist.',
+    gistErrNoToken: 'Please enter a GitHub Personal Access Token (with "gist" scope) first.',
+    gistErrNoGistId: 'Please enter a Gist ID first, or click "Push to Gist" to create a new Secret Gist.',
+    gistErrAuth: 'Authentication failed (401). Your GitHub Token is invalid or expired.',
+    gistErrForbidden: 'Access denied (403). Make sure your token has the "gist" permission or check rate limits.',
+    gistErrNotFound: 'Gist not found (404). Please verify the Gist ID and token permissions.',
+    gistErrMissingFile: 'The Gist does not contain "vgu-stem-studio-data.json".',
+    gistErrNetwork: 'Network error. Please check your internet connection and try again.',
+    gistErrBadJson: 'Cloud Gist file is not valid VGU STEM Studio JSON.',
   },
   vi: {
     brandSubtitle: 'Cổng Học Tập Kỹ Thuật ECE',
@@ -441,6 +477,39 @@ export const I18N = {
     calcTelRiemann: 'Tổng Riemann (n={n})',
     calcTelExact: 'Tích phân chính xác ∫',
     calcTelErr: 'Sai số xấp xỉ |Δ|',
+    // GitHub Gist Cloud Sync
+    dataSyncBtn: '☁ Đồng bộ Cloud / JSON',
+    modalTabCloud: '☁ Đồng bộ GitHub Gist',
+    modalTabLocal: '⇄ Nhập / Xuất JSON cục bộ',
+    gistDesc: 'Đồng bộ 2 chiều toàn bộ 4 môn học, tiến độ, trạng thái Flashcard và câu làm sai giữa các thiết bị qua Secret Gist riêng tư.',
+    gistTokenLabel: 'GitHub Personal Access Token (cần cấp quyền "gist")',
+    gistTokenPlaceholder: 'ghp_xxxxxxxxxxxxxxxxxxxx',
+    gistIdLabel: 'Gist ID (tùy chọn — để trống sẽ tự tạo Secret Gist mới khi Push lần đầu)',
+    gistIdPlaceholder: 'Tự động tạo ở lần Push đầu tiên, hoặc dán Gist ID có sẵn',
+    gistAutoPullLabel: 'Tự động tải về khi mở web (Auto-Pull on Startup)',
+    gistAutoPullHint: 'Tự động kéo dữ liệu mới nhất từ Gist mỗi khi khởi động VGU STEM Studio.',
+    gistSaveConfigBtn: 'Lưu cấu hình',
+    gistClearBtn: 'Ngắt kết nối / Xóa Token',
+    gistPushBtn: '↑ Đẩy lên Gist (Push)',
+    gistPullBtn: '↓ Tải từ Gist (Pull)',
+    gistLastSynced: 'Đồng bộ lần cuối: {time}',
+    gistNeverSynced: 'Chưa đồng bộ lần nào',
+    gistSyncingPush: 'Đang tải dữ liệu lên GitHub Gist...',
+    gistSyncingPull: 'Đang tải dữ liệu từ GitHub Gist...',
+    gistConfigSaved: 'Đã lưu cấu hình GitHub Gist trên trình duyệt.',
+    gistDisconnected: 'Đã ngắt kết nối và xóa sạch Token khỏi trình duyệt này.',
+    gistPushCreated: 'Đã tạo Secret Gist mới và đồng bộ thành công! Gist ID đã được tự lưu.',
+    gistPushSuccess: 'Đã đẩy toàn bộ dữ liệu 4 môn & tiến độ lên GitHub Gist!',
+    gistPullSuccess: 'Đã tải dữ liệu mới nhất từ GitHub Gist và làm mới giao diện!',
+    gistAutoPullToast: 'Cloud Sync: Đã tự động đồng bộ dữ liệu mới nhất từ Gist.',
+    gistErrNoToken: 'Vui lòng nhập GitHub Personal Access Token (có quyền "gist") trước.',
+    gistErrNoGistId: 'Vui lòng nhập Gist ID, hoặc nhấn "Đẩy lên Gist" để tự tạo Secret Gist mới.',
+    gistErrAuth: 'Lỗi xác thực (401). GitHub Token không hợp lệ hoặc đã hết hạn.',
+    gistErrForbidden: 'Bị từ chối truy cập (403). Hãy kiểm tra Token đã có quyền "gist" hay chưa.',
+    gistErrNotFound: 'Không tìm thấy Gist (404). Vui lòng kiểm tra lại Gist ID.',
+    gistErrMissingFile: 'Không tìm thấy file "vgu-stem-studio-data.json" trong Gist này.',
+    gistErrNetwork: 'Lỗi kết nối mạng. Vui lòng kiểm tra Internet và thử lại.',
+    gistErrBadJson: 'File trên Gist không đúng định dạng JSON của VGU STEM Studio.',
   },
 };
 
@@ -498,6 +567,7 @@ export class DataManager {
     this.defaults = {};
     this.curriculum = {};
     this.progress = this.loadProgress();
+    this.gistConfig = this.loadGistConfig();
   }
 
   /**
@@ -959,6 +1029,222 @@ export class DataManager {
     localStorage.removeItem(STORAGE_KEYS.CURRICULUM);
     this.curriculum = structuredClone(this.defaults);
     return this.curriculum;
+  }
+
+  /* ==================== GITHUB GIST 2-WAY CLOUD SYNC ==================== */
+
+  loadGistConfig() {
+    const fallback = {
+      token: '',
+      gistId: '',
+      autoPull: false,
+      lastSynced: '',
+    };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.GIST_CONFIG);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return {
+        token: typeof parsed.token === 'string' ? parsed.token.trim() : '',
+        gistId: typeof parsed.gistId === 'string' ? parsed.gistId.trim() : '',
+        autoPull: Boolean(parsed.autoPull),
+        lastSynced: typeof parsed.lastSynced === 'string' ? parsed.lastSynced : '',
+      };
+    } catch {
+      return fallback;
+    }
+  }
+
+  getGistConfig() {
+    return { ...this.gistConfig };
+  }
+
+  saveGistConfig({ token, gistId, autoPull }) {
+    this.gistConfig = {
+      ...this.gistConfig,
+      token: typeof token === 'string' ? token.trim() : this.gistConfig.token,
+      gistId: typeof gistId === 'string' ? gistId.trim() : this.gistConfig.gistId,
+      autoPull: typeof autoPull === 'boolean' ? autoPull : this.gistConfig.autoPull,
+    };
+    localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+    return this.getGistConfig();
+  }
+
+  clearGistConfig() {
+    localStorage.removeItem(STORAGE_KEYS.GIST_CONFIG);
+    this.gistConfig = { token: '', gistId: '', autoPull: false, lastSynced: '' };
+    return this.getGistConfig();
+  }
+
+  formatSyncTimestamp(date = new Date()) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${pad(date.getHours())}:${pad(date.getMinutes())} ${pad(date.getDate())}/${pad(
+      date.getMonth() + 1
+    )}/${date.getFullYear()}`;
+  }
+
+  buildUnifiedCloudPayload() {
+    return {
+      app: 'VGU STEM Studio',
+      schemaVersion: 1,
+      updatedAt: new Date().toISOString(),
+      curriculum: this.curriculum,
+      progress: this.progress,
+      wrongAnswers: this.progress.wrongQuestions,
+    };
+  }
+
+  mapGistHttpError(status) {
+    if (status === 401) return new Error(t('gistErrAuth'));
+    if (status === 403) return new Error(t('gistErrForbidden'));
+    if (status === 404) return new Error(t('gistErrNotFound'));
+    return new Error(`GitHub API Error (HTTP ${status})`);
+  }
+
+  /**
+   * Push unified curriculum (all 4 subjects) + progress + wrongAnswers to GitHub Gist.
+   * Creates a new Secret Gist automatically if gistId is blank.
+   */
+  async pushToGist() {
+    const token = this.gistConfig.token.trim();
+    if (!token) throw new Error(t('gistErrNoToken'));
+
+    const existingId = this.gistConfig.gistId.trim();
+    const isCreate = !existingId;
+    const url = isCreate
+      ? 'https://api.github.com/gists'
+      : `https://api.github.com/gists/${encodeURIComponent(existingId)}`;
+
+    const body = {
+      description: 'VGU STEM Studio — Curriculum & Progress Sync',
+      files: {
+        [GIST_FILENAME]: {
+          content: JSON.stringify(this.buildUnifiedCloudPayload(), null, 2),
+        },
+      },
+    };
+    if (isCreate) body.public = false;
+
+    let response;
+    try {
+      response = await fetch(url, {
+        method: isCreate ? 'POST' : 'PATCH',
+        cache: 'no-store',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body),
+      });
+    } catch {
+      throw new Error(t('gistErrNetwork'));
+    }
+
+    if (!response.ok) {
+      throw this.mapGistHttpError(response.status);
+    }
+
+    const result = await response.json();
+    const syncedTime = this.formatSyncTimestamp();
+    this.gistConfig.gistId = result.id || existingId;
+    this.gistConfig.lastSynced = syncedTime;
+    localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+
+    return {
+      gistId: this.gistConfig.gistId,
+      created: isCreate,
+      lastSynced: syncedTime,
+    };
+  }
+
+  /**
+   * Pull unified payload from GitHub Gist (cache-busted) and apply to localStorage.
+   */
+  async pullFromGist() {
+    const token = this.gistConfig.token.trim();
+    const gistId = this.gistConfig.gistId.trim();
+    if (!token) throw new Error(t('gistErrNoToken'));
+    if (!gistId) throw new Error(t('gistErrNoGistId'));
+
+    const url = `https://api.github.com/gists/${encodeURIComponent(gistId)}`;
+    let response;
+    try {
+      response = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+        },
+      });
+    } catch {
+      throw new Error(t('gistErrNetwork'));
+    }
+
+    if (!response.ok) {
+      throw this.mapGistHttpError(response.status);
+    }
+
+    const gistData = await response.json();
+    const fileObj = gistData?.files?.[GIST_FILENAME];
+    if (!fileObj) {
+      throw new Error(t('gistErrMissingFile'));
+    }
+
+    let rawContent = fileObj.content || '';
+    if (fileObj.truncated && fileObj.raw_url) {
+      try {
+        const rawRes = await fetch(fileObj.raw_url, { cache: 'no-store' });
+        if (rawRes.ok) rawContent = await rawRes.text();
+      } catch {
+        throw new Error(t('gistErrNetwork'));
+      }
+    }
+
+    let payload;
+    try {
+      payload = JSON.parse(rawContent);
+    } catch {
+      throw new Error(t('gistErrBadJson'));
+    }
+
+    if (!payload || typeof payload !== 'object' || !payload.curriculum) {
+      throw new Error(t('gistErrBadJson'));
+    }
+
+    // Restore curriculum cleanly for all 4 subjects
+    const nextCurriculum = {};
+    for (const key of ALL_SUBJECT_KEYS) {
+      nextCurriculum[key] = payload.curriculum[key] || structuredClone(this.defaults[key]);
+    }
+    this.curriculum = nextCurriculum;
+    this.saveCurriculum();
+
+    // Restore progress & wrong answers
+    if (payload.progress && typeof payload.progress === 'object') {
+      const p = payload.progress;
+      this.progress = {
+        reviewedChapters: Array.isArray(p.reviewedChapters) ? p.reviewedChapters : [],
+        correctQuestions: Array.isArray(p.correctQuestions) ? p.correctQuestions : [],
+        wrongQuestions: Array.isArray(p.wrongQuestions)
+          ? p.wrongQuestions
+          : Array.isArray(payload.wrongAnswers)
+          ? payload.wrongAnswers
+          : [],
+        vocabStatus: p.vocabStatus && typeof p.vocabStatus === 'object' ? p.vocabStatus : {},
+        completedProcessTasks: Array.isArray(p.completedProcessTasks)
+          ? p.completedProcessTasks
+          : [],
+      };
+      this.saveProgress();
+    }
+
+    const syncedTime = this.formatSyncTimestamp();
+    this.gistConfig.lastSynced = syncedTime;
+    localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+
+    return { lastSynced: syncedTime };
   }
 
   getSampleChapterJson(subjectId) {

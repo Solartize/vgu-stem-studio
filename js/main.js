@@ -57,11 +57,21 @@ class StemStudioApp {
       dragSrcIndex: null,
     };
 
-    // Modal DOM
+    // Modal DOM (Local JSON + GitHub Gist Cloud Sync)
     this.jsonModal = document.getElementById('json-modal');
     this.jsonTargetSubject = document.getElementById('json-target-subject');
     this.jsonInputArea = document.getElementById('json-input-area');
     this.jsonFeedback = document.getElementById('json-feedback');
+
+    this.gistTokenInput = document.getElementById('gist-token-input');
+    this.gistIdInput = document.getElementById('gist-id-input');
+    this.gistAutoPullToggle = document.getElementById('gist-autopull-toggle');
+    this.gistSpinner = document.getElementById('gist-spinner');
+    this.gistStatusDot = document.getElementById('gist-status-dot');
+    this.gistLastSyncedText = document.getElementById('gist-last-synced-text');
+    this.gistFeedback = document.getElementById('gist-feedback');
+    this.btnGistPush = document.getElementById('btn-gist-push');
+    this.btnGistPull = document.getElementById('btn-gist-pull');
 
     this.toastContainer = document.getElementById('toast-container');
 
@@ -118,8 +128,15 @@ class StemStudioApp {
 
     this.bindEvents();
     this.syncStaticI18n();
+    this.syncGistConfigUI();
     this.selectSubject(this.state.subjectId, this.state.chapterId);
     this.switchTab(this.state.activeTab);
+
+    // Optional Auto-Pull on Startup when enabled & configured
+    const cfg = this.dataManager.getGistConfig();
+    if (cfg.autoPull && cfg.token && cfg.gistId) {
+      this.runGistPull({ silentStart: true });
+    }
   }
 
   /**
@@ -159,6 +176,14 @@ class StemStudioApp {
       const key = el.getAttribute('data-i18n');
       if (key) el.textContent = t(key);
     });
+
+    if (this.gistTokenInput) {
+      this.gistTokenInput.placeholder = t('gistTokenPlaceholder');
+    }
+    if (this.gistIdInput) {
+      this.gistIdInput.placeholder = t('gistIdPlaceholder');
+    }
+    this.updateGistStatusDisplay();
   }
 
   bindEvents() {
@@ -211,12 +236,70 @@ class StemStudioApp {
     });
     this.backdrop.addEventListener('click', () => this.closeMobileSidebar());
 
-    // JSON Import/Backup Modal
+    // JSON Import/Backup & Cloud Sync Modal
     const openModal = () => this.openJsonModal();
     document.getElementById('btn-open-json-modal').addEventListener('click', openModal);
     document.getElementById('btn-mobile-json').addEventListener('click', openModal);
     document.getElementById('btn-close-json-modal').addEventListener('click', () => this.closeJsonModal());
     document.getElementById('btn-cancel-json').addEventListener('click', () => this.closeJsonModal());
+    document.getElementById('btn-cancel-cloud').addEventListener('click', () => this.closeJsonModal());
+
+    // Modal sub-tabs (Cloud Sync vs Local JSON)
+    document.querySelectorAll('.modal-tab').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        const target = tabBtn.dataset.modalTab;
+        document.querySelectorAll('.modal-tab').forEach((b) => {
+          const active = b.dataset.modalTab === target;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        document.getElementById('modal-panel-cloud').hidden = target !== 'cloud';
+        document.getElementById('modal-panel-local').hidden = target !== 'local';
+      });
+    });
+
+    // Eye button to show/hide GitHub PAT
+    document.getElementById('btn-toggle-token-vis').addEventListener('click', (e) => {
+      const isPassword = this.gistTokenInput.type === 'password';
+      this.gistTokenInput.type = isPassword ? 'text' : 'password';
+      e.currentTarget.textContent = isPassword ? '🙈' : '👁';
+    });
+
+    // Auto-Pull toggle persists immediately
+    this.gistAutoPullToggle.addEventListener('change', () => {
+      this.dataManager.saveGistConfig({
+        token: this.gistTokenInput.value,
+        gistId: this.gistIdInput.value,
+        autoPull: this.gistAutoPullToggle.checked,
+      });
+      this.updateGistStatusDisplay();
+    });
+
+    // Save Config button
+    document.getElementById('btn-gist-save-config').addEventListener('click', () => {
+      this.dataManager.saveGistConfig({
+        token: this.gistTokenInput.value,
+        gistId: this.gistIdInput.value,
+        autoPull: this.gistAutoPullToggle.checked,
+      });
+      this.updateGistStatusDisplay();
+      this.setGistFeedback(t('gistConfigSaved'), 'success');
+      this.showToast(t('gistConfigSaved'));
+    });
+
+    // Disconnect / Clear Token
+    document.getElementById('btn-gist-clear').addEventListener('click', () => {
+      this.dataManager.clearGistConfig();
+      this.syncGistConfigUI();
+      this.setGistFeedback(t('gistDisconnected'), 'success');
+      this.showToast(t('gistDisconnected'));
+    });
+
+    // Push to Gist (Upload)
+    this.btnGistPush.addEventListener('click', () => this.runGistPush());
+
+    // Pull from Gist (Download)
+    this.btnGistPull.addEventListener('click', () => this.runGistPull({ silentStart: false }));
 
     this.jsonModal.addEventListener('click', (e) => {
       if (e.target === this.jsonModal) this.closeJsonModal();
@@ -1109,12 +1192,125 @@ class StemStudioApp {
 
   openJsonModal() {
     this.jsonFeedback.hidden = true;
+    this.gistFeedback.hidden = true;
+    this.syncGistConfigUI();
     this.jsonModal.hidden = false;
-    this.jsonInputArea.focus();
   }
 
   closeJsonModal() {
     this.jsonModal.hidden = true;
+    // Always re-mask token when closing modal
+    if (this.gistTokenInput) {
+      this.gistTokenInput.type = 'password';
+      const eyeBtn = document.getElementById('btn-toggle-token-vis');
+      if (eyeBtn) eyeBtn.textContent = '👁';
+    }
+  }
+
+  syncGistConfigUI() {
+    const cfg = this.dataManager.getGistConfig();
+    if (this.gistTokenInput) this.gistTokenInput.value = cfg.token;
+    if (this.gistIdInput) this.gistIdInput.value = cfg.gistId;
+    if (this.gistAutoPullToggle) this.gistAutoPullToggle.checked = cfg.autoPull;
+    this.updateGistStatusDisplay();
+  }
+
+  updateGistStatusDisplay(syncingMsg = null) {
+    if (!this.gistLastSyncedText) return;
+    const cfg = this.dataManager.getGistConfig();
+    const isSyncing = Boolean(syncingMsg);
+
+    if (this.gistSpinner) this.gistSpinner.hidden = !isSyncing;
+    if (this.gistStatusDot) {
+      this.gistStatusDot.hidden = isSyncing;
+      this.gistStatusDot.classList.toggle('connected', Boolean(cfg.token && cfg.gistId));
+    }
+
+    if (isSyncing) {
+      this.gistLastSyncedText.textContent = syncingMsg;
+    } else if (cfg.lastSynced) {
+      this.gistLastSyncedText.textContent = t('gistLastSynced', { time: cfg.lastSynced });
+    } else {
+      this.gistLastSyncedText.textContent = t('gistNeverSynced');
+    }
+  }
+
+  setGistFeedback(message, type) {
+    if (!this.gistFeedback) return;
+    this.gistFeedback.textContent = message;
+    this.gistFeedback.className = `json-feedback ${type}`;
+    this.gistFeedback.hidden = false;
+  }
+
+  setGistButtonsBusy(busy) {
+    if (this.btnGistPush) this.btnGistPush.disabled = busy;
+    if (this.btnGistPull) this.btnGistPull.disabled = busy;
+  }
+
+  async runGistPush() {
+    this.dataManager.saveGistConfig({
+      token: this.gistTokenInput.value,
+      gistId: this.gistIdInput.value,
+      autoPull: this.gistAutoPullToggle.checked,
+    });
+
+    this.setGistButtonsBusy(true);
+    this.gistFeedback.hidden = true;
+    this.updateGistStatusDisplay(t('gistSyncingPush'));
+
+    try {
+      const res = await this.dataManager.pushToGist();
+      this.gistIdInput.value = res.gistId;
+      this.updateGistStatusDisplay();
+      const msg = res.created ? t('gistPushCreated') : t('gistPushSuccess');
+      this.setGistFeedback(msg, 'success');
+      this.showToast(msg);
+    } catch (err) {
+      this.updateGistStatusDisplay();
+      this.setGistFeedback(err.message, 'error');
+    } finally {
+      this.setGistButtonsBusy(false);
+    }
+  }
+
+  async runGistPull({ silentStart = false } = {}) {
+    if (!silentStart) {
+      this.dataManager.saveGistConfig({
+        token: this.gistTokenInput.value,
+        gistId: this.gistIdInput.value,
+        autoPull: this.gistAutoPullToggle.checked,
+      });
+      this.setGistButtonsBusy(true);
+      this.gistFeedback.hidden = true;
+      this.updateGistStatusDisplay(t('gistSyncingPull'));
+    }
+
+    try {
+      await this.dataManager.pullFromGist();
+      this.updateGistStatusDisplay();
+      // Refresh active subject, chapters, quiz, progress & KaTeX math
+      this.selectSubject(this.state.subjectId, this.state.chapterId);
+      if (this.state.activeTab === 'quiz') {
+        this.quizEngine.refreshLanguage();
+      }
+      renderMath(document.querySelector('.main-content'));
+
+      if (silentStart) {
+        this.showToast(t('gistAutoPullToast'));
+      } else {
+        this.setGistFeedback(t('gistPullSuccess'), 'success');
+        this.showToast(t('gistPullSuccess'));
+      }
+    } catch (err) {
+      this.updateGistStatusDisplay();
+      if (silentStart) {
+        this.showToast(`Auto-Pull: ${err.message}`);
+      } else {
+        this.setGistFeedback(err.message, 'error');
+      }
+    } finally {
+      if (!silentStart) this.setGistButtonsBusy(false);
+    }
   }
 
   setJsonFeedback(message, type) {
