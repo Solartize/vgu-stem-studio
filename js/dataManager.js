@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 2;
+const CURRICULUM_VERSION = 3;
 
 const STORAGE_KEYS = {
   CURRICULUM: 'vgu_stem_studio_curriculum_v1',
