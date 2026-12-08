@@ -146,6 +146,47 @@
           ],
           "explanation": "Formal technical communication uses objective passive voice, precise terminology, and exact values with units.",
           "explanation_vi": "Câu A dùng thể bị động khách quan, thuật ngữ chính xác và ghi rõ giá trị kèm đơn vị ($220\\,\\Omega$)."
+        },
+        {
+          "id": "een-1-q5",
+          "section": "A1",
+          "type": "mcq",
+          "prompt": "[A1 — Engineering Vocabulary] A ______ is a device that detects or measures a physical quantity (such as temperature or pressure) and converts it into an electrical signal that an electronic system can process.",
+          "options": ["sensor", "actuator", "resistor", "volatile memory"],
+          "answer": 0,
+          "hints": [
+            "Look for the input transducer that converts a physical quantity into an electrical signal.",
+            "Compare with 'actuator', which converts an electrical signal into physical motion or action."
+          ],
+          "hints_vi": [
+            "Tìm thiết bị ngõ vào thu nhận đại lượng vật lý (nhiệt độ, áp suất) và đổi sang tín hiệu điện.",
+            "Phân biệt với 'actuator' (cơ cấu chấp hành) làm nhiệm vụ ngược lại: đổi tín hiệu điện thành chuyển động/tác động vật lý."
+          ],
+          "explanation": "A sensor detects a physical quantity and converts it into an electrical signal; an actuator performs the reverse conversion.",
+          "explanation_vi": "Định nghĩa chuẩn trong Session 3: Sensor (cảm biến) thu nhận đại lượng vật lý và chuyển đổi thành tín hiệu điện, ngược lại với Actuator (cơ cấu chấp hành)."
+        },
+        {
+          "id": "een-1-q6",
+          "section": "A2",
+          "type": "mcq",
+          "prompt": "[A2 — Technical Reading & Signal Words] Read the technical statement: \"Analog signals vary continuously. In contrast, digital signals use discrete values.\" What is the function of the signal phrase \"In contrast\"?",
+          "options": [
+            "It introduces a comparison between two different technical concepts.",
+            "It introduces a final result or conclusion.",
+            "It indicates a necessary operating condition.",
+            "It lists components in chronological order."
+          ],
+          "answer": 0,
+          "hints": [
+            "Notice how 'continuous' (analog) is directly opposed to 'discrete' (digital).",
+            "Result/conclusion connectors are 'Therefore' or 'Consequently', whereas 'In contrast' highlights differences."
+          ],
+          "hints_vi": [
+            "Quan sát hai khái niệm đối lập nhau: 'continuous' (liên tục — analog) và 'discrete' (rời rạc — digital).",
+            "Trong Session 3 (Signal Word Activity), 'In contrast' dùng để đối chiếu hai khái niệm khác nhau, còn 'Therefore' mới dùng để nêu kết quả/kết luận."
+          ],
+          "explanation": "\"In contrast\" is a contrast/comparison signal phrase used to highlight differences between analog (continuous) and digital (discrete) signals.",
+          "explanation_vi": "Cụm từ nối 'In contrast' dùng để đối chiếu hai khái niệm kỹ thuật khác nhau (tín hiệu tương tự liên tục vs. tín hiệu số rời rạc), còn 'Therefore' mới chỉ kết quả/kết luận."
         }
       ],
       "processTasks": [
@@ -292,6 +333,29 @@
           ],
           "explanation": "Present Simple Passive ('is sampled', 'is activated') with formal connectors ('First', 'subsequently') is the gold standard for engineering descriptions.",
           "explanation_vi": "Câu A chuẩn văn phong kỹ thuật nhất: dùng bị động hiện tại đơn ('is sampled', 'is activated') cùng từ nối trang trọng ('First', 'subsequently')."
+        },
+        {
+          "id": "een-4-q5",
+          "section": "A1",
+          "type": "mcq",
+          "prompt": "[A1 — Engineering Vocabulary & Paraphrasing] In technical specifications, the statement \"The cooling fan operates only if the temperature exceeds $40^\\circ\\text{C}$\" means:",
+          "options": [
+            "Exceeding $40^\\circ\\text{C}$ is a necessary condition for the fan to operate.",
+            "The fan always operates when the temperature is below $40^\\circ\\text{C}$.",
+            "Exceeding $40^\\circ\\text{C}$ is optional for fan activation.",
+            "The fan does not necessarily stop below $40^\\circ\\text{C}$."
+          ],
+          "answer": 0,
+          "hints": [
+            "In formal engineering English, 'A only if B' means B is a necessary condition for A.",
+            "Without B (temperature exceeding $40^\\circ\\text{C}$), A (fan operation) cannot occur."
+          ],
+          "hints_vi": [
+            "Trong tiếng Anh kỹ thuật (Session 4), cụm từ khóa 'only if' biểu thị điều kiện cần (Necessary Condition).",
+            "Điều này có nghĩa quạt không thể chạy nếu nhiệt độ chưa vượt ngưỡng $40^\\circ\\text{C}$."
+          ],
+          "explanation": "In technical English, 'only if' expresses a necessary condition — the cooling fan cannot operate unless the temperature exceeds $40^\\circ\\text{C}$.",
+          "explanation_vi": "Trong tiếng Anh kỹ thuật (Session 4), cụm 'only if' biểu thị điều kiện cần (necessary condition) — quạt không thể chạy nếu nhiệt độ chưa vượt $40^\\circ\\text{C}$."
         }
       ],
       "processTasks": [
@@ -436,6 +500,106 @@
           ],
           "explanation": "Precise reporting retains exact numeric boundaries, qualifier type ('typical'), and explicit SI units.",
           "explanation_vi": "Câu A giữ chính xác khoảng điện áp, nêu rõ loại thông số ('typical') và đầy đủ đơn vị SI."
+        },
+        {
+          "id": "een-5-q5",
+          "section": "A3",
+          "type": "mcq",
+          "prompt": "[A3 — Datasheet & Specifications] A sensor datasheet states: \"Supply voltage shall be at most $3.3\\text{ V}$.\" Which operating voltage violates this specification?",
+          "options": ["$3.5\\text{ V}$", "$3.3\\text{ V}$", "$3.0\\text{ V}$", "$2.8\\text{ V}$"],
+          "answer": 0,
+          "hints": [
+            "'shall' indicates a mandatory requirement, and 'at most $3.3\\text{ V}$' translates to $\\le 3.3\\text{ V}$.",
+            "Find the voltage value that strictly exceeds $3.3\\text{ V}$."
+          ],
+          "hints_vi": [
+            "Từ khóa 'shall' biểu thị yêu cầu bắt buộc (Requirement) và 'at most' là cận trên tối đa ($\\le 3.3\\text{ V}$).",
+            "Tìm giá trị điện áp vượt quá $3.3\\text{ V}$."
+          ],
+          "explanation": "'Shall' denotes a mandatory requirement and 'at most' sets the upper bound ($\\le 3.3\\text{ V}$), so $3.5\\text{ V}$ violates the specification.",
+          "explanation_vi": "Từ khóa 'shall' biểu thị yêu cầu bắt buộc (requirement) và 'at most' là cận trên tối đa ($\\le 3.3\\text{ V}$), nên $3.5\\text{ V}$ vi phạm giới hạn cho phép."
+        },
+        {
+          "id": "een-5-q6",
+          "section": "A3",
+          "type": "mcq",
+          "prompt": "[A3 — Circuit Calculations & Specifications] A $12\\text{ V}$ DC source is connected across a $4\\text{ k}\\Omega$ resistor. According to Ohm's Law, what is the resulting current?",
+          "options": ["$3\\text{ mA}$", "$0.33\\text{ mA}$", "$48\\text{ mA}$", "$3000\\text{ mA}$"],
+          "answer": 0,
+          "hints": [
+            "Apply Ohm's Law: $I = \\frac{V}{R}$ with $V = 12\\text{ V}$ and $R = 4\\text{ k}\\Omega = 4000\\,\\Omega$.",
+            "Compute $I = \\frac{12}{4000} = 0.003\\text{ A} = 3\\text{ mA}$."
+          ],
+          "hints_vi": [
+            "Áp dụng định luật Ohm: $I = \\frac{V}{R}$ với $V = 12\\text{ V}$ và $R = 4\\text{ k}\\Omega = 4000\\,\\Omega$.",
+            "Đổi đơn vị: $I = \\frac{12}{4000} = 0.003\\text{ A} = 3\\text{ mA}$ (nhớ $1\\text{ k}\\Omega = 10^3\\,\\Omega$ và $1\\text{ mA} = 10^{-3}\\text{ A}$)."
+          ],
+          "explanation": "By Ohm's Law, $I = \\frac{12\\text{ V}}{4000\\,\\Omega} = 0.003\\text{ A} = 3\\text{ mA}$.",
+          "explanation_vi": "Áp dụng định luật Ohm: $I = \\frac{V}{R} = \\frac{12\\text{ V}}{4000\\,\\Omega} = 0.003\\text{ A} = 3\\text{ mA}$."
+        },
+        {
+          "id": "een-5-q7",
+          "section": "A1",
+          "type": "mcq",
+          "prompt": "[A1 — Proportional Relationships] In a simple DC circuit, if a fixed resistance is doubled while the applied voltage stays constant, the electric current ______.",
+          "options": ["is halved", "doubles", "stays constant", "increases fourfold"],
+          "answer": 0,
+          "hints": [
+            "From $I = \\frac{V}{R}$, current is inversely proportional to resistance when $V$ is constant.",
+            "Replacing $R$ with $2R$ gives $I' = \\frac{V}{2R} = \\frac{1}{2}I$."
+          ],
+          "hints_vi": [
+            "Từ $I = \\frac{V}{R}$, dòng điện tỉ lệ nghịch với điện trở ('inversely proportional to resistance') khi $V$ không đổi.",
+            "Khi $R$ tăng gấp đôi ($2R$) thì $I$ giảm đi một nửa ('is halved')."
+          ],
+          "explanation": "Since $I = V/R$ is inversely proportional to $R$ at constant $V$, doubling $R$ halves the current ('is halved').",
+          "explanation_vi": "Vì cường độ dòng điện tỉ lệ nghịch với điện trở ($I = V/R$) khi điện áp $V$ không đổi, nên khi $R$ tăng gấp đôi thì $I$ giảm đi một nửa ('is halved')."
+        },
+        {
+          "id": "een-5-q8",
+          "section": "A2",
+          "type": "mcq",
+          "prompt": "[A2 — Circuit Behavior Explanation] Two resistors, $R_1 = 1\\text{ k}\\Omega$ and $R_2 = 2\\text{ k}\\Omega$, are connected in series across a $9\\text{ V}$ DC source. Which statement accurately describes this circuit according to Kirchhoff's Voltage Law?",
+          "options": [
+            "The same current of $3\\text{ mA}$ flows through both resistors, and their voltage drops of $3\\text{ V}$ and $6\\text{ V}$ sum to $9\\text{ V}$.",
+            "The voltage across both resistors is $9\\text{ V}$, while the total current splits into $3\\text{ mA}$ and $6\\text{ mA}$.",
+            "The total equivalent resistance is $0.67\\text{ k}\\Omega$ and the source current is $13.5\\text{ mA}$.",
+            "The voltage drop across $R_1$ is $6\\text{ V}$ and across $R_2$ is $3\\text{ V}$."
+          ],
+          "answer": 0,
+          "hints": [
+            "In a series circuit, $R_{\\text{total}} = R_1 + R_2 = 3\\text{ k}\\Omega$, so the same current $I = \\frac{9\\text{ V}}{3\\text{ k}\\Omega} = 3\\text{ mA}$ flows through both.",
+            "Compute voltage drops: $V_1 = (3\\text{ mA})(1\\text{ k}\\Omega) = 3\\text{ V}$ and $V_2 = (3\\text{ mA})(2\\text{ k}\\Omega) = 6\\text{ V}$, summing to $9\\text{ V}$ (KVL)."
+          ],
+          "hints_vi": [
+            "Trong mạch mắc nối tiếp (series circuit), $R_{\\text{tổng}} = 1 + 2 = 3\\text{ k}\\Omega$, nên cùng một dòng $I = \\frac{9\\text{ V}}{3\\text{ k}\\Omega} = 3\\text{ mA}$ chạy qua cả hai điện trở.",
+            "Độ sụt áp lần lượt là $V_1 = 3\\text{ V}$ và $V_2 = 6\\text{ V}$, tổng $3 + 6 = 9\\text{ V}$ đúng theo định luật KVL."
+          ],
+          "explanation": "In series, $I = 9\\text{ V} / 3\\text{ k}\\Omega = 3\\text{ mA}$ flows through both resistors, creating drops $V_1 = 3\\text{ V}$ and $V_2 = 6\\text{ V}$ that sum to $9\\text{ V}$ by KVL.",
+          "explanation_vi": "Trong mạch nối tiếp, dòng $I = 3\\text{ mA}$ qua cả hai điện trở, sụt áp $V_1 = 3\\text{ V}$ và $V_2 = 6\\text{ V}$ có tổng đúng bằng $9\\text{ V}$ theo định luật Kirchhoff về điện áp (KVL)."
+        },
+        {
+          "id": "een-5-q9",
+          "section": "A4",
+          "type": "mcq",
+          "prompt": "[A4 — Technical Communication & AI Verification] When using an AI tool to revise a technical circuit explanation for an engineering report, which verification rule must you strictly apply?",
+          "options": [
+            "Ensure the AI does not invent components, operating conditions, numerical values, or change physical units.",
+            "Allow the AI to replace exact numerical thresholds with general adjectives like 'high' or 'low'.",
+            "Accept all synonym substitutions automatically to make the paragraph sound more literary.",
+            "Delete boundary conditions such as 'at most' or 'only if' to shorten the sentences."
+          ],
+          "answer": 0,
+          "hints": [
+            "AI may assist with grammar and connectors, but must never alter technical facts, values, units, or logical qualifiers.",
+            "Deleting 'at most'/'only if' or replacing numbers with 'high'/'low' breaks engineering precision."
+          ],
+          "hints_vi": [
+            "Trọng tâm phần AI Literacy (Session 5 & 7): AI chỉ hỗ trợ chỉnh ngữ pháp và từ nối, tuyệt đối không được bịa thêm linh kiện hay sửa đổi thông số/đơn vị.",
+            "Việc xóa từ khóa điều kiện ('at most', 'only if') hoặc đổi số chính xác sang 'high'/'low' làm mất độ chính xác kỹ thuật."
+          ],
+          "explanation": "Engineering AI Literacy requires verifying that AI never hallucinates components/conditions or alters numeric values, SI units, or boundary qualifiers.",
+          "explanation_vi": "Quy tắc cốt lõi của AI Literacy (Session 5 & 7): luôn kiểm chứng để AI không tự bịa thêm linh kiện, điều kiện làm việc, thông số hay làm sai lệch đơn vị vật lý."
         }
       ],
       "processTasks": [
@@ -585,6 +749,24 @@
           ],
           "explanation": "'First, Next, Then, After that, Finally' clearly signpost chronological stages in an embedded workflow.",
           "explanation_vi": "Bộ từ nối 'First, Next, Then, After that, Finally' đánh dấu mạch lạc từng công đoạn theo thứ tự thời gian."
+        },
+        {
+          "id": "een-7-q5",
+          "section": "A4",
+          "type": "mcq",
+          "prompt": "[A4 — Technical Process Description / IPO Model] In a microcontroller-based water monitoring system, which stage of the IPO (Input-Process-Output) model corresponds to comparing the compensated TDS value against a preset threshold?",
+          "options": ["Process", "Input", "Output", "Transduction"],
+          "answer": 0,
+          "hints": [
+            "In the IPO model: Input = sensing/acquiring data; Process = computation, compensation & threshold comparison; Output = display/actuation.",
+            "Comparing TDS against a threshold happens inside the microcontroller firmware."
+          ],
+          "hints_vi": [
+            "Theo mô hình IPO (Session 7): Cảm biến đo dữ liệu là Input; vi điều khiển tính bù nhiệt & so sánh ngưỡng là Process; hiển thị OLED/cảnh báo là Output.",
+            "Phép so sánh giá trị TDS với ngưỡng là bước xử lý logic bên trong vi điều khiển."
+          ],
+          "explanation": "In the IPO model, sensor acquisition is Input, MCU temperature compensation and threshold comparison are Process, and OLED display/alerts are Output.",
+          "explanation_vi": "Theo mô hình IPO (Session 7): Cảm biến đo dữ liệu là Input, vi điều khiển tính bù nhiệt và so sánh ngưỡng là Process, hiển thị OLED/cảnh báo là Output."
         }
       ],
       "processTasks": [

@@ -215,6 +215,46 @@
           ],
           "explanation": "Starting from rest, $\\Delta x = \\frac{1}{2}(4)(5^2) = 50\\text{ m}$.",
           "explanation_vi": "Bắt đầu từ trạng thái nghỉ, $\\Delta x = \\frac{1}{2}(4)(5^2) = 50\\text{ m}$."
+        },
+        {
+          "id": "phy-2-q4",
+          "type": "mcq",
+          "prompt": "A car travels at a constant speed of $45.0\\text{ m/s}$ past a hidden police motorcycle. Exactly $1.0\\text{ s}$ after the car passes, the trooper starts from rest and accelerates at a constant rate of $3.00\\text{ m/s}^2$. How long does it take the trooper to overtake the car?",
+          "prompt_vi": "Một ô tô chạy với vận tốc không đổi $45.0\\text{ m/s}$ vượt qua một cảnh sát mô tô đang đứng yên. Đúng $1.0\\text{ s}$ sau khi ô tô đi qua, cảnh sát xuất phát từ trạng thái nghỉ với gia tốc không đổi $3.00\\text{ m/s}^2$. Mất bao lâu để cảnh sát đuổi kịp ô tô?",
+          "options": ["$31.0\\text{ s}$", "$30.0\\text{ s}$", "$15.0\\text{ s}$", "$29.0\\text{ s}$"],
+          "answer": 0,
+          "hints": [
+            "Let $t$ be the trooper's travel time. Write the position equations: $x_{\\text{car}} = 45.0(t + 1)$ and $x_{\\text{trooper}} = \\frac{1}{2}(3.00)t^2$.",
+            "Set $x_{\\text{trooper}} = x_{\\text{car}}$ to obtain the quadratic equation: $1.5t^2 - 45t - 45 = 0$.",
+            "Solve using the quadratic formula: $t = \\frac{45 + \\sqrt{45^2 - 4(1.5)(-45)}}{3} = 15 + \\sqrt{255} \\approx 31.0\\text{ s}$."
+          ],
+          "hints_vi": [
+            "Gọi $t$ là thời gian cảnh sát chạy. Lập phương trình tọa độ: $x_{\\text{car}} = 45.0(t + 1)$ và $x_{\\text{trooper}} = \\frac{1}{2}(3.00)t^2$.",
+            "Cho $x_{\\text{trooper}} = x_{\\text{car}}$ để lập phương trình bậc hai: $1.5t^2 - 45t - 45 = 0$.",
+            "Giải phương trình bậc hai lấy nghiệm dương: $t = \\frac{45 + \\sqrt{45^2 - 4(1.5)(-45)}}{3} = 15 + \\sqrt{255} \\approx 31.0\\text{ s}$."
+          ],
+          "explanation": "Solving $1.5t^2 - 45t - 45 = 0$ yields $t = 15 + \\sqrt{255} \\approx 31.0\\text{ s}$.",
+          "explanation_vi": "Giải phương trình bậc hai $1.5t^2 - 45t - 45 = 0$ ta thu được $t = 15 + \\sqrt{255} \\approx 31.0\\text{ s}$."
+        },
+        {
+          "id": "phy-2-q5",
+          "type": "mcq",
+          "prompt": "A projectile is launched from ground level with initial speed $v_0 = 20\\text{ m/s}$ at an angle $\\theta = 30^\\circ$ above the horizontal. Taking $g = 9.8\\text{ m/s}^2$, what is its speed at the maximum height of its trajectory?",
+          "prompt_vi": "Một vật được ném xiên từ mặt đất với vận tốc đầu $v_0 = 20\\text{ m/s}$ hợp với phương ngang một góc $\\theta = 30^\\circ$. Lấy $g = 9.8\\text{ m/s}^2$, tốc độ của vật tại độ cao cực đại là bao nhiêu?",
+          "options": ["$17.32\\text{ m/s}$", "$0\\text{ m/s}$", "$10.0\\text{ m/s}$", "$20.0\\text{ m/s}$"],
+          "answer": 0,
+          "hints": [
+            "At the maximum height (apex), the vertical velocity component becomes zero: $v_y = 0$.",
+            "The horizontal velocity component remains constant throughout the flight: $v_x = v_0 \\cos(30^\\circ)$.",
+            "Compute $v = v_x = 20 \\cdot \\frac{\\sqrt{3}}{2} = 10\\sqrt{3} \\approx 17.32\\text{ m/s}$."
+          ],
+          "hints_vi": [
+            "Tại đỉnh quỹ đạo (Apex), thành phần vận tốc thẳng đứng bằng không: $v_y = 0$.",
+            "Chỉ còn thành phần vận tốc ngang không đổi: $v_x = v_0 \\cos(30^\\circ)$.",
+            "Tính kết quả: $v = v_x = 20 \\cdot \\frac{\\sqrt{3}}{2} = 10\\sqrt{3} \\approx 17.32\\text{ m/s}$."
+          ],
+          "explanation": "At maximum height, $v_y = 0$, so the speed equals $v_x = v_0\\cos(30^\\circ) = 20\\frac{\\sqrt{3}}{2} \\approx 17.32\\text{ m/s}$.",
+          "explanation_vi": "Tại độ cao cực đại, $v_y = 0$ nên tốc độ bằng $v_x = v_0\\cos(30^\\circ) = 20\\frac{\\sqrt{3}}{2} \\approx 17.32\\text{ m/s}$."
         }
       ]
     },
@@ -417,6 +457,26 @@
           ],
           "explanation": "Instantaneous power is $P = Fv = (150\\text{ N})(4\\text{ m/s}) = 600\\text{ W}$.",
           "explanation_vi": "Công suất tức thời (Instantaneous Power) là $P = Fv = (150\\text{ N})(4\\text{ m/s}) = 600\\text{ W}$."
+        },
+        {
+          "id": "phy-5-q4",
+          "type": "mcq",
+          "prompt": "A $2.0\\text{ kg}$ block slides across a rough horizontal surface with an initial speed of $6.0\\text{ m/s}$ and comes to rest after traveling $9.0\\text{ m}$. What is the magnitude of the work done by the kinetic friction force?",
+          "prompt_vi": "Một khối hộp $2.0\\text{ kg}$ trượt trên mặt phẳng ngang nhám với vận tốc đầu $6.0\\text{ m/s}$ và dừng lại sau khi đi được $9.0\\text{ m}$. Độ lớn công của lực ma sát trượt là bao nhiêu?",
+          "options": ["$36\\text{ J}$", "$18\\text{ J}$", "$72\\text{ J}$", "$54\\text{ J}$"],
+          "answer": 0,
+          "hints": [
+            "Apply the Work-Kinetic Energy Theorem: $W_{\\text{net}} = \\Delta K = K_f - K_i$.",
+            "On a horizontal surface, only kinetic friction does net work, and $v_f = 0$: $W_f = 0 - \\frac{1}{2}mv_0^2$.",
+            "Compute $W_f = -\\frac{1}{2}(2.0)(6.0)^2 = -36\\text{ J}$, so its magnitude is $|W_f| = 36\\text{ J}$."
+          ],
+          "hints_vi": [
+            "Áp dụng Định lý Công – Động năng (Work-Kinetic Energy Theorem): $W_{\\text{net}} = \\Delta K = K_f - K_i$.",
+            "Trên mặt ngang, chỉ lực ma sát trượt sinh công và vật dừng lại ($v_f = 0$): $W_f = 0 - \\frac{1}{2}mv_0^2$.",
+            "Tính $W_f = -\\frac{1}{2}(2.0)(6.0)^2 = -36\\text{ J}$, suy ra độ lớn công là $|W_f| = 36\\text{ J}$."
+          ],
+          "explanation": "By the Work-Kinetic Energy Theorem, $W_f = \\Delta K = 0 - \\frac{1}{2}(2.0)(6.0)^2 = -36\\text{ J}$, giving magnitude $36\\text{ J}$.",
+          "explanation_vi": "Theo Định lý Động năng (Work-Kinetic Energy Theorem), $W_f = \\Delta K = 0 - \\frac{1}{2}(2.0)(6.0)^2 = -36\\text{ J}$, nên độ lớn bằng $36\\text{ J}$."
         }
       ]
     }

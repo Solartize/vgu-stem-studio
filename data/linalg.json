@@ -201,6 +201,27 @@
           ],
           "explanation": "$\\det(A) = -3$ and $\\det(A_1) = -6$, so $x = \\det(A_1)/\\det(A) = 2$.",
           "explanation_vi": "Ta có $\\det(A) = -3$ và $\\det(A_1) = -6$, suy ra $x = \\det(A_1)/\\det(A) = 2$."
+        },
+        {
+          "id": "la-2-q4",
+          "type": "mcq",
+          "prompt": "For which value of $k$ is the matrix $A = \\begin{pmatrix} k & 2 \\\\ 3 & k-1 \\end{pmatrix}$ NOT invertible (singular)?",
+          "prompt_vi": "Với giá trị nào của $k$ thì ma trận $A = \\begin{pmatrix} k & 2 \\\\ 3 & k-1 \\end{pmatrix}$ KHÔNG khả nghịch (suy biến / singular)?",
+          "options": ["$k = 3$ or $k = -2$", "$k = -3$ or $k = 2$", "$k = 6$ or $k = -1$", "$k = 0$ only"],
+          "options_vi": ["$k = 3$ hoặc $k = -2$", "$k = -3$ hoặc $k = 2$", "$k = 6$ hoặc $k = -1$", "Chỉ $k = 0$"],
+          "answer": 0,
+          "hints": [
+            "A square matrix is NOT invertible (singular) if and only if $\\det(A) = 0$.",
+            "Compute the $2\\times 2$ determinant: $k(k - 1) - (2)(3) = k^2 - k - 6 = 0$.",
+            "Factor the quadratic: $(k - 3)(k + 2) = 0 \\implies k = 3$ or $k = -2$."
+          ],
+          "hints_vi": [
+            "Ma trận không khả nghịch (Singular) khi và chỉ khi $\\det(A) = 0$.",
+            "Tính định thức $2\\times 2$: $k(k - 1) - 6 = 0 \\iff k^2 - k - 6 = 0$.",
+            "Phân tích nhân tử: $(k - 3)(k + 2) = 0 \\implies k = 3$ hoặc $k = -2$."
+          ],
+          "explanation": "$\\det(A) = k^2 - k - 6 = (k-3)(k+2) = 0$, so $A$ is singular when $k = 3$ or $k = -2$.",
+          "explanation_vi": "$\\det(A) = k^2 - k - 6 = (k-3)(k+2) = 0$, do đó $A$ suy biến khi $k = 3$ hoặc $k = -2$."
         }
       ]
     },
@@ -302,6 +323,26 @@
           ],
           "explanation": "Row 2 is a multiple of Row 1, leaving 2 independent pivot rows, so $\\operatorname{rank}(A) = 2$.",
           "explanation_vi": "Hàng 2 tỉ lệ với Hàng 1, chỉ còn lại 2 hàng trục độc lập tuyến tính nên $\\operatorname{rank}(A) = 2$."
+        },
+        {
+          "id": "la-3-q4",
+          "type": "mcq",
+          "prompt": "Let $A$ be a $4 \\times 6$ matrix with $\\operatorname{rank}(A) = 3$. What is the dimension of the null space (nullity) of $A$?",
+          "prompt_vi": "Cho ma trận $A$ cỡ $4 \\times 6$ có hạng $\\operatorname{rank}(A) = 3$. Số chiều của không gian nghiệm (nullity) của $A$ bằng bao nhiêu?",
+          "options": ["$3$", "$1$", "$2$", "$4$"],
+          "answer": 0,
+          "hints": [
+            "Apply the Rank-Nullity Theorem: $\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n$.",
+            "Identify the number of columns of $A$: $n = 6$.",
+            "Compute $\\operatorname{nullity}(A) = 6 - 3 = 3$."
+          ],
+          "hints_vi": [
+            "Theo Định lý Hạng – Số khuyết (Rank-Nullity Theorem): $\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n$.",
+            "Xác định số cột của ma trận $A$: $n = 6$.",
+            "Suy ra $\\operatorname{nullity}(A) = 6 - 3 = 3$."
+          ],
+          "explanation": "By the Rank-Nullity Theorem, $\\operatorname{nullity}(A) = n - \\operatorname{rank}(A) = 6 - 3 = 3$.",
+          "explanation_vi": "Theo Định lý Rank-Nullity, $\\operatorname{nullity}(A) = n - \\operatorname{rank}(A) = 6 - 3 = 3$."
         }
       ]
     },
@@ -403,6 +444,27 @@
           ],
           "explanation": "Multiplying $A\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} = 3\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ confirms it is an eigenvector for $\\lambda = 3$.",
           "explanation_vi": "Thử lại: $A\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} = 3\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$, xác nhận đây là vector riêng (Eigenvector) ứng với $\\lambda = 3$."
+        },
+        {
+          "id": "la-6-q4",
+          "type": "mcq",
+          "prompt": "Find the eigenvalues of the matrix $B = \\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$.",
+          "prompt_vi": "Tìm các trị riêng (Eigenvalues) của ma trận $B = \\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$.",
+          "options": ["$\\lambda = 5$ and $\\lambda = 2$", "$\\lambda = 4$ and $\\lambda = 3$", "$\\lambda = 6$ and $\\lambda = 1$", "$\\lambda = -5$ and $\\lambda = -2$"],
+          "options_vi": ["$\\lambda = 5$ và $\\lambda = 2$", "$\\lambda = 4$ và $\\lambda = 3$", "$\\lambda = 6$ và $\\lambda = 1$", "$\\lambda = -5$ và $\\lambda = -2$"],
+          "answer": 0,
+          "hints": [
+            "Form the characteristic equation $\\det(B - \\lambda I) = 0$: $(4 - \\lambda)(3 - \\lambda) - (1)(2) = 0$.",
+            "Expand and simplify: $\\lambda^2 - 7\\lambda + 10 = 0$.",
+            "Factor: $(\\lambda - 5)(\\lambda - 2) = 0 \\implies \\lambda_1 = 5, \\lambda_2 = 2$."
+          ],
+          "hints_vi": [
+            "Lập phương trình đặc trưng (Characteristic Equation): $\\det(B - \\lambda I) = (4 - \\lambda)(3 - \\lambda) - 2 = 0$.",
+            "Khai triển và rút gọn: $\\lambda^2 - 7\\lambda + 10 = 0$.",
+            "Phân tích nhân tử: $(\\lambda - 5)(\\lambda - 2) = 0 \\implies \\lambda_1 = 5, \\lambda_2 = 2$."
+          ],
+          "explanation": "$\\det(B - \\lambda I) = \\lambda^2 - 7\\lambda + 10 = (\\lambda - 5)(\\lambda - 2) = 0$, giving $\\lambda_1 = 5$ and $\\lambda_2 = 2$.",
+          "explanation_vi": "Phương trình đặc trưng $\\lambda^2 - 7\\lambda + 10 = (\\lambda - 5)(\\lambda - 2) = 0$ cho hai trị riêng $\\lambda_1 = 5$ và $\\lambda_2 = 2$."
         }
       ]
     }
