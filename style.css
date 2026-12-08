@@ -95,6 +95,10 @@ button {
   cursor: pointer;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -671,6 +675,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
   box-shadow: var(--shadow-card);
   transition: border-color 0.2s, transform 0.2s;
 }
@@ -741,6 +746,7 @@ button {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 20px;
+  min-width: 0;
   box-shadow: var(--shadow-card);
 }
 
@@ -1963,11 +1969,30 @@ input[type="range"]::-webkit-slider-thumb {
   }
 
   .main-content {
-    padding: 16px 18px 40px;
+    padding: 16px 14px 40px;
+    overflow-x: hidden;
   }
 
-  .formula-grid {
-    grid-template-columns: 1fr;
+  .formula-grid,
+  .vocab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formula-card,
+  .lab-stage-card,
+  .lab-controls-card,
+  .process-card,
+  .vocab-card,
+  .quiz-card {
+    padding: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .canvas-wrapper {
+    min-height: 220px;
+    aspect-ratio: 4 / 3;
+    max-width: 100%;
   }
 
   .mode-tabs {

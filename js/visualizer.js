@@ -274,7 +274,7 @@ export class VisualizerController {
     const ctx = this.ctx;
     const W = this.width;
     const H = this.height;
-    const { v0, angleDeg, g, t } = this.physics;
+    const { v0, angleDeg, g, t: time } = this.physics;
     const rad = (angleDeg * Math.PI) / 180;
 
     const vx0 = v0 * Math.cos(rad);
@@ -359,7 +359,7 @@ export class VisualizerController {
     ctx.beginPath();
     const curSamples = 60;
     for (let i = 0; i <= curSamples; i++) {
-      const ti = (i / curSamples) * t;
+      const ti = (i / curSamples) * time;
       const xi = vx0 * ti;
       const yi = Math.max(0, vy0 * ti - 0.5 * g * ti * ti);
       if (i === 0) ctx.moveTo(toPxX(xi), toPxY(yi));
@@ -377,10 +377,10 @@ export class VisualizerController {
     ctx.fillText(apexLbl, toPxX(apexX) - 40, toPxY(hMax) - 10);
 
     // Current particle state
-    const curX = vx0 * t;
-    const curY = Math.max(0, vy0 * t - 0.5 * g * t * t);
+    const curX = vx0 * time;
+    const curY = Math.max(0, vy0 * time - 0.5 * g * time * time);
     const curVx = vx0;
-    const curVy = vy0 - g * t;
+    const curVy = vy0 - g * time;
     const curSpeed = Math.hypot(curVx, curVy);
 
     const px = toPxX(curX);

@@ -389,7 +389,7 @@
           "pos": "noun phrase",
           "definition": "Stress limits beyond which permanent physical damage to an integrated circuit may occur; functional operation is not implied at these limits.",
           "definition_vi": "Giới hạn chịu đựng tối đa tuyệt đối — vượt quá ngưỡng này IC có thể hỏng vĩnh viễn; không dùng làm điều kiện vận hành thường xuyên.",
-          "example": "Junction temperature shall remain at most $125\\,^\\circ\\text{C}$ under all operating conditions.",
+          "example": "Junction temperature shall remain at most $125^{\\circ}\\text{C}$ under all operating conditions.",
           "conditionKeywords": ["shall", "at most"]
         },
         {
@@ -416,7 +416,7 @@
           "pos": "noun",
           "definition": "The intentional reduction of a component's maximum allowable electrical rating as ambient temperature increases.",
           "definition_vi": "Giảm định mức (Derating) — việc chủ động giảm công suất/dòng điện tối đa cho phép của linh kiện khi nhiệt độ môi trường tăng cao.",
-          "example": "Above $70\\,^\\circ\\text{C}$, the maximum power rating is derated linearly, provided that airflow remains natural convection.",
+          "example": "Above $70^{\\circ}\\text{C}$, the maximum power rating is derated linearly, provided that airflow remains natural convection.",
           "conditionKeywords": ["provided that"]
         }
       ],
