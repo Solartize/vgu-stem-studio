@@ -92,8 +92,10 @@ export class RandomPracticeEngine {
     }
 
     if (this.mode === 'wrong') {
-      // If user explicitly switched subject/chapter, stay consistent or refresh wrong list if empty
-      if (reshuffle && (subjectChanged || chapterChanged)) {
+      // Switching subject in Sidebar immediately refreshes Review Mistakes for the new subject
+      if (subjectChanged) {
+        this.generateNewSet();
+      } else if (reshuffle && chapterChanged) {
         this.mode = 'practice';
         this.generateNewSet();
       } else {
@@ -109,7 +111,10 @@ export class RandomPracticeEngine {
     }
   }
 
-  enterWrongReviewMode() {
+  enterWrongReviewMode(subjectId = null) {
+    if (subjectId) {
+      this.subjectId = subjectId;
+    }
     this.mode = 'wrong';
     this.generateNewSet();
   }
@@ -119,11 +124,12 @@ export class RandomPracticeEngine {
     this.generateNewSet();
   }
 
-  updateWrongBadge() {
-    const badge = document.getElementById('rnd-wrong-badge');
-    if (badge) {
-      badge.textContent = String(this.dataManager.getWrongQuestionEntries().length);
-    }
+  updateWrongBadge(subjectId = this.subjectId) {
+    const count = String(this.dataManager.getWrongQuestionEntries(subjectId).length);
+    const rndBadge = document.getElementById('rnd-wrong-badge');
+    if (rndBadge) rndBadge.textContent = count;
+    const quizBadge = document.getElementById('quiz-wrong-badge');
+    if (quizBadge) quizBadge.textContent = count;
   }
 
   /**
@@ -136,7 +142,7 @@ export class RandomPracticeEngine {
 
   generateNewSet() {
     if (this.mode === 'wrong') {
-      const wrongEntries = this.dataManager.getWrongQuestionEntries();
+      const wrongEntries = this.dataManager.getWrongQuestionEntries(this.subjectId);
       this.queue = fisherYatesShuffle(wrongEntries).map((entry) => ({
         ...entry,
         question: shuffleQuestionOptions(entry.question),
@@ -179,7 +185,7 @@ export class RandomPracticeEngine {
 
   renderControls() {
     if (!this.controlsEl) return;
-    const wrongCount = this.dataManager.getWrongQuestionEntries().length;
+    const wrongCount = this.dataManager.getWrongQuestionEntries(this.subjectId).length;
     const isWrong = this.mode === 'wrong';
 
     this.controlsEl.innerHTML = `
@@ -297,7 +303,7 @@ export class RandomPracticeEngine {
     this.renderEenFilterBar();
 
     if (this.mode === 'wrong' && this.queue.length === 0) {
-      const freshWrong = this.dataManager.getWrongQuestionEntries();
+      const freshWrong = this.dataManager.getWrongQuestionEntries(this.subjectId);
       if (freshWrong.length > 0) {
         this.queue = fisherYatesShuffle(freshWrong).map((entry) => ({
           ...entry,
@@ -559,7 +565,7 @@ export class RandomPracticeEngine {
   renderSummary() {
     const total = this.queue.length;
     const pct = total > 0 ? Math.round((this.sessionCorrect / total) * 100) : 0;
-    const wrongCount = this.dataManager.getWrongQuestionEntries().length;
+    const wrongCount = this.dataManager.getWrongQuestionEntries(this.subjectId).length;
 
     this.progressMetaEl.textContent = t('sessionComplete');
     this.stageEl.innerHTML = `

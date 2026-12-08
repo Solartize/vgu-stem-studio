@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 6;
+const CURRICULUM_VERSION = 7;
 
 const STORAGE_KEYS = {
   CURRICULUM: 'vgu_stem_studio_curriculum_v1', // legacy key (cleared automatically on version bump)
@@ -727,6 +727,13 @@ export class DataManager {
     this.customCurriculumAdditions = this.loadCustomAdditions();
     this.applyCustomAdditions();
 
+    // Ensure all stored wrongAnswers have accurate subjectId now that curriculum is loaded
+    const beforeWrong = JSON.stringify(this.progress.wrongQuestions);
+    this.progress.wrongQuestions = this.normalizeWrongList(this.progress.wrongQuestions);
+    if (JSON.stringify(this.progress.wrongQuestions) !== beforeWrong) {
+      this.saveProgress();
+    }
+
     return this.curriculum;
   }
 
@@ -922,6 +929,67 @@ export class DataManager {
     appendUnique('processTasks', 'title');
   }
 
+  /**
+   * Infer a valid subjectId ("physics" | "linalg" | "calculus" | "english_eng")
+   * from a questionId or chapterId prefix, falling back to scanning loaded curriculum.
+   */
+  inferSubjectIdFromQuestionId(questionId, chapterId = '') {
+    const qid = String(questionId || '').trim().toLowerCase();
+    if (qid.startsWith('phy-') || qid.startsWith('physics-')) return 'physics';
+    if (qid.startsWith('la-') || qid.startsWith('linalg-')) return 'linalg';
+    if (qid.startsWith('calc-') || qid.startsWith('calculus-')) return 'calculus';
+    if (qid.startsWith('een-') || qid.startsWith('english_eng-')) return 'english_eng';
+
+    const cid = String(chapterId || '').trim().toLowerCase();
+    if (cid.startsWith('phy-') || cid.startsWith('physics-')) return 'physics';
+    if (cid.startsWith('la-') || cid.startsWith('linalg-')) return 'linalg';
+    if (cid.startsWith('calc-') || cid.startsWith('calculus-')) return 'calculus';
+    if (cid.startsWith('een-') || cid.startsWith('english_eng-')) return 'english_eng';
+
+    for (const key of ALL_SUBJECT_KEYS) {
+      if (this.curriculum[key] && this.findQuestionById(key, chapterId, questionId)) {
+        return key;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Normalize wrongAnswers / wrongQuestions entries so every item has
+   * { subjectId, chapterId, questionId } with a valid subjectId.
+   */
+  normalizeWrongList(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    const byId = new Map();
+
+    for (const raw of rawList) {
+      let questionId = '';
+      let chapterId = '';
+      let subjectId = '';
+
+      if (typeof raw === 'string') {
+        questionId = raw.trim();
+      } else if (raw && typeof raw === 'object') {
+        questionId = String(raw.questionId || raw.id || '').trim();
+        chapterId = typeof raw.chapterId === 'string' ? raw.chapterId : '';
+        subjectId = typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '';
+      }
+
+      if (!questionId) continue;
+
+      if (!ALL_SUBJECT_KEYS.includes(subjectId)) {
+        subjectId = this.inferSubjectIdFromQuestionId(questionId, chapterId) || '';
+      }
+
+      const existing = byId.get(questionId);
+      if (!existing || (!existing.subjectId && subjectId)) {
+        byId.set(questionId, { subjectId, chapterId, questionId });
+      }
+    }
+
+    return Array.from(byId.values());
+  }
+
   loadProgress() {
     const fallback = {
       reviewedChapters: [],
@@ -929,23 +997,38 @@ export class DataManager {
       wrongQuestions: [], // Array of { subjectId, chapterId, questionId }
       vocabStatus: {}, // Map of { [vocabId]: 'mastered' | 'review' }
       completedProcessTasks: [],
+      masteredFormulas: [],
+      quizStats: {},
     };
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.PROGRESS);
       if (!raw) return fallback;
       const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return fallback;
+
+      const rawQuizStats =
+        parsed.quizStats && typeof parsed.quizStats === 'object' && !Array.isArray(parsed.quizStats)
+          ? parsed.quizStats
+          : {};
+
+      const rawWrong = Array.isArray(parsed.wrongQuestions)
+        ? parsed.wrongQuestions
+        : Array.isArray(parsed.wrongAnswers)
+        ? parsed.wrongAnswers
+        : [];
+
       return {
         reviewedChapters: Array.isArray(parsed.reviewedChapters)
           ? parsed.reviewedChapters
           : Array.isArray(parsed.completedChapters)
           ? parsed.completedChapters
           : [],
-        correctQuestions: Array.isArray(parsed.correctQuestions) ? parsed.correctQuestions : [],
-        wrongQuestions: Array.isArray(parsed.wrongQuestions)
-          ? parsed.wrongQuestions
-          : Array.isArray(parsed.wrongAnswers)
-          ? parsed.wrongAnswers
+        correctQuestions: Array.isArray(parsed.correctQuestions)
+          ? parsed.correctQuestions
+          : Array.isArray(rawQuizStats.correctQuestions)
+          ? rawQuizStats.correctQuestions
           : [],
+        wrongQuestions: this.normalizeWrongList(rawWrong),
         vocabStatus:
           parsed.vocabStatus && typeof parsed.vocabStatus === 'object'
             ? parsed.vocabStatus
@@ -954,13 +1037,13 @@ export class DataManager {
             : {},
         completedProcessTasks: Array.isArray(parsed.completedProcessTasks)
           ? parsed.completedProcessTasks
+          : Array.isArray(rawQuizStats.completedProcessTasks)
+          ? rawQuizStats.completedProcessTasks
           : [],
-        ...(Array.isArray(parsed.masteredFormulas)
-          ? { masteredFormulas: parsed.masteredFormulas }
-          : {}),
-        ...(parsed.quizStats && typeof parsed.quizStats === 'object'
-          ? { quizStats: parsed.quizStats }
-          : {}),
+        masteredFormulas: Array.isArray(parsed.masteredFormulas)
+          ? parsed.masteredFormulas
+          : [],
+        quizStats: { ...rawQuizStats },
       };
     } catch {
       return fallback;
@@ -1148,6 +1231,10 @@ export class DataManager {
   }
 
   recordQuestionResult(subjectId, chapterId, questionId, isCorrect) {
+    const resolvedSubjectId = ALL_SUBJECT_KEYS.includes(subjectId)
+      ? subjectId
+      : this.inferSubjectIdFromQuestionId(questionId, chapterId) || '';
+
     if (isCorrect) {
       if (!this.progress.correctQuestions.includes(questionId)) {
         this.progress.correctQuestions.push(questionId);
@@ -1157,11 +1244,17 @@ export class DataManager {
         (item) => item.questionId !== questionId
       );
     } else {
-      const exists = this.progress.wrongQuestions.some(
+      const existing = this.progress.wrongQuestions.find(
         (item) => item.questionId === questionId
       );
-      if (!exists) {
-        this.progress.wrongQuestions.push({ subjectId, chapterId, questionId });
+      if (!existing) {
+        this.progress.wrongQuestions.push({
+          subjectId: resolvedSubjectId,
+          chapterId: chapterId || '',
+          questionId,
+        });
+      } else if (!ALL_SUBJECT_KEYS.includes(existing.subjectId) && resolvedSubjectId) {
+        existing.subjectId = resolvedSubjectId;
       }
     }
     this.saveProgress();
@@ -1170,13 +1263,21 @@ export class DataManager {
   getWrongQuestionEntries(subjectFilter = null) {
     const valid = [];
     for (const entry of this.progress.wrongQuestions) {
-      if (subjectFilter && entry.subjectId !== subjectFilter) continue;
-      const resolved = this.findQuestionById(entry.subjectId, entry.chapterId, entry.questionId);
+      const entrySubjectId = ALL_SUBJECT_KEYS.includes(entry.subjectId)
+        ? entry.subjectId
+        : this.inferSubjectIdFromQuestionId(entry.questionId, entry.chapterId);
+      if (!entrySubjectId) continue;
+      if (subjectFilter && entrySubjectId !== subjectFilter) continue;
+
+      const resolved = this.findQuestionById(entrySubjectId, entry.chapterId, entry.questionId);
       if (resolved) {
         valid.push({
           ...entry,
-          subjectName: this.curriculum[entry.subjectId]?.name || entry.subjectId,
-          chapterTitle: resolved.chapter ? resolved.chapter.title : (resolved.question.source || 'Mock Exam'),
+          subjectId: entrySubjectId,
+          subjectName: this.curriculum[entrySubjectId]?.name || entrySubjectId,
+          chapterTitle: resolved.chapter
+            ? resolved.chapter.title
+            : resolved.question.source || 'Mock Exam',
           question: resolved.question,
         });
       }
@@ -1421,15 +1522,31 @@ export class DataManager {
 
   /**
    * Build cloud sync payload containing ONLY personal user progress & settings.
-   * Static repo curriculum (data/*.json) is NEVER uploaded to Gist.
+   * Curriculum arrays (subjects, chapters, formulas, questions, summerExercises,
+   * mockExamPool) are NEVER packaged into the Gist file.
    */
   buildUnifiedCloudPayload() {
+    const normalizedWrong = this.normalizeWrongList(this.progress.wrongQuestions);
+    const extraQuizStats =
+      this.progress.quizStats &&
+      typeof this.progress.quizStats === 'object' &&
+      !Array.isArray(this.progress.quizStats)
+        ? this.progress.quizStats
+        : {};
+
     return {
       app: 'VGU STEM Studio',
-      schemaVersion: 2,
+      schemaVersion: 3,
       updatedAt: new Date().toISOString(),
-      progress: this.progress,
-      wrongAnswers: this.progress.wrongQuestions,
+      completedChapters: [...(this.progress.reviewedChapters || [])],
+      wrongAnswers: normalizedWrong,
+      masteredFormulas: [...(this.progress.masteredFormulas || [])],
+      flashcardProgress: { ...(this.progress.vocabStatus || {}) },
+      quizStats: {
+        ...extraQuizStats,
+        correctQuestions: [...(this.progress.correctQuestions || [])],
+        completedProcessTasks: [...(this.progress.completedProcessTasks || [])],
+      },
       userSettings: {
         lang: getLang(),
       },
@@ -1559,12 +1676,16 @@ export class DataManager {
 
     const p = payload.progress && typeof payload.progress === 'object' ? payload.progress : payload;
     const hasProgressData =
+      Array.isArray(payload.completedChapters) ||
+      Array.isArray(payload.wrongAnswers) ||
+      Array.isArray(payload.masteredFormulas) ||
+      (payload.flashcardProgress && typeof payload.flashcardProgress === 'object') ||
+      (payload.quizStats && typeof payload.quizStats === 'object') ||
       Array.isArray(p.reviewedChapters) ||
       Array.isArray(p.completedChapters) ||
       Array.isArray(p.correctQuestions) ||
       Array.isArray(p.wrongQuestions) ||
       Array.isArray(p.wrongAnswers) ||
-      Array.isArray(payload.wrongAnswers) ||
       (p.vocabStatus && typeof p.vocabStatus === 'object') ||
       (p.flashcardProgress && typeof p.flashcardProgress === 'object') ||
       Array.isArray(p.completedProcessTasks);
@@ -1573,39 +1694,70 @@ export class DataManager {
       throw new Error(t('gistErrBadJson'));
     }
 
-    // Restore ONLY user progress fields — strictly ignore payload.curriculum
-    const nextProgress = {
-      reviewedChapters: Array.isArray(p.reviewedChapters)
-        ? p.reviewedChapters
-        : Array.isArray(p.completedChapters)
-        ? p.completedChapters
-        : [],
-      correctQuestions: Array.isArray(p.correctQuestions) ? p.correctQuestions : [],
-      wrongQuestions: Array.isArray(p.wrongQuestions)
-        ? p.wrongQuestions
-        : Array.isArray(p.wrongAnswers)
-        ? p.wrongAnswers
-        : Array.isArray(payload.wrongAnswers)
-        ? payload.wrongAnswers
-        : [],
-      vocabStatus:
-        p.vocabStatus && typeof p.vocabStatus === 'object'
-          ? p.vocabStatus
-          : p.flashcardProgress && typeof p.flashcardProgress === 'object'
-          ? p.flashcardProgress
-          : {},
-      completedProcessTasks: Array.isArray(p.completedProcessTasks)
-        ? p.completedProcessTasks
-        : [],
-    };
+    // Restore ONLY personal progress fields — strictly ignore any curriculum/subjects/chapters/questions
+    const rawCompletedChapters = Array.isArray(payload.completedChapters)
+      ? payload.completedChapters
+      : Array.isArray(p.reviewedChapters)
+      ? p.reviewedChapters
+      : Array.isArray(p.completedChapters)
+      ? p.completedChapters
+      : [];
 
-    // Preserve optional personal stats fields if present in cloud backup
-    if (Array.isArray(p.masteredFormulas)) {
-      nextProgress.masteredFormulas = p.masteredFormulas;
-    }
-    if (p.quizStats && typeof p.quizStats === 'object') {
-      nextProgress.quizStats = p.quizStats;
-    }
+    const rawWrongAnswers = Array.isArray(payload.wrongAnswers)
+      ? payload.wrongAnswers
+      : Array.isArray(p.wrongQuestions)
+      ? p.wrongQuestions
+      : Array.isArray(p.wrongAnswers)
+      ? p.wrongAnswers
+      : [];
+
+    const rawFlashcardProgress =
+      payload.flashcardProgress &&
+      typeof payload.flashcardProgress === 'object' &&
+      !Array.isArray(payload.flashcardProgress)
+        ? payload.flashcardProgress
+        : p.vocabStatus && typeof p.vocabStatus === 'object' && !Array.isArray(p.vocabStatus)
+        ? p.vocabStatus
+        : p.flashcardProgress &&
+          typeof p.flashcardProgress === 'object' &&
+          !Array.isArray(p.flashcardProgress)
+        ? p.flashcardProgress
+        : {};
+
+    const rawMasteredFormulas = Array.isArray(payload.masteredFormulas)
+      ? payload.masteredFormulas
+      : Array.isArray(p.masteredFormulas)
+      ? p.masteredFormulas
+      : [];
+
+    const rawQuizStats =
+      payload.quizStats && typeof payload.quizStats === 'object' && !Array.isArray(payload.quizStats)
+        ? payload.quizStats
+        : p.quizStats && typeof p.quizStats === 'object' && !Array.isArray(p.quizStats)
+        ? p.quizStats
+        : {};
+
+    const rawCorrectQuestions = Array.isArray(rawQuizStats.correctQuestions)
+      ? rawQuizStats.correctQuestions
+      : Array.isArray(p.correctQuestions)
+      ? p.correctQuestions
+      : [];
+
+    const rawCompletedProcessTasks = Array.isArray(rawQuizStats.completedProcessTasks)
+      ? rawQuizStats.completedProcessTasks
+      : Array.isArray(p.completedProcessTasks)
+      ? p.completedProcessTasks
+      : [];
+
+    const nextProgress = {
+      reviewedChapters: [...rawCompletedChapters],
+      correctQuestions: [...rawCorrectQuestions],
+      wrongQuestions: this.normalizeWrongList(rawWrongAnswers),
+      vocabStatus: { ...rawFlashcardProgress },
+      completedProcessTasks: [...rawCompletedProcessTasks],
+      masteredFormulas: [...rawMasteredFormulas],
+      quizStats: { ...rawQuizStats },
+    };
 
     this.progress = nextProgress;
     this.saveProgress();

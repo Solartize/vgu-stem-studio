@@ -231,10 +231,10 @@ class StemStudioApp {
       this.showToast(reviewed ? t('toastChapterMarked') : t('toastChapterCleared'));
     });
 
-    // Review Mistakes sidebar shortcut -> Random Exercises in Review Mistakes mode
+    // Review Mistakes sidebar shortcut -> Random Exercises in Review Mistakes mode (active subject only)
     document.getElementById('btn-review-wrong-shortcut').addEventListener('click', () => {
       this.switchTab('random-practice');
-      this.randomPractice.enterWrongReviewMode();
+      this.randomPractice.enterWrongReviewMode(this.state.subjectId);
       this.closeMobileSidebar();
     });
 
@@ -1182,9 +1182,9 @@ class StemStudioApp {
     this.subjectProgressText.textContent = `${pct}%`;
     this.subjectProgressFill.style.width = `${pct}%`;
 
-    const wrongTotal = this.dataManager.getWrongQuestionEntries().length;
+    const wrongTotal = this.dataManager.getWrongQuestionEntries(this.state.subjectId).length;
     this.wrongCountBadge.textContent = String(wrongTotal);
-    this.randomPractice.updateWrongBadge();
+    this.randomPractice.updateWrongBadge(this.state.subjectId);
 
     // Update chapter list counters without losing scroll position
     const subject = this.dataManager.getSubject(this.state.subjectId);
@@ -1305,14 +1305,18 @@ class StemStudioApp {
 
     try {
       await this.dataManager.pullFromGist();
+      this.syncStaticI18n();
       this.updateGistStatusDisplay();
       // Refresh active subject, chapters, random practice, mock exam, progress & KaTeX math
       this.selectSubject(this.state.subjectId, this.state.chapterId);
-      if (this.state.activeTab === 'random-practice') {
+      if (this.randomPractice.mode === 'wrong') {
+        this.randomPractice.generateNewSet();
+      } else if (this.state.activeTab === 'random-practice') {
         this.randomPractice.refreshLanguage();
       } else if (this.state.activeTab === 'mock-exam') {
         this.mockExam.refreshLanguage();
       }
+      this.refreshProgressUI();
       renderMath(document.querySelector('.main-content'));
 
       if (silentStart) {
