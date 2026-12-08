@@ -1,791 +1,1089 @@
 {
-  "id": "english_eng",
-  "name": "English for Engineering",
-  "name_vi": "English for Engineering (ECE-EEN)",
-  "code": "ECE-EEN",
-  "accent": "#fbbf24",
-  "description": "Technical Vocabulary, Datasheets, Embedded Process Descriptions & VGU Exam Prep (A1–A4)",
-  "chapters": [
-    {
-      "id": "een-s1-3",
-      "title": "Session 1-3: Basic Engineering & Circuits",
-      "title_vi": "Session 1-3: Kỹ thuật Cơ bản & Mạch điện (Basic Engineering & Circuits)",
-      "summary": "Core electrical circuit terminology, Ohm's/Kirchhoff's verbal descriptions, tolerance/rating qualifiers, and formal safety requirements.",
-      "summary_vi": "Thuật ngữ mạch điện cốt lõi, cách diễn đạt định luật Ohm/Kirchhoff bằng tiếng Anh kỹ thuật, từ khóa điều kiện (shall, provided that, at least, at most) và yêu cầu an toàn.",
-      "vocabulary": [
-        {
-          "id": "een-v-1",
-          "term": "Impedance",
-          "pos": "noun",
-          "definition": "The total opposition that an electrical circuit presents to alternating current (AC), combining resistance and reactance.",
-          "definition_vi": "Trở kháng — tổng sự cản trở của mạch điện đối với dòng xoay chiều (AC), kết hợp giữa điện trở (Resistance) và điện kháng (Reactance).",
-          "example": "The input impedance of the operational amplifier shall be at least $1\\text{ M}\\Omega$ to prevent loading the sensor stage.",
-          "conditionKeywords": ["shall", "at least"]
-        },
-        {
-          "id": "een-v-2",
-          "term": "Voltage Drop",
-          "pos": "noun",
-          "definition": "The reduction in electrical potential along the path of a current flowing through a passive component or conductor.",
-          "definition_vi": "Độ sụt áp — sự giảm điện thế dọc theo đường đi của dòng điện khi chạy qua linh kiện thụ động hoặc dây dẫn.",
-          "example": "The forward voltage drop across the silicon diode is approximately $0.7\\text{ V}$, provided that the diode is forward-biased.",
-          "conditionKeywords": ["provided that"]
-        },
-        {
-          "id": "een-v-3",
-          "term": "Short Circuit",
-          "pos": "noun",
-          "definition": "An abnormal low-resistance connection between two nodes of an electrical circuit intended to be at different voltages, causing excessive current.",
-          "definition_vi": "Ngắn mạch — kết nối có điện trở cực thấp bất thường giữa hai nút mạch có điện áp khác nhau, gây dòng điện tăng vọt nguy hiểm.",
-          "example": "The fuse interrupts power flow only if the fault current exceeds its rated threshold for at least $20\\text{ ms}$.",
-          "conditionKeywords": ["only if", "at least"]
-        },
-        {
-          "id": "een-v-4",
-          "term": "Power Dissipation",
-          "pos": "noun",
-          "definition": "The rate at which electrical energy is converted into heat by a resistive or active electronic component.",
-          "definition_vi": "Công suất tiêu tán (tỏa nhiệt) — tốc độ điện năng chuyển hóa thành nhiệt năng trên linh kiện điện tử.",
-          "example": "Continuous power dissipation across the $100\\,\\Omega$ resistor shall be at most $0.25\\text{ W}$ to avoid thermal failure.",
-          "conditionKeywords": ["shall", "at most"]
-        },
-        {
-          "id": "een-v-5",
-          "term": "Provided that",
-          "pos": "conjunction",
-          "definition": "A formal engineering conditional phrase meaning 'on the condition that' or 'if and only if a prerequisite is satisfied'.",
-          "definition_vi": "Liên từ điều kiện trang trọng ('với điều kiện là'), thường dùng trong tài liệu kỹ thuật/Datasheet để nêu điều kiện tiên quyết bắt buộc.",
-          "example": "The linear voltage regulator outputs a stable $5.0\\text{ V}$, provided that the input voltage remains at least $7.0\\text{ V}$.",
-          "conditionKeywords": ["provided that", "at least"]
-        }
-      ],
-      "mcqs": [
-        {
-          "id": "een-1-q1",
-          "section": "A1",
-          "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary] In an AC circuit, the combined opposition to current flow due to both resistance and reactance is called:",
-          "options": ["Impedance", "Conductance", "Capacitance", "Inductance"],
-          "answer": 0,
-          "hints": [
-            "Look for the term that combines resistive ($R$) and reactive ($X$) opposition.",
-            "Conductance is the reciprocal of resistance, while capacitance and inductance are component properties."
-          ],
-          "hints_vi": [
-            "Tìm thuật ngữ kết hợp cả điện trở ($R$) và điện kháng ($X$) trong mạch xoay chiều AC.",
-            "Conductance là điện dẫn ($1/R$), còn Capacitance (điện dung) và Inductance (độ tự cảm) là tính chất linh kiện."
-          ],
-          "explanation": "Impedance ($Z = R + jX$) represents the total opposition to AC current combining resistance and reactance.",
-          "explanation_vi": "Impedance (Trở kháng, $Z = R + jX$) là tổng trở cản trở dòng AC gồm cả điện trở và điện kháng."
-        },
-        {
-          "id": "een-1-q2",
-          "section": "A2",
-          "type": "mcq",
-          "prompt": "[A2 — Technical Reading] \"The buck converter operates at $92\\%$ efficiency, provided that the load current is at least $200\\text{ mA}$ and at most $2.0\\text{ A}$.\" When is $92\\%$ efficiency guaranteed?",
-          "options": [
-            "When $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$",
-            "When $I_{\\text{load}} < 200\\text{ mA}$",
-            "When $I_{\\text{load}} > 2.0\\text{ A}$",
-            "At any load current above $0\\text{ mA}$"
-          ],
-          "answer": 0,
-          "hints": [
-            "'at least $200\\text{ mA}$' means $\\ge 200\\text{ mA}$.",
-            "'at most $2.0\\text{ A}$' means $\\le 2.0\\text{ A}$."
-          ],
-          "hints_vi": [
-            "Mẹo đọc thông số: 'at least $200\\text{ mA}$' nghĩa là tối thiểu ($\\ge 200\\text{ mA}$).",
-            "'at most $2.0\\text{ A}$' nghĩa là tối đa ($\\le 2.0\\text{ A}$)."
-          ],
-          "explanation": "'Provided that' introduces a mandatory operating window: $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$.",
-          "explanation_vi": "'Provided that' đặt ra vùng làm việc bắt buộc: $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$."
-        },
-        {
-          "id": "een-1-q3",
-          "section": "A3",
-          "type": "mcq",
-          "prompt": "[A3 — Datasheet & Spec] A circuit protection note states: \"The relay shall disconnect the load only if the bus voltage drops below $10.5\\text{ V}$.\" What does 'shall' signify in engineering specifications?",
-          "options": [
-            "A mandatory requirement",
-            "An optional recommendation",
-            "A future prediction",
-            "A tentative hypothesis"
-          ],
-          "answer": 0,
-          "hints": [
-            "In IEEE/IEC standards, 'shall', 'should', and 'may' have distinct legal/technical meanings.",
-            "'Shall' denotes strict compliance; 'should' is a recommendation; 'may' is permission."
-          ],
-          "hints_vi": [
-            "Mẹo ngữ pháp chuẩn IEEE/IEC: phân biệt 3 động từ khuyết thiếu 'shall', 'should' và 'may'.",
-            "'Shall' = yêu cầu bắt buộc (Mandatory); 'should' = khuyến nghị; 'may' = cho phép tùy chọn."
-          ],
-          "explanation": "In engineering standards and datasheets, 'shall' indicates a binding, mandatory requirement.",
-          "explanation_vi": "Trong tiêu chuẩn kỹ thuật và Datasheet, 'shall' luôn biểu thị yêu cầu bắt buộc (Mandatory Requirement)."
-        },
-        {
-          "id": "een-1-q4",
-          "section": "A4",
-          "type": "mcq",
-          "prompt": "[A4 — Technical Communication] Which sentence best follows formal, objective engineering style?",
-          "options": [
-            "Excessive current is limited by a $220\\,\\Omega$ series resistor.",
-            "We put a $220\\,\\Omega$ resistor in series so it won't fry the LED.",
-            "You should stick a $220\\,\\Omega$ resistor there to stop too much current.",
-            "The resistor kind of blocks the extra electricity nicely."
-          ],
-          "answer": 0,
-          "hints": [
-            "Formal technical writing avoids personal pronouns ('we', 'you') and slang ('fry', 'stick', 'kind of').",
-            "Passive voice ('is limited by') keeps the focus on the physical component and mechanism."
-          ],
-          "hints_vi": [
-            "Văn phong kỹ thuật trang trọng tránh đại từ nhân xưng ('we', 'you') và từ lóng ('fry', 'stick', 'kind of').",
-            "Dùng câu bị động ('is limited by') để giữ tính khách quan, tập trung vào linh kiện và cơ chế vật lý."
-          ],
-          "explanation": "Formal technical communication uses objective passive voice, precise terminology, and exact values with units.",
-          "explanation_vi": "Câu A dùng thể bị động khách quan, thuật ngữ chính xác và ghi rõ giá trị kèm đơn vị ($220\\,\\Omega$)."
-        },
-        {
-          "id": "een-1-q5",
-          "section": "A1",
-          "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary] A ______ is a device that detects or measures a physical quantity (such as temperature or pressure) and converts it into an electrical signal that an electronic system can process.",
-          "options": ["sensor", "actuator", "resistor", "volatile memory"],
-          "answer": 0,
-          "hints": [
-            "Look for the input transducer that converts a physical quantity into an electrical signal.",
-            "Compare with 'actuator', which converts an electrical signal into physical motion or action."
-          ],
-          "hints_vi": [
-            "Tìm thiết bị ngõ vào thu nhận đại lượng vật lý (nhiệt độ, áp suất) và đổi sang tín hiệu điện.",
-            "Phân biệt với 'actuator' (cơ cấu chấp hành) làm nhiệm vụ ngược lại: đổi tín hiệu điện thành chuyển động/tác động vật lý."
-          ],
-          "explanation": "A sensor detects a physical quantity and converts it into an electrical signal; an actuator performs the reverse conversion.",
-          "explanation_vi": "Định nghĩa chuẩn trong Session 3: Sensor (cảm biến) thu nhận đại lượng vật lý và chuyển đổi thành tín hiệu điện, ngược lại với Actuator (cơ cấu chấp hành)."
-        },
-        {
-          "id": "een-1-q6",
-          "section": "A2",
-          "type": "mcq",
-          "prompt": "[A2 — Technical Reading & Signal Words] Read the technical statement: \"Analog signals vary continuously. In contrast, digital signals use discrete values.\" What is the function of the signal phrase \"In contrast\"?",
-          "options": [
-            "It introduces a comparison between two different technical concepts.",
-            "It introduces a final result or conclusion.",
-            "It indicates a necessary operating condition.",
-            "It lists components in chronological order."
-          ],
-          "answer": 0,
-          "hints": [
-            "Notice how 'continuous' (analog) is directly opposed to 'discrete' (digital).",
-            "Result/conclusion connectors are 'Therefore' or 'Consequently', whereas 'In contrast' highlights differences."
-          ],
-          "hints_vi": [
-            "Quan sát hai khái niệm đối lập nhau: 'continuous' (liên tục — analog) và 'discrete' (rời rạc — digital).",
-            "Trong Session 3 (Signal Word Activity), 'In contrast' dùng để đối chiếu hai khái niệm khác nhau, còn 'Therefore' mới dùng để nêu kết quả/kết luận."
-          ],
-          "explanation": "\"In contrast\" is a contrast/comparison signal phrase used to highlight differences between analog (continuous) and digital (discrete) signals.",
-          "explanation_vi": "Cụm từ nối 'In contrast' dùng để đối chiếu hai khái niệm kỹ thuật khác nhau (tín hiệu tương tự liên tục vs. tín hiệu số rời rạc), còn 'Therefore' mới chỉ kết quả/kết luận."
-        }
-      ],
-      "processTasks": [
-        {
-          "id": "een-p-1",
-          "title": "DC Power Supply Regulation & Overcurrent Protection",
-          "scenario": "Describe how a regulated DC power supply steps down AC mains ($220\\text{ V AC}$), rectifies it, regulates it to $5.0\\text{ V DC}$, and protects a load against currents above $1.5\\text{ A}$.",
-          "scenario_vi": "Hãy sắp xếp trình tự và viết đoạn mô tả (bằng tiếng Anh kỹ thuật) cách bộ nguồn DC hạ áp lưới điện $220\\text{ V AC}$, chỉnh lưu (rectify), ổn áp về $5.0\\text{ V DC}$ và ngắt bảo vệ khi dòng vượt quá $1.5\\text{ A}$.",
-          "keySpecs": ["220 V", "5.0 V", "1.5 A", "rectifier"],
-          "steps": [
-            "First, the $220\\text{ V}$ AC mains voltage is stepped down to $9\\text{ V}$ AC by a step-down transformer.",
-            "Next, the stepped-down AC waveform is converted into pulsating DC by a full-bridge rectifier.",
-            "Then, voltage ripple is smoothed by a parallel electrolytic filter capacitor.",
-            "After that, the filtered voltage is stabilized to a constant $5.0\\text{ V}$ DC output by a linear voltage regulator.",
-            "Finally, the output current is monitored by a protection circuit, which disconnects the load if the current exceeds $1.5\\text{ A}$."
-          ],
-          "modelParagraph": "First, the 220 V AC mains voltage is stepped down to 9 V AC by a step-down transformer. Next, the alternating waveform is converted into pulsating DC by a full-bridge rectifier. Then, the voltage ripple is reduced by an electrolytic smoothing capacitor. After that, the filtered DC voltage is stabilized to a constant 5.0 V output by a voltage regulator. Finally, the load current is continuously monitored, and the output is disconnected automatically if the current exceeds 1.5 A."
-        }
-      ]
-    },
-    {
-      "id": "een-s4",
-      "title": "Session 4: Microcontroller Systems & Technical Paraphrasing",
-      "title_vi": "Session 4: Hệ thống Vi điều khiển & Diễn giải Kỹ thuật (Microcontrollers & Paraphrasing)",
-      "summary": "MCU peripherals (ADC, PWM, GPIO, interrupts), precision paraphrasing without losing numeric constraints, and technical definitions.",
-      "summary_vi": "Ngoại vi vi điều khiển (ADC, PWM, GPIO, Interrupt), kỹ năng viết lại câu kỹ thuật (Paraphrasing) giữ nguyên ràng buộc số và định nghĩa chuẩn.",
-      "vocabulary": [
-        {
-          "id": "een-v-6",
-          "term": "Analog-to-Digital Converter (ADC)",
-          "pos": "noun",
-          "definition": "A peripheral circuit that samples a continuous analog voltage and quantizes it into a discrete binary number.",
-          "definition_vi": "Bộ chuyển đổi Tương tự – Số (ADC): mạch ngoại vi lấy mẫu điện áp tương tự liên tục và lượng tử hóa thành số nhị phân rời rạc.",
-          "example": "The 12-bit ADC samples the thermistor voltage every $100\\text{ ms}$, provided that the input stays within $0\\text{ V}$ to $3.3\\text{ V}$.",
-          "conditionKeywords": ["provided that"]
-        },
-        {
-          "id": "een-v-7",
-          "term": "Pulse-Width Modulation (PWM)",
-          "pos": "noun",
-          "definition": "A modulation technique that controls average power delivered to a load by varying the duty cycle of a fixed-frequency square wave.",
-          "definition_vi": "Điều chế độ rộng xung (PWM): kỹ thuật điều khiển công suất trung bình cấp cho tải bằng cách thay đổi hệ số chu kỳ (Duty Cycle) của sóng vuông tần số cố định.",
-          "example": "Motor speed is adjusted by varying the PWM duty cycle from $0\\%$ to $100\\%$ at a carrier frequency of at least $20\\text{ kHz}$.",
-          "conditionKeywords": ["at least"]
-        },
-        {
-          "id": "een-v-8",
-          "term": "Interrupt Service Routine (ISR)",
-          "pos": "noun",
-          "definition": "A specialized software function executed immediately by a microcontroller when a hardware or software interrupt event occurs.",
-          "definition_vi": "Trình phục vụ ngắt (ISR): hàm phần mềm đặc biệt được vi điều khiển thực thi ngay lập tức khi có sự kiện ngắt phần cứng/phần mềm.",
-          "example": "The ISR execution time shall be kept at most $50\\,\\mu\\text{s}$ so that real-time communication packets are not dropped.",
-          "conditionKeywords": ["shall", "at most"]
-        },
-        {
-          "id": "een-v-9",
-          "term": "Pull-Up Resistor",
-          "pos": "noun",
-          "definition": "A resistor connected between a signal line and the supply rail ($V_{CC}$) to ensure a defined logic HIGH state when no active device drives the line.",
-          "definition_vi": "Điện trở kéo lên (Pull-Up): điện trở nối giữa đường tín hiệu và nguồn $V_{CC}$ để đảm bảo mức logic CAO (HIGH) xác định khi đường truyền thả nổi.",
-          "example": "An external $10\\text{ k}\\Omega$ pull-up resistor is required only if the internal GPIO pull-up is disabled in firmware.",
-          "conditionKeywords": ["only if"]
-        }
-      ],
-      "mcqs": [
-        {
-          "id": "een-4-q1",
-          "section": "A1",
-          "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary] Which microcontroller mechanism pauses normal program execution to handle an urgent external hardware signal?",
-          "options": ["Hardware Interrupt", "Pull-down Resistor", "Voltage Divider", "Clock Prescaler"],
-          "answer": 0,
-          "hints": [
-            "Think of the mechanism associated with an ISR (Interrupt Service Routine).",
-            "It eliminates the need for continuous CPU polling."
-          ],
-          "hints_vi": [
-            "Liên hệ với cơ chế kích hoạt ISR (Interrupt Service Routine).",
-            "Cơ chế này giúp CPU không phải liên tục thăm dò (polling) tín hiệu ngoài."
-          ],
-          "explanation": "A hardware interrupt immediately suspends the main loop to execute an Interrupt Service Routine (ISR).",
-          "explanation_vi": "Hardware Interrupt (Ngắt phần cứng) tạm dừng vòng lặp chính ngay lập tức để chạy trình phục vụ ngắt (ISR)."
-        },
-        {
-          "id": "een-4-q2",
-          "section": "A2",
-          "type": "mcq",
-          "prompt": "[A2 — Technical Reading] Which sentence accurately paraphrases: \"The microcontroller enters sleep mode only if no UART bytes are received for at least 5 seconds\"?",
-          "options": [
-            "A minimum 5-second idle period on the UART line is a necessary condition for the MCU to enter sleep mode.",
-            "The MCU enters sleep mode every 5 seconds regardless of UART activity.",
-            "The MCU wakes up whenever UART is idle for at most 5 seconds.",
-            "UART communication is disabled permanently after 5 seconds."
-          ],
-          "answer": 0,
-          "hints": [
-            "'only if' establishes a necessary condition.",
-            "'at least 5 seconds' translates to 'a minimum 5-second period'."
-          ],
-          "hints_vi": [
-            "Mẹo Paraphrasing: 'only if' tương đương với 'necessary condition' (điều kiện cần).",
-            "'at least 5 seconds' được diễn đạt lại chuẩn xác thành 'a minimum 5-second period'."
-          ],
-          "explanation": "Accurate technical paraphrasing preserves both the logical qualifier ('only if' = necessary condition) and the numeric bound ('at least 5 s' = minimum 5 s).",
-          "explanation_vi": "Câu A giữ nguyên hoàn hảo cả logic điều kiện cần ('only if') và cận dưới thời gian ('at least 5 s' = minimum 5 s)."
-        },
-        {
-          "id": "een-4-q3",
-          "section": "A3",
-          "type": "mcq",
-          "prompt": "[A3 — Datasheet & Spec] A 10-bit ADC uses a $3.3\\text{ V}$ reference. A specification note states: \"Input voltage shall not exceed $V_{\\text{REF}} + 0.3\\text{ V}$.\" What is the absolute maximum allowed input voltage?",
-          "options": ["$3.6\\text{ V}$", "$3.3\\text{ V}$", "$3.0\\text{ V}$", "$5.0\\text{ V}$"],
-          "answer": 0,
-          "hints": [
-            "Substitute $V_{\\text{REF}} = 3.3\\text{ V}$ into $V_{\\text{REF}} + 0.3\\text{ V}$.",
-            "'shall not exceed' means the maximum allowed value is $3.3 + 0.3 = 3.6\\text{ V}$."
-          ],
-          "hints_vi": [
-            "Thay $V_{\\text{REF}} = 3.3\\text{ V}$ vào biểu thức $V_{\\text{REF}} + 0.3\\text{ V}$.",
-            "'shall not exceed' nghĩa là không được vượt quá giá trị trần $3.3 + 0.3 = 3.6\\text{ V}$."
-          ],
-          "explanation": "$V_{\\max} = 3.3\\text{ V} + 0.3\\text{ V} = 3.6\\text{ V}$.",
-          "explanation_vi": "Điện áp ngõ vào tối đa cho phép là $V_{\\max} = 3.3\\text{ V} + 0.3\\text{ V} = 3.6\\text{ V}$."
-        },
-        {
-          "id": "een-4-q4",
-          "section": "A4",
-          "type": "mcq",
-          "prompt": "[A4 — Technical Communication] Which rewrite best converts \"The MCU reads the sensor and then turns on the fan\" into formal technical passive voice?",
-          "options": [
-            "First, the sensor signal is sampled by the MCU; subsequently, the cooling fan is activated.",
-            "First, we read the sensor with the MCU and turn the fan on.",
-            "The sensor was reading the MCU and turning on the fan.",
-            "You first sample the sensor, then activate the cooling fan."
-          ],
-          "answer": 0,
-          "hints": [
-            "Use Present Simple Passive (`is + past participle`) for standard system behavior.",
-            "Avoid personal pronouns and use precise verbs ('sampled', 'activated')."
-          ],
-          "hints_vi": [
-            "Dùng thì Hiện tại đơn dạng Bị động (`is + V3/ed`) để mô tả hoạt động thường quy của hệ thống.",
-            "Tránh đại từ nhân xưng ('we', 'you') và dùng động từ kỹ thuật chuẩn ('sampled', 'activated')."
-          ],
-          "explanation": "Present Simple Passive ('is sampled', 'is activated') with formal connectors ('First', 'subsequently') is the gold standard for engineering descriptions.",
-          "explanation_vi": "Câu A chuẩn văn phong kỹ thuật nhất: dùng bị động hiện tại đơn ('is sampled', 'is activated') cùng từ nối trang trọng ('First', 'subsequently')."
-        },
-        {
-          "id": "een-4-q5",
-          "section": "A1",
-          "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary & Paraphrasing] In technical specifications, the statement \"The cooling fan operates only if the temperature exceeds $40^\\circ\\text{C}$\" means:",
-          "options": [
-            "Exceeding $40^\\circ\\text{C}$ is a necessary condition for the fan to operate.",
-            "The fan always operates when the temperature is below $40^\\circ\\text{C}$.",
-            "Exceeding $40^\\circ\\text{C}$ is optional for fan activation.",
-            "The fan does not necessarily stop below $40^\\circ\\text{C}$."
-          ],
-          "answer": 0,
-          "hints": [
-            "In formal engineering English, 'A only if B' means B is a necessary condition for A.",
-            "Without B (temperature exceeding $40^\\circ\\text{C}$), A (fan operation) cannot occur."
-          ],
-          "hints_vi": [
-            "Trong tiếng Anh kỹ thuật (Session 4), cụm từ khóa 'only if' biểu thị điều kiện cần (Necessary Condition).",
-            "Điều này có nghĩa quạt không thể chạy nếu nhiệt độ chưa vượt ngưỡng $40^\\circ\\text{C}$."
-          ],
-          "explanation": "In technical English, 'only if' expresses a necessary condition — the cooling fan cannot operate unless the temperature exceeds $40^\\circ\\text{C}$.",
-          "explanation_vi": "Trong tiếng Anh kỹ thuật (Session 4), cụm 'only if' biểu thị điều kiện cần (necessary condition) — quạt không thể chạy nếu nhiệt độ chưa vượt $40^\\circ\\text{C}$."
-        }
-      ],
-      "processTasks": [
-        {
-          "id": "een-p-2",
-          "title": "Microcontroller Temperature Monitoring & Fan Control",
-          "scenario": "Describe the closed-loop operation of an STM32/Arduino temperature monitoring system that samples an analog sensor via a 10-bit ADC every 500 ms and triggers a 12 V PWM cooling fan when temperature exceeds 45 °C.",
-          "scenario_vi": "Sắp xếp trình tự và viết đoạn mô tả quy trình (bằng tiếng Anh kỹ thuật) cho hệ thống giám sát nhiệt độ dùng vi điều khiển lấy mẫu cảm biến qua 10-bit ADC mỗi 500 ms và điều khiển quạt PWM khi nhiệt độ vượt quá 45 °C.",
-          "keySpecs": ["10-bit ADC", "500 ms", "45 °C", "PWM"],
-          "steps": [
-            "First, ambient temperature is converted into a proportional analog voltage by the temperature sensor.",
-            "Next, the analog voltage is sampled every 500 ms and digitized by the microcontroller's 10-bit ADC.",
-            "Then, the resulting digital value is converted into degrees Celsius and compared against the 45 °C threshold in firmware.",
-            "After that, if the measured temperature exceeds 45 °C, a PWM control signal is generated by the timer peripheral.",
-            "Finally, the cooling fan speed is adjusted proportionally via a MOSFET driver stage until the temperature returns to the safe range."
-          ],
-          "modelParagraph": "First, the ambient temperature is converted into an analog voltage by the temperature sensor. Next, this voltage is sampled every 500 ms and digitized by the microcontroller's 10-bit ADC. Then, the digital reading is converted into degrees Celsius and compared with the 45 °C threshold. After that, if the threshold is exceeded, a PWM control signal is generated by the microcontroller. Finally, the cooling fan is driven through a MOSFET stage to reduce the system temperature."
-        }
-      ]
-    },
-    {
-      "id": "een-s5",
-      "title": "Session 5: Datasheets & Specifications",
-      "title_vi": "Session 5: Đọc hiểu Datasheet & Thông số Kỹ thuật (Datasheets & Specs)",
-      "summary": "Reading Absolute Maximum Ratings, Recommended Operating Conditions, Electrical Characteristics tables, and timing diagrams.",
-      "summary_vi": "Kỹ năng đọc bảng Absolute Maximum Ratings, Recommended Operating Conditions, Electrical Characteristics và giản đồ thời gian (Timing Diagrams).",
-      "vocabulary": [
-        {
-          "id": "een-v-10",
-          "term": "Absolute Maximum Ratings",
-          "pos": "noun phrase",
-          "definition": "Stress limits beyond which permanent physical damage to an integrated circuit may occur; functional operation is not implied at these limits.",
-          "definition_vi": "Giới hạn chịu đựng tối đa tuyệt đối — vượt quá ngưỡng này IC có thể hỏng vĩnh viễn; không dùng làm điều kiện vận hành thường xuyên.",
-          "example": "Junction temperature shall remain at most $125^{\\circ}\\text{C}$ under all operating conditions.",
-          "conditionKeywords": ["shall", "at most"]
-        },
-        {
-          "id": "een-v-11",
-          "term": "Quiescent Current ($I_Q$)",
-          "pos": "noun phrase",
-          "definition": "The small standby supply current drawn by an IC when it is powered on but delivering no load current.",
-          "definition_vi": "Dòng tĩnh (Quiescent Current) — dòng tiêu thụ ở chế độ chờ rất nhỏ mà IC tự dùng khi bật nguồn nhưng chưa cấp dòng ra tải.",
-          "example": "The low-dropout regulator consumes a quiescent current of at most $15\\,\\mu\\text{A}$ at no load.",
-          "conditionKeywords": ["at most"]
-        },
-        {
-          "id": "een-v-12",
-          "term": "Slew Rate",
-          "pos": "noun phrase",
-          "definition": "The maximum rate of change of an amplifier's output voltage per unit time, typically expressed in $\\text{V}/\\mu\\text{s}$.",
-          "definition_vi": "Tốc độ biến thiên điện áp (Slew Rate) — tốc độ thay đổi điện áp ngõ ra tối đa của bộ khuếch đại theo thời gian, thường tính bằng $\\text{V}/\\mu\\text{s}$.",
-          "example": "The op-amp slew rate shall be at least $5\\text{ V}/\\mu\\text{s}$ to reproduce the high-frequency square wave without distortion.",
-          "conditionKeywords": ["shall", "at least"]
-        },
-        {
-          "id": "een-v-13",
-          "term": "Derating",
-          "pos": "noun",
-          "definition": "The intentional reduction of a component's maximum allowable electrical rating as ambient temperature increases.",
-          "definition_vi": "Giảm định mức (Derating) — việc chủ động giảm công suất/dòng điện tối đa cho phép của linh kiện khi nhiệt độ môi trường tăng cao.",
-          "example": "Above $70^{\\circ}\\text{C}$, the maximum power rating is derated linearly, provided that airflow remains natural convection.",
-          "conditionKeywords": ["provided that"]
-        }
-      ],
-      "mcqs": [
-        {
-          "id": "een-5-q1",
-          "section": "A1",
-          "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary] Which datasheet parameter measures the standby current consumed by a voltage regulator under zero-load conditions?",
-          "options": ["Quiescent Current", "Saturation Current", "Slew Rate", "Dropout Voltage"],
-          "answer": 0,
-          "hints": [
-            "'Quiescent' literally means 'at rest' or 'idle'.",
-            "It is a critical spec for battery-powered IoT/ECE devices."
-          ],
-          "hints_vi": [
-            "Từ 'Quiescent' có nghĩa là 'ở trạng thái nghỉ/tĩnh' (idle).",
-            "Đây là thông số cực quan trọng cho các thiết bị IoT dùng pin."
-          ],
-          "explanation": "Quiescent current ($I_Q$) is the idle current drawn by the IC itself when no external load current is supplied.",
-          "explanation_vi": "Quiescent Current ($I_Q$, dòng tĩnh) là dòng tiêu thụ không tải của chính bản thân IC ổn áp."
-        },
-        {
-          "id": "een-5-q2",
-          "section": "A2",
-          "type": "mcq",
-          "prompt": "[A2 — Technical Reading] Why do semiconductor datasheets include a warning under 'Absolute Maximum Ratings'?",
-          "options": [
-            "Operating continuously at these limits can degrade reliability or permanently damage the device.",
-            "These ratings represent the most energy-efficient operating point.",
-            "The IC will automatically shut down safely whenever these values are reached.",
-            "These ratings only apply during shipping and storage."
-          ],
-          "answer": 0,
-          "hints": [
-            "Distinguish 'Absolute Maximum Ratings' (survival limits) from 'Recommended Operating Conditions' (normal design range)."
-          ],
-          "hints_vi": [
-            "Phân biệt rõ 'Absolute Maximum Ratings' (ngưỡng sinh tồn) với 'Recommended Operating Conditions' (vùng thiết kế bình thường)."
-          ],
-          "explanation": "Absolute Maximum Ratings are stress limits; prolonged exposure causes reliability degradation or permanent damage.",
-          "explanation_vi": "Absolute Maximum Ratings là ngưỡng chịu đựng cực hạn; vận hành liên tục ở mức này sẽ làm giảm độ tin cậy hoặc hỏng IC vĩnh viễn."
-        },
-        {
-          "id": "een-5-q3",
-          "section": "A3",
-          "type": "mcq",
-          "prompt": "[A3 — Datasheet & Spec] An LDO datasheet lists: Output = $3.3\\text{ V}$, Dropout Voltage (max) = $0.4\\text{ V}$ at $500\\text{ mA}$. What is the minimum input voltage $V_{\\text{IN}}$ needed to guarantee regulation at $500\\text{ mA}$?",
-          "options": ["$3.7\\text{ V}$", "$2.9\\text{ V}$", "$3.3\\text{ V}$", "$5.0\\text{ V}$"],
-          "answer": 0,
-          "hints": [
-            "For an LDO to stay in regulation, $V_{\\text{IN}} \\ge V_{\\text{OUT}} + V_{\\text{dropout}}$.",
-            "Add $3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
-          ],
-          "hints_vi": [
-            "Để IC ổn áp LDO hoạt động ổn định: $V_{\\text{IN}} \\ge V_{\\text{OUT}} + V_{\\text{dropout}}$.",
-            "Cộng trực tiếp: $3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
-          ],
-          "explanation": "$V_{\\text{IN(min)}} = V_{\\text{OUT}} + V_{\\text{DO}} = 3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$.",
-          "explanation_vi": "Điện áp ngõ vào tối thiểu cần thiết là $V_{\\text{IN(min)}} = 3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
-        },
-        {
-          "id": "een-5-q4",
-          "section": "A4",
-          "type": "mcq",
-          "prompt": "[A4 — Technical Communication] When summarizing a datasheet table in an engineering report, which statement is most accurate?",
-          "options": [
-            "The sensor requires a supply voltage between $2.7\\text{ V}$ and $5.5\\text{ V}$ and draws a typical current of $1.2\\text{ mA}$.",
-            "The sensor needs around 3 to 5 volts and uses very little electricity.",
-            "You can power the sensor with basically any 3V or 5V battery.",
-            "The sensor voltage is $2.7$ to $5.5$ with $1.2$ current."
-          ],
-          "answer": 0,
-          "hints": [
-            "Always preserve exact min/max/typical values and explicit SI units ($\\text{V}$, $\\text{mA}$).",
-            "Avoid vague quantifiers like 'around', 'very little', or 'basically'."
-          ],
-          "hints_vi": [
-            "Nguyên tắc viết báo cáo kỹ thuật: luôn giữ nguyên cận min/max/typical chính xác và ghi đầy đủ đơn vị SI ($\\text{V}$, $\\text{mA}$).",
-            "Tránh từ mơ hồ như 'around', 'very little', 'basically' hoặc bỏ quên đơn vị."
-          ],
-          "explanation": "Precise reporting retains exact numeric boundaries, qualifier type ('typical'), and explicit SI units.",
-          "explanation_vi": "Câu A giữ chính xác khoảng điện áp, nêu rõ loại thông số ('typical') và đầy đủ đơn vị SI."
-        },
-        {
-          "id": "een-5-q5",
-          "section": "A3",
-          "type": "mcq",
-          "prompt": "[A3 — Datasheet & Specifications] A sensor datasheet states: \"Supply voltage shall be at most $3.3\\text{ V}$.\" Which operating voltage violates this specification?",
-          "options": ["$3.5\\text{ V}$", "$3.3\\text{ V}$", "$3.0\\text{ V}$", "$2.8\\text{ V}$"],
-          "answer": 0,
-          "hints": [
-            "'shall' indicates a mandatory requirement, and 'at most $3.3\\text{ V}$' translates to $\\le 3.3\\text{ V}$.",
-            "Find the voltage value that strictly exceeds $3.3\\text{ V}$."
-          ],
-          "hints_vi": [
-            "Từ khóa 'shall' biểu thị yêu cầu bắt buộc (Requirement) và 'at most' là cận trên tối đa ($\\le 3.3\\text{ V}$).",
-            "Tìm giá trị điện áp vượt quá $3.3\\text{ V}$."
-          ],
-          "explanation": "'Shall' denotes a mandatory requirement and 'at most' sets the upper bound ($\\le 3.3\\text{ V}$), so $3.5\\text{ V}$ violates the specification.",
-          "explanation_vi": "Từ khóa 'shall' biểu thị yêu cầu bắt buộc (requirement) và 'at most' là cận trên tối đa ($\\le 3.3\\text{ V}$), nên $3.5\\text{ V}$ vi phạm giới hạn cho phép."
-        },
-        {
-          "id": "een-5-q6",
-          "section": "A3",
-          "type": "mcq",
-          "prompt": "[A3 — Circuit Calculations & Specifications] A $12\\text{ V}$ DC source is connected across a $4\\text{ k}\\Omega$ resistor. According to Ohm's Law, what is the resulting current?",
-          "options": ["$3\\text{ mA}$", "$0.33\\text{ mA}$", "$48\\text{ mA}$", "$3000\\text{ mA}$"],
-          "answer": 0,
-          "hints": [
-            "Apply Ohm's Law: $I = \\frac{V}{R}$ with $V = 12\\text{ V}$ and $R = 4\\text{ k}\\Omega = 4000\\,\\Omega$.",
-            "Compute $I = \\frac{12}{4000} = 0.003\\text{ A} = 3\\text{ mA}$."
-          ],
-          "hints_vi": [
-            "Áp dụng định luật Ohm: $I = \\frac{V}{R}$ với $V = 12\\text{ V}$ và $R = 4\\text{ k}\\Omega = 4000\\,\\Omega$.",
-            "Đổi đơn vị: $I = \\frac{12}{4000} = 0.003\\text{ A} = 3\\text{ mA}$ (nhớ $1\\text{ k}\\Omega = 10^3\\,\\Omega$ và $1\\text{ mA} = 10^{-3}\\text{ A}$)."
-          ],
-          "explanation": "By Ohm's Law, $I = \\frac{12\\text{ V}}{4000\\,\\Omega} = 0.003\\text{ A} = 3\\text{ mA}$.",
-          "explanation_vi": "Áp dụng định luật Ohm: $I = \\frac{V}{R} = \\frac{12\\text{ V}}{4000\\,\\Omega} = 0.003\\text{ A} = 3\\text{ mA}$."
-        },
-        {
-          "id": "een-5-q7",
-          "section": "A1",
-          "type": "mcq",
-          "prompt": "[A1 — Proportional Relationships] In a simple DC circuit, if a fixed resistance is doubled while the applied voltage stays constant, the electric current ______.",
-          "options": ["is halved", "doubles", "stays constant", "increases fourfold"],
-          "answer": 0,
-          "hints": [
-            "From $I = \\frac{V}{R}$, current is inversely proportional to resistance when $V$ is constant.",
-            "Replacing $R$ with $2R$ gives $I' = \\frac{V}{2R} = \\frac{1}{2}I$."
-          ],
-          "hints_vi": [
-            "Từ $I = \\frac{V}{R}$, dòng điện tỉ lệ nghịch với điện trở ('inversely proportional to resistance') khi $V$ không đổi.",
-            "Khi $R$ tăng gấp đôi ($2R$) thì $I$ giảm đi một nửa ('is halved')."
-          ],
-          "explanation": "Since $I = V/R$ is inversely proportional to $R$ at constant $V$, doubling $R$ halves the current ('is halved').",
-          "explanation_vi": "Vì cường độ dòng điện tỉ lệ nghịch với điện trở ($I = V/R$) khi điện áp $V$ không đổi, nên khi $R$ tăng gấp đôi thì $I$ giảm đi một nửa ('is halved')."
-        },
-        {
-          "id": "een-5-q8",
-          "section": "A2",
-          "type": "mcq",
-          "prompt": "[A2 — Circuit Behavior Explanation] Two resistors, $R_1 = 1\\text{ k}\\Omega$ and $R_2 = 2\\text{ k}\\Omega$, are connected in series across a $9\\text{ V}$ DC source. Which statement accurately describes this circuit according to Kirchhoff's Voltage Law?",
-          "options": [
-            "The same current of $3\\text{ mA}$ flows through both resistors, and their voltage drops of $3\\text{ V}$ and $6\\text{ V}$ sum to $9\\text{ V}$.",
-            "The voltage across both resistors is $9\\text{ V}$, while the total current splits into $3\\text{ mA}$ and $6\\text{ mA}$.",
-            "The total equivalent resistance is $0.67\\text{ k}\\Omega$ and the source current is $13.5\\text{ mA}$.",
-            "The voltage drop across $R_1$ is $6\\text{ V}$ and across $R_2$ is $3\\text{ V}$."
-          ],
-          "answer": 0,
-          "hints": [
-            "In a series circuit, $R_{\\text{total}} = R_1 + R_2 = 3\\text{ k}\\Omega$, so the same current $I = \\frac{9\\text{ V}}{3\\text{ k}\\Omega} = 3\\text{ mA}$ flows through both.",
-            "Compute voltage drops: $V_1 = (3\\text{ mA})(1\\text{ k}\\Omega) = 3\\text{ V}$ and $V_2 = (3\\text{ mA})(2\\text{ k}\\Omega) = 6\\text{ V}$, summing to $9\\text{ V}$ (KVL)."
-          ],
-          "hints_vi": [
-            "Trong mạch mắc nối tiếp (series circuit), $R_{\\text{tổng}} = 1 + 2 = 3\\text{ k}\\Omega$, nên cùng một dòng $I = \\frac{9\\text{ V}}{3\\text{ k}\\Omega} = 3\\text{ mA}$ chạy qua cả hai điện trở.",
-            "Độ sụt áp lần lượt là $V_1 = 3\\text{ V}$ và $V_2 = 6\\text{ V}$, tổng $3 + 6 = 9\\text{ V}$ đúng theo định luật KVL."
-          ],
-          "explanation": "In series, $I = 9\\text{ V} / 3\\text{ k}\\Omega = 3\\text{ mA}$ flows through both resistors, creating drops $V_1 = 3\\text{ V}$ and $V_2 = 6\\text{ V}$ that sum to $9\\text{ V}$ by KVL.",
-          "explanation_vi": "Trong mạch nối tiếp, dòng $I = 3\\text{ mA}$ qua cả hai điện trở, sụt áp $V_1 = 3\\text{ V}$ và $V_2 = 6\\text{ V}$ có tổng đúng bằng $9\\text{ V}$ theo định luật Kirchhoff về điện áp (KVL)."
-        },
-        {
-          "id": "een-5-q9",
-          "section": "A4",
-          "type": "mcq",
-          "prompt": "[A4 — Technical Communication & AI Verification] When using an AI tool to revise a technical circuit explanation for an engineering report, which verification rule must you strictly apply?",
-          "options": [
-            "Ensure the AI does not invent components, operating conditions, numerical values, or change physical units.",
-            "Allow the AI to replace exact numerical thresholds with general adjectives like 'high' or 'low'.",
-            "Accept all synonym substitutions automatically to make the paragraph sound more literary.",
-            "Delete boundary conditions such as 'at most' or 'only if' to shorten the sentences."
-          ],
-          "answer": 0,
-          "hints": [
-            "AI may assist with grammar and connectors, but must never alter technical facts, values, units, or logical qualifiers.",
-            "Deleting 'at most'/'only if' or replacing numbers with 'high'/'low' breaks engineering precision."
-          ],
-          "hints_vi": [
-            "Trọng tâm phần AI Literacy (Session 5 & 7): AI chỉ hỗ trợ chỉnh ngữ pháp và từ nối, tuyệt đối không được bịa thêm linh kiện hay sửa đổi thông số/đơn vị.",
-            "Việc xóa từ khóa điều kiện ('at most', 'only if') hoặc đổi số chính xác sang 'high'/'low' làm mất độ chính xác kỹ thuật."
-          ],
-          "explanation": "Engineering AI Literacy requires verifying that AI never hallucinates components/conditions or alters numeric values, SI units, or boundary qualifiers.",
-          "explanation_vi": "Quy tắc cốt lõi của AI Literacy (Session 5 & 7): luôn kiểm chứng để AI không tự bịa thêm linh kiện, điều kiện làm việc, thông số hay làm sai lệch đơn vị vật lý."
-        }
-      ],
-      "processTasks": [
-        {
-          "id": "een-p-3",
-          "title": "IC Datasheet Verification & Thermal Check Workflow",
-          "scenario": "Describe the standard engineering verification workflow for selecting a 3.3 V LDO regulator supplying 400 mA from a 5.0 V rail while keeping junction temperature below 125 °C.",
-          "scenario_vi": "Sắp xếp trình tự và viết đoạn mô tả quy trình kiểm tra Datasheet khi chọn IC ổn áp LDO 3.3 V cấp dòng 400 mA từ nguồn 5.0 V sao cho nhiệt độ tiếp giáp luôn dưới 125 °C.",
-          "keySpecs": ["3.3 V", "400 mA", "5.0 V", "125 °C"],
-          "steps": [
-            "First, the required output voltage of 3.3 V and maximum load current of 400 mA are identified from the system budget.",
-            "Next, the input supply of 5.0 V is verified to exceed the sum of 3.3 V and the maximum dropout voltage.",
-            "Then, internal power dissipation is calculated using $P_D = (5.0\\text{ V} - 3.3\\text{ V}) \\times 400\\text{ mA} = 0.68\\text{ W}$.",
-            "After that, the estimated junction temperature is computed from $P_D$ and the package thermal resistance $\\theta_{JA}$.",
-            "Finally, the regulator is approved for PCB layout only if the calculated junction temperature remains strictly below 125 °C."
-          ],
-          "modelParagraph": "First, the required 3.3 V output rail and 400 mA maximum load current are determined from the system power budget. Next, the 5.0 V input rail is checked against the datasheet dropout voltage to guarantee stable regulation. Then, the internal power dissipation of 0.68 W is calculated across the regulator. After that, the expected junction temperature is estimated using the package thermal resistance. Finally, the component is approved for PCB layout only if the junction temperature stays strictly below the 125 °C absolute maximum rating."
-        }
-      ]
-    },
-    {
-      "id": "een-s7",
-      "title": "Session 7: Embedded Systems & Process Description",
-      "title_vi": "Session 7: Hệ thống Nhúng & Mô tả Quy trình (Embedded Systems & Process)",
-      "summary": "End-to-end IoT/embedded data pipelines, passive-voice process writing, sequence connectors, and sensor-to-cloud telemetry.",
-      "summary_vi": "Luồng xử lý dữ liệu hệ thống nhúng/IoT từ cảm biến lên đám mây, kỹ thuật viết đoạn mô tả quy trình dùng câu bị động và từ nối trình tự.",
-      "vocabulary": [
-        {
-          "id": "een-v-14",
-          "term": "Signal Conditioning",
-          "pos": "noun phrase",
-          "definition": "Analog processing (amplification, filtering, level shifting) applied to a raw sensor output before digitization by an ADC.",
-          "definition_vi": "Điều hòa tín hiệu (Signal Conditioning) — bước xử lý tương tự (khuếch đại, lọc nhiễu, dịch mức áp) cho tín hiệu cảm biến thô trước khi đưa vào ADC.",
-          "example": "Raw millivolt signals from the pH probe are amplified and low-pass filtered during signal conditioning before sampling.",
-          "conditionKeywords": ["before"]
-        },
-        {
-          "id": "een-v-15",
-          "term": "Telemetry",
-          "pos": "noun",
-          "definition": "The automated measurement and wireless transmission of sensor data from remote embedded nodes to a central monitoring station.",
-          "definition_vi": "Đo lường từ xa (Telemetry) — quá trình tự động thu thập và truyền không dây dữ liệu cảm biến từ nút nhúng từ xa về trạm giám sát trung tâm.",
-          "example": "Encrypted telemetry packets are transmitted over Wi-Fi every $10\\text{ s}$, provided that network connectivity is available.",
-          "conditionKeywords": ["provided that"]
-        },
-        {
-          "id": "een-v-16",
-          "term": "Watchdog Timer (WDT)",
-          "pos": "noun phrase",
-          "definition": "A hardware timer that automatically resets an embedded microcontroller if firmware hangs and fails to refresh it within a set interval.",
-          "definition_vi": "Bộ định thời giám sát (Watchdog Timer) — mạch timer phần cứng tự động reset vi điều khiển nếu firmware bị treo và không làm mới đúng hạn.",
-          "example": "The system shall be reset automatically by the watchdog timer if firmware fails to respond within at most $2.0\\text{ s}$.",
-          "conditionKeywords": ["shall", "at most"]
-        },
-        {
-          "id": "een-v-17",
-          "term": "Threshold",
-          "pos": "noun",
-          "definition": "A predefined boundary value that triggers an alert, state transition, or actuation when crossed by a measured variable.",
-          "definition_vi": "Ngưỡng kích hoạt (Threshold) — giá trị biên định trước mà khi đại lượng đo vượt qua sẽ kích hoạt cảnh báo hoặc cơ cấu chấp hành.",
-          "example": "An alarm is triggered only if the water turbidity remains above the $5\\text{ NTU}$ threshold for at least $3$ consecutive readings.",
-          "conditionKeywords": ["only if", "at least"]
-        }
-      ],
-      "mcqs": [
-        {
-          "id": "een-7-q1",
-          "section": "A1",
-          "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary] Which stage amplifies and filters a weak analog sensor output before feeding it into a microcontroller's ADC?",
-          "options": ["Signal Conditioning", "Clock Gating", "Firmware Flashing", "Bus Arbitration"],
-          "answer": 0,
-          "hints": [
-            "Raw sensors often output tiny voltages with high-frequency noise.",
-            "This front-end stage prepares ('conditions') the signal for the ADC."
-          ],
-          "hints_vi": [
-            "Cảm biến thô thường cho điện áp rất nhỏ và lẫn nhiễu tần số cao.",
-            "Tầng tiền xử lý này 'điều hòa' (condition) tín hiệu trước khi đưa vào ADC."
-          ],
-          "explanation": "Signal conditioning prepares raw analog sensor outputs (via amplification, filtering, and impedance matching) for accurate ADC conversion.",
-          "explanation_vi": "Signal Conditioning (Điều hòa tín hiệu) khuếch đại, lọc nhiễu và phối hợp trở kháng cho tín hiệu cảm biến trước khi số hóa bằng ADC."
-        },
-        {
-          "id": "een-7-q2",
-          "section": "A2",
-          "type": "mcq",
-          "prompt": "[A2 — Technical Reading] \"If the Wi-Fi link drops, telemetry records are buffered in local flash memory and uploaded only if connectivity is restored.\" What happens during a Wi-Fi outage?",
-          "options": [
-            "Sensor readings are stored locally in flash memory until Wi-Fi reconnects.",
-            "All sensor readings are permanently discarded.",
-            "The microcontroller powers off immediately.",
-            "Data is uploaded over Ethernet instead."
-          ],
-          "answer": 0,
-          "hints": [
-            "'buffered in local flash memory' means temporarily saved on-device.",
-            "'only if connectivity is restored' specifies when the upload resumes."
-          ],
-          "hints_vi": [
-            "'buffered in local flash memory' nghĩa là lưu đệm tạm thời vào bộ nhớ Flash trên thiết bị.",
-            "'only if connectivity is restored' cho biết dữ liệu chỉ được tải lên khi mạng kết nối lại."
-          ],
-          "explanation": "During an outage, records are buffered locally in flash memory and transmitted once Wi-Fi connectivity returns.",
-          "explanation_vi": "Khi mất Wi-Fi, dữ liệu được lưu đệm tại bộ nhớ Flash cục bộ và gửi lên lại ngay khi kết nối được khôi phục."
-        },
-        {
-          "id": "een-7-q3",
-          "section": "A3",
-          "type": "mcq",
-          "prompt": "[A3 — Datasheet & Spec] A smart water node sleeps for $58\\text{ s}$ at $20\\,\\mu\\text{A}$ and transmits for $2\\text{ s}$ at $100\\text{ mA}$ per $60\\text{ s}$ cycle. Which stage dominates total battery consumption?",
-          "options": [
-            "The $2\\text{ s}$ active transmission phase",
-            "The $58\\text{ s}$ deep sleep phase",
-            "Both phases consume equal charge",
-            "Cannot be determined without voltage"
-          ],
-          "answer": 0,
-          "hints": [
-            "Compare charge $Q = I \\cdot t$: Sleep = $20\\,\\mu\\text{A} \\times 58\\text{ s} = 1.16\\text{ mC}$.",
-            "Transmit = $100\\text{ mA} \\times 2\\text{ s} = 200\\text{ mC}$ — over $170\\times$ larger!"
-          ],
-          "hints_vi": [
-            "So sánh điện lượng tiêu thụ $Q = I \\cdot t$: Ngủ = $20\\,\\mu\\text{A} \\times 58\\text{ s} = 1.16\\text{ mC}$.",
-            "Truyền tin = $100\\text{ mA} \\times 2\\text{ s} = 200\\text{ mC}$ — lớn hơn gấp hơn $170$ lần!"
-          ],
-          "explanation": "Transmission consumes $200\\text{ mC}$ per cycle versus only $1.16\\text{ mC}$ during sleep, so active transmission dominates battery usage.",
-          "explanation_vi": "Pha truyền Wi-Fi $2\\text{ s}$ tiêu thụ $200\\text{ mC}$ so với chỉ $1.16\\text{ mC}$ lúc ngủ, nên chiếm gần như toàn bộ năng lượng pin."
-        },
-        {
-          "id": "een-7-q4",
-          "section": "A4",
-          "type": "mcq",
-          "prompt": "[A4 — Technical Communication] Which set of sequence connectors creates the clearest logical flow for a 5-step embedded process description?",
-          "options": [
-            "First, ... Next, ... Then, ... After that, ... Finally, ...",
-            "However, ... Although, ... Nevertheless, ... Yet, ... Still, ...",
-            "Because, ... Since, ... Therefore, ... Thus, ... Hence, ...",
-            "Maybe, ... Also, ... Plus, ... Anyway, ... Done."
-          ],
-          "answer": 0,
-          "hints": [
-            "Process descriptions require chronological/sequential transitions, not contrast ('However') or casual speech ('Anyway')."
-          ],
-          "hints_vi": [
-            "Mô tả quy trình cần từ nối trình tự thời gian (Sequence Connectors), không dùng từ tương phản ('However') hay văn nói ('Anyway')."
-          ],
-          "explanation": "'First, Next, Then, After that, Finally' clearly signpost chronological stages in an embedded workflow.",
-          "explanation_vi": "Bộ từ nối 'First, Next, Then, After that, Finally' đánh dấu mạch lạc từng công đoạn theo thứ tự thời gian."
-        },
-        {
-          "id": "een-7-q5",
-          "section": "A4",
-          "type": "mcq",
-          "prompt": "[A4 — Technical Process Description / IPO Model] In a microcontroller-based water monitoring system, which stage of the IPO (Input-Process-Output) model corresponds to comparing the compensated TDS value against a preset threshold?",
-          "options": ["Process", "Input", "Output", "Transduction"],
-          "answer": 0,
-          "hints": [
-            "In the IPO model: Input = sensing/acquiring data; Process = computation, compensation & threshold comparison; Output = display/actuation.",
-            "Comparing TDS against a threshold happens inside the microcontroller firmware."
-          ],
-          "hints_vi": [
-            "Theo mô hình IPO (Session 7): Cảm biến đo dữ liệu là Input; vi điều khiển tính bù nhiệt & so sánh ngưỡng là Process; hiển thị OLED/cảnh báo là Output.",
-            "Phép so sánh giá trị TDS với ngưỡng là bước xử lý logic bên trong vi điều khiển."
-          ],
-          "explanation": "In the IPO model, sensor acquisition is Input, MCU temperature compensation and threshold comparison are Process, and OLED display/alerts are Output.",
-          "explanation_vi": "Theo mô hình IPO (Session 7): Cảm biến đo dữ liệu là Input, vi điều khiển tính bù nhiệt và so sánh ngưỡng là Process, hiển thị OLED/cảnh báo là Output."
-        }
-      ],
-      "processTasks": [
-        {
-          "id": "een-p-4",
-          "title": "IoT Water Quality Monitoring System (pH & Turbidity)",
-          "scenario": "Write a technical process description explaining how an ESP32-based water quality node reads pH and turbidity sensors, digitizes them with a 12-bit ADC, evaluates a 5 NTU turbidity threshold, and transmits JSON telemetry over Wi-Fi every 10 s.",
-          "scenario_vi": "Sắp xếp trình tự và viết đoạn mô tả quy trình (bằng tiếng Anh kỹ thuật) cho nút IoT ESP32 đo pH & độ đục (turbidity), số hóa bằng 12-bit ADC, so sánh ngưỡng 5 NTU và gửi gói JSON qua Wi-Fi mỗi 10 s.",
-          "keySpecs": ["pH", "12-bit ADC", "5 NTU", "10 s"],
-          "steps": [
-            "First, water parameters are measured continuously by the submerged pH and turbidity probes.",
-            "Next, the weak analog sensor outputs are amplified and filtered by a signal conditioning circuit.",
-            "Then, the conditioned signals are digitized every 10 s by the ESP32's internal 12-bit ADC.",
-            "After that, the calibrated values are compared against the 5 NTU turbidity threshold to detect contamination alerts.",
-            "Finally, the processed measurements are packaged into JSON telemetry and transmitted to the cloud dashboard over Wi-Fi."
-          ],
-          "modelParagraph": "First, water quality parameters are measured by the submerged pH and turbidity sensors. Next, the raw analog outputs are amplified and filtered through a signal conditioning stage. Then, the conditioned signals are sampled every 10 s and digitized by the ESP32's 12-bit ADC. After that, the calibrated readings are evaluated against the 5 NTU turbidity threshold to flag abnormal conditions. Finally, the formatted telemetry data is transmitted over Wi-Fi to the remote monitoring dashboard."
-        }
-      ]
-    }
-  ]
+    "id":  "english_eng",
+    "name":  "English for Engineering",
+    "name_vi":  "English for Engineering (ECE-EEN)",
+    "code":  "ECE-EEN",
+    "accent":  "#fbbf24",
+    "description":  "Technical Vocabulary, Datasheets, Embedded Process Descriptions \u0026 VGU Exam Prep (A1–A4)",
+    "chapters":  [
+                     {
+                         "id":  "een-s1-3",
+                         "title":  "Session 1-3: Basic Engineering \u0026 Circuits",
+                         "title_vi":  "Session 1-3: Kỹ thuật Cơ bản \u0026 Mạch điện (Basic Engineering \u0026 Circuits)",
+                         "summary":  "Core electrical circuit terminology, Ohm\u0027s/Kirchhoff\u0027s verbal descriptions, tolerance/rating qualifiers, and formal safety requirements.",
+                         "summary_vi":  "Thuật ngữ mạch điện cốt lõi, cách diễn đạt định luật Ohm/Kirchhoff bằng tiếng Anh kỹ thuật, từ khóa điều kiện (shall, provided that, at least, at most) và yêu cầu an toàn.",
+                         "vocabulary":  [
+                                            {
+                                                "id":  "een-v-1",
+                                                "term":  "Impedance",
+                                                "pos":  "noun",
+                                                "definition":  "The total opposition that an electrical circuit presents to alternating current (AC), combining resistance and reactance.",
+                                                "definition_vi":  "Trở kháng — tổng sự cản trở của mạch điện đối với dòng xoay chiều (AC), kết hợp giữa điện trở (Resistance) và điện kháng (Reactance).",
+                                                "example":  "The input impedance of the operational amplifier shall be at least $1\\text{ M}\\Omega$ to prevent loading the sensor stage.",
+                                                "conditionKeywords":  [
+                                                                          "shall",
+                                                                          "at least"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-2",
+                                                "term":  "Voltage Drop",
+                                                "pos":  "noun",
+                                                "definition":  "The reduction in electrical potential along the path of a current flowing through a passive component or conductor.",
+                                                "definition_vi":  "Độ sụt áp — sự giảm điện thế dọc theo đường đi của dòng điện khi chạy qua linh kiện thụ động hoặc dây dẫn.",
+                                                "example":  "The forward voltage drop across the silicon diode is approximately $0.7\\text{ V}$, provided that the diode is forward-biased.",
+                                                "conditionKeywords":  [
+                                                                          "provided that"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-3",
+                                                "term":  "Short Circuit",
+                                                "pos":  "noun",
+                                                "definition":  "An abnormal low-resistance connection between two nodes of an electrical circuit intended to be at different voltages, causing excessive current.",
+                                                "definition_vi":  "Ngắn mạch — kết nối có điện trở cực thấp bất thường giữa hai nút mạch có điện áp khác nhau, gây dòng điện tăng vọt nguy hiểm.",
+                                                "example":  "The fuse interrupts power flow only if the fault current exceeds its rated threshold for at least $20\\text{ ms}$.",
+                                                "conditionKeywords":  [
+                                                                          "only if",
+                                                                          "at least"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-4",
+                                                "term":  "Power Dissipation",
+                                                "pos":  "noun",
+                                                "definition":  "The rate at which electrical energy is converted into heat by a resistive or active electronic component.",
+                                                "definition_vi":  "Công suất tiêu tán (tỏa nhiệt) — tốc độ điện năng chuyển hóa thành nhiệt năng trên linh kiện điện tử.",
+                                                "example":  "Continuous power dissipation across the $100\\,\\Omega$ resistor shall be at most $0.25\\text{ W}$ to avoid thermal failure.",
+                                                "conditionKeywords":  [
+                                                                          "shall",
+                                                                          "at most"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-5",
+                                                "term":  "Provided that",
+                                                "pos":  "conjunction",
+                                                "definition":  "A formal engineering conditional phrase meaning \u0027on the condition that\u0027 or \u0027if and only if a prerequisite is satisfied\u0027.",
+                                                "definition_vi":  "Liên từ điều kiện trang trọng (\u0027với điều kiện là\u0027), thường dùng trong tài liệu kỹ thuật/Datasheet để nêu điều kiện tiên quyết bắt buộc.",
+                                                "example":  "The linear voltage regulator outputs a stable $5.0\\text{ V}$, provided that the input voltage remains at least $7.0\\text{ V}$.",
+                                                "conditionKeywords":  [
+                                                                          "provided that",
+                                                                          "at least"
+                                                                      ]
+                                            }
+                                        ],
+                         "mcqs":  [
+                                      {
+                                          "id":  "een-1-q1",
+                                          "section":  "A1",
+                                          "type":  "mcq",
+                                          "prompt":  "[A1 — Engineering Vocabulary] In an AC circuit, the combined opposition to current flow due to both resistance and reactance is called:",
+                                          "options":  [
+                                                          "Impedance",
+                                                          "Conductance",
+                                                          "Capacitance",
+                                                          "Inductance"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Look for the term that combines resistive ($R$) and reactive ($X$) opposition.",
+                                                        "Conductance is the reciprocal of resistance, while capacitance and inductance are component properties."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Tìm thuật ngữ kết hợp cả điện trở ($R$) và điện kháng ($X$) trong mạch xoay chiều AC.",
+                                                           "Conductance là điện dẫn ($1/R$), còn Capacitance (điện dung) và Inductance (độ tự cảm) là tính chất linh kiện."
+                                                       ],
+                                          "explanation":  "Impedance ($Z = R + jX$) represents the total opposition to AC current combining resistance and reactance.",
+                                          "explanation_vi":  "Impedance (Trở kháng, $Z = R + jX$) là tổng trở cản trở dòng AC gồm cả điện trở và điện kháng."
+                                      },
+                                      {
+                                          "id":  "een-1-q2",
+                                          "section":  "A2",
+                                          "type":  "mcq",
+                                          "prompt":  "[A2 — Technical Reading] \"The buck converter operates at $92\\%$ efficiency, provided that the load current is at least $200\\text{ mA}$ and at most $2.0\\text{ A}$.\" When is $92\\%$ efficiency guaranteed?",
+                                          "options":  [
+                                                          "When $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$",
+                                                          "When $I_{\\text{load}} \u003c 200\\text{ mA}$",
+                                                          "When $I_{\\text{load}} \u003e 2.0\\text{ A}$",
+                                                          "At any load current above $0\\text{ mA}$"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "\u0027at least $200\\text{ mA}$\u0027 means $\\ge 200\\text{ mA}$.",
+                                                        "\u0027at most $2.0\\text{ A}$\u0027 means $\\le 2.0\\text{ A}$."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Mẹo đọc thông số: \u0027at least $200\\text{ mA}$\u0027 nghĩa là tối thiểu ($\\ge 200\\text{ mA}$).",
+                                                           "\u0027at most $2.0\\text{ A}$\u0027 nghĩa là tối đa ($\\le 2.0\\text{ A}$)."
+                                                       ],
+                                          "explanation":  "\u0027Provided that\u0027 introduces a mandatory operating window: $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$.",
+                                          "explanation_vi":  "\u0027Provided that\u0027 đặt ra vùng làm việc bắt buộc: $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$."
+                                      },
+                                      {
+                                          "id":  "een-1-q3",
+                                          "section":  "A3",
+                                          "type":  "mcq",
+                                          "prompt":  "[A3 — Datasheet \u0026 Spec] A circuit protection note states: \"The relay shall disconnect the load only if the bus voltage drops below $10.5\\text{ V}$.\" What does \u0027shall\u0027 signify in engineering specifications?",
+                                          "options":  [
+                                                          "A mandatory requirement",
+                                                          "An optional recommendation",
+                                                          "A future prediction",
+                                                          "A tentative hypothesis"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "In IEEE/IEC standards, \u0027shall\u0027, \u0027should\u0027, and \u0027may\u0027 have distinct legal/technical meanings.",
+                                                        "\u0027Shall\u0027 denotes strict compliance; \u0027should\u0027 is a recommendation; \u0027may\u0027 is permission."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Mẹo ngữ pháp chuẩn IEEE/IEC: phân biệt 3 động từ khuyết thiếu \u0027shall\u0027, \u0027should\u0027 và \u0027may\u0027.",
+                                                           "\u0027Shall\u0027 = yêu cầu bắt buộc (Mandatory); \u0027should\u0027 = khuyến nghị; \u0027may\u0027 = cho phép tùy chọn."
+                                                       ],
+                                          "explanation":  "In engineering standards and datasheets, \u0027shall\u0027 indicates a binding, mandatory requirement.",
+                                          "explanation_vi":  "Trong tiêu chuẩn kỹ thuật và Datasheet, \u0027shall\u0027 luôn biểu thị yêu cầu bắt buộc (Mandatory Requirement)."
+                                      },
+                                      {
+                                          "id":  "een-1-q4",
+                                          "section":  "A4",
+                                          "type":  "mcq",
+                                          "prompt":  "[A4 — Technical Communication] Which sentence best follows formal, objective engineering style?",
+                                          "options":  [
+                                                          "Excessive current is limited by a $220\\,\\Omega$ series resistor.",
+                                                          "We put a $220\\,\\Omega$ resistor in series so it won\u0027t fry the LED.",
+                                                          "You should stick a $220\\,\\Omega$ resistor there to stop too much current.",
+                                                          "The resistor kind of blocks the extra electricity nicely."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Formal technical writing avoids personal pronouns (\u0027we\u0027, \u0027you\u0027) and slang (\u0027fry\u0027, \u0027stick\u0027, \u0027kind of\u0027).",
+                                                        "Passive voice (\u0027is limited by\u0027) keeps the focus on the physical component and mechanism."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Văn phong kỹ thuật trang trọng tránh đại từ nhân xưng (\u0027we\u0027, \u0027you\u0027) và từ lóng (\u0027fry\u0027, \u0027stick\u0027, \u0027kind of\u0027).",
+                                                           "Dùng câu bị động (\u0027is limited by\u0027) để giữ tính khách quan, tập trung vào linh kiện và cơ chế vật lý."
+                                                       ],
+                                          "explanation":  "Formal technical communication uses objective passive voice, precise terminology, and exact values with units.",
+                                          "explanation_vi":  "Câu A dùng thể bị động khách quan, thuật ngữ chính xác và ghi rõ giá trị kèm đơn vị ($220\\,\\Omega$)."
+                                      },
+                                      {
+                                          "id":  "een-1-q5",
+                                          "section":  "A1",
+                                          "type":  "mcq",
+                                          "prompt":  "[A1 — Engineering Vocabulary] A ______ is a device that detects or measures a physical quantity (such as temperature or pressure) and converts it into an electrical signal that an electronic system can process.",
+                                          "options":  [
+                                                          "sensor",
+                                                          "actuator",
+                                                          "resistor",
+                                                          "volatile memory"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Look for the input transducer that converts a physical quantity into an electrical signal.",
+                                                        "Compare with \u0027actuator\u0027, which converts an electrical signal into physical motion or action."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Tìm thiết bị ngõ vào thu nhận đại lượng vật lý (nhiệt độ, áp suất) và đổi sang tín hiệu điện.",
+                                                           "Phân biệt với \u0027actuator\u0027 (cơ cấu chấp hành) làm nhiệm vụ ngược lại: đổi tín hiệu điện thành chuyển động/tác động vật lý."
+                                                       ],
+                                          "explanation":  "A sensor detects a physical quantity and converts it into an electrical signal; an actuator performs the reverse conversion.",
+                                          "explanation_vi":  "Định nghĩa chuẩn trong Session 3: Sensor (cảm biến) thu nhận đại lượng vật lý và chuyển đổi thành tín hiệu điện, ngược lại với Actuator (cơ cấu chấp hành)."
+                                      },
+                                      {
+                                          "id":  "een-1-q6",
+                                          "section":  "A2",
+                                          "type":  "mcq",
+                                          "prompt":  "[A2 — Technical Reading \u0026 Signal Words] Read the technical statement: \"Analog signals vary continuously. In contrast, digital signals use discrete values.\" What is the function of the signal phrase \"In contrast\"?",
+                                          "options":  [
+                                                          "It introduces a comparison between two different technical concepts.",
+                                                          "It introduces a final result or conclusion.",
+                                                          "It indicates a necessary operating condition.",
+                                                          "It lists components in chronological order."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Notice how \u0027continuous\u0027 (analog) is directly opposed to \u0027discrete\u0027 (digital).",
+                                                        "Result/conclusion connectors are \u0027Therefore\u0027 or \u0027Consequently\u0027, whereas \u0027In contrast\u0027 highlights differences."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Quan sát hai khái niệm đối lập nhau: \u0027continuous\u0027 (liên tục — analog) và \u0027discrete\u0027 (rời rạc — digital).",
+                                                           "Trong Session 3 (Signal Word Activity), \u0027In contrast\u0027 dùng để đối chiếu hai khái niệm khác nhau, còn \u0027Therefore\u0027 mới dùng để nêu kết quả/kết luận."
+                                                       ],
+                                          "explanation":  "\"In contrast\" is a contrast/comparison signal phrase used to highlight differences between analog (continuous) and digital (discrete) signals.",
+                                          "explanation_vi":  "Cụm từ nối \u0027In contrast\u0027 dùng để đối chiếu hai khái niệm kỹ thuật khác nhau (tín hiệu tương tự liên tục vs. tín hiệu số rời rạc), còn \u0027Therefore\u0027 mới chỉ kết quả/kết luận."
+                                      }
+                                  ],
+                         "processTasks":  [
+                                              {
+                                                  "id":  "een-p-1",
+                                                  "title":  "DC Power Supply Regulation \u0026 Overcurrent Protection",
+                                                  "scenario":  "Describe how a regulated DC power supply steps down AC mains ($220\\text{ V AC}$), rectifies it, regulates it to $5.0\\text{ V DC}$, and protects a load against currents above $1.5\\text{ A}$.",
+                                                  "scenario_vi":  "Hãy sắp xếp trình tự và viết đoạn mô tả (bằng tiếng Anh kỹ thuật) cách bộ nguồn DC hạ áp lưới điện $220\\text{ V AC}$, chỉnh lưu (rectify), ổn áp về $5.0\\text{ V DC}$ và ngắt bảo vệ khi dòng vượt quá $1.5\\text{ A}$.",
+                                                  "keySpecs":  [
+                                                                   "220 V",
+                                                                   "5.0 V",
+                                                                   "1.5 A",
+                                                                   "rectifier"
+                                                               ],
+                                                  "steps":  [
+                                                                "First, the $220\\text{ V}$ AC mains voltage is stepped down to $9\\text{ V}$ AC by a step-down transformer.",
+                                                                "Next, the stepped-down AC waveform is converted into pulsating DC by a full-bridge rectifier.",
+                                                                "Then, voltage ripple is smoothed by a parallel electrolytic filter capacitor.",
+                                                                "After that, the filtered voltage is stabilized to a constant $5.0\\text{ V}$ DC output by a linear voltage regulator.",
+                                                                "Finally, the output current is monitored by a protection circuit, which disconnects the load if the current exceeds $1.5\\text{ A}$."
+                                                            ],
+                                                  "modelParagraph":  "First, the 220 V AC mains voltage is stepped down to 9 V AC by a step-down transformer. Next, the alternating waveform is converted into pulsating DC by a full-bridge rectifier. Then, the voltage ripple is reduced by an electrolytic smoothing capacitor. After that, the filtered DC voltage is stabilized to a constant 5.0 V output by a voltage regulator. Finally, the load current is continuously monitored, and the output is disconnected automatically if the current exceeds 1.5 A."
+                                              }
+                                          ]
+                     },
+                     {
+                         "id":  "een-s4",
+                         "title":  "Session 4: Microcontroller Systems \u0026 Technical Paraphrasing",
+                         "title_vi":  "Session 4: Hệ thống Vi điều khiển \u0026 Diễn giải Kỹ thuật (Microcontrollers \u0026 Paraphrasing)",
+                         "summary":  "MCU peripherals (ADC, PWM, GPIO, interrupts), precision paraphrasing without losing numeric constraints, and technical definitions.",
+                         "summary_vi":  "Ngoại vi vi điều khiển (ADC, PWM, GPIO, Interrupt), kỹ năng viết lại câu kỹ thuật (Paraphrasing) giữ nguyên ràng buộc số và định nghĩa chuẩn.",
+                         "vocabulary":  [
+                                            {
+                                                "id":  "een-v-6",
+                                                "term":  "Analog-to-Digital Converter (ADC)",
+                                                "pos":  "noun",
+                                                "definition":  "A peripheral circuit that samples a continuous analog voltage and quantizes it into a discrete binary number.",
+                                                "definition_vi":  "Bộ chuyển đổi Tương tự – Số (ADC): mạch ngoại vi lấy mẫu điện áp tương tự liên tục và lượng tử hóa thành số nhị phân rời rạc.",
+                                                "example":  "The 12-bit ADC samples the thermistor voltage every $100\\text{ ms}$, provided that the input stays within $0\\text{ V}$ to $3.3\\text{ V}$.",
+                                                "conditionKeywords":  [
+                                                                          "provided that"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-7",
+                                                "term":  "Pulse-Width Modulation (PWM)",
+                                                "pos":  "noun",
+                                                "definition":  "A modulation technique that controls average power delivered to a load by varying the duty cycle of a fixed-frequency square wave.",
+                                                "definition_vi":  "Điều chế độ rộng xung (PWM): kỹ thuật điều khiển công suất trung bình cấp cho tải bằng cách thay đổi hệ số chu kỳ (Duty Cycle) của sóng vuông tần số cố định.",
+                                                "example":  "Motor speed is adjusted by varying the PWM duty cycle from $0\\%$ to $100\\%$ at a carrier frequency of at least $20\\text{ kHz}$.",
+                                                "conditionKeywords":  [
+                                                                          "at least"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-8",
+                                                "term":  "Interrupt Service Routine (ISR)",
+                                                "pos":  "noun",
+                                                "definition":  "A specialized software function executed immediately by a microcontroller when a hardware or software interrupt event occurs.",
+                                                "definition_vi":  "Trình phục vụ ngắt (ISR): hàm phần mềm đặc biệt được vi điều khiển thực thi ngay lập tức khi có sự kiện ngắt phần cứng/phần mềm.",
+                                                "example":  "The ISR execution time shall be kept at most $50\\,\\mu\\text{s}$ so that real-time communication packets are not dropped.",
+                                                "conditionKeywords":  [
+                                                                          "shall",
+                                                                          "at most"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-9",
+                                                "term":  "Pull-Up Resistor",
+                                                "pos":  "noun",
+                                                "definition":  "A resistor connected between a signal line and the supply rail ($V_{CC}$) to ensure a defined logic HIGH state when no active device drives the line.",
+                                                "definition_vi":  "Điện trở kéo lên (Pull-Up): điện trở nối giữa đường tín hiệu và nguồn $V_{CC}$ để đảm bảo mức logic CAO (HIGH) xác định khi đường truyền thả nổi.",
+                                                "example":  "An external $10\\text{ k}\\Omega$ pull-up resistor is required only if the internal GPIO pull-up is disabled in firmware.",
+                                                "conditionKeywords":  [
+                                                                          "only if"
+                                                                      ]
+                                            }
+                                        ],
+                         "mcqs":  [
+                                      {
+                                          "id":  "een-4-q1",
+                                          "section":  "A1",
+                                          "type":  "mcq",
+                                          "prompt":  "[A1 — Engineering Vocabulary] Which microcontroller mechanism pauses normal program execution to handle an urgent external hardware signal?",
+                                          "options":  [
+                                                          "Hardware Interrupt",
+                                                          "Pull-down Resistor",
+                                                          "Voltage Divider",
+                                                          "Clock Prescaler"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Think of the mechanism associated with an ISR (Interrupt Service Routine).",
+                                                        "It eliminates the need for continuous CPU polling."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Liên hệ với cơ chế kích hoạt ISR (Interrupt Service Routine).",
+                                                           "Cơ chế này giúp CPU không phải liên tục thăm dò (polling) tín hiệu ngoài."
+                                                       ],
+                                          "explanation":  "A hardware interrupt immediately suspends the main loop to execute an Interrupt Service Routine (ISR).",
+                                          "explanation_vi":  "Hardware Interrupt (Ngắt phần cứng) tạm dừng vòng lặp chính ngay lập tức để chạy trình phục vụ ngắt (ISR)."
+                                      },
+                                      {
+                                          "id":  "een-4-q2",
+                                          "section":  "A2",
+                                          "type":  "mcq",
+                                          "prompt":  "[A2 — Technical Reading] Which sentence accurately paraphrases: \"The microcontroller enters sleep mode only if no UART bytes are received for at least 5 seconds\"?",
+                                          "options":  [
+                                                          "A minimum 5-second idle period on the UART line is a necessary condition for the MCU to enter sleep mode.",
+                                                          "The MCU enters sleep mode every 5 seconds regardless of UART activity.",
+                                                          "The MCU wakes up whenever UART is idle for at most 5 seconds.",
+                                                          "UART communication is disabled permanently after 5 seconds."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "\u0027only if\u0027 establishes a necessary condition.",
+                                                        "\u0027at least 5 seconds\u0027 translates to \u0027a minimum 5-second period\u0027."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Mẹo Paraphrasing: \u0027only if\u0027 tương đương với \u0027necessary condition\u0027 (điều kiện cần).",
+                                                           "\u0027at least 5 seconds\u0027 được diễn đạt lại chuẩn xác thành \u0027a minimum 5-second period\u0027."
+                                                       ],
+                                          "explanation":  "Accurate technical paraphrasing preserves both the logical qualifier (\u0027only if\u0027 = necessary condition) and the numeric bound (\u0027at least 5 s\u0027 = minimum 5 s).",
+                                          "explanation_vi":  "Câu A giữ nguyên hoàn hảo cả logic điều kiện cần (\u0027only if\u0027) và cận dưới thời gian (\u0027at least 5 s\u0027 = minimum 5 s)."
+                                      },
+                                      {
+                                          "id":  "een-4-q3",
+                                          "section":  "A3",
+                                          "type":  "mcq",
+                                          "prompt":  "[A3 — Datasheet \u0026 Spec] A 10-bit ADC uses a $3.3\\text{ V}$ reference. A specification note states: \"Input voltage shall not exceed $V_{\\text{REF}} + 0.3\\text{ V}$.\" What is the absolute maximum allowed input voltage?",
+                                          "options":  [
+                                                          "$3.6\\text{ V}$",
+                                                          "$3.3\\text{ V}$",
+                                                          "$3.0\\text{ V}$",
+                                                          "$5.0\\text{ V}$"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Substitute $V_{\\text{REF}} = 3.3\\text{ V}$ into $V_{\\text{REF}} + 0.3\\text{ V}$.",
+                                                        "\u0027shall not exceed\u0027 means the maximum allowed value is $3.3 + 0.3 = 3.6\\text{ V}$."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Thay $V_{\\text{REF}} = 3.3\\text{ V}$ vào biểu thức $V_{\\text{REF}} + 0.3\\text{ V}$.",
+                                                           "\u0027shall not exceed\u0027 nghĩa là không được vượt quá giá trị trần $3.3 + 0.3 = 3.6\\text{ V}$."
+                                                       ],
+                                          "explanation":  "$V_{\\max} = 3.3\\text{ V} + 0.3\\text{ V} = 3.6\\text{ V}$.",
+                                          "explanation_vi":  "Điện áp ngõ vào tối đa cho phép là $V_{\\max} = 3.3\\text{ V} + 0.3\\text{ V} = 3.6\\text{ V}$."
+                                      },
+                                      {
+                                          "id":  "een-4-q4",
+                                          "section":  "A4",
+                                          "type":  "mcq",
+                                          "prompt":  "[A4 — Technical Communication] Which rewrite best converts \"The MCU reads the sensor and then turns on the fan\" into formal technical passive voice?",
+                                          "options":  [
+                                                          "First, the sensor signal is sampled by the MCU; subsequently, the cooling fan is activated.",
+                                                          "First, we read the sensor with the MCU and turn the fan on.",
+                                                          "The sensor was reading the MCU and turning on the fan.",
+                                                          "You first sample the sensor, then activate the cooling fan."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Use Present Simple Passive (`is + past participle`) for standard system behavior.",
+                                                        "Avoid personal pronouns and use precise verbs (\u0027sampled\u0027, \u0027activated\u0027)."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Dùng thì Hiện tại đơn dạng Bị động (`is + V3/ed`) để mô tả hoạt động thường quy của hệ thống.",
+                                                           "Tránh đại từ nhân xưng (\u0027we\u0027, \u0027you\u0027) và dùng động từ kỹ thuật chuẩn (\u0027sampled\u0027, \u0027activated\u0027)."
+                                                       ],
+                                          "explanation":  "Present Simple Passive (\u0027is sampled\u0027, \u0027is activated\u0027) with formal connectors (\u0027First\u0027, \u0027subsequently\u0027) is the gold standard for engineering descriptions.",
+                                          "explanation_vi":  "Câu A chuẩn văn phong kỹ thuật nhất: dùng bị động hiện tại đơn (\u0027is sampled\u0027, \u0027is activated\u0027) cùng từ nối trang trọng (\u0027First\u0027, \u0027subsequently\u0027)."
+                                      },
+                                      {
+                                          "id":  "een-4-q5",
+                                          "section":  "A1",
+                                          "type":  "mcq",
+                                          "prompt":  "[A1 — Engineering Vocabulary \u0026 Paraphrasing] In technical specifications, the statement \"The cooling fan operates only if the temperature exceeds $40^\\circ\\text{C}$\" means:",
+                                          "options":  [
+                                                          "Exceeding $40^\\circ\\text{C}$ is a necessary condition for the fan to operate.",
+                                                          "The fan always operates when the temperature is below $40^\\circ\\text{C}$.",
+                                                          "Exceeding $40^\\circ\\text{C}$ is optional for fan activation.",
+                                                          "The fan does not necessarily stop below $40^\\circ\\text{C}$."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "In formal engineering English, \u0027A only if B\u0027 means B is a necessary condition for A.",
+                                                        "Without B (temperature exceeding $40^\\circ\\text{C}$), A (fan operation) cannot occur."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Trong tiếng Anh kỹ thuật (Session 4), cụm từ khóa \u0027only if\u0027 biểu thị điều kiện cần (Necessary Condition).",
+                                                           "Điều này có nghĩa quạt không thể chạy nếu nhiệt độ chưa vượt ngưỡng $40^\\circ\\text{C}$."
+                                                       ],
+                                          "explanation":  "In technical English, \u0027only if\u0027 expresses a necessary condition — the cooling fan cannot operate unless the temperature exceeds $40^\\circ\\text{C}$.",
+                                          "explanation_vi":  "Trong tiếng Anh kỹ thuật (Session 4), cụm \u0027only if\u0027 biểu thị điều kiện cần (necessary condition) — quạt không thể chạy nếu nhiệt độ chưa vượt $40^\\circ\\text{C}$."
+                                      }
+                                  ],
+                         "processTasks":  [
+                                              {
+                                                  "id":  "een-p-2",
+                                                  "title":  "Microcontroller Temperature Monitoring \u0026 Fan Control",
+                                                  "scenario":  "Describe the closed-loop operation of an STM32/Arduino temperature monitoring system that samples an analog sensor via a 10-bit ADC every 500 ms and triggers a 12 V PWM cooling fan when temperature exceeds 45 °C.",
+                                                  "scenario_vi":  "Sắp xếp trình tự và viết đoạn mô tả quy trình (bằng tiếng Anh kỹ thuật) cho hệ thống giám sát nhiệt độ dùng vi điều khiển lấy mẫu cảm biến qua 10-bit ADC mỗi 500 ms và điều khiển quạt PWM khi nhiệt độ vượt quá 45 °C.",
+                                                  "keySpecs":  [
+                                                                   "10-bit ADC",
+                                                                   "500 ms",
+                                                                   "45 °C",
+                                                                   "PWM"
+                                                               ],
+                                                  "steps":  [
+                                                                "First, ambient temperature is converted into a proportional analog voltage by the temperature sensor.",
+                                                                "Next, the analog voltage is sampled every 500 ms and digitized by the microcontroller\u0027s 10-bit ADC.",
+                                                                "Then, the resulting digital value is converted into degrees Celsius and compared against the 45 °C threshold in firmware.",
+                                                                "After that, if the measured temperature exceeds 45 °C, a PWM control signal is generated by the timer peripheral.",
+                                                                "Finally, the cooling fan speed is adjusted proportionally via a MOSFET driver stage until the temperature returns to the safe range."
+                                                            ],
+                                                  "modelParagraph":  "First, the ambient temperature is converted into an analog voltage by the temperature sensor. Next, this voltage is sampled every 500 ms and digitized by the microcontroller\u0027s 10-bit ADC. Then, the digital reading is converted into degrees Celsius and compared with the 45 °C threshold. After that, if the threshold is exceeded, a PWM control signal is generated by the microcontroller. Finally, the cooling fan is driven through a MOSFET stage to reduce the system temperature."
+                                              }
+                                          ]
+                     },
+                     {
+                         "id":  "een-s5",
+                         "title":  "Session 5: Datasheets \u0026 Specifications",
+                         "title_vi":  "Session 5: Đọc hiểu Datasheet \u0026 Thông số Kỹ thuật (Datasheets \u0026 Specs)",
+                         "summary":  "Reading Absolute Maximum Ratings, Recommended Operating Conditions, Electrical Characteristics tables, and timing diagrams.",
+                         "summary_vi":  "Kỹ năng đọc bảng Absolute Maximum Ratings, Recommended Operating Conditions, Electrical Characteristics và giản đồ thời gian (Timing Diagrams).",
+                         "vocabulary":  [
+                                            {
+                                                "id":  "een-v-10",
+                                                "term":  "Absolute Maximum Ratings",
+                                                "pos":  "noun phrase",
+                                                "definition":  "Stress limits beyond which permanent physical damage to an integrated circuit may occur; functional operation is not implied at these limits.",
+                                                "definition_vi":  "Giới hạn chịu đựng tối đa tuyệt đối — vượt quá ngưỡng này IC có thể hỏng vĩnh viễn; không dùng làm điều kiện vận hành thường xuyên.",
+                                                "example":  "Junction temperature shall remain at most $125^{\\circ}\\text{C}$ under all operating conditions.",
+                                                "conditionKeywords":  [
+                                                                          "shall",
+                                                                          "at most"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-11",
+                                                "term":  "Quiescent Current ($I_Q$)",
+                                                "pos":  "noun phrase",
+                                                "definition":  "The small standby supply current drawn by an IC when it is powered on but delivering no load current.",
+                                                "definition_vi":  "Dòng tĩnh (Quiescent Current) — dòng tiêu thụ ở chế độ chờ rất nhỏ mà IC tự dùng khi bật nguồn nhưng chưa cấp dòng ra tải.",
+                                                "example":  "The low-dropout regulator consumes a quiescent current of at most $15\\,\\mu\\text{A}$ at no load.",
+                                                "conditionKeywords":  [
+                                                                          "at most"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-12",
+                                                "term":  "Slew Rate",
+                                                "pos":  "noun phrase",
+                                                "definition":  "The maximum rate of change of an amplifier\u0027s output voltage per unit time, typically expressed in $\\text{V}/\\mu\\text{s}$.",
+                                                "definition_vi":  "Tốc độ biến thiên điện áp (Slew Rate) — tốc độ thay đổi điện áp ngõ ra tối đa của bộ khuếch đại theo thời gian, thường tính bằng $\\text{V}/\\mu\\text{s}$.",
+                                                "example":  "The op-amp slew rate shall be at least $5\\text{ V}/\\mu\\text{s}$ to reproduce the high-frequency square wave without distortion.",
+                                                "conditionKeywords":  [
+                                                                          "shall",
+                                                                          "at least"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-13",
+                                                "term":  "Derating",
+                                                "pos":  "noun",
+                                                "definition":  "The intentional reduction of a component\u0027s maximum allowable electrical rating as ambient temperature increases.",
+                                                "definition_vi":  "Giảm định mức (Derating) — việc chủ động giảm công suất/dòng điện tối đa cho phép của linh kiện khi nhiệt độ môi trường tăng cao.",
+                                                "example":  "Above $70^{\\circ}\\text{C}$, the maximum power rating is derated linearly, provided that airflow remains natural convection.",
+                                                "conditionKeywords":  [
+                                                                          "provided that"
+                                                                      ]
+                                            }
+                                        ],
+                         "mcqs":  [
+                                      {
+                                          "id":  "een-5-q1",
+                                          "section":  "A1",
+                                          "type":  "mcq",
+                                          "prompt":  "[A1 — Engineering Vocabulary] Which datasheet parameter measures the standby current consumed by a voltage regulator under zero-load conditions?",
+                                          "options":  [
+                                                          "Quiescent Current",
+                                                          "Saturation Current",
+                                                          "Slew Rate",
+                                                          "Dropout Voltage"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "\u0027Quiescent\u0027 literally means \u0027at rest\u0027 or \u0027idle\u0027.",
+                                                        "It is a critical spec for battery-powered IoT/ECE devices."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Từ \u0027Quiescent\u0027 có nghĩa là \u0027ở trạng thái nghỉ/tĩnh\u0027 (idle).",
+                                                           "Đây là thông số cực quan trọng cho các thiết bị IoT dùng pin."
+                                                       ],
+                                          "explanation":  "Quiescent current ($I_Q$) is the idle current drawn by the IC itself when no external load current is supplied.",
+                                          "explanation_vi":  "Quiescent Current ($I_Q$, dòng tĩnh) là dòng tiêu thụ không tải của chính bản thân IC ổn áp."
+                                      },
+                                      {
+                                          "id":  "een-5-q2",
+                                          "section":  "A2",
+                                          "type":  "mcq",
+                                          "prompt":  "[A2 — Technical Reading] Why do semiconductor datasheets include a warning under \u0027Absolute Maximum Ratings\u0027?",
+                                          "options":  [
+                                                          "Operating continuously at these limits can degrade reliability or permanently damage the device.",
+                                                          "These ratings represent the most energy-efficient operating point.",
+                                                          "The IC will automatically shut down safely whenever these values are reached.",
+                                                          "These ratings only apply during shipping and storage."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Distinguish \u0027Absolute Maximum Ratings\u0027 (survival limits) from \u0027Recommended Operating Conditions\u0027 (normal design range)."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Phân biệt rõ \u0027Absolute Maximum Ratings\u0027 (ngưỡng sinh tồn) với \u0027Recommended Operating Conditions\u0027 (vùng thiết kế bình thường)."
+                                                       ],
+                                          "explanation":  "Absolute Maximum Ratings are stress limits; prolonged exposure causes reliability degradation or permanent damage.",
+                                          "explanation_vi":  "Absolute Maximum Ratings là ngưỡng chịu đựng cực hạn; vận hành liên tục ở mức này sẽ làm giảm độ tin cậy hoặc hỏng IC vĩnh viễn."
+                                      },
+                                      {
+                                          "id":  "een-5-q3",
+                                          "section":  "A3",
+                                          "type":  "mcq",
+                                          "prompt":  "[A3 — Datasheet \u0026 Spec] An LDO datasheet lists: Output = $3.3\\text{ V}$, Dropout Voltage (max) = $0.4\\text{ V}$ at $500\\text{ mA}$. What is the minimum input voltage $V_{\\text{IN}}$ needed to guarantee regulation at $500\\text{ mA}$?",
+                                          "options":  [
+                                                          "$3.7\\text{ V}$",
+                                                          "$2.9\\text{ V}$",
+                                                          "$3.3\\text{ V}$",
+                                                          "$5.0\\text{ V}$"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "For an LDO to stay in regulation, $V_{\\text{IN}} \\ge V_{\\text{OUT}} + V_{\\text{dropout}}$.",
+                                                        "Add $3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Để IC ổn áp LDO hoạt động ổn định: $V_{\\text{IN}} \\ge V_{\\text{OUT}} + V_{\\text{dropout}}$.",
+                                                           "Cộng trực tiếp: $3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
+                                                       ],
+                                          "explanation":  "$V_{\\text{IN(min)}} = V_{\\text{OUT}} + V_{\\text{DO}} = 3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$.",
+                                          "explanation_vi":  "Điện áp ngõ vào tối thiểu cần thiết là $V_{\\text{IN(min)}} = 3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$."
+                                      },
+                                      {
+                                          "id":  "een-5-q4",
+                                          "section":  "A4",
+                                          "type":  "mcq",
+                                          "prompt":  "[A4 — Technical Communication] When summarizing a datasheet table in an engineering report, which statement is most accurate?",
+                                          "options":  [
+                                                          "The sensor requires a supply voltage between $2.7\\text{ V}$ and $5.5\\text{ V}$ and draws a typical current of $1.2\\text{ mA}$.",
+                                                          "The sensor needs around 3 to 5 volts and uses very little electricity.",
+                                                          "You can power the sensor with basically any 3V or 5V battery.",
+                                                          "The sensor voltage is $2.7$ to $5.5$ with $1.2$ current."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Always preserve exact min/max/typical values and explicit SI units ($\\text{V}$, $\\text{mA}$).",
+                                                        "Avoid vague quantifiers like \u0027around\u0027, \u0027very little\u0027, or \u0027basically\u0027."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Nguyên tắc viết báo cáo kỹ thuật: luôn giữ nguyên cận min/max/typical chính xác và ghi đầy đủ đơn vị SI ($\\text{V}$, $\\text{mA}$).",
+                                                           "Tránh từ mơ hồ như \u0027around\u0027, \u0027very little\u0027, \u0027basically\u0027 hoặc bỏ quên đơn vị."
+                                                       ],
+                                          "explanation":  "Precise reporting retains exact numeric boundaries, qualifier type (\u0027typical\u0027), and explicit SI units.",
+                                          "explanation_vi":  "Câu A giữ chính xác khoảng điện áp, nêu rõ loại thông số (\u0027typical\u0027) và đầy đủ đơn vị SI."
+                                      },
+                                      {
+                                          "id":  "een-5-q5",
+                                          "section":  "A3",
+                                          "type":  "mcq",
+                                          "prompt":  "[A3 — Datasheet \u0026 Specifications] A sensor datasheet states: \"Supply voltage shall be at most $3.3\\text{ V}$.\" Which operating voltage violates this specification?",
+                                          "options":  [
+                                                          "$3.5\\text{ V}$",
+                                                          "$3.3\\text{ V}$",
+                                                          "$3.0\\text{ V}$",
+                                                          "$2.8\\text{ V}$"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "\u0027shall\u0027 indicates a mandatory requirement, and \u0027at most $3.3\\text{ V}$\u0027 translates to $\\le 3.3\\text{ V}$.",
+                                                        "Find the voltage value that strictly exceeds $3.3\\text{ V}$."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Từ khóa \u0027shall\u0027 biểu thị yêu cầu bắt buộc (Requirement) và \u0027at most\u0027 là cận trên tối đa ($\\le 3.3\\text{ V}$).",
+                                                           "Tìm giá trị điện áp vượt quá $3.3\\text{ V}$."
+                                                       ],
+                                          "explanation":  "\u0027Shall\u0027 denotes a mandatory requirement and \u0027at most\u0027 sets the upper bound ($\\le 3.3\\text{ V}$), so $3.5\\text{ V}$ violates the specification.",
+                                          "explanation_vi":  "Từ khóa \u0027shall\u0027 biểu thị yêu cầu bắt buộc (requirement) và \u0027at most\u0027 là cận trên tối đa ($\\le 3.3\\text{ V}$), nên $3.5\\text{ V}$ vi phạm giới hạn cho phép."
+                                      },
+                                      {
+                                          "id":  "een-5-q6",
+                                          "section":  "A3",
+                                          "type":  "mcq",
+                                          "prompt":  "[A3 — Circuit Calculations \u0026 Specifications] A $12\\text{ V}$ DC source is connected across a $4\\text{ k}\\Omega$ resistor. According to Ohm\u0027s Law, what is the resulting current?",
+                                          "options":  [
+                                                          "$3\\text{ mA}$",
+                                                          "$0.33\\text{ mA}$",
+                                                          "$48\\text{ mA}$",
+                                                          "$3000\\text{ mA}$"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Apply Ohm\u0027s Law: $I = \\frac{V}{R}$ with $V = 12\\text{ V}$ and $R = 4\\text{ k}\\Omega = 4000\\,\\Omega$.",
+                                                        "Compute $I = \\frac{12}{4000} = 0.003\\text{ A} = 3\\text{ mA}$."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Áp dụng định luật Ohm: $I = \\frac{V}{R}$ với $V = 12\\text{ V}$ và $R = 4\\text{ k}\\Omega = 4000\\,\\Omega$.",
+                                                           "Đổi đơn vị: $I = \\frac{12}{4000} = 0.003\\text{ A} = 3\\text{ mA}$ (nhớ $1\\text{ k}\\Omega = 10^3\\,\\Omega$ và $1\\text{ mA} = 10^{-3}\\text{ A}$)."
+                                                       ],
+                                          "explanation":  "By Ohm\u0027s Law, $I = \\frac{12\\text{ V}}{4000\\,\\Omega} = 0.003\\text{ A} = 3\\text{ mA}$.",
+                                          "explanation_vi":  "Áp dụng định luật Ohm: $I = \\frac{V}{R} = \\frac{12\\text{ V}}{4000\\,\\Omega} = 0.003\\text{ A} = 3\\text{ mA}$."
+                                      },
+                                      {
+                                          "id":  "een-5-q7",
+                                          "section":  "A1",
+                                          "type":  "mcq",
+                                          "prompt":  "[A1 — Proportional Relationships] In a simple DC circuit, if a fixed resistance is doubled while the applied voltage stays constant, the electric current ______.",
+                                          "options":  [
+                                                          "is halved",
+                                                          "doubles",
+                                                          "stays constant",
+                                                          "increases fourfold"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "From $I = \\frac{V}{R}$, current is inversely proportional to resistance when $V$ is constant.",
+                                                        "Replacing $R$ with $2R$ gives $I\u0027 = \\frac{V}{2R} = \\frac{1}{2}I$."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Từ $I = \\frac{V}{R}$, dòng điện tỉ lệ nghịch với điện trở (\u0027inversely proportional to resistance\u0027) khi $V$ không đổi.",
+                                                           "Khi $R$ tăng gấp đôi ($2R$) thì $I$ giảm đi một nửa (\u0027is halved\u0027)."
+                                                       ],
+                                          "explanation":  "Since $I = V/R$ is inversely proportional to $R$ at constant $V$, doubling $R$ halves the current (\u0027is halved\u0027).",
+                                          "explanation_vi":  "Vì cường độ dòng điện tỉ lệ nghịch với điện trở ($I = V/R$) khi điện áp $V$ không đổi, nên khi $R$ tăng gấp đôi thì $I$ giảm đi một nửa (\u0027is halved\u0027)."
+                                      },
+                                      {
+                                          "id":  "een-5-q8",
+                                          "section":  "A2",
+                                          "type":  "mcq",
+                                          "prompt":  "[A2 — Circuit Behavior Explanation] Two resistors, $R_1 = 1\\text{ k}\\Omega$ and $R_2 = 2\\text{ k}\\Omega$, are connected in series across a $9\\text{ V}$ DC source. Which statement accurately describes this circuit according to Kirchhoff\u0027s Voltage Law?",
+                                          "options":  [
+                                                          "The same current of $3\\text{ mA}$ flows through both resistors, and their voltage drops of $3\\text{ V}$ and $6\\text{ V}$ sum to $9\\text{ V}$.",
+                                                          "The voltage across both resistors is $9\\text{ V}$, while the total current splits into $3\\text{ mA}$ and $6\\text{ mA}$.",
+                                                          "The total equivalent resistance is $0.67\\text{ k}\\Omega$ and the source current is $13.5\\text{ mA}$.",
+                                                          "The voltage drop across $R_1$ is $6\\text{ V}$ and across $R_2$ is $3\\text{ V}$."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "In a series circuit, $R_{\\text{total}} = R_1 + R_2 = 3\\text{ k}\\Omega$, so the same current $I = \\frac{9\\text{ V}}{3\\text{ k}\\Omega} = 3\\text{ mA}$ flows through both.",
+                                                        "Compute voltage drops: $V_1 = (3\\text{ mA})(1\\text{ k}\\Omega) = 3\\text{ V}$ and $V_2 = (3\\text{ mA})(2\\text{ k}\\Omega) = 6\\text{ V}$, summing to $9\\text{ V}$ (KVL)."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Trong mạch mắc nối tiếp (series circuit), $R_{\\text{tổng}} = 1 + 2 = 3\\text{ k}\\Omega$, nên cùng một dòng $I = \\frac{9\\text{ V}}{3\\text{ k}\\Omega} = 3\\text{ mA}$ chạy qua cả hai điện trở.",
+                                                           "Độ sụt áp lần lượt là $V_1 = 3\\text{ V}$ và $V_2 = 6\\text{ V}$, tổng $3 + 6 = 9\\text{ V}$ đúng theo định luật KVL."
+                                                       ],
+                                          "explanation":  "In series, $I = 9\\text{ V} / 3\\text{ k}\\Omega = 3\\text{ mA}$ flows through both resistors, creating drops $V_1 = 3\\text{ V}$ and $V_2 = 6\\text{ V}$ that sum to $9\\text{ V}$ by KVL.",
+                                          "explanation_vi":  "Trong mạch nối tiếp, dòng $I = 3\\text{ mA}$ qua cả hai điện trở, sụt áp $V_1 = 3\\text{ V}$ và $V_2 = 6\\text{ V}$ có tổng đúng bằng $9\\text{ V}$ theo định luật Kirchhoff về điện áp (KVL)."
+                                      },
+                                      {
+                                          "id":  "een-5-q9",
+                                          "section":  "A4",
+                                          "type":  "mcq",
+                                          "prompt":  "[A4 — Technical Communication \u0026 AI Verification] When using an AI tool to revise a technical circuit explanation for an engineering report, which verification rule must you strictly apply?",
+                                          "options":  [
+                                                          "Ensure the AI does not invent components, operating conditions, numerical values, or change physical units.",
+                                                          "Allow the AI to replace exact numerical thresholds with general adjectives like \u0027high\u0027 or \u0027low\u0027.",
+                                                          "Accept all synonym substitutions automatically to make the paragraph sound more literary.",
+                                                          "Delete boundary conditions such as \u0027at most\u0027 or \u0027only if\u0027 to shorten the sentences."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "AI may assist with grammar and connectors, but must never alter technical facts, values, units, or logical qualifiers.",
+                                                        "Deleting \u0027at most\u0027/\u0027only if\u0027 or replacing numbers with \u0027high\u0027/\u0027low\u0027 breaks engineering precision."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Trọng tâm phần AI Literacy (Session 5 \u0026 7): AI chỉ hỗ trợ chỉnh ngữ pháp và từ nối, tuyệt đối không được bịa thêm linh kiện hay sửa đổi thông số/đơn vị.",
+                                                           "Việc xóa từ khóa điều kiện (\u0027at most\u0027, \u0027only if\u0027) hoặc đổi số chính xác sang \u0027high\u0027/\u0027low\u0027 làm mất độ chính xác kỹ thuật."
+                                                       ],
+                                          "explanation":  "Engineering AI Literacy requires verifying that AI never hallucinates components/conditions or alters numeric values, SI units, or boundary qualifiers.",
+                                          "explanation_vi":  "Quy tắc cốt lõi của AI Literacy (Session 5 \u0026 7): luôn kiểm chứng để AI không tự bịa thêm linh kiện, điều kiện làm việc, thông số hay làm sai lệch đơn vị vật lý."
+                                      }
+                                  ],
+                         "processTasks":  [
+                                              {
+                                                  "id":  "een-p-3",
+                                                  "title":  "IC Datasheet Verification \u0026 Thermal Check Workflow",
+                                                  "scenario":  "Describe the standard engineering verification workflow for selecting a 3.3 V LDO regulator supplying 400 mA from a 5.0 V rail while keeping junction temperature below 125 °C.",
+                                                  "scenario_vi":  "Sắp xếp trình tự và viết đoạn mô tả quy trình kiểm tra Datasheet khi chọn IC ổn áp LDO 3.3 V cấp dòng 400 mA từ nguồn 5.0 V sao cho nhiệt độ tiếp giáp luôn dưới 125 °C.",
+                                                  "keySpecs":  [
+                                                                   "3.3 V",
+                                                                   "400 mA",
+                                                                   "5.0 V",
+                                                                   "125 °C"
+                                                               ],
+                                                  "steps":  [
+                                                                "First, the required output voltage of 3.3 V and maximum load current of 400 mA are identified from the system budget.",
+                                                                "Next, the input supply of 5.0 V is verified to exceed the sum of 3.3 V and the maximum dropout voltage.",
+                                                                "Then, internal power dissipation is calculated using $P_D = (5.0\\text{ V} - 3.3\\text{ V}) \\times 400\\text{ mA} = 0.68\\text{ W}$.",
+                                                                "After that, the estimated junction temperature is computed from $P_D$ and the package thermal resistance $\\theta_{JA}$.",
+                                                                "Finally, the regulator is approved for PCB layout only if the calculated junction temperature remains strictly below 125 °C."
+                                                            ],
+                                                  "modelParagraph":  "First, the required 3.3 V output rail and 400 mA maximum load current are determined from the system power budget. Next, the 5.0 V input rail is checked against the datasheet dropout voltage to guarantee stable regulation. Then, the internal power dissipation of 0.68 W is calculated across the regulator. After that, the expected junction temperature is estimated using the package thermal resistance. Finally, the component is approved for PCB layout only if the junction temperature stays strictly below the 125 °C absolute maximum rating."
+                                              }
+                                          ]
+                     },
+                     {
+                         "id":  "een-s7",
+                         "title":  "Session 7: Embedded Systems \u0026 Process Description",
+                         "title_vi":  "Session 7: Hệ thống Nhúng \u0026 Mô tả Quy trình (Embedded Systems \u0026 Process)",
+                         "summary":  "End-to-end IoT/embedded data pipelines, passive-voice process writing, sequence connectors, and sensor-to-cloud telemetry.",
+                         "summary_vi":  "Luồng xử lý dữ liệu hệ thống nhúng/IoT từ cảm biến lên đám mây, kỹ thuật viết đoạn mô tả quy trình dùng câu bị động và từ nối trình tự.",
+                         "vocabulary":  [
+                                            {
+                                                "id":  "een-v-14",
+                                                "term":  "Signal Conditioning",
+                                                "pos":  "noun phrase",
+                                                "definition":  "Analog processing (amplification, filtering, level shifting) applied to a raw sensor output before digitization by an ADC.",
+                                                "definition_vi":  "Điều hòa tín hiệu (Signal Conditioning) — bước xử lý tương tự (khuếch đại, lọc nhiễu, dịch mức áp) cho tín hiệu cảm biến thô trước khi đưa vào ADC.",
+                                                "example":  "Raw millivolt signals from the pH probe are amplified and low-pass filtered during signal conditioning before sampling.",
+                                                "conditionKeywords":  [
+                                                                          "before"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-15",
+                                                "term":  "Telemetry",
+                                                "pos":  "noun",
+                                                "definition":  "The automated measurement and wireless transmission of sensor data from remote embedded nodes to a central monitoring station.",
+                                                "definition_vi":  "Đo lường từ xa (Telemetry) — quá trình tự động thu thập và truyền không dây dữ liệu cảm biến từ nút nhúng từ xa về trạm giám sát trung tâm.",
+                                                "example":  "Encrypted telemetry packets are transmitted over Wi-Fi every $10\\text{ s}$, provided that network connectivity is available.",
+                                                "conditionKeywords":  [
+                                                                          "provided that"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-16",
+                                                "term":  "Watchdog Timer (WDT)",
+                                                "pos":  "noun phrase",
+                                                "definition":  "A hardware timer that automatically resets an embedded microcontroller if firmware hangs and fails to refresh it within a set interval.",
+                                                "definition_vi":  "Bộ định thời giám sát (Watchdog Timer) — mạch timer phần cứng tự động reset vi điều khiển nếu firmware bị treo và không làm mới đúng hạn.",
+                                                "example":  "The system shall be reset automatically by the watchdog timer if firmware fails to respond within at most $2.0\\text{ s}$.",
+                                                "conditionKeywords":  [
+                                                                          "shall",
+                                                                          "at most"
+                                                                      ]
+                                            },
+                                            {
+                                                "id":  "een-v-17",
+                                                "term":  "Threshold",
+                                                "pos":  "noun",
+                                                "definition":  "A predefined boundary value that triggers an alert, state transition, or actuation when crossed by a measured variable.",
+                                                "definition_vi":  "Ngưỡng kích hoạt (Threshold) — giá trị biên định trước mà khi đại lượng đo vượt qua sẽ kích hoạt cảnh báo hoặc cơ cấu chấp hành.",
+                                                "example":  "An alarm is triggered only if the water turbidity remains above the $5\\text{ NTU}$ threshold for at least $3$ consecutive readings.",
+                                                "conditionKeywords":  [
+                                                                          "only if",
+                                                                          "at least"
+                                                                      ]
+                                            }
+                                        ],
+                         "mcqs":  [
+                                      {
+                                          "id":  "een-7-q1",
+                                          "section":  "A1",
+                                          "type":  "mcq",
+                                          "prompt":  "[A1 — Engineering Vocabulary] Which stage amplifies and filters a weak analog sensor output before feeding it into a microcontroller\u0027s ADC?",
+                                          "options":  [
+                                                          "Signal Conditioning",
+                                                          "Clock Gating",
+                                                          "Firmware Flashing",
+                                                          "Bus Arbitration"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Raw sensors often output tiny voltages with high-frequency noise.",
+                                                        "This front-end stage prepares (\u0027conditions\u0027) the signal for the ADC."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Cảm biến thô thường cho điện áp rất nhỏ và lẫn nhiễu tần số cao.",
+                                                           "Tầng tiền xử lý này \u0027điều hòa\u0027 (condition) tín hiệu trước khi đưa vào ADC."
+                                                       ],
+                                          "explanation":  "Signal conditioning prepares raw analog sensor outputs (via amplification, filtering, and impedance matching) for accurate ADC conversion.",
+                                          "explanation_vi":  "Signal Conditioning (Điều hòa tín hiệu) khuếch đại, lọc nhiễu và phối hợp trở kháng cho tín hiệu cảm biến trước khi số hóa bằng ADC."
+                                      },
+                                      {
+                                          "id":  "een-7-q2",
+                                          "section":  "A2",
+                                          "type":  "mcq",
+                                          "prompt":  "[A2 — Technical Reading] \"If the Wi-Fi link drops, telemetry records are buffered in local flash memory and uploaded only if connectivity is restored.\" What happens during a Wi-Fi outage?",
+                                          "options":  [
+                                                          "Sensor readings are stored locally in flash memory until Wi-Fi reconnects.",
+                                                          "All sensor readings are permanently discarded.",
+                                                          "The microcontroller powers off immediately.",
+                                                          "Data is uploaded over Ethernet instead."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "\u0027buffered in local flash memory\u0027 means temporarily saved on-device.",
+                                                        "\u0027only if connectivity is restored\u0027 specifies when the upload resumes."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "\u0027buffered in local flash memory\u0027 nghĩa là lưu đệm tạm thời vào bộ nhớ Flash trên thiết bị.",
+                                                           "\u0027only if connectivity is restored\u0027 cho biết dữ liệu chỉ được tải lên khi mạng kết nối lại."
+                                                       ],
+                                          "explanation":  "During an outage, records are buffered locally in flash memory and transmitted once Wi-Fi connectivity returns.",
+                                          "explanation_vi":  "Khi mất Wi-Fi, dữ liệu được lưu đệm tại bộ nhớ Flash cục bộ và gửi lên lại ngay khi kết nối được khôi phục."
+                                      },
+                                      {
+                                          "id":  "een-7-q3",
+                                          "section":  "A3",
+                                          "type":  "mcq",
+                                          "prompt":  "[A3 — Datasheet \u0026 Spec] A smart water node sleeps for $58\\text{ s}$ at $20\\,\\mu\\text{A}$ and transmits for $2\\text{ s}$ at $100\\text{ mA}$ per $60\\text{ s}$ cycle. Which stage dominates total battery consumption?",
+                                          "options":  [
+                                                          "The $2\\text{ s}$ active transmission phase",
+                                                          "The $58\\text{ s}$ deep sleep phase",
+                                                          "Both phases consume equal charge",
+                                                          "Cannot be determined without voltage"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Compare charge $Q = I \\cdot t$: Sleep = $20\\,\\mu\\text{A} \\times 58\\text{ s} = 1.16\\text{ mC}$.",
+                                                        "Transmit = $100\\text{ mA} \\times 2\\text{ s} = 200\\text{ mC}$ — over $170\\times$ larger!"
+                                                    ],
+                                          "hints_vi":  [
+                                                           "So sánh điện lượng tiêu thụ $Q = I \\cdot t$: Ngủ = $20\\,\\mu\\text{A} \\times 58\\text{ s} = 1.16\\text{ mC}$.",
+                                                           "Truyền tin = $100\\text{ mA} \\times 2\\text{ s} = 200\\text{ mC}$ — lớn hơn gấp hơn $170$ lần!"
+                                                       ],
+                                          "explanation":  "Transmission consumes $200\\text{ mC}$ per cycle versus only $1.16\\text{ mC}$ during sleep, so active transmission dominates battery usage.",
+                                          "explanation_vi":  "Pha truyền Wi-Fi $2\\text{ s}$ tiêu thụ $200\\text{ mC}$ so với chỉ $1.16\\text{ mC}$ lúc ngủ, nên chiếm gần như toàn bộ năng lượng pin."
+                                      },
+                                      {
+                                          "id":  "een-7-q4",
+                                          "section":  "A4",
+                                          "type":  "mcq",
+                                          "prompt":  "[A4 — Technical Communication] Which set of sequence connectors creates the clearest logical flow for a 5-step embedded process description?",
+                                          "options":  [
+                                                          "First, ... Next, ... Then, ... After that, ... Finally, ...",
+                                                          "However, ... Although, ... Nevertheless, ... Yet, ... Still, ...",
+                                                          "Because, ... Since, ... Therefore, ... Thus, ... Hence, ...",
+                                                          "Maybe, ... Also, ... Plus, ... Anyway, ... Done."
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "Process descriptions require chronological/sequential transitions, not contrast (\u0027However\u0027) or casual speech (\u0027Anyway\u0027)."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Mô tả quy trình cần từ nối trình tự thời gian (Sequence Connectors), không dùng từ tương phản (\u0027However\u0027) hay văn nói (\u0027Anyway\u0027)."
+                                                       ],
+                                          "explanation":  "\u0027First, Next, Then, After that, Finally\u0027 clearly signpost chronological stages in an embedded workflow.",
+                                          "explanation_vi":  "Bộ từ nối \u0027First, Next, Then, After that, Finally\u0027 đánh dấu mạch lạc từng công đoạn theo thứ tự thời gian."
+                                      },
+                                      {
+                                          "id":  "een-7-q5",
+                                          "section":  "A4",
+                                          "type":  "mcq",
+                                          "prompt":  "[A4 — Technical Process Description / IPO Model] In a microcontroller-based water monitoring system, which stage of the IPO (Input-Process-Output) model corresponds to comparing the compensated TDS value against a preset threshold?",
+                                          "options":  [
+                                                          "Process",
+                                                          "Input",
+                                                          "Output",
+                                                          "Transduction"
+                                                      ],
+                                          "answer":  0,
+                                          "hints":  [
+                                                        "In the IPO model: Input = sensing/acquiring data; Process = computation, compensation \u0026 threshold comparison; Output = display/actuation.",
+                                                        "Comparing TDS against a threshold happens inside the microcontroller firmware."
+                                                    ],
+                                          "hints_vi":  [
+                                                           "Theo mô hình IPO (Session 7): Cảm biến đo dữ liệu là Input; vi điều khiển tính bù nhiệt \u0026 so sánh ngưỡng là Process; hiển thị OLED/cảnh báo là Output.",
+                                                           "Phép so sánh giá trị TDS với ngưỡng là bước xử lý logic bên trong vi điều khiển."
+                                                       ],
+                                          "explanation":  "In the IPO model, sensor acquisition is Input, MCU temperature compensation and threshold comparison are Process, and OLED display/alerts are Output.",
+                                          "explanation_vi":  "Theo mô hình IPO (Session 7): Cảm biến đo dữ liệu là Input, vi điều khiển tính bù nhiệt và so sánh ngưỡng là Process, hiển thị OLED/cảnh báo là Output."
+                                      }
+                                  ],
+                         "processTasks":  [
+                                              {
+                                                  "id":  "een-p-4",
+                                                  "title":  "IoT Water Quality Monitoring System (pH \u0026 Turbidity)",
+                                                  "scenario":  "Write a technical process description explaining how an ESP32-based water quality node reads pH and turbidity sensors, digitizes them with a 12-bit ADC, evaluates a 5 NTU turbidity threshold, and transmits JSON telemetry over Wi-Fi every 10 s.",
+                                                  "scenario_vi":  "Sắp xếp trình tự và viết đoạn mô tả quy trình (bằng tiếng Anh kỹ thuật) cho nút IoT ESP32 đo pH \u0026 độ đục (turbidity), số hóa bằng 12-bit ADC, so sánh ngưỡng 5 NTU và gửi gói JSON qua Wi-Fi mỗi 10 s.",
+                                                  "keySpecs":  [
+                                                                   "pH",
+                                                                   "12-bit ADC",
+                                                                   "5 NTU",
+                                                                   "10 s"
+                                                               ],
+                                                  "steps":  [
+                                                                "First, water parameters are measured continuously by the submerged pH and turbidity probes.",
+                                                                "Next, the weak analog sensor outputs are amplified and filtered by a signal conditioning circuit.",
+                                                                "Then, the conditioned signals are digitized every 10 s by the ESP32\u0027s internal 12-bit ADC.",
+                                                                "After that, the calibrated values are compared against the 5 NTU turbidity threshold to detect contamination alerts.",
+                                                                "Finally, the processed measurements are packaged into JSON telemetry and transmitted to the cloud dashboard over Wi-Fi."
+                                                            ],
+                                                  "modelParagraph":  "First, water quality parameters are measured by the submerged pH and turbidity sensors. Next, the raw analog outputs are amplified and filtered through a signal conditioning stage. Then, the conditioned signals are sampled every 10 s and digitized by the ESP32\u0027s 12-bit ADC. After that, the calibrated readings are evaluated against the 5 NTU turbidity threshold to flag abnormal conditions. Finally, the formatted telemetry data is transmitted over Wi-Fi to the remote monitoring dashboard."
+                                              }
+                                          ]
+                     }
+                 ],
+    "mockExamPool":  [
+                         {
+                             "source":  "VGU 90-Min Pool",
+                             "options":  [
+                                             "Actuator",
+                                             "Transducer",
+                                             "Oscillator",
+                                             "Attenuator"
+                                         ],
+                             "id":  "een-mock-1",
+                             "type":  "mcq",
+                             "section":  "A1",
+                             "explanation_vi":  "Actuator (Cơ cấu chấp hành) chuyển tín hiệu điều khiển điện thành tác động cơ học.",
+                             "hints_vi":  [
+                                              "Phân biệt Sensor (vật lý -\u003e điện) với Actuator (tín hiệu điện -\u003e chuyển động/tác động cơ học)."
+                                          ],
+                             "answer":  0,
+                             "explanation":  "An actuator converts electrical control signals into mechanical or physical actions (e.g., motors, solenoids, valves).",
+                             "hints":  [
+                                           "Compare sensors (physical -\u003e electrical) with actuators (electrical -\u003e physical action)."
+                                       ],
+                             "prompt":  "[A1 — Engineering Vocabulary] Which device converts an electrical control signal into mechanical motion or physical action?"
+                         },
+                         {
+                             "source":  "VGU 90-Min Pool",
+                             "options":  [
+                                             "Attenuation",
+                                             "Amplification",
+                                             "Quantization",
+                                             "Modulation"
+                                         ],
+                             "id":  "een-mock-2",
+                             "type":  "mcq",
+                             "section":  "A1",
+                             "explanation_vi":  "Attenuation (Suy hao) là sự giảm biên độ/cường độ tín hiệu dọc đường truyền.",
+                             "hints_vi":  [
+                                              "Tìm thuật ngữ trái nghĩa với Amplification (khuếch đại) — sự suy hao tín hiệu."
+                                          ],
+                             "answer":  0,
+                             "explanation":  "Attenuation refers to the loss of signal strength over distance or through a medium.",
+                             "hints":  [
+                                           "Think of the opposite of amplification (gain)."
+                                       ],
+                             "prompt":  "[A1 — Engineering Vocabulary] The unintended reduction in signal amplitude as it travels along a transmission line is called:"
+                         },
+                         {
+                             "source":  "VGU 90-Min Pool",
+                             "options":  [
+                                             "$1.65\\text{ V}$",
+                                             "$0.15\\text{ V}$",
+                                             "$3.25\\text{ V}$",
+                                             "$0.05\\text{ V}$"
+                                         ],
+                             "id":  "een-mock-3",
+                             "type":  "mcq",
+                             "section":  "A2",
+                             "explanation_vi":  "Chỉ $1.65\\text{ V}$ nằm trong vùng hoạt động bình thường.",
+                             "hints_vi":  [
+                                              "Giá trị bình thường phải nằm trong khoảng an toàn $[0.2\\text{ V}, 3.1\\text{ V}]$."
+                                          ],
+                             "answer":  0,
+                             "explanation":  "Only $1.65\\text{ V}$ lies within the normal operating window $[0.2\\text{ V}, 3.1\\text{ V}]$.",
+                             "hints":  [
+                                           "Normal readings must lie inside $[0.2\\text{ V}, 3.1\\text{ V}]$."
+                                       ],
+                             "prompt":  "[A2 — Technical Reading] \"The firmware logs an error flag whenever the sensor voltage falls below $0.2\\text{ V}$ or exceeds $3.1\\text{ V}$.\" Which reading is considered NORMAL?"
+                         },
+                         {
+                             "source":  "VGU 90-Min Pool",
+                             "options":  [
+                                             "Cause and effect / Result",
+                                             "Contrast between two ideas",
+                                             "Chronological sequence",
+                                             "Optional condition"
+                                         ],
+                             "id":  "een-mock-4",
+                             "type":  "mcq",
+                             "section":  "A2",
+                             "explanation_vi":  "\"Consequently\" biểu thị kết quả/hệ quả trực tiếp.",
+                             "hints_vi":  [
+                                              "\"Consequently\" đồng nghĩa trang trọng với \"Therefore / As a result\" (quan hệ nguyên nhân – kết quả)."
+                                          ],
+                             "answer":  0,
+                             "explanation":  "\"Consequently\" introduces a logical result or consequence of the preceding statement.",
+                             "hints":  [
+                                           "\"Consequently\" is a formal synonym for \"Therefore\" or \"As a result\"."
+                                       ],
+                             "prompt":  "[A2 — Technical Reading] \"Consequently, increasing the sampling frequency improves time resolution.\" What logical relationship does \"Consequently\" express?"
+                         },
+                         {
+                             "source":  "VGU 90-Min Pool",
+                             "options":  [
+                                             "No, a transistor or MOSFET driver stage is required to avoid damaging the MCU pin.",
+                                             "Yes, because $3.3\\text{ V}$ is sufficient to power any relay.",
+                                             "Yes, provided that the relay is switched on for less than 1 minute.",
+                                             "No, unless a $10\\text{ k}\\Omega$ pull-up resistor is added in parallel."
+                                         ],
+                             "id":  "een-mock-5",
+                             "type":  "mcq",
+                             "section":  "A3",
+                             "explanation_vi":  "Dòng $150\\text{ mA}$ vượt xa giới hạn $20\\text{ mA}$ của chân GPIO nên bắt buộc phải dùng tầng khuếch đại Transistor/MOSFET.",
+                             "hints_vi":  [
+                                              "So sánh dòng tải cần cấp ($150\\text{ mA}$) với dòng tối đa chân GPIO chịu được ($20\\text{ mA}$)."
+                                          ],
+                             "answer":  0,
+                             "explanation":  "$150\\text{ mA}$ far exceeds the $20\\text{ mA}$ GPIO limit, so an external driver transistor/MOSFET is mandatory.",
+                             "hints":  [
+                                           "Compare required load current ($150\\text{ mA}$) against the absolute pin limit ($20\\text{ mA}$)."
+                                       ],
+                             "prompt":  "[A3 — Datasheet \u0026 Spec] A GPIO pin datasheet specifies: $I_{\\text{OH(max)}} = 20\\text{ mA}$ at $V_{\\text{DD}} = 3.3\\text{ V}$. Can this pin directly drive a $150\\text{ mA}$ relay coil?"
+                         },
+                         {
+                             "source":  "VGU 90-Min Pool",
+                             "options":  [
+                                             "$1.0\\text{ mA}$",
+                                             "$0.25\\text{ mA}$",
+                                             "$0.5\\text{ mA}$",
+                                             "$2.0\\text{ mA}$"
+                                         ],
+                             "id":  "een-mock-6",
+                             "type":  "mcq",
+                             "section":  "A3",
+                             "explanation_vi":  "Điện trở song song là $5\\text{ k}\\Omega$ nên dòng nguồn là $1.0\\text{ mA}$.",
+                             "hints_vi":  [
+                                              "Điện trở tương đương song song: $R_{\\text{eq}} = 5\\text{ k}\\Omega$.",
+                                              "Dòng tổng $I = 5\\text{ V} / 5\\text{ k}\\Omega = 1.0\\text{ mA}$."
+                                          ],
+                             "answer":  0,
+                             "explanation":  "$R_{\\text{eq}} = 5\\text{ k}\\Omega$, so $I = 5\\text{ V} / 5\\text{ k}\\Omega = 1.0\\text{ mA}$.",
+                             "hints":  [
+                                           "Parallel equivalent resistance: $R_{\\text{eq}} = 10\\text{ k}\\Omega / 2 = 5\\text{ k}\\Omega$.",
+                                           "Total current: $I = 5\\text{ V} / 5\\text{ k}\\Omega = 1.0\\text{ mA}$."
+                                       ],
+                             "prompt":  "[A3 — Datasheet \u0026 Spec] Two $10\\text{ k}\\Omega$ resistors are connected in parallel across a $5\\text{ V}$ supply. What is the total current drawn from the supply?"
+                         },
+                         {
+                             "source":  "VGU 90-Min Pool",
+                             "options":  [
+                                             "Next, the digitized readings are filtered to suppress high-frequency noise.",
+                                             "Next, the digitized readings were filtering the high-frequency noise.",
+                                             "Next, we are filtering the digitized readings to suppress noise.",
+                                             "Next, the digitized readings filter to suppress high-frequency noise."
+                                         ],
+                             "id":  "een-mock-7",
+                             "type":  "mcq",
+                             "section":  "A4",
+                             "explanation_vi":  "\"are filtered\" đúng chuẩn thì hiện tại đơn dạng bị động trong mô tả quy trình kỹ thuật.",
+                             "hints_vi":  [
+                                              "Cấu trúc Hiện tại đơn Bị động: Chủ ngữ + is/are + V3/ed (\"are filtered\")."
+                                          ],
+                             "answer":  0,
+                             "explanation":  "\"are filtered\" is proper Present Simple Passive with an objective engineering tone.",
+                             "hints":  [
+                                           "Present Simple Passive follows the structure: subject + is/are + past participle (V3/ed)."
+                                       ],
+                             "prompt":  "[A4 — Technical Communication] Which sentence correctly uses Present Simple Passive for an embedded system process description?"
+                         },
+                         {
+                             "source":  "VGU 90-Min Pool",
+                             "options":  [
+                                             "The power supply shall shut down automatically if output current exceeds $2.0\\text{ A}$.",
+                                             "The power supply might turn off if there is too much current.",
+                                             "You should probably switch off the power supply when current gets high.",
+                                             "Current shouldn\u0027t really go past 2 amps or so."
+                                         ],
+                             "id":  "een-mock-8",
+                             "type":  "mcq",
+                             "section":  "A4",
+                             "explanation_vi":  "Tiêu chuẩn IEEE dùng \"shall\" đi kèm giá trị số và đơn vị chính xác.",
+                             "hints_vi":  [
+                                              "Chọn câu có \"shall\" (bắt buộc) + ngưỡng số chính xác + đơn vị SI ($2.0\\text{ A}$) + văn phong khách quan."
+                                          ],
+                             "answer":  0,
+                             "explanation":  "IEEE-compliant specs use \"shall\" with exact quantitative thresholds and SI units.",
+                             "hints":  [
+                                           "Look for \"shall\" + exact numerical threshold + SI unit + objective tone."
+                                       ],
+                             "prompt":  "[A4 — Technical Communication] When documenting a safety requirement in a lab specification, which wording is unambiguous and IEEE-compliant?"
+                         }
+                     ]
 }

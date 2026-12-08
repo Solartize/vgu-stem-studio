@@ -167,6 +167,12 @@
           <button id="tab-btn-3" class="mode-tab" data-tab="quiz" role="tab" aria-selected="false">
             <span class="tab-icon">✓</span> <span class="tab-label">Practice Quiz</span>
           </button>
+          <button id="tab-btn-4" class="mode-tab" data-tab="random-practice" role="tab" aria-selected="false">
+            <span class="tab-icon">⇄</span> <span class="tab-label">Random Exercises</span>
+          </button>
+          <button id="tab-btn-5" class="mode-tab" data-tab="mock-exam" role="tab" aria-selected="false">
+            <span class="tab-icon">⏱</span> <span class="tab-label">Mock Exam</span>
+          </button>
         </div>
       </section>
 
@@ -239,6 +245,20 @@
         <div id="een-exam-bar" class="een-exam-bar" hidden></div>
 
         <div id="quiz-stage" class="quiz-stage"></div>
+      </section>
+
+      <!-- ==================== TAB 4: RANDOM EXERCISES ==================== -->
+      <section id="panel-random-practice" class="tab-panel" role="tabpanel">
+        <div class="rnd-header-row">
+          <div id="random-controls-bar" class="rnd-controls-bar"></div>
+          <div id="random-progress-meta" class="mono-stat"></div>
+        </div>
+        <div id="random-stage" class="quiz-stage"></div>
+      </section>
+
+      <!-- ==================== TAB 5: MOCK EXAM ==================== -->
+      <section id="panel-mock-exam" class="tab-panel" role="tabpanel">
+        <div id="mock-exam-root" class="mock-exam-root"></div>
       </section>
     </main>
   </div>

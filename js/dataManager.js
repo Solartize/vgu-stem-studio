@@ -76,6 +76,60 @@ export const I18N = {
     tabGlossary: 'Glossary & Flashcards',
     tabProcess: 'Process Builder',
     tabExam: 'Exam Practice (A1–A4)',
+    tabRandom: 'Random Exercises',
+    tabMockExam: 'Mock Exam',
+    // Random Exercises
+    rndScopeLabel: 'Scope',
+    rndScopeChapter: 'Current Chapter',
+    rndScopeAll: 'All Chapters Mixed',
+    rndCountLabel: 'Set Size',
+    rndCountAll: 'All',
+    rndCountN: '{n} Questions',
+    rndShuffleBtn: '↻ Shuffle New Set',
+    rndSourceBadge: 'Source: {src}',
+    rndEmptyTitle: 'No exercises available for this scope',
+    rndEmptyDesc: 'Try switching to "All Chapters Mixed" or importing exercises via JSON.',
+    rndCompleteTitle: 'Random Set Complete',
+    rndNewSetBtn: 'Shuffle Another Set',
+    // Mock Exam
+    mockLobbyBadge: 'VGU Official Exam Simulation',
+    mockSubjectLabel: 'Subject',
+    mockCountLabel: 'Exam Length',
+    mockDurationLabel: 'Time Limit',
+    mockMinutes: '{m} minutes',
+    mockQuestionsCount: '{n} questions',
+    mockTimerToggleLabel: 'Enable Countdown Timer',
+    mockTimerToggleHint: 'Auto-submits when time expires. Hints & explanations stay hidden during the exam.',
+    mockStartBtn: 'Start Random Mock Exam',
+    mockPoolInfo: 'Exam Bank: {pool} verified questions (randomized questions & shuffled options each attempt)',
+    mockTimeLeft: 'Time Left',
+    mockUntimed: 'Untimed Mode',
+    mockQuestionGrid: 'Question Navigator',
+    mockFlagBtn: '⚑ Flag for Review',
+    mockUnflagBtn: '⚑ Flagged',
+    mockPrevBtn: '← Previous',
+    mockNextBtn: 'Next →',
+    mockSubmitBtn: 'Submit Exam',
+    mockConfirmUnanswered: 'You still have {n} unanswered question(s). Are you sure you want to submit the exam?',
+    mockConfirmSubmit: 'Submit your exam now and view your score?',
+    mockTimeUpMsg: 'Time is up! Your exam has been submitted automatically.',
+    mockResultBadge: 'Mock Exam Result',
+    mockPassed: 'PASS (VGU Standard ≥ 5.0)',
+    mockFailed: 'NEEDS REVIEW (< 5.0)',
+    mockScore100: 'Score (100-pt)',
+    mockScore10: 'VGU Grade (10-pt)',
+    mockCorrectCount: 'Correct / Wrong',
+    mockTimeUsed: 'Time Used',
+    mockGenerateNewBtn: '↻ Generate New Exam',
+    mockBackLobbyBtn: 'Back to Exam Lobby',
+    mockMistakesSynced: '{n} missed question(s) were automatically added to "Review Mistakes".',
+    mockReviewHeading: 'Detailed Question-by-Question Review',
+    mockYourAnswer: 'Your answer:',
+    mockCorrectAnswer: 'Correct answer:',
+    mockNotAnswered: '(Not answered)',
+    mockLegendAnswered: 'Answered',
+    mockLegendFlagged: 'Flagged',
+    mockLegendEmpty: 'Unanswered',
     markChapterReviewed: 'Mark Chapter Reviewed',
     chapterReviewed: '✓ Chapter Reviewed',
     markSessionReviewed: 'Mark Session Reviewed',
@@ -302,6 +356,60 @@ export const I18N = {
     tabGlossary: 'Từ Vựng & Flashcards',
     tabProcess: 'Mô Tả Quy Trình',
     tabExam: 'Luyện Đề (A1–A4)',
+    tabRandom: 'Bài tập Ngẫu nhiên',
+    tabMockExam: 'Thi thử',
+    // Random Exercises
+    rndScopeLabel: 'Phạm vi',
+    rndScopeChapter: 'Chương hiện tại',
+    rndScopeAll: 'Tổng hợp tất cả các chương',
+    rndCountLabel: 'Số câu',
+    rndCountAll: 'Toàn bộ',
+    rndCountN: '{n} câu',
+    rndShuffleBtn: '↻ Bốc bộ câu hỏi mới',
+    rndSourceBadge: 'Nguồn: {src}',
+    rndEmptyTitle: 'Chưa có bài tập cho phạm vi này',
+    rndEmptyDesc: 'Hãy chuyển sang "Tổng hợp tất cả các chương" hoặc nhập thêm bài tập từ JSON.',
+    rndCompleteTitle: 'Hoàn thành bộ bài tập ngẫu nhiên',
+    rndNewSetBtn: 'Bốc bộ câu hỏi mới',
+    // Mock Exam
+    mockLobbyBadge: 'Mô phỏng Đề thi Chuẩn VGU',
+    mockSubjectLabel: 'Môn thi',
+    mockCountLabel: 'Số câu hỏi',
+    mockDurationLabel: 'Thời gian làm bài',
+    mockMinutes: '{m} phút',
+    mockQuestionsCount: '{n} câu',
+    mockTimerToggleLabel: 'Bật đồng hồ đếm ngược',
+    mockTimerToggleHint: 'Tự động nộp bài khi hết giờ. Toàn bộ gợi ý & lời giải được ẩn trong lúc thi.',
+    mockStartBtn: 'Bắt đầu thi thử (Start Random Mock Exam)',
+    mockPoolInfo: 'Ngân hàng đề: {pool} câu chuẩn VGU (bốc ngẫu nhiên câu hỏi & xáo trộn đáp án mỗi lượt)',
+    mockTimeLeft: 'Còn lại',
+    mockUntimed: 'Không giới hạn giờ',
+    mockQuestionGrid: 'Bảng điều hướng câu hỏi',
+    mockFlagBtn: '⚑ Gắn cờ xem lại',
+    mockUnflagBtn: '⚑ Đã gắn cờ',
+    mockPrevBtn: '← Câu trước',
+    mockNextBtn: 'Câu tiếp →',
+    mockSubmitBtn: 'Nộp bài (Submit Exam)',
+    mockConfirmUnanswered: 'Bạn vẫn còn {n} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài không?',
+    mockConfirmSubmit: 'Xác nhận nộp bài thi và chấm điểm ngay?',
+    mockTimeUpMsg: 'Hết giờ làm bài! Hệ thống đã tự động nộp bài của bạn.',
+    mockResultBadge: 'Kết quả Thi thử',
+    mockPassed: 'ĐẠT (Chuẩn VGU ≥ 5.0)',
+    mockFailed: 'CHƯA ĐẠT (< 5.0)',
+    mockScore100: 'Thang 100 điểm',
+    mockScore10: 'Quy đổi thang 10 VGU',
+    mockCorrectCount: 'Đúng / Sai',
+    mockTimeUsed: 'Thời gian hoàn thành',
+    mockGenerateNewBtn: '↻ Thi thử đề mới (Generate New Exam)',
+    mockBackLobbyBtn: 'Về sảnh chờ phòng thi',
+    mockMistakesSynced: 'Đã tự động lưu {n} câu làm sai vào mục "Ôn câu làm sai" để ôn lại.',
+    mockReviewHeading: 'Giải chi tiết từng câu hỏi',
+    mockYourAnswer: 'Đáp án bạn chọn:',
+    mockCorrectAnswer: 'Đáp án đúng:',
+    mockNotAnswered: '(Chưa trả lời)',
+    mockLegendAnswered: 'Đã làm',
+    mockLegendFlagged: 'Gắn cờ',
+    mockLegendEmpty: 'Chưa làm',
     markChapterReviewed: 'Đánh dấu đã ôn chương',
     chapterReviewed: '✓ Đã ôn xong chương',
     markSessionReviewed: 'Đánh dấu đã ôn Session',
@@ -592,10 +700,26 @@ export class DataManager {
 
     const saved = this.loadSavedCurriculum();
     if (saved) {
-      // Ensure every subject key exists even if a partial save occurred
+      // Ensure every subject key exists and backfill new mockExamPool / summerExercises if missing
       this.curriculum = {};
       for (const key of ALL_SUBJECT_KEYS) {
-        this.curriculum[key] = saved[key] || structuredClone(this.defaults[key]);
+        if (saved[key]) {
+          const subj = saved[key];
+          if (!Array.isArray(subj.mockExamPool) && Array.isArray(this.defaults[key]?.mockExamPool)) {
+            subj.mockExamPool = structuredClone(this.defaults[key].mockExamPool);
+          }
+          if (Array.isArray(subj.chapters) && Array.isArray(this.defaults[key]?.chapters)) {
+            for (const defCh of this.defaults[key].chapters) {
+              const targetCh = subj.chapters.find((c) => c.id === defCh.id);
+              if (targetCh && !Array.isArray(targetCh.summerExercises) && Array.isArray(defCh.summerExercises)) {
+                targetCh.summerExercises = structuredClone(defCh.summerExercises);
+              }
+            }
+          }
+          this.curriculum[key] = subj;
+        } else {
+          this.curriculum[key] = structuredClone(this.defaults[key]);
+        }
       }
     } else {
       this.curriculum = structuredClone(this.defaults);
@@ -673,6 +797,114 @@ export class DataManager {
     return [];
   }
 
+  /**
+   * Retrieve Random Exercise pool for a subject/chapter.
+   * For Calculus 1, prioritizes `summerExercises` (Summer 2026) with fallback to `questions`.
+   */
+  getRandomExercisePool(subjectId, chapterId, scope = 'chapter') {
+    const subject = this.getSubject(subjectId);
+    if (!subject) return [];
+
+    const chapters =
+      scope === 'all'
+        ? subject.chapters
+        : [this.getChapter(subjectId, chapterId)].filter(Boolean);
+
+    const entries = [];
+    for (const ch of chapters) {
+      let list = [];
+      if (subjectId === 'calculus' && Array.isArray(ch.summerExercises) && ch.summerExercises.length > 0) {
+        list = ch.summerExercises;
+      } else {
+        list = this.getChapterQuestions(ch);
+      }
+
+      for (const q of list) {
+        entries.push({
+          subjectId,
+          chapterId: ch.id,
+          chapterTitle: ch.title,
+          chapterObj: ch,
+          question: q,
+        });
+      }
+    }
+    return entries;
+  }
+
+  /**
+   * Retrieve the Mock Exam bank for a subject.
+   * - Calculus 1: 22-question official ECE 2024 & 2025 pool (`mockExamPool`).
+   * - Other 3 subjects: merged `mockExamPool` + all chapter questions (deduplicated).
+   */
+  getMockExamPool(subjectId) {
+    const subject = this.getSubject(subjectId);
+    if (!subject) return [];
+
+    const pool = [];
+    const seen = new Set();
+
+    const addEntry = (q, chapterId, chapterObj) => {
+      if (!q || !q.id || seen.has(q.id)) return;
+      seen.add(q.id);
+      pool.push({
+        subjectId,
+        chapterId: chapterId || 'mock-exam',
+        chapterObj: chapterObj || null,
+        question: q,
+      });
+    };
+
+    if (Array.isArray(subject.mockExamPool)) {
+      for (const q of subject.mockExamPool) {
+        addEntry(q, 'mock-exam', null);
+      }
+    }
+
+    // For non-Calculus subjects (or if mockExamPool is small), also merge chapter questions
+    if (subjectId !== 'calculus' || pool.length < 11) {
+      for (const ch of subject.chapters || []) {
+        for (const q of this.getChapterQuestions(ch)) {
+          addEntry(q, ch.id, ch);
+        }
+      }
+    }
+
+    return pool;
+  }
+
+  /**
+   * Find any question by ID across a subject's chapter questions, summerExercises, and mockExamPool.
+   */
+  findQuestionById(subjectId, chapterId, questionId) {
+    const subject = this.getSubject(subjectId);
+    if (!subject) return null;
+
+    // 1. Check specific chapter first
+    const ch = subject.chapters?.find((c) => c.id === chapterId);
+    if (ch) {
+      const found =
+        this.getChapterQuestions(ch).find((q) => q.id === questionId) ||
+        (ch.summerExercises || []).find((q) => q.id === questionId);
+      if (found) return { chapter: ch, question: found };
+    }
+
+    // 2. Check mockExamPool
+    if (Array.isArray(subject.mockExamPool)) {
+      const mockQ = subject.mockExamPool.find((q) => q.id === questionId);
+      if (mockQ) return { chapter: null, question: mockQ };
+    }
+
+    // 3. Fallback scan all chapters
+    for (const c of subject.chapters || []) {
+      const found =
+        this.getChapterQuestions(c).find((q) => q.id === questionId) ||
+        (c.summerExercises || []).find((q) => q.id === questionId);
+      if (found) return { chapter: c, question: found };
+    }
+    return null;
+  }
+
   /* ==================== VOCABULARY & PROCESS TASK PROGRESS ==================== */
 
   getVocabStatus(vocabId) {
@@ -740,15 +972,13 @@ export class DataManager {
     const valid = [];
     for (const entry of this.progress.wrongQuestions) {
       if (subjectFilter && entry.subjectId !== subjectFilter) continue;
-      const chapter = this.getChapter(entry.subjectId, entry.chapterId);
-      if (!chapter) continue;
-      const question = this.getChapterQuestions(chapter).find((q) => q.id === entry.questionId);
-      if (question) {
+      const resolved = this.findQuestionById(entry.subjectId, entry.chapterId, entry.questionId);
+      if (resolved) {
         valid.push({
           ...entry,
           subjectName: this.curriculum[entry.subjectId]?.name || entry.subjectId,
-          chapterTitle: chapter.title,
-          question,
+          chapterTitle: resolved.chapter ? resolved.chapter.title : (resolved.question.source || 'Mock Exam'),
+          question: resolved.question,
         });
       }
     }
