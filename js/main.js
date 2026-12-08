@@ -111,7 +111,14 @@ class StemStudioApp {
     try {
       const raw = localStorage.getItem(STATE_KEY);
       if (!raw) return fallback;
-      const merged = { ...fallback, ...JSON.parse(raw) };
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return fallback;
+      }
+      const merged = { ...fallback, ...parsed };
+      if (typeof merged.subjectId !== 'string' || !merged.subjectId) {
+        merged.subjectId = fallback.subjectId;
+      }
       if (!VALID_TABS.has(merged.activeTab)) {
         merged.activeTab = 'formulas';
       }
@@ -122,7 +129,11 @@ class StemStudioApp {
   }
 
   saveNavState() {
-    localStorage.setItem(STATE_KEY, JSON.stringify(this.state));
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify(this.state));
+    } catch {
+      // ignore storage errors
+    }
   }
 
   async init() {
@@ -139,6 +150,10 @@ class StemStudioApp {
     this.bindEvents();
     this.syncStaticI18n();
     this.syncGistConfigUI();
+    if (!this.dataManager.getSubject(this.state.subjectId)) {
+      this.state.subjectId = 'physics';
+      this.state.chapterId = null;
+    }
     this.selectSubject(this.state.subjectId, this.state.chapterId);
     this.switchTab(this.state.activeTab);
 

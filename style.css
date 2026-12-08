@@ -965,6 +965,8 @@ input[type="range"]::-webkit-slider-thumb {
 /* ==================== PRACTICE & QUIZ CARDS ==================== */
 .quiz-mode-pills {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -1929,6 +1931,7 @@ input[type="range"]::-webkit-slider-thumb {
   justify-content: space-between;
   gap: 12px;
   flex: 1;
+  min-width: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -2263,5 +2266,20 @@ input[type="range"]::-webkit-slider-thumb {
 
   .mock-stats-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .mode-tab {
+    min-width: 0;
+    padding: 8px 6px;
+    font-size: 0.76rem;
+    text-align: center;
   }
 }

@@ -355,7 +355,7 @@ export class RandomPracticeEngine {
 
     const subjObj = this.dataManager.getSubject(item.subjectId);
     const subjLabel = subjObj ? loc(subjObj, 'name') : item.subjectName || '';
-    const chObj = this.dataManager.getChapter(item.subjectId, item.chapterId);
+    const chObj = subjObj?.chapters?.find((c) => c.id === item.chapterId) || null;
     const chLabel = chObj ? loc(chObj, 'title') : item.chapterTitle || '';
 
     const hintsHtml =
@@ -683,6 +683,7 @@ export class MockExamEngine {
     this.stopTimer();
     const cfg = this.getExamConfig(this.subjectId);
     const pool = this.dataManager.getMockExamPool(this.subjectId);
+    if (!pool.length) return;
 
     let selected = [];
 
@@ -943,8 +944,8 @@ export class MockExamEngine {
       <div class="mock-room-header">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <span class="pill">${t('questionCounter', { cur: this.currentIndex + 1, total })}</span>
-          ${q.section ? `<span class="tag">Section ${q.section}</span>` : ''}
-          ${q.source ? `<span class="tag">${q.source}</span>` : ''}
+          ${q.section ? `<span class="tag">Section ${this.escapeHtml(q.section)}</span>` : ''}
+          ${q.source ? `<span class="tag">${this.escapeHtml(q.source)}</span>` : ''}
         </div>
 
         <div class="mock-timer-box">
@@ -1128,9 +1129,9 @@ export class MockExamEngine {
               correctAnsText = `${String.fromCharCode(65 + q.answer)}. ${options[q.answer] || ''}`;
             } else {
               if (userAns !== undefined && String(userAns).trim() !== '') {
-                yourAnsText = `${userAns}${q.unit ? ' ' + q.unit : ''}`;
+                yourAnsText = `${this.escapeHtml(userAns)}${q.unit ? ' ' + this.escapeHtml(q.unit) : ''}`;
               }
-              correctAnsText = `${q.answer}${q.unit ? ' ' + q.unit : ''}`;
+              correctAnsText = `${this.escapeHtml(q.answer)}${q.unit ? ' ' + this.escapeHtml(q.unit) : ''}`;
             }
 
             return `
@@ -1138,7 +1139,7 @@ export class MockExamEngine {
                 <div class="quiz-card-top">
                   <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                     <span class="quiz-type-badge">Q${idx + 1} · ${isRight ? '✓' : '✕'}</span>
-                    ${q.source ? `<span class="tag">${q.source}</span>` : ''}
+                    ${q.source ? `<span class="tag">${this.escapeHtml(q.source)}</span>` : ''}
                   </div>
                 </div>
                 <div class="quiz-prompt">${promptText}</div>
@@ -1169,5 +1170,13 @@ export class MockExamEngine {
       this.phase = 'lobby';
       this.render();
     });
+  }
+
+  escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 }

@@ -750,11 +750,15 @@ export class DataManager {
   }
 
   saveCustomAdditions() {
-    localStorage.setItem(
-      STORAGE_KEYS.CUSTOM_ADDITIONS,
-      JSON.stringify(this.customCurriculumAdditions)
-    );
-    localStorage.setItem(STORAGE_KEYS.CURRICULUM_VERSION, String(CURRICULUM_VERSION));
+    try {
+      localStorage.setItem(
+        STORAGE_KEYS.CUSTOM_ADDITIONS,
+        JSON.stringify(this.customCurriculumAdditions)
+      );
+      localStorage.setItem(STORAGE_KEYS.CURRICULUM_VERSION, String(CURRICULUM_VERSION));
+    } catch (err) {
+      console.warn('Could not save customCurriculumAdditions to localStorage:', err);
+    }
   }
 
   /**
@@ -1051,7 +1055,11 @@ export class DataManager {
   }
 
   saveProgress() {
-    localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(this.progress));
+    try {
+      localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(this.progress));
+    } catch (err) {
+      console.warn('Could not save progress to localStorage:', err);
+    }
   }
 
   getSubject(subjectId) {
@@ -1080,7 +1088,20 @@ export class DataManager {
   }
 
   /**
-   * Retrieve Random Exercise pool for a subject/chapter.
+   * Helper: Retrieve active practice questions for a chapter.
+   * Prioritizes `summerExercises` when present (e.g., Calculus 1 Summer 2026 pool),
+   * falling back to `questions` / `mcqs`.
+   */
+  getChapterPracticeQuestions(chapter) {
+    if (!chapter) return [];
+    if (Array.isArray(chapter.summerExercises) && chapter.summerExercises.length > 0) {
+      return chapter.summerExercises;
+    }
+    return this.getChapterQuestions(chapter);
+  }
+
+  /**
+   * Retrieve Random Exercise pool for a subject/chapter (deduplicated by question ID).
    * For Calculus 1, prioritizes `summerExercises` (Summer 2026) with fallback to `questions`.
    */
   getRandomExercisePool(subjectId, chapterId, scope = 'chapter') {
@@ -1093,15 +1114,16 @@ export class DataManager {
         : [this.getChapter(subjectId, chapterId)].filter(Boolean);
 
     const entries = [];
+    const seen = new Set();
     for (const ch of chapters) {
-      let list = [];
-      if (subjectId === 'calculus' && Array.isArray(ch.summerExercises) && ch.summerExercises.length > 0) {
-        list = ch.summerExercises;
-      } else {
-        list = this.getChapterQuestions(ch);
-      }
+      const list =
+        subjectId === 'calculus'
+          ? this.getChapterPracticeQuestions(ch)
+          : this.getChapterQuestions(ch);
 
       for (const q of list) {
+        if (!q || !q.id || seen.has(q.id)) continue;
+        seen.add(q.id);
         entries.push({
           subjectId,
           chapterId: ch.id,
@@ -1296,7 +1318,7 @@ export class DataManager {
       totalItems += 1; // Chapter / session review
       if (this.isChapterReviewed(ch.id)) completedItems += 1;
 
-      const qs = this.getChapterQuestions(ch);
+      const qs = this.getChapterPracticeQuestions(ch);
       totalItems += qs.length;
       for (const q of qs) {
         if (this.progress.correctQuestions.includes(q.id)) {
@@ -1326,7 +1348,7 @@ export class DataManager {
   }
 
   getChapterQuestionStats(chapter) {
-    const qs = this.getChapterQuestions(chapter);
+    const qs = this.getChapterPracticeQuestions(chapter);
     const total = qs.length;
     const solved = qs.filter((q) =>
       this.progress.correctQuestions.includes(q.id)
@@ -1461,8 +1483,12 @@ export class DataManager {
   }
 
   resetToDefaults() {
-    localStorage.removeItem(STORAGE_KEYS.CURRICULUM);
-    localStorage.removeItem(STORAGE_KEYS.CUSTOM_ADDITIONS);
+    try {
+      localStorage.removeItem(STORAGE_KEYS.CURRICULUM);
+      localStorage.removeItem(STORAGE_KEYS.CUSTOM_ADDITIONS);
+    } catch {
+      // ignore storage errors
+    }
     this.customCurriculumAdditions = {};
     this.curriculum = structuredClone(this.defaults);
     return this.curriculum;
@@ -1503,12 +1529,20 @@ export class DataManager {
       gistId: typeof gistId === 'string' ? gistId.trim() : this.gistConfig.gistId,
       autoPull: typeof autoPull === 'boolean' ? autoPull : this.gistConfig.autoPull,
     };
-    localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+    try {
+      localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+    } catch {
+      // ignore storage errors
+    }
     return this.getGistConfig();
   }
 
   clearGistConfig() {
-    localStorage.removeItem(STORAGE_KEYS.GIST_CONFIG);
+    try {
+      localStorage.removeItem(STORAGE_KEYS.GIST_CONFIG);
+    } catch {
+      // ignore storage errors
+    }
     this.gistConfig = { token: '', gistId: '', autoPull: false, lastSynced: '' };
     return this.getGistConfig();
   }
@@ -1608,7 +1642,11 @@ export class DataManager {
     const syncedTime = this.formatSyncTimestamp();
     this.gistConfig.gistId = result.id || existingId;
     this.gistConfig.lastSynced = syncedTime;
-    localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+    try {
+      localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+    } catch {
+      // ignore storage errors
+    }
 
     return {
       gistId: this.gistConfig.gistId,
@@ -1772,7 +1810,11 @@ export class DataManager {
 
     const syncedTime = this.formatSyncTimestamp();
     this.gistConfig.lastSynced = syncedTime;
-    localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+    try {
+      localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+    } catch {
+      // ignore storage errors
+    }
 
     return { lastSynced: syncedTime };
   }
