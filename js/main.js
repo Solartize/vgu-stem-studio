@@ -19,8 +19,11 @@ class StemStudioApp {
     this.state = this.loadNavState();
 
     // DOM References
+    this.appShell = document.querySelector('.app-shell');
     this.sidebar = document.getElementById('sidebar');
     this.backdrop = document.getElementById('sidebar-backdrop');
+    this.btnCloseSidebar = document.getElementById('btn-close-sidebar');
+    this.btnReopenSidebar = document.getElementById('btn-reopen-sidebar');
     this.chapterListEl = document.getElementById('chapter-list');
     this.subjectProgressText = document.getElementById('subject-progress-text');
     this.subjectProgressFill = document.getElementById('subject-progress-fill');
@@ -109,6 +112,7 @@ class StemStudioApp {
       subjectId: 'physics',
       chapterId: 'phy-lec-1',
       activeTab: 'formulas',
+      sidebarCollapsed: false,
     };
     try {
       const raw = localStorage.getItem(STATE_KEY);
@@ -127,6 +131,7 @@ class StemStudioApp {
             ? parsed.chapterId
             : fallback.chapterId,
         activeTab: VALID_TABS.has(parsed.activeTab) ? parsed.activeTab : fallback.activeTab,
+        sidebarCollapsed: Boolean(parsed.sidebarCollapsed),
       };
       return merged;
     } catch {
@@ -154,6 +159,7 @@ class StemStudioApp {
     }
 
     this.bindEvents();
+    this.applySidebarState({ notifyResize: false });
     this.syncStaticI18n();
     this.syncGistConfigUI();
     if (!this.dataManager.getSubject(this.state.subjectId)) {
@@ -220,6 +226,16 @@ class StemStudioApp {
     if (this.gistIdInput) {
       this.gistIdInput.placeholder = t('gistIdPlaceholder');
     }
+    if (this.btnCloseSidebar) {
+      const closeLabel = t('closeSidebarLabel');
+      this.btnCloseSidebar.setAttribute('aria-label', closeLabel);
+      this.btnCloseSidebar.title = closeLabel;
+    }
+    if (this.btnReopenSidebar) {
+      const openLabel = t('openSidebarLabel');
+      this.btnReopenSidebar.setAttribute('aria-label', openLabel);
+      this.btnReopenSidebar.title = openLabel;
+    }
     this.updateGistStatusDisplay();
   }
 
@@ -272,14 +288,30 @@ class StemStudioApp {
       this.closeMobileSidebar();
     });
 
-    // Mobile Drawer
+    // Sidebar Toggle (Desktop collapse + Mobile drawer)
     document.getElementById('btn-open-sidebar').addEventListener('click', () => {
       this.sidebar.classList.add('open');
       this.backdrop.classList.add('visible');
     });
-    document.getElementById('btn-close-sidebar').addEventListener('click', () => {
-      this.closeMobileSidebar();
-    });
+    if (this.btnCloseSidebar) {
+      this.btnCloseSidebar.addEventListener('click', () => {
+        if (window.innerWidth <= 900) {
+          this.closeMobileSidebar();
+        } else {
+          this.setSidebarCollapsed(true);
+        }
+      });
+    }
+    if (this.btnReopenSidebar) {
+      this.btnReopenSidebar.addEventListener('click', () => {
+        if (window.innerWidth <= 900) {
+          this.sidebar.classList.add('open');
+          this.backdrop.classList.add('visible');
+        } else {
+          this.setSidebarCollapsed(false);
+        }
+      });
+    }
     this.backdrop.addEventListener('click', () => this.closeMobileSidebar());
 
     // JSON Import/Backup & Cloud Sync Modal
@@ -415,6 +447,20 @@ class StemStudioApp {
     this.backdrop.classList.remove('visible');
   }
 
+  applySidebarState({ notifyResize = true } = {}) {
+    if (!this.appShell) return;
+    this.appShell.classList.toggle('sidebar-collapsed', Boolean(this.state.sidebarCollapsed));
+    if (notifyResize) {
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 280);
+    }
+  }
+
+  setSidebarCollapsed(collapsed) {
+    this.state.sidebarCollapsed = Boolean(collapsed);
+    this.saveNavState();
+    this.applySidebarState({ notifyResize: true });
+  }
+
   /* ==================== NAVIGATION ==================== */
 
   selectSubject(subjectId, preferredChapterId = null) {
@@ -520,6 +566,10 @@ class StemStudioApp {
       this.visualizer.pause();
     }
 
+    if (safeTab !== 'random-practice') {
+      this.randomPractice.stopQuestionTimer();
+    }
+
     if (safeTab === 'formulas') {
       renderMath(isEen ? this.eenGlossaryView : this.formulaGridEl);
     } else if (safeTab === 'random-practice') {
@@ -563,7 +613,11 @@ class StemStudioApp {
     this.renderChapterList();
     this.renderActiveChapter({ preserveQuizState: false });
 
-    if (this.randomPractice.mode === 'wrong' || this.randomPractice.mode === 'saved') {
+    if (
+      this.randomPractice.mode === 'wrong' ||
+      this.randomPractice.mode === 'saved' ||
+      this.randomPractice.mode === 'unanswered'
+    ) {
       this.randomPractice.generateNewSet();
     } else if (this.state.activeTab === 'random-practice') {
       this.randomPractice.refreshLanguage();

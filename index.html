@@ -34,15 +34,15 @@
   ></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 
   <!-- Cache-busting Import Map for ES Modules -->
   <script type="importmap">
     {
       "imports": {
-        "./js/dataManager.js": "./js/dataManager.js?v=8",
-        "./js/quiz.js": "./js/quiz.js?v=8",
-        "./js/visualizer.js": "./js/visualizer.js?v=8"
+        "./js/dataManager.js": "./js/dataManager.js?v=9",
+        "./js/quiz.js": "./js/quiz.js?v=9",
+        "./js/visualizer.js": "./js/visualizer.js?v=9"
       }
     }
   </script>
@@ -66,7 +66,7 @@
           <h1>VGU STEM Studio</h1>
           <span data-i18n="brandSubtitle">ECE Engineering Hub</span>
         </div>
-        <button id="btn-close-sidebar" class="icon-btn mobile-only" aria-label="Close menu">
+        <button id="btn-close-sidebar" class="icon-btn sidebar-close-btn" aria-label="Close sidebar" title="Close sidebar">
           ✕
         </button>
       </div>
@@ -167,6 +167,9 @@
       <section class="workspace-header">
         <div class="header-info">
           <div class="header-eyebrow">
+            <button id="btn-reopen-sidebar" class="icon-btn reopen-sidebar-btn" aria-label="Open sidebar" title="Open sidebar">
+              ☰
+            </button>
             <span id="subject-code-pill" class="pill">ECE-PHY101</span>
             <span id="subject-name-crumb" class="crumb">Physics 1</span>
           </div>
@@ -424,6 +427,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Entry Point -->
-  <script type="module" src="js/main.js?v=8"></script>
+  <script type="module" src="js/main.js?v=9"></script>
 </body>
 </html>

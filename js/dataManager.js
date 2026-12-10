@@ -6,12 +6,13 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 8;
+const CURRICULUM_VERSION = 9;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
   'wrongAnswers',
   'savedQuestions',
+  'skippedQuestions',
   'masteredFormulas',
   'flashcardProgress',
   'quizStats',
@@ -98,7 +99,19 @@ export const I18N = {
     rndScopeAll: 'All Chapters Mixed',
     rndScopeWrong: 'Review Mistakes',
     rndScopeSaved: 'Saved',
+    rndScopeUnanswered: 'Unanswered',
     rndPracticeMode: 'Random Set',
+    rndTimerToggle: 'Timer (2m/q)',
+    rndTimeUpBanner: "⏱ Time's up!",
+    skipBtn: 'Skip',
+    toastQuestionSkipped: 'Skipped — saved to Unanswered.',
+    toastTimeUp: "Time's up! Added to Unanswered for later review.",
+    noUnansweredTitle: 'No unanswered or skipped questions!',
+    noUnansweredDesc: 'All skipped or timed-out questions in this subject have been cleared.',
+    noUnansweredChapterDesc: 'No unanswered questions in this chapter! Switch Scope to "All Chapters Mixed" or keep practicing.',
+    unansweredReviewComplete: 'Unanswered Questions Review Complete',
+    closeSidebarLabel: 'Close sidebar',
+    openSidebarLabel: 'Open sidebar',
     bookmarkSave: 'Save',
     bookmarkSaved: 'Saved',
     toastQuestionSaved: 'Question saved to bookmarks!',
@@ -391,7 +404,19 @@ export const I18N = {
     rndScopeAll: 'Tổng hợp tất cả các chương',
     rndScopeWrong: 'Ôn tập câu làm sai',
     rndScopeSaved: 'Câu đã lưu',
+    rndScopeUnanswered: 'Câu chưa làm',
     rndPracticeMode: 'Luyện ngẫu nhiên',
+    rndTimerToggle: 'Bấm giờ (2p/câu)',
+    rndTimeUpBanner: '⏱ Hết giờ!',
+    skipBtn: 'Bỏ qua',
+    toastQuestionSkipped: 'Đã bỏ qua — lưu vào Câu chưa làm.',
+    toastTimeUp: 'Hết giờ! Câu hỏi đã được lưu vào Câu chưa làm để ôn lại sau.',
+    noUnansweredTitle: 'Không có câu chưa làm nào!',
+    noUnansweredDesc: 'Bạn đã giải xong toàn bộ câu bỏ qua hoặc hết giờ trong môn này.',
+    noUnansweredChapterDesc: 'Không có câu chưa làm nào trong chương này! Hãy chuyển Phạm vi sang "Tổng hợp tất cả các chương" hoặc tiếp tục luyện tập.',
+    unansweredReviewComplete: 'Hoàn thành ôn câu chưa làm',
+    closeSidebarLabel: 'Đóng thanh bên',
+    openSidebarLabel: 'Mở thanh bên',
     bookmarkSave: 'Lưu câu này',
     bookmarkSaved: 'Đã lưu',
     toastQuestionSaved: 'Đã lưu câu hỏi vào danh sách quan trọng!',
@@ -761,15 +786,18 @@ export class DataManager {
     this.customCurriculumAdditions = this.loadCustomAdditions();
     this.applyCustomAdditions();
 
-    // Ensure all stored wrongAnswers and savedQuestions have accurate subjectId & chapterId now that curriculum is loaded
+    // Ensure all stored wrongAnswers, savedQuestions, and skippedQuestions have accurate subjectId & chapterId now that curriculum is loaded
     const beforeWrong = JSON.stringify(this.progress.wrongAnswers);
     const beforeSaved = JSON.stringify(this.progress.savedQuestions);
+    const beforeSkipped = JSON.stringify(this.progress.skippedQuestions);
     this.progress.wrongAnswers = this.normalizeWrongList(this.progress.wrongAnswers);
     this.progress.savedQuestions = this.normalizeSavedList(this.progress.savedQuestions);
+    this.progress.skippedQuestions = this.normalizeSkippedList(this.progress.skippedQuestions);
     if (
       this._needsLocalProgressCleanup ||
       JSON.stringify(this.progress.wrongAnswers) !== beforeWrong ||
-      JSON.stringify(this.progress.savedQuestions) !== beforeSaved
+      JSON.stringify(this.progress.savedQuestions) !== beforeSaved ||
+      JSON.stringify(this.progress.skippedQuestions) !== beforeSkipped
     ) {
       this._needsLocalProgressCleanup = false;
       this.saveProgress();
@@ -1157,11 +1185,59 @@ export class DataManager {
     return Array.from(byId.values());
   }
 
+  /**
+   * Normalize skippedQuestions entries so every item has
+   * { questionId, subjectId, chapterId, skippedAt }.
+   */
+  normalizeSkippedList(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    const byId = new Map();
+
+    for (const raw of rawList) {
+      let questionId = '';
+      let chapterId = '';
+      let subjectId = '';
+      let skippedAt = '';
+
+      if (typeof raw === 'string') {
+        questionId = raw.trim();
+      } else if (raw && typeof raw === 'object') {
+        questionId = String(raw.questionId || raw.id || '').trim();
+        chapterId = typeof raw.chapterId === 'string' ? raw.chapterId.trim() : '';
+        subjectId = typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '';
+        skippedAt = typeof raw.skippedAt === 'string' && raw.skippedAt ? raw.skippedAt : '';
+      }
+
+      if (!questionId) continue;
+
+      const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
+      const finalSubjectId = locInfo.subjectId;
+      const finalChapterId = locInfo.chapterId;
+
+      const existing = byId.get(questionId);
+      if (
+        !existing ||
+        (!existing.subjectId && finalSubjectId) ||
+        (!existing.chapterId && finalChapterId)
+      ) {
+        byId.set(questionId, {
+          questionId,
+          subjectId: finalSubjectId || existing?.subjectId || '',
+          chapterId: finalChapterId || existing?.chapterId || '',
+          skippedAt: skippedAt || existing?.skippedAt || new Date().toISOString(),
+        });
+      }
+    }
+
+    return Array.from(byId.values());
+  }
+
   createEmptyProgress() {
     return {
       completedChapters: [],
       wrongAnswers: [], // Array of { questionId, subjectId, chapterId }
       savedQuestions: [], // Array of { questionId, subjectId, chapterId, savedAt }
+      skippedQuestions: [], // Array of { questionId, subjectId, chapterId, skippedAt }
       masteredFormulas: [],
       flashcardProgress: {}, // Map of { [vocabId]: 'mastered' | 'review' }
       quizStats: {
@@ -1206,6 +1282,7 @@ export class DataManager {
       Array.isArray(legacyProgress.wrongQuestions) ||
       Array.isArray(legacyProgress.wrongAnswers) ||
       Array.isArray(legacyProgress.savedQuestions) ||
+      Array.isArray(legacyProgress.skippedQuestions) ||
       Array.isArray(legacyProgress.masteredFormulas) ||
       (legacyProgress.vocabStatus && typeof legacyProgress.vocabStatus === 'object') ||
       (legacyProgress.flashcardProgress && typeof legacyProgress.flashcardProgress === 'object') ||
@@ -1236,6 +1313,12 @@ export class DataManager {
       ? rawData.savedQuestions
       : Array.isArray(legacyProgress.savedQuestions)
       ? legacyProgress.savedQuestions
+      : [];
+
+    const rawSkipped = Array.isArray(rawData.skippedQuestions)
+      ? rawData.skippedQuestions
+      : Array.isArray(legacyProgress.skippedQuestions)
+      ? legacyProgress.skippedQuestions
       : [];
 
     const rawMastered = Array.isArray(rawData.masteredFormulas)
@@ -1294,6 +1377,7 @@ export class DataManager {
       completedChapters: rawCompleted.filter((id) => typeof id === 'string' && id.trim()),
       wrongAnswers: this.normalizeWrongList(rawWrong),
       savedQuestions: this.normalizeSavedList(rawSaved),
+      skippedQuestions: this.normalizeSkippedList(rawSkipped),
       masteredFormulas: rawMastered.filter((id) => typeof id === 'string' && id.trim()),
       flashcardProgress: { ...rawFlashcards },
       quizStats: {
@@ -1310,7 +1394,8 @@ export class DataManager {
 
     const normalizedChanged =
       JSON.stringify(rawData.wrongAnswers) !== JSON.stringify(clean.wrongAnswers) ||
-      JSON.stringify(rawData.savedQuestions) !== JSON.stringify(clean.savedQuestions);
+      JSON.stringify(rawData.savedQuestions) !== JSON.stringify(clean.savedQuestions) ||
+      JSON.stringify(rawData.skippedQuestions) !== JSON.stringify(clean.skippedQuestions);
 
     return {
       data: clean,
@@ -1584,10 +1669,15 @@ export class DataManager {
       if (!this.progress.quizStats.correctQuestions.includes(questionId)) {
         this.progress.quizStats.correctQuestions.push(questionId);
       }
-      // Remove from wrong list once mastered
+      // Remove from wrong & skipped/unanswered lists once mastered
       this.progress.wrongAnswers = this.progress.wrongAnswers.filter(
         (item) => item.questionId !== questionId
       );
+      if (Array.isArray(this.progress.skippedQuestions)) {
+        this.progress.skippedQuestions = this.progress.skippedQuestions.filter(
+          (item) => item.questionId !== questionId
+        );
+      }
     } else {
       const existing = this.progress.wrongAnswers.find(
         (item) => item.questionId === questionId
@@ -1683,6 +1773,83 @@ export class DataManager {
     const filterByChapter = chapterFilter !== null && chapterFilter !== undefined;
 
     for (const entry of this.progress.savedQuestions || []) {
+      const locInfo = this.resolveQuestionLocation(
+        entry.subjectId,
+        entry.chapterId,
+        entry.questionId
+      );
+      const entrySubjectId = locInfo.subjectId;
+      const entryChapterId = locInfo.chapterId;
+      if (!entrySubjectId) continue;
+      if (filterBySubject && entrySubjectId !== subjectFilter) continue;
+      if (filterByChapter && entryChapterId !== chapterFilter) continue;
+
+      const resolved = this.findQuestionById(entrySubjectId, entryChapterId, entry.questionId);
+      if (resolved) {
+        const resolvedChapterId = resolved.chapter ? resolved.chapter.id : entryChapterId;
+        if (filterByChapter && resolvedChapterId !== chapterFilter) continue;
+        valid.push({
+          ...entry,
+          subjectId: entrySubjectId,
+          chapterId: resolvedChapterId,
+          subjectName: this.curriculum[entrySubjectId]?.name || entrySubjectId,
+          chapterTitle: resolved.chapter
+            ? resolved.chapter.title
+            : resolved.question.source || 'Mock Exam',
+          question: resolved.question,
+        });
+      }
+    }
+    return valid;
+  }
+
+  /* ==================== SKIPPED / UNANSWERED QUESTIONS ==================== */
+
+  markQuestionSkipped(subjectId, chapterId, questionId) {
+    if (!questionId) return;
+    if (!Array.isArray(this.progress.skippedQuestions)) {
+      this.progress.skippedQuestions = [];
+    }
+    const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
+    const existing = this.progress.skippedQuestions.find(
+      (item) => item.questionId === questionId
+    );
+    if (!existing) {
+      this.progress.skippedQuestions.push({
+        questionId,
+        subjectId: locInfo.subjectId,
+        chapterId: locInfo.chapterId,
+        skippedAt: new Date().toISOString(),
+      });
+    } else {
+      if (!ALL_SUBJECT_KEYS.includes(existing.subjectId) && locInfo.subjectId) {
+        existing.subjectId = locInfo.subjectId;
+      }
+      if ((!existing.chapterId || existing.chapterId === 'mock-exam') && locInfo.chapterId) {
+        existing.chapterId = locInfo.chapterId;
+      }
+      existing.skippedAt = new Date().toISOString();
+    }
+    this.saveProgress();
+  }
+
+  removeQuestionSkipped(questionId) {
+    if (!questionId || !Array.isArray(this.progress.skippedQuestions)) return;
+    const before = this.progress.skippedQuestions.length;
+    this.progress.skippedQuestions = this.progress.skippedQuestions.filter(
+      (item) => item.questionId !== questionId
+    );
+    if (this.progress.skippedQuestions.length !== before) {
+      this.saveProgress();
+    }
+  }
+
+  getSkippedQuestionEntries(subjectFilter = null, chapterFilter = null) {
+    const valid = [];
+    const filterBySubject = subjectFilter !== null && subjectFilter !== undefined;
+    const filterByChapter = chapterFilter !== null && chapterFilter !== undefined;
+
+    for (const entry of this.progress.skippedQuestions || []) {
       const locInfo = this.resolveQuestionLocation(
         entry.subjectId,
         entry.chapterId,
@@ -1971,6 +2138,7 @@ export class DataManager {
   buildUnifiedCloudPayload() {
     const normalizedWrong = this.normalizeWrongList(this.progress.wrongAnswers);
     const normalizedSaved = this.normalizeSavedList(this.progress.savedQuestions);
+    const normalizedSkipped = this.normalizeSkippedList(this.progress.skippedQuestions);
     const rawQuizStats =
       this.progress.quizStats &&
       typeof this.progress.quizStats === 'object' &&
@@ -1982,6 +2150,7 @@ export class DataManager {
       completedChapters: [...(this.progress.completedChapters || [])],
       wrongAnswers: normalizedWrong,
       savedQuestions: normalizedSaved,
+      skippedQuestions: normalizedSkipped,
       masteredFormulas: [...(this.progress.masteredFormulas || [])],
       flashcardProgress: { ...(this.progress.flashcardProgress || {}) },
       quizStats: {
