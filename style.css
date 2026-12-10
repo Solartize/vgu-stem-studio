@@ -410,6 +410,27 @@ button {
   border-color: rgba(251, 191, 36, 0.28);
 }
 
+.sidebar-action-btn.saved-outline {
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.sidebar-btn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.saved-star-icon {
+  color: var(--warning);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.badge.saved-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -1012,6 +1033,48 @@ input[type="range"]::-webkit-slider-thumb {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.quiz-card-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bookmark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+.bookmark-btn:hover {
+  border-color: rgba(251, 191, 36, 0.55);
+  color: var(--text-primary);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.bookmark-btn:active {
+  transform: scale(0.97);
+}
+
+.bookmark-btn .bookmark-star {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.bookmark-btn.saved {
+  border-color: rgba(251, 191, 36, 0.65);
+  background: var(--warning-soft);
+  color: var(--warning);
 }
 
 .quiz-type-badge {

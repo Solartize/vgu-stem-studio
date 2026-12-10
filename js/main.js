@@ -25,6 +25,7 @@ class StemStudioApp {
     this.subjectProgressText = document.getElementById('subject-progress-text');
     this.subjectProgressFill = document.getElementById('subject-progress-fill');
     this.wrongCountBadge = document.getElementById('wrong-count-badge');
+    this.savedCountBadge = document.getElementById('saved-count-badge');
 
     this.subjectCodePill = document.getElementById('subject-code-pill');
     this.subjectNameCrumb = document.getElementById('subject-name-crumb');
@@ -92,6 +93,7 @@ class StemStudioApp {
       progressMetaEl: document.getElementById('random-progress-meta'),
       dataManager: this.dataManager,
       onProgressChanged: () => this.refreshProgressUI(),
+      onToast: (msg) => this.showToast(msg),
     });
 
     this.mockExam = new MockExamEngine({
@@ -246,10 +248,17 @@ class StemStudioApp {
       this.showToast(reviewed ? t('toastChapterMarked') : t('toastChapterCleared'));
     });
 
-    // Review Mistakes sidebar shortcut -> Random Exercises in Review Mistakes mode (active subject only)
+    // Saved Exercises sidebar shortcut -> Random Exercises in Saved mode (active subject & chapter)
+    document.getElementById('btn-saved-shortcut').addEventListener('click', () => {
+      this.switchTab('random-practice');
+      this.randomPractice.enterSavedReviewMode(this.state.subjectId, this.state.chapterId);
+      this.closeMobileSidebar();
+    });
+
+    // Review Mistakes sidebar shortcut -> Random Exercises in Review Mistakes mode (active subject & chapter)
     document.getElementById('btn-review-wrong-shortcut').addEventListener('click', () => {
       this.switchTab('random-practice');
-      this.randomPractice.enterWrongReviewMode(this.state.subjectId);
+      this.randomPractice.enterWrongReviewMode(this.state.subjectId, this.state.chapterId);
       this.closeMobileSidebar();
     });
 
@@ -1197,9 +1206,21 @@ class StemStudioApp {
     this.subjectProgressText.textContent = `${pct}%`;
     this.subjectProgressFill.style.width = `${pct}%`;
 
-    const wrongTotal = this.dataManager.getWrongQuestionEntries(this.state.subjectId).length;
+    const wrongTotal = this.dataManager.getWrongQuestionEntries(
+      this.state.subjectId,
+      this.state.chapterId
+    ).length;
     this.wrongCountBadge.textContent = String(wrongTotal);
-    this.randomPractice.updateWrongBadge(this.state.subjectId);
+
+    const savedTotal = this.dataManager.getSavedQuestionEntries(
+      this.state.subjectId,
+      this.state.chapterId
+    ).length;
+    if (this.savedCountBadge) {
+      this.savedCountBadge.textContent = String(savedTotal);
+    }
+
+    this.randomPractice.updateWrongBadge(this.state.subjectId, this.state.chapterId);
 
     // Update chapter list counters without losing scroll position
     const subject = this.dataManager.getSubject(this.state.subjectId);
@@ -1324,7 +1345,7 @@ class StemStudioApp {
       this.updateGistStatusDisplay();
       // Refresh active subject, chapters, random practice, mock exam, progress & KaTeX math
       this.selectSubject(this.state.subjectId, this.state.chapterId);
-      if (this.randomPractice.mode === 'wrong') {
+      if (this.randomPractice.mode === 'wrong' || this.randomPractice.mode === 'saved') {
         this.randomPractice.generateNewSet();
       } else if (this.state.activeTab === 'random-practice') {
         this.randomPractice.refreshLanguage();

@@ -54,17 +54,18 @@ function shuffleQuestionOptions(question) {
    ============================================================================ */
 
 export class RandomPracticeEngine {
-  constructor({ controlsEl, eenBarEl, stageEl, progressMetaEl, dataManager, onProgressChanged }) {
+  constructor({ controlsEl, eenBarEl, stageEl, progressMetaEl, dataManager, onProgressChanged, onToast }) {
     this.controlsEl = controlsEl;
     this.eenBarEl = eenBarEl;
     this.stageEl = stageEl;
     this.progressMetaEl = progressMetaEl;
     this.dataManager = dataManager;
     this.onProgressChanged = onProgressChanged;
+    this.onToast = onToast;
 
     this.subjectId = null;
     this.chapterId = null;
-    this.mode = 'practice'; // 'practice' | 'wrong'
+    this.mode = 'practice'; // 'practice' | 'wrong' | 'saved'
     this.scope = 'chapter'; // 'chapter' | 'all'
     this.setSize = '10'; // '5' | '10' | '15' | 'all'
     this.eenSectionFilter = 'ALL'; // 'ALL' | 'A1' | 'A2' | 'A3' | 'A4'
@@ -81,6 +82,10 @@ export class RandomPracticeEngine {
     this.lastResultCorrect = false;
   }
 
+  getActiveChapterFilter(chapterId = this.chapterId) {
+    return this.scope === 'all' ? null : chapterId;
+  }
+
   setContext(subjectId, chapterId, { reshuffle = true } = {}) {
     const subjectChanged = this.subjectId !== subjectId;
     const chapterChanged = this.chapterId !== chapterId;
@@ -91,12 +96,9 @@ export class RandomPracticeEngine {
       this.eenSectionFilter = 'ALL';
     }
 
-    if (this.mode === 'wrong') {
-      // Switching subject in Sidebar immediately refreshes Review Mistakes for the new subject
-      if (subjectChanged) {
-        this.generateNewSet();
-      } else if (reshuffle && chapterChanged) {
-        this.mode = 'practice';
+    if (this.mode === 'wrong' || this.mode === 'saved') {
+      // Switching subject or chapter in Sidebar immediately refreshes Review Mistakes / Saved list
+      if (subjectChanged || chapterChanged) {
         this.generateNewSet();
       } else {
         this.render();
@@ -111,25 +113,54 @@ export class RandomPracticeEngine {
     }
   }
 
-  enterWrongReviewMode(subjectId = null) {
+  enterWrongReviewMode(subjectId = null, chapterId = null) {
     if (subjectId) {
       this.subjectId = subjectId;
     }
+    if (chapterId) {
+      this.chapterId = chapterId;
+    }
+    this.scope = 'chapter';
     this.mode = 'wrong';
     this.generateNewSet();
   }
 
-  setMode(mode) {
-    this.mode = mode === 'wrong' ? 'wrong' : 'practice';
+  enterSavedReviewMode(subjectId = null, chapterId = null) {
+    if (subjectId) {
+      this.subjectId = subjectId;
+    }
+    if (chapterId) {
+      this.chapterId = chapterId;
+    }
+    this.scope = 'chapter';
+    this.mode = 'saved';
     this.generateNewSet();
   }
 
-  updateWrongBadge(subjectId = this.subjectId) {
-    const count = String(this.dataManager.getWrongQuestionEntries(subjectId).length);
+  setMode(mode) {
+    if (mode === 'wrong' || mode === 'saved') {
+      this.mode = mode;
+    } else {
+      this.mode = 'practice';
+    }
+    this.generateNewSet();
+  }
+
+  updateWrongBadge(subjectId = this.subjectId, chapterId = this.chapterId) {
+    const chFilter = this.getActiveChapterFilter(chapterId);
+    const wrongCount = String(
+      this.dataManager.getWrongQuestionEntries(subjectId, chFilter).length
+    );
     const rndBadge = document.getElementById('rnd-wrong-badge');
-    if (rndBadge) rndBadge.textContent = count;
+    if (rndBadge) rndBadge.textContent = wrongCount;
     const quizBadge = document.getElementById('quiz-wrong-badge');
-    if (quizBadge) quizBadge.textContent = count;
+    if (quizBadge) quizBadge.textContent = wrongCount;
+
+    const savedCount = String(
+      this.dataManager.getSavedQuestionEntries(subjectId, chFilter).length
+    );
+    const rndSavedBadge = document.getElementById('rnd-saved-badge');
+    if (rndSavedBadge) rndSavedBadge.textContent = savedCount;
   }
 
   /**
@@ -141,9 +172,23 @@ export class RandomPracticeEngine {
   }
 
   generateNewSet() {
+    const chapterFilter = this.getActiveChapterFilter();
+
     if (this.mode === 'wrong') {
-      const wrongEntries = this.dataManager.getWrongQuestionEntries(this.subjectId);
+      const wrongEntries = this.dataManager.getWrongQuestionEntries(
+        this.subjectId,
+        chapterFilter
+      );
       this.queue = fisherYatesShuffle(wrongEntries).map((entry) => ({
+        ...entry,
+        question: shuffleQuestionOptions(entry.question),
+      }));
+    } else if (this.mode === 'saved') {
+      const savedEntries = this.dataManager.getSavedQuestionEntries(
+        this.subjectId,
+        chapterFilter
+      );
+      this.queue = fisherYatesShuffle(savedEntries).map((entry) => ({
         ...entry,
         question: shuffleQuestionOptions(entry.question),
       }));
@@ -185,31 +230,44 @@ export class RandomPracticeEngine {
 
   renderControls() {
     if (!this.controlsEl) return;
-    const wrongCount = this.dataManager.getWrongQuestionEntries(this.subjectId).length;
+    const chapterFilter = this.getActiveChapterFilter();
+    const wrongCount = this.dataManager.getWrongQuestionEntries(
+      this.subjectId,
+      chapterFilter
+    ).length;
+    const savedCount = this.dataManager.getSavedQuestionEntries(
+      this.subjectId,
+      chapterFilter
+    ).length;
+    const isPractice = this.mode === 'practice';
     const isWrong = this.mode === 'wrong';
+    const isSaved = this.mode === 'saved';
 
     this.controlsEl.innerHTML = `
       <div class="rnd-controls-left">
         <div class="quiz-mode-pills">
-          <button id="rnd-mode-practice" class="pill-toggle ${!isWrong ? 'active' : ''}">
+          <button id="rnd-mode-practice" class="pill-toggle ${isPractice ? 'active' : ''}">
             ${t('rndPracticeMode')}
           </button>
           <button id="rnd-mode-wrong" class="pill-toggle ${isWrong ? 'active' : ''}">
             ${t('rndScopeWrong')} <span id="rnd-wrong-badge" class="badge small">${wrongCount}</span>
           </button>
+          <button id="rnd-mode-saved" class="pill-toggle ${isSaved ? 'active' : ''}">
+            ★ ${t('rndScopeSaved')} <span id="rnd-saved-badge" class="badge small saved-badge">${savedCount}</span>
+          </button>
         </div>
 
-        ${
-          !isWrong
-            ? `
-              <label class="rnd-control-item">
-                <span class="muted-label">${t('rndScopeLabel')}:</span>
-                <select id="rnd-scope-select" class="input-select" style="width:auto; padding:6px 10px; font-size:0.82rem;">
-                  <option value="chapter" ${this.scope === 'chapter' ? 'selected' : ''}>${t('rndScopeChapter')}</option>
-                  <option value="all" ${this.scope === 'all' ? 'selected' : ''}>${t('rndScopeAll')}</option>
-                </select>
-              </label>
+        <label class="rnd-control-item">
+          <span class="muted-label">${t('rndScopeLabel')}:</span>
+          <select id="rnd-scope-select" class="input-select" style="width:auto; padding:6px 10px; font-size:0.82rem;">
+            <option value="chapter" ${this.scope === 'chapter' ? 'selected' : ''}>${t('rndScopeChapter')}</option>
+            <option value="all" ${this.scope === 'all' ? 'selected' : ''}>${t('rndScopeAll')}</option>
+          </select>
+        </label>
 
+        ${
+          isPractice
+            ? `
               <label class="rnd-control-item">
                 <span class="muted-label">${t('rndCountLabel')}:</span>
                 <select id="rnd-count-select" class="input-select" style="width:auto; padding:6px 10px; font-size:0.82rem;">
@@ -237,6 +295,10 @@ export class RandomPracticeEngine {
 
     document.getElementById('rnd-mode-wrong').addEventListener('click', () => {
       if (this.mode !== 'wrong') this.setMode('wrong');
+    });
+
+    document.getElementById('rnd-mode-saved').addEventListener('click', () => {
+      if (this.mode !== 'saved') this.setMode('saved');
     });
 
     const scopeSelect = document.getElementById('rnd-scope-select');
@@ -302,10 +364,26 @@ export class RandomPracticeEngine {
     this.renderControls();
     this.renderEenFilterBar();
 
+    const chapterFilter = this.getActiveChapterFilter();
+
     if (this.mode === 'wrong' && this.queue.length === 0) {
-      const freshWrong = this.dataManager.getWrongQuestionEntries(this.subjectId);
+      const freshWrong = this.dataManager.getWrongQuestionEntries(
+        this.subjectId,
+        chapterFilter
+      );
       if (freshWrong.length > 0) {
         this.queue = fisherYatesShuffle(freshWrong).map((entry) => ({
+          ...entry,
+          question: shuffleQuestionOptions(entry.question),
+        }));
+      }
+    } else if (this.mode === 'saved' && this.queue.length === 0) {
+      const freshSaved = this.dataManager.getSavedQuestionEntries(
+        this.subjectId,
+        chapterFilter
+      );
+      if (freshSaved.length > 0) {
+        this.queue = fisherYatesShuffle(freshSaved).map((entry) => ({
           ...entry,
           question: shuffleQuestionOptions(entry.question),
         }));
@@ -314,23 +392,34 @@ export class RandomPracticeEngine {
 
     if (this.queue.length === 0) {
       this.progressMetaEl.textContent = '';
-      this.stageEl.innerHTML =
-        this.mode === 'wrong'
-          ? `
-            <div class="empty-state">
-              <h3>${t('noWrongTitle')}</h3>
-              <p>${t('noWrongDesc')}</p>
-              <button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">
-                ${t('goToChapterQuiz')}
-              </button>
-            </div>
-          `
-          : `
-            <div class="empty-state">
-              <h3>${t('rndEmptyTitle')}</h3>
-              <p>${t('rndEmptyDesc')}</p>
-            </div>
-          `;
+      if (this.mode === 'wrong') {
+        this.stageEl.innerHTML = `
+          <div class="empty-state">
+            <h3>${t('noWrongTitle')}</h3>
+            <p>${this.scope === 'chapter' ? t('noWrongChapterDesc') : t('noWrongDesc')}</p>
+            <button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">
+              ${t('goToChapterQuiz')}
+            </button>
+          </div>
+        `;
+      } else if (this.mode === 'saved') {
+        this.stageEl.innerHTML = `
+          <div class="empty-state">
+            <h3>${t('noSavedTitle')}</h3>
+            <p>${this.scope === 'chapter' ? t('noSavedChapterDesc') : t('noSavedDesc')}</p>
+            <button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">
+              ${t('goToChapterQuiz')}
+            </button>
+          </div>
+        `;
+      } else {
+        this.stageEl.innerHTML = `
+          <div class="empty-state">
+            <h3>${t('rndEmptyTitle')}</h3>
+            <p>${t('rndEmptyDesc')}</p>
+          </div>
+        `;
+      }
 
       const backBtn = document.getElementById('rnd-btn-back-practice');
       if (backBtn) backBtn.addEventListener('click', () => this.setMode('practice'));
@@ -430,11 +519,13 @@ export class RandomPracticeEngine {
       : '';
 
     const originBadge =
-      this.mode === 'wrong'
+      this.mode === 'wrong' || this.mode === 'saved'
         ? `<span class="pill" style="font-size:0.7rem">${this.escapeHtml(subjLabel)} · ${this.escapeHtml(chLabel)}</span>`
         : this.scope === 'all' && chLabel
         ? `<span class="pill" style="font-size:0.7rem">${this.escapeHtml(chLabel)}</span>`
         : '';
+
+    const isBookmarked = this.dataManager.isQuestionSaved(q.id);
 
     this.stageEl.innerHTML = `
       <article class="quiz-card">
@@ -444,7 +535,18 @@ export class RandomPracticeEngine {
             ${q.source ? `<span class="tag">${this.escapeHtml(q.source)}</span>` : ''}
             ${originBadge}
           </div>
-          <span class="muted-label">${t('scoreLabel', { c: this.sessionCorrect, a: this.sessionAnswered })}</span>
+          <div class="quiz-card-top-right">
+            <button
+              id="rnd-btn-bookmark"
+              type="button"
+              class="bookmark-btn ${isBookmarked ? 'saved' : ''}"
+              aria-pressed="${isBookmarked}"
+            >
+              <span class="bookmark-star" aria-hidden="true">${isBookmarked ? '★' : '☆'}</span>
+              <span>${isBookmarked ? t('bookmarkSaved') : t('bookmarkSave')}</span>
+            </button>
+            <span class="muted-label">${t('scoreLabel', { c: this.sessionCorrect, a: this.sessionAnswered })}</span>
+          </div>
         </div>
 
         <div class="quiz-prompt">${promptText}</div>
@@ -489,6 +591,18 @@ export class RandomPracticeEngine {
 
   bindQuestionEvents(item) {
     const q = item.question;
+
+    const bookmarkBtn = document.getElementById('rnd-btn-bookmark');
+    if (bookmarkBtn) {
+      bookmarkBtn.addEventListener('click', () => {
+        const saved = this.dataManager.toggleSavedQuestion(item.subjectId, item.chapterId, q.id);
+        if (this.onProgressChanged) this.onProgressChanged();
+        if (this.onToast) {
+          this.onToast(saved ? t('toastQuestionSaved') : t('toastQuestionUnsaved'));
+        }
+        this.render();
+      });
+    }
 
     if (q.type === 'mcq') {
       this.stageEl.querySelectorAll('[data-rnd-opt]').forEach((btn) => {
@@ -565,19 +679,30 @@ export class RandomPracticeEngine {
   renderSummary() {
     const total = this.queue.length;
     const pct = total > 0 ? Math.round((this.sessionCorrect / total) * 100) : 0;
-    const wrongCount = this.dataManager.getWrongQuestionEntries(this.subjectId).length;
+    const chapterFilter = this.getActiveChapterFilter();
+    const wrongCount = this.dataManager.getWrongQuestionEntries(
+      this.subjectId,
+      chapterFilter
+    ).length;
+
+    const summaryBadge =
+      this.mode === 'wrong'
+        ? t('mistakeReviewComplete')
+        : this.mode === 'saved'
+        ? t('savedReviewComplete')
+        : t('rndCompleteTitle');
 
     this.progressMetaEl.textContent = t('sessionComplete');
     this.stageEl.innerHTML = `
       <div class="quiz-card" style="text-align:center; align-items:center; padding:36px 24px;">
-        <span class="pill">${this.mode === 'wrong' ? t('mistakeReviewComplete') : t('rndCompleteTitle')}</span>
+        <span class="pill">${summaryBadge}</span>
         <h3 style="margin:6px 0 0; font-size:1.5rem;">${t('scoreLabel', { c: this.sessionCorrect, a: total })} (${pct}%)</h3>
         <p class="muted-label" style="max-width:480px">
           ${pct === 100 ? t('summaryPerfect') : t('summaryMissed')}
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
           <button id="rnd-btn-new-set" class="btn btn-primary">
-            ${this.mode === 'wrong' ? t('practiceAgain') : t('rndNewSetBtn')}
+            ${this.mode === 'practice' ? t('rndNewSetBtn') : t('practiceAgain')}
           </button>
           ${
             wrongCount > 0 && this.mode === 'practice'
@@ -585,7 +710,7 @@ export class RandomPracticeEngine {
               : ''
           }
           ${
-            this.mode === 'wrong'
+            this.mode !== 'practice'
               ? `<button id="rnd-btn-back-set" class="btn btn-secondary">${t('goToChapterQuiz')}</button>`
               : ''
           }
@@ -1134,6 +1259,8 @@ export class MockExamEngine {
               correctAnsText = `${this.escapeHtml(q.answer)}${q.unit ? ' ' + this.escapeHtml(q.unit) : ''}`;
             }
 
+            const isSaved = this.dataManager.isQuestionSaved(q.id);
+
             return `
               <article class="quiz-card review-item ${isRight ? 'review-pass' : 'review-fail'}">
                 <div class="quiz-card-top">
@@ -1141,6 +1268,15 @@ export class MockExamEngine {
                     <span class="quiz-type-badge">Q${idx + 1} · ${isRight ? '✓' : '✕'}</span>
                     ${q.source ? `<span class="tag">${this.escapeHtml(q.source)}</span>` : ''}
                   </div>
+                  <button
+                    type="button"
+                    class="bookmark-btn ${isSaved ? 'saved' : ''}"
+                    data-mock-bookmark="${idx}"
+                    aria-pressed="${isSaved}"
+                  >
+                    <span class="bookmark-star" aria-hidden="true">${isSaved ? '★' : '☆'}</span>
+                    <span class="bookmark-label">${isSaved ? t('bookmarkSaved') : t('bookmarkSave')}</span>
+                  </button>
                 </div>
                 <div class="quiz-prompt">${promptText}</div>
                 <div class="review-answers">
@@ -1169,6 +1305,29 @@ export class MockExamEngine {
     document.getElementById('mock-btn-lobby').addEventListener('click', () => {
       this.phase = 'lobby';
       this.render();
+    });
+
+    this.rootEl.querySelectorAll('[data-mock-bookmark]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.mockBookmark, 10);
+        const detail = r.details[idx];
+        if (!detail) return;
+        const saved = this.dataManager.toggleSavedQuestion(
+          detail.entry.subjectId,
+          detail.entry.chapterId,
+          detail.entry.question.id
+        );
+        btn.classList.toggle('saved', saved);
+        btn.setAttribute('aria-pressed', String(saved));
+        const starEl = btn.querySelector('.bookmark-star');
+        const labelEl = btn.querySelector('.bookmark-label');
+        if (starEl) starEl.textContent = saved ? '★' : '☆';
+        if (labelEl) labelEl.textContent = saved ? t('bookmarkSaved') : t('bookmarkSave');
+        if (this.onProgressChanged) this.onProgressChanged();
+        if (this.onToast) {
+          this.onToast(saved ? t('toastQuestionSaved') : t('toastQuestionUnsaved'));
+        }
+      });
     });
   }
 

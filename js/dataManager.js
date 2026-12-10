@@ -69,6 +69,7 @@ export const I18N = {
     subjectMastery: 'Subject Mastery',
     chaptersLabel: 'Chapters & Lectures',
     reviewMistakes: 'Review Mistakes',
+    savedExercises: 'Saved Exercises',
     importBackupBtn: '⇄ Import / Backup JSON',
     subj_physics: 'Physics 1',
     subj_linalg: 'Linear Algebra',
@@ -87,7 +88,17 @@ export const I18N = {
     rndScopeChapter: 'Current Chapter',
     rndScopeAll: 'All Chapters Mixed',
     rndScopeWrong: 'Review Mistakes',
+    rndScopeSaved: 'Saved',
     rndPracticeMode: 'Random Set',
+    bookmarkSave: 'Save',
+    bookmarkSaved: 'Saved',
+    toastQuestionSaved: 'Question saved to bookmarks!',
+    toastQuestionUnsaved: 'Removed from saved questions.',
+    noSavedTitle: 'No saved questions yet',
+    noSavedDesc: 'Click the ☆ Save button on any exercise or Mock Exam review card to bookmark it for later.',
+    noSavedChapterDesc: 'No saved questions in this chapter. Switch Scope to "All Chapters Mixed" or bookmark a question.',
+    noWrongChapterDesc: 'No wrong answers in this chapter! Switch Scope to "All Chapters Mixed" or keep practicing.',
+    savedReviewComplete: 'Saved Exercises Review Complete',
     rndCountLabel: 'Set Size',
     rndCountAll: 'All',
     rndCountN: '{n} Questions',
@@ -351,6 +362,7 @@ export const I18N = {
     subjectMastery: 'Tiến độ môn học',
     chaptersLabel: 'Chương & Bài giảng',
     reviewMistakes: 'Ôn câu làm sai',
+    savedExercises: 'Câu hỏi đã lưu',
     importBackupBtn: '⇄ Nhập / Sao lưu JSON',
     subj_physics: 'Vật lý 1 (Physics 1)',
     subj_linalg: 'Đại số Tuyến tính (Linear Algebra)',
@@ -369,7 +381,17 @@ export const I18N = {
     rndScopeChapter: 'Chương hiện tại',
     rndScopeAll: 'Tổng hợp tất cả các chương',
     rndScopeWrong: 'Ôn tập câu làm sai',
+    rndScopeSaved: 'Câu đã lưu',
     rndPracticeMode: 'Luyện ngẫu nhiên',
+    bookmarkSave: 'Lưu câu này',
+    bookmarkSaved: 'Đã lưu',
+    toastQuestionSaved: 'Đã lưu câu hỏi vào danh sách quan trọng!',
+    toastQuestionUnsaved: 'Đã bỏ lưu câu hỏi.',
+    noSavedTitle: 'Chưa có câu hỏi nào được lưu',
+    noSavedDesc: 'Nhấn nút ☆ Lưu câu này ở góc trên thẻ câu hỏi (hoặc phần xem lại Mock Exam) để ghim lại ôn sau.',
+    noSavedChapterDesc: 'Chưa có câu hỏi nào được lưu trong chương này. Hãy chuyển Phạm vi sang "Tổng hợp tất cả các chương" hoặc lưu thêm câu hỏi.',
+    noWrongChapterDesc: 'Bạn không có câu làm sai nào trong chương này! Hãy chuyển Phạm vi sang "Tổng hợp tất cả các chương" hoặc tiếp tục luyện tập.',
+    savedReviewComplete: 'Hoàn thành ôn tập câu đã lưu',
     rndCountLabel: 'Số câu',
     rndCountAll: 'Toàn bộ',
     rndCountN: '{n} câu',
@@ -727,10 +749,15 @@ export class DataManager {
     this.customCurriculumAdditions = this.loadCustomAdditions();
     this.applyCustomAdditions();
 
-    // Ensure all stored wrongAnswers have accurate subjectId now that curriculum is loaded
+    // Ensure all stored wrongAnswers and savedQuestions have accurate subjectId & chapterId now that curriculum is loaded
     const beforeWrong = JSON.stringify(this.progress.wrongQuestions);
+    const beforeSaved = JSON.stringify(this.progress.savedQuestions);
     this.progress.wrongQuestions = this.normalizeWrongList(this.progress.wrongQuestions);
-    if (JSON.stringify(this.progress.wrongQuestions) !== beforeWrong) {
+    this.progress.savedQuestions = this.normalizeSavedList(this.progress.savedQuestions);
+    if (
+      JSON.stringify(this.progress.wrongQuestions) !== beforeWrong ||
+      JSON.stringify(this.progress.savedQuestions) !== beforeSaved
+    ) {
       this.saveProgress();
     }
 
@@ -959,8 +986,75 @@ export class DataManager {
   }
 
   /**
+   * Look up a questionId in the loaded curriculum to resolve its exact
+   * { subjectId, chapterId } pair (used to backfill legacy entries missing chapterId).
+   */
+  resolveQuestionLocation(subjectId = '', chapterId = '', questionId = '') {
+    const qid = String(questionId || '').trim();
+    let resolvedSubjectId = ALL_SUBJECT_KEYS.includes(subjectId)
+      ? subjectId
+      : this.inferSubjectIdFromQuestionId(qid, chapterId) || '';
+    let resolvedChapterId = typeof chapterId === 'string' ? chapterId.trim() : '';
+
+    if (!qid) {
+      return { subjectId: resolvedSubjectId, chapterId: resolvedChapterId };
+    }
+
+    const chapterHasQuestion = (ch) =>
+      this.getChapterQuestions(ch).some((q) => q.id === qid) ||
+      (ch.summerExercises || []).some((q) => q.id === qid);
+
+    // 1. Check the given subject first
+    if (resolvedSubjectId && this.curriculum[resolvedSubjectId]) {
+      const subj = this.curriculum[resolvedSubjectId];
+      if (resolvedChapterId && resolvedChapterId !== 'mock-exam') {
+        const directCh = (subj.chapters || []).find((c) => c.id === resolvedChapterId);
+        if (directCh && chapterHasQuestion(directCh)) {
+          return { subjectId: resolvedSubjectId, chapterId: directCh.id };
+        }
+      }
+      for (const ch of subj.chapters || []) {
+        if (chapterHasQuestion(ch)) {
+          return { subjectId: resolvedSubjectId, chapterId: ch.id };
+        }
+      }
+      if (Array.isArray(subj.mockExamPool)) {
+        const mockQ = subj.mockExamPool.find((q) => q.id === qid);
+        if (mockQ) {
+          return {
+            subjectId: resolvedSubjectId,
+            chapterId: mockQ.chapterId || resolvedChapterId || 'mock-exam',
+          };
+        }
+      }
+    }
+
+    // 2. Fallback: scan all loaded subjects in curriculum
+    for (const key of ALL_SUBJECT_KEYS) {
+      const subj = this.curriculum[key];
+      if (!subj) continue;
+      for (const ch of subj.chapters || []) {
+        if (chapterHasQuestion(ch)) {
+          return { subjectId: key, chapterId: ch.id };
+        }
+      }
+      if (Array.isArray(subj.mockExamPool)) {
+        const mockQ = subj.mockExamPool.find((q) => q.id === qid);
+        if (mockQ) {
+          return {
+            subjectId: key,
+            chapterId: mockQ.chapterId || resolvedChapterId || 'mock-exam',
+          };
+        }
+      }
+    }
+
+    return { subjectId: resolvedSubjectId, chapterId: resolvedChapterId };
+  }
+
+  /**
    * Normalize wrongAnswers / wrongQuestions entries so every item has
-   * { subjectId, chapterId, questionId } with a valid subjectId.
+   * { questionId, subjectId, chapterId } with valid subjectId and chapterId.
    */
   normalizeWrongList(rawList) {
     if (!Array.isArray(rawList)) return [];
@@ -975,19 +1069,74 @@ export class DataManager {
         questionId = raw.trim();
       } else if (raw && typeof raw === 'object') {
         questionId = String(raw.questionId || raw.id || '').trim();
-        chapterId = typeof raw.chapterId === 'string' ? raw.chapterId : '';
+        chapterId = typeof raw.chapterId === 'string' ? raw.chapterId.trim() : '';
         subjectId = typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '';
       }
 
       if (!questionId) continue;
 
-      if (!ALL_SUBJECT_KEYS.includes(subjectId)) {
-        subjectId = this.inferSubjectIdFromQuestionId(questionId, chapterId) || '';
-      }
+      const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
+      const finalSubjectId = locInfo.subjectId;
+      const finalChapterId = locInfo.chapterId;
 
       const existing = byId.get(questionId);
-      if (!existing || (!existing.subjectId && subjectId)) {
-        byId.set(questionId, { subjectId, chapterId, questionId });
+      if (
+        !existing ||
+        (!existing.subjectId && finalSubjectId) ||
+        (!existing.chapterId && finalChapterId)
+      ) {
+        byId.set(questionId, {
+          questionId,
+          subjectId: finalSubjectId || existing?.subjectId || '',
+          chapterId: finalChapterId || existing?.chapterId || '',
+        });
+      }
+    }
+
+    return Array.from(byId.values());
+  }
+
+  /**
+   * Normalize savedQuestions entries so every item has
+   * { questionId, subjectId, chapterId, savedAt }.
+   */
+  normalizeSavedList(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    const byId = new Map();
+
+    for (const raw of rawList) {
+      let questionId = '';
+      let chapterId = '';
+      let subjectId = '';
+      let savedAt = '';
+
+      if (typeof raw === 'string') {
+        questionId = raw.trim();
+      } else if (raw && typeof raw === 'object') {
+        questionId = String(raw.questionId || raw.id || '').trim();
+        chapterId = typeof raw.chapterId === 'string' ? raw.chapterId.trim() : '';
+        subjectId = typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '';
+        savedAt = typeof raw.savedAt === 'string' && raw.savedAt ? raw.savedAt : '';
+      }
+
+      if (!questionId) continue;
+
+      const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
+      const finalSubjectId = locInfo.subjectId;
+      const finalChapterId = locInfo.chapterId;
+
+      const existing = byId.get(questionId);
+      if (
+        !existing ||
+        (!existing.subjectId && finalSubjectId) ||
+        (!existing.chapterId && finalChapterId)
+      ) {
+        byId.set(questionId, {
+          questionId,
+          subjectId: finalSubjectId || existing?.subjectId || '',
+          chapterId: finalChapterId || existing?.chapterId || '',
+          savedAt: savedAt || existing?.savedAt || new Date().toISOString(),
+        });
       }
     }
 
@@ -998,7 +1147,8 @@ export class DataManager {
     const fallback = {
       reviewedChapters: [],
       correctQuestions: [],
-      wrongQuestions: [], // Array of { subjectId, chapterId, questionId }
+      wrongQuestions: [], // Array of { questionId, subjectId, chapterId }
+      savedQuestions: [], // Array of { questionId, subjectId, chapterId, savedAt }
       vocabStatus: {}, // Map of { [vocabId]: 'mastered' | 'review' }
       completedProcessTasks: [],
       masteredFormulas: [],
@@ -1021,6 +1171,8 @@ export class DataManager {
         ? parsed.wrongAnswers
         : [];
 
+      const rawSaved = Array.isArray(parsed.savedQuestions) ? parsed.savedQuestions : [];
+
       return {
         reviewedChapters: Array.isArray(parsed.reviewedChapters)
           ? parsed.reviewedChapters
@@ -1033,6 +1185,7 @@ export class DataManager {
           ? rawQuizStats.correctQuestions
           : [],
         wrongQuestions: this.normalizeWrongList(rawWrong),
+        savedQuestions: this.normalizeSavedList(rawSaved),
         vocabStatus:
           parsed.vocabStatus && typeof parsed.vocabStatus === 'object'
             ? parsed.vocabStatus
@@ -1253,9 +1406,9 @@ export class DataManager {
   }
 
   recordQuestionResult(subjectId, chapterId, questionId, isCorrect) {
-    const resolvedSubjectId = ALL_SUBJECT_KEYS.includes(subjectId)
-      ? subjectId
-      : this.inferSubjectIdFromQuestionId(questionId, chapterId) || '';
+    const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
+    const resolvedSubjectId = locInfo.subjectId;
+    const resolvedChapterId = locInfo.chapterId;
 
     if (isCorrect) {
       if (!this.progress.correctQuestions.includes(questionId)) {
@@ -1271,31 +1424,108 @@ export class DataManager {
       );
       if (!existing) {
         this.progress.wrongQuestions.push({
-          subjectId: resolvedSubjectId,
-          chapterId: chapterId || '',
           questionId,
+          subjectId: resolvedSubjectId,
+          chapterId: resolvedChapterId,
         });
-      } else if (!ALL_SUBJECT_KEYS.includes(existing.subjectId) && resolvedSubjectId) {
-        existing.subjectId = resolvedSubjectId;
+      } else {
+        if (!ALL_SUBJECT_KEYS.includes(existing.subjectId) && resolvedSubjectId) {
+          existing.subjectId = resolvedSubjectId;
+        }
+        if ((!existing.chapterId || existing.chapterId === 'mock-exam') && resolvedChapterId) {
+          existing.chapterId = resolvedChapterId;
+        }
       }
     }
     this.saveProgress();
   }
 
-  getWrongQuestionEntries(subjectFilter = null) {
+  getWrongQuestionEntries(subjectFilter = null, chapterFilter = null) {
     const valid = [];
     for (const entry of this.progress.wrongQuestions) {
-      const entrySubjectId = ALL_SUBJECT_KEYS.includes(entry.subjectId)
-        ? entry.subjectId
-        : this.inferSubjectIdFromQuestionId(entry.questionId, entry.chapterId);
+      const locInfo = this.resolveQuestionLocation(
+        entry.subjectId,
+        entry.chapterId,
+        entry.questionId
+      );
+      const entrySubjectId = locInfo.subjectId;
+      const entryChapterId = locInfo.chapterId;
       if (!entrySubjectId) continue;
       if (subjectFilter && entrySubjectId !== subjectFilter) continue;
+      if (chapterFilter && entryChapterId !== chapterFilter) continue;
 
-      const resolved = this.findQuestionById(entrySubjectId, entry.chapterId, entry.questionId);
+      const resolved = this.findQuestionById(entrySubjectId, entryChapterId, entry.questionId);
       if (resolved) {
+        const resolvedChapterId = resolved.chapter ? resolved.chapter.id : entryChapterId;
+        if (chapterFilter && resolvedChapterId !== chapterFilter) continue;
         valid.push({
           ...entry,
           subjectId: entrySubjectId,
+          chapterId: resolvedChapterId,
+          subjectName: this.curriculum[entrySubjectId]?.name || entrySubjectId,
+          chapterTitle: resolved.chapter
+            ? resolved.chapter.title
+            : resolved.question.source || 'Mock Exam',
+          question: resolved.question,
+        });
+      }
+    }
+    return valid;
+  }
+
+  /* ==================== SAVED / BOOKMARKED QUESTIONS ==================== */
+
+  isQuestionSaved(questionId) {
+    if (!questionId) return false;
+    return (this.progress.savedQuestions || []).some((item) => item.questionId === questionId);
+  }
+
+  toggleSavedQuestion(subjectId, chapterId, questionId) {
+    if (!questionId) return false;
+    if (!Array.isArray(this.progress.savedQuestions)) {
+      this.progress.savedQuestions = [];
+    }
+    const idx = this.progress.savedQuestions.findIndex((item) => item.questionId === questionId);
+    let saved = false;
+    if (idx >= 0) {
+      this.progress.savedQuestions.splice(idx, 1);
+      saved = false;
+    } else {
+      const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
+      this.progress.savedQuestions.push({
+        questionId,
+        subjectId: locInfo.subjectId,
+        chapterId: locInfo.chapterId,
+        savedAt: new Date().toISOString(),
+      });
+      saved = true;
+    }
+    this.saveProgress();
+    return saved;
+  }
+
+  getSavedQuestionEntries(subjectFilter = null, chapterFilter = null) {
+    const valid = [];
+    for (const entry of this.progress.savedQuestions || []) {
+      const locInfo = this.resolveQuestionLocation(
+        entry.subjectId,
+        entry.chapterId,
+        entry.questionId
+      );
+      const entrySubjectId = locInfo.subjectId;
+      const entryChapterId = locInfo.chapterId;
+      if (!entrySubjectId) continue;
+      if (subjectFilter && entrySubjectId !== subjectFilter) continue;
+      if (chapterFilter && entryChapterId !== chapterFilter) continue;
+
+      const resolved = this.findQuestionById(entrySubjectId, entryChapterId, entry.questionId);
+      if (resolved) {
+        const resolvedChapterId = resolved.chapter ? resolved.chapter.id : entryChapterId;
+        if (chapterFilter && resolvedChapterId !== chapterFilter) continue;
+        valid.push({
+          ...entry,
+          subjectId: entrySubjectId,
+          chapterId: resolvedChapterId,
           subjectName: this.curriculum[entrySubjectId]?.name || entrySubjectId,
           chapterTitle: resolved.chapter
             ? resolved.chapter.title
@@ -1561,6 +1791,7 @@ export class DataManager {
    */
   buildUnifiedCloudPayload() {
     const normalizedWrong = this.normalizeWrongList(this.progress.wrongQuestions);
+    const normalizedSaved = this.normalizeSavedList(this.progress.savedQuestions);
     const extraQuizStats =
       this.progress.quizStats &&
       typeof this.progress.quizStats === 'object' &&
@@ -1570,10 +1801,11 @@ export class DataManager {
 
     return {
       app: 'VGU STEM Studio',
-      schemaVersion: 3,
+      schemaVersion: 4,
       updatedAt: new Date().toISOString(),
       completedChapters: [...(this.progress.reviewedChapters || [])],
       wrongAnswers: normalizedWrong,
+      savedQuestions: normalizedSaved,
       masteredFormulas: [...(this.progress.masteredFormulas || [])],
       flashcardProgress: { ...(this.progress.vocabStatus || {}) },
       quizStats: {
@@ -1716,6 +1948,7 @@ export class DataManager {
     const hasProgressData =
       Array.isArray(payload.completedChapters) ||
       Array.isArray(payload.wrongAnswers) ||
+      Array.isArray(payload.savedQuestions) ||
       Array.isArray(payload.masteredFormulas) ||
       (payload.flashcardProgress && typeof payload.flashcardProgress === 'object') ||
       (payload.quizStats && typeof payload.quizStats === 'object') ||
@@ -1724,6 +1957,7 @@ export class DataManager {
       Array.isArray(p.correctQuestions) ||
       Array.isArray(p.wrongQuestions) ||
       Array.isArray(p.wrongAnswers) ||
+      Array.isArray(p.savedQuestions) ||
       (p.vocabStatus && typeof p.vocabStatus === 'object') ||
       (p.flashcardProgress && typeof p.flashcardProgress === 'object') ||
       Array.isArray(p.completedProcessTasks);
@@ -1747,6 +1981,12 @@ export class DataManager {
       ? p.wrongQuestions
       : Array.isArray(p.wrongAnswers)
       ? p.wrongAnswers
+      : [];
+
+    const rawSavedQuestions = Array.isArray(payload.savedQuestions)
+      ? payload.savedQuestions
+      : Array.isArray(p.savedQuestions)
+      ? p.savedQuestions
       : [];
 
     const rawFlashcardProgress =
@@ -1791,6 +2031,7 @@ export class DataManager {
       reviewedChapters: [...rawCompletedChapters],
       correctQuestions: [...rawCorrectQuestions],
       wrongQuestions: this.normalizeWrongList(rawWrongAnswers),
+      savedQuestions: this.normalizeSavedList(rawSavedQuestions),
       vocabStatus: { ...rawFlashcardProgress },
       completedProcessTasks: [...rawCompletedProcessTasks],
       masteredFormulas: [...rawMasteredFormulas],
