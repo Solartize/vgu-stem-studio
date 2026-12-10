@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>VGU STEM Studio — ECE Interactive Learning Hub</title>
 
   <!-- Fonts: Inter & JetBrains Mono -->
@@ -31,7 +34,18 @@
   ></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=8" />
+
+  <!-- Cache-busting Import Map for ES Modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "./js/dataManager.js": "./js/dataManager.js?v=8",
+        "./js/quiz.js": "./js/quiz.js?v=8",
+        "./js/visualizer.js": "./js/visualizer.js?v=8"
+      }
+    }
+  </script>
 </head>
 <body data-subject="physics">
   <!-- Mobile Drawer Backdrop -->
@@ -410,6 +424,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Entry Point -->
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=8"></script>
 </body>
 </html>

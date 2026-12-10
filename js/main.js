@@ -117,13 +117,17 @@ class StemStudioApp {
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
         return fallback;
       }
-      const merged = { ...fallback, ...parsed };
-      if (typeof merged.subjectId !== 'string' || !merged.subjectId) {
-        merged.subjectId = fallback.subjectId;
-      }
-      if (!VALID_TABS.has(merged.activeTab)) {
-        merged.activeTab = 'formulas';
-      }
+      const merged = {
+        subjectId:
+          typeof parsed.subjectId === 'string' && parsed.subjectId
+            ? parsed.subjectId
+            : fallback.subjectId,
+        chapterId:
+          typeof parsed.chapterId === 'string' && parsed.chapterId
+            ? parsed.chapterId
+            : fallback.chapterId,
+        activeTab: VALID_TABS.has(parsed.activeTab) ? parsed.activeTab : fallback.activeTab,
+      };
       return merged;
     } catch {
       return fallback;
@@ -203,7 +207,11 @@ class StemStudioApp {
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      if (key) el.textContent = t(key);
+      if (!key) return;
+      const translated = t(key);
+      if (translated && translated !== key) {
+        el.textContent = translated;
+      }
     });
 
     if (this.gistTokenInput) {
@@ -252,6 +260,7 @@ class StemStudioApp {
     document.getElementById('btn-saved-shortcut').addEventListener('click', () => {
       this.switchTab('random-practice');
       this.randomPractice.enterSavedReviewMode(this.state.subjectId, this.state.chapterId);
+      this.refreshProgressUI();
       this.closeMobileSidebar();
     });
 
@@ -259,6 +268,7 @@ class StemStudioApp {
     document.getElementById('btn-review-wrong-shortcut').addEventListener('click', () => {
       this.switchTab('random-practice');
       this.randomPractice.enterWrongReviewMode(this.state.subjectId, this.state.chapterId);
+      this.refreshProgressUI();
       this.closeMobileSidebar();
     });
 
@@ -520,6 +530,56 @@ class StemStudioApp {
   }
 
   /* ==================== RENDERING ==================== */
+
+  /**
+   * Re-render the entire workspace cleanly from current state and progress
+   * (called after Gist Pull / Auto-Pull and full state refreshes).
+   */
+  renderAll() {
+    this.syncStaticI18n();
+    this.updateGistStatusDisplay();
+
+    if (!this.dataManager.getSubject(this.state.subjectId)) {
+      this.state.subjectId = 'physics';
+      this.state.chapterId = null;
+    }
+
+    const subject = this.dataManager.getSubject(this.state.subjectId);
+    const chapter =
+      (this.state.chapterId && subject?.chapters.find((c) => c.id === this.state.chapterId)) ||
+      subject?.chapters?.[0] ||
+      null;
+    this.state.chapterId = chapter ? chapter.id : null;
+    this.saveNavState();
+
+    document.body.setAttribute('data-subject', this.state.subjectId);
+    document.querySelectorAll('.subject-btn').forEach((btn) => {
+      const active = btn.dataset.subject === this.state.subjectId;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    this.updateModeTabLabels();
+    this.renderChapterList();
+    this.renderActiveChapter({ preserveQuizState: false });
+
+    if (this.randomPractice.mode === 'wrong' || this.randomPractice.mode === 'saved') {
+      this.randomPractice.generateNewSet();
+    } else if (this.state.activeTab === 'random-practice') {
+      this.randomPractice.refreshLanguage();
+    } else if (this.state.activeTab === 'mock-exam') {
+      this.mockExam.refreshLanguage();
+    } else if (this.state.activeTab === 'lab') {
+      if (this.state.subjectId === 'english_eng') {
+        this.visualizer.pause();
+      } else {
+        this.visualizer.mount(this.state.subjectId);
+      }
+    }
+
+    this.refreshProgressUI();
+    renderMath(document.querySelector('.main-content'));
+  }
 
   renderChapterList() {
     const subject = this.dataManager.getSubject(this.state.subjectId);
@@ -1341,19 +1401,7 @@ class StemStudioApp {
 
     try {
       await this.dataManager.pullFromGist();
-      this.syncStaticI18n();
-      this.updateGistStatusDisplay();
-      // Refresh active subject, chapters, random practice, mock exam, progress & KaTeX math
-      this.selectSubject(this.state.subjectId, this.state.chapterId);
-      if (this.randomPractice.mode === 'wrong' || this.randomPractice.mode === 'saved') {
-        this.randomPractice.generateNewSet();
-      } else if (this.state.activeTab === 'random-practice') {
-        this.randomPractice.refreshLanguage();
-      } else if (this.state.activeTab === 'mock-exam') {
-        this.mockExam.refreshLanguage();
-      }
-      this.refreshProgressUI();
-      renderMath(document.querySelector('.main-content'));
+      this.renderAll();
 
       if (silentStart) {
         this.showToast(t('gistAutoPullToast'));
