@@ -144,7 +144,7 @@ button {
   flex-shrink: 0;
 }
 
-.reopen-sidebar-btn {
+.icon-btn.reopen-sidebar-btn {
   display: none;
   width: 32px;
   height: 32px;
@@ -153,7 +153,7 @@ button {
   border-color: var(--border-strong);
 }
 
-.reopen-sidebar-btn:hover {
+.icon-btn.reopen-sidebar-btn:hover {
   border-color: var(--accent-border);
   color: var(--accent);
 }
@@ -171,7 +171,7 @@ button {
     max-width: 100%;
   }
 
-  .app-shell.sidebar-collapsed .reopen-sidebar-btn {
+  .app-shell.sidebar-collapsed .icon-btn.reopen-sidebar-btn {
     display: inline-grid;
   }
 }
