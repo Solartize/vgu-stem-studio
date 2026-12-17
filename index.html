@@ -34,15 +34,15 @@
   ></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
 
   <!-- Cache-busting Import Map for ES Modules -->
   <script type="importmap">
     {
       "imports": {
-        "./js/dataManager.js": "./js/dataManager.js?v=9",
-        "./js/quiz.js": "./js/quiz.js?v=9",
-        "./js/visualizer.js": "./js/visualizer.js?v=9"
+        "./js/dataManager.js": "./js/dataManager.js?v=10",
+        "./js/quiz.js": "./js/quiz.js?v=10",
+        "./js/visualizer.js": "./js/visualizer.js?v=10"
       }
     }
   </script>
@@ -279,98 +279,112 @@
       <!-- Modal Sub-Tabs: Cloud Sync vs Local JSON -->
       <div class="modal-tabs" role="tablist">
         <button class="modal-tab active" data-modal-tab="cloud" role="tab" aria-selected="true" data-i18n="modalTabCloud">
-          ☁ GitHub Gist Cloud Sync
+          ☁ Cloud Run Sync
         </button>
         <button class="modal-tab" data-modal-tab="local" role="tab" aria-selected="false" data-i18n="modalTabLocal">
           ⇄ Local JSON Import / Backup
         </button>
       </div>
 
-      <!-- TAB A: GITHUB GIST CLOUD SYNC -->
+      <!-- TAB A: CLOUD RUN SYNC (studio-backend) -->
       <div id="modal-panel-cloud" class="modal-panel active">
         <div class="modal-body">
-          <p class="muted-label" data-i18n="gistDesc">
-            Sync all 4 subjects, progress, flashcards, and wrong-answer history across devices using a private GitHub Secret Gist.
+          <p class="muted-label" data-i18n="cloudDesc">
+            Sync your personal study progress, flashcards, bookmarks, and wrong-answer history across devices via Google Cloud Run (studio-backend).
           </p>
 
           <!-- Sync Status & Timestamp Banner -->
           <div class="sync-status-bar">
             <div class="sync-status-left">
-              <span id="gist-spinner" class="spinner" hidden aria-hidden="true"></span>
-              <span id="gist-status-dot" class="sync-dot"></span>
-              <span id="gist-last-synced-text" class="mono-stat">Not synced yet</span>
+              <span id="cloud-spinner" class="spinner" hidden aria-hidden="true"></span>
+              <span id="cloud-status-dot" class="sync-dot"></span>
+              <span id="cloud-last-synced-text" class="mono-stat">Not synced yet</span>
             </div>
-            <span class="pill" style="font-size:0.68rem;">vgu-stem-studio-data.json</span>
+            <span class="pill" style="font-size:0.68rem;">/api/sync/stem</span>
           </div>
 
-          <!-- Personal Access Token -->
+          <!-- Backend URL (Cloud Run) -->
           <label class="field-group">
-            <span data-i18n="gistTokenLabel">GitHub Personal Access Token (requires "gist" scope)</span>
+            <span data-i18n="cloudUrlLabel">Backend URL (Cloud Run)</span>
+            <input
+              id="cloud-url-input"
+              class="input-text"
+              type="url"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="https://studio-backend-xxxx.a.run.app"
+            />
+          </label>
+
+          <!-- Personal PIN -->
+          <label class="field-group">
+            <span data-i18n="cloudPinLabel">Personal PIN (x-app-pin)</span>
             <div class="password-input-wrap">
               <input
-                id="gist-token-input"
+                id="cloud-pin-input"
                 class="input-text"
                 type="password"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+                placeholder="Enter your personal PIN"
               />
               <button
-                id="btn-toggle-token-vis"
+                id="btn-toggle-pin-vis"
                 type="button"
                 class="icon-btn eye-btn"
-                aria-label="Toggle token visibility"
-                title="Show / Hide Token"
+                aria-label="Toggle PIN visibility"
+                title="Show / Hide PIN"
               >👁</button>
             </div>
-          </label>
-
-          <!-- Gist ID -->
-          <label class="field-group">
-            <span data-i18n="gistIdLabel">Gist ID (optional — leave blank to auto-create on first Push)</span>
-            <input
-              id="gist-id-input"
-              class="input-text"
-              type="text"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="Auto-created on first Push, or paste existing Gist ID"
-            />
           </label>
 
           <!-- Auto-Pull Switch -->
           <div class="switch-row">
             <div>
-              <strong class="switch-title" data-i18n="gistAutoPullLabel">Auto-Pull on Startup</strong>
-              <p class="muted-label" style="font-size:0.78rem" data-i18n="gistAutoPullHint">
-                Automatically download latest cloud data when opening VGU STEM Studio.
+              <strong class="switch-title" data-i18n="cloudAutoPullLabel">Auto-Pull on Startup &amp; Tab Focus</strong>
+              <p class="muted-label" style="font-size:0.78rem" data-i18n="cloudAutoPullHint">
+                Automatically pull and smart-merge cloud progress when opening the app or returning to the tab.
               </p>
             </div>
             <label class="toggle-switch">
-              <input id="gist-autopull-toggle" type="checkbox" />
+              <input id="cloud-autopull-toggle" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Auto-Push Switch -->
+          <div class="switch-row">
+            <div>
+              <strong class="switch-title" data-i18n="cloudAutoPushLabel">Auto-Push Progress</strong>
+              <p class="muted-label" style="font-size:0.78rem" data-i18n="cloudAutoPushHint">
+                Automatically push study progress in the background (2.5s debounce) after every change.
+              </p>
+            </div>
+            <label class="toggle-switch">
+              <input id="cloud-autopush-toggle" type="checkbox" checked />
               <span class="toggle-slider"></span>
             </label>
           </div>
 
           <!-- Push / Pull Primary Cloud Actions -->
           <div class="cloud-actions-grid">
-            <button id="btn-gist-push" class="btn btn-primary" data-i18n="gistPushBtn">
-              ↑ Push to Gist (Upload)
+            <button id="btn-cloud-push" class="btn btn-primary" data-i18n="cloudPushBtn">
+              ↑ Push to Cloud
             </button>
-            <button id="btn-gist-pull" class="btn btn-secondary" data-i18n="gistPullBtn">
-              ↓ Pull from Gist (Download)
+            <button id="btn-cloud-pull" class="btn btn-secondary" data-i18n="cloudPullBtn">
+              ↓ Pull from Cloud
             </button>
           </div>
 
-          <div id="gist-feedback" class="json-feedback" hidden></div>
+          <div id="cloud-feedback" class="json-feedback" hidden></div>
         </div>
 
         <div class="modal-footer">
-          <button id="btn-gist-clear" class="btn btn-danger-ghost" data-i18n="gistClearBtn">
-            Disconnect / Clear Token
+          <button id="btn-cloud-clear" class="btn btn-danger-ghost" data-i18n="cloudClearBtn">
+            Clear Config
           </button>
           <div class="modal-footer-right">
-            <button id="btn-gist-save-config" class="btn btn-secondary" data-i18n="gistSaveConfigBtn">
+            <button id="btn-cloud-save-config" class="btn btn-secondary" data-i18n="cloudSaveConfigBtn">
               Save Config
             </button>
             <button id="btn-cancel-cloud" class="btn btn-ghost" data-i18n="cancelBtn">Cancel</button>
@@ -427,6 +441,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Entry Point -->
-  <script type="module" src="js/main.js?v=9"></script>
+  <script type="module" src="js/main.js?v=10"></script>
 </body>
 </html>

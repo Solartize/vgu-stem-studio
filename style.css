@@ -1388,7 +1388,7 @@ input[type="range"]::-webkit-slider-thumb {
   gap: 10px;
 }
 
-/* Modal Sub-Tabs & GitHub Gist Cloud Sync */
+/* Modal Sub-Tabs & Cloud Run Sync */
 .modal-tabs {
   display: flex;
   gap: 6px;

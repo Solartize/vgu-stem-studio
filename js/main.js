@@ -61,21 +61,23 @@ class StemStudioApp {
       dragSrcIndex: null,
     };
 
-    // Modal DOM (Local JSON + GitHub Gist Cloud Sync)
+    // Modal DOM (Local JSON + Cloud Run Sync)
     this.jsonModal = document.getElementById('json-modal');
     this.jsonTargetSubject = document.getElementById('json-target-subject');
     this.jsonInputArea = document.getElementById('json-input-area');
     this.jsonFeedback = document.getElementById('json-feedback');
 
-    this.gistTokenInput = document.getElementById('gist-token-input');
-    this.gistIdInput = document.getElementById('gist-id-input');
-    this.gistAutoPullToggle = document.getElementById('gist-autopull-toggle');
-    this.gistSpinner = document.getElementById('gist-spinner');
-    this.gistStatusDot = document.getElementById('gist-status-dot');
-    this.gistLastSyncedText = document.getElementById('gist-last-synced-text');
-    this.gistFeedback = document.getElementById('gist-feedback');
-    this.btnGistPush = document.getElementById('btn-gist-push');
-    this.btnGistPull = document.getElementById('btn-gist-pull');
+    this.cloudUrlInput = document.getElementById('cloud-url-input');
+    this.cloudPinInput = document.getElementById('cloud-pin-input');
+    this.cloudAutoPullToggle = document.getElementById('cloud-autopull-toggle');
+    this.cloudAutoPushToggle = document.getElementById('cloud-autopush-toggle');
+    this.cloudSpinner = document.getElementById('cloud-spinner');
+    this.cloudStatusDot = document.getElementById('cloud-status-dot');
+    this.cloudLastSyncedText = document.getElementById('cloud-last-synced-text');
+    this.cloudFeedback = document.getElementById('cloud-feedback');
+    this.btnCloudPush = document.getElementById('btn-cloud-push');
+    this.btnCloudPull = document.getElementById('btn-cloud-pull');
+    this._backgroundPullInFlight = false;
 
     this.toastContainer = document.getElementById('toast-container');
 
@@ -158,10 +160,11 @@ class StemStudioApp {
       return;
     }
 
+    this.dataManager.setOnCloudSyncUpdate(() => this.updateCloudStatusDisplay());
     this.bindEvents();
     this.applySidebarState({ notifyResize: false });
     this.syncStaticI18n();
-    this.syncGistConfigUI();
+    this.syncCloudConfigUI();
     if (!this.dataManager.getSubject(this.state.subjectId)) {
       this.state.subjectId = 'physics';
       this.state.chapterId = null;
@@ -169,10 +172,10 @@ class StemStudioApp {
     this.selectSubject(this.state.subjectId, this.state.chapterId);
     this.switchTab(this.state.activeTab);
 
-    // Optional Auto-Pull on Startup when enabled & configured
-    const cfg = this.dataManager.getGistConfig();
-    if (cfg.autoPull && cfg.token && cfg.gistId) {
-      this.runGistPull({ silentStart: true });
+    // Non-blocking Startup Auto-Pull + Smart Merge when enabled & configured
+    const cfg = this.dataManager.getCloudConfig();
+    if (cfg.autoPull && cfg.backendUrl && cfg.pin) {
+      this.runBackgroundCloudPull();
     }
   }
 
@@ -220,11 +223,11 @@ class StemStudioApp {
       }
     });
 
-    if (this.gistTokenInput) {
-      this.gistTokenInput.placeholder = t('gistTokenPlaceholder');
+    if (this.cloudUrlInput) {
+      this.cloudUrlInput.placeholder = t('cloudUrlPlaceholder');
     }
-    if (this.gistIdInput) {
-      this.gistIdInput.placeholder = t('gistIdPlaceholder');
+    if (this.cloudPinInput) {
+      this.cloudPinInput.placeholder = t('cloudPinPlaceholder');
     }
     if (this.btnCloseSidebar) {
       const closeLabel = t('closeSidebarLabel');
@@ -236,7 +239,7 @@ class StemStudioApp {
       this.btnReopenSidebar.setAttribute('aria-label', openLabel);
       this.btnReopenSidebar.title = openLabel;
     }
-    this.updateGistStatusDisplay();
+    this.updateCloudStatusDisplay();
   }
 
   bindEvents() {
@@ -336,48 +339,61 @@ class StemStudioApp {
       });
     });
 
-    // Eye button to show/hide GitHub PAT
-    document.getElementById('btn-toggle-token-vis').addEventListener('click', (e) => {
-      const isPassword = this.gistTokenInput.type === 'password';
-      this.gistTokenInput.type = isPassword ? 'text' : 'password';
+    // Eye button to show/hide Personal PIN
+    document.getElementById('btn-toggle-pin-vis').addEventListener('click', (e) => {
+      const isPassword = this.cloudPinInput.type === 'password';
+      this.cloudPinInput.type = isPassword ? 'text' : 'password';
       e.currentTarget.textContent = isPassword ? '🙈' : '👁';
     });
 
-    // Auto-Pull toggle persists immediately
-    this.gistAutoPullToggle.addEventListener('change', () => {
-      this.dataManager.saveGistConfig({
-        token: this.gistTokenInput.value,
-        gistId: this.gistIdInput.value,
-        autoPull: this.gistAutoPullToggle.checked,
+    // Auto-Pull & Auto-Push toggles persist immediately
+    const persistCloudToggles = () => {
+      this.dataManager.saveCloudConfig({
+        backendUrl: this.cloudUrlInput.value,
+        pin: this.cloudPinInput.value,
+        autoPull: this.cloudAutoPullToggle.checked,
+        autoPush: this.cloudAutoPushToggle.checked,
       });
-      this.updateGistStatusDisplay();
-    });
+      this.updateCloudStatusDisplay();
+    };
+    this.cloudAutoPullToggle.addEventListener('change', persistCloudToggles);
+    this.cloudAutoPushToggle.addEventListener('change', persistCloudToggles);
 
     // Save Config button
-    document.getElementById('btn-gist-save-config').addEventListener('click', () => {
-      this.dataManager.saveGistConfig({
-        token: this.gistTokenInput.value,
-        gistId: this.gistIdInput.value,
-        autoPull: this.gistAutoPullToggle.checked,
+    document.getElementById('btn-cloud-save-config').addEventListener('click', () => {
+      this.dataManager.saveCloudConfig({
+        backendUrl: this.cloudUrlInput.value,
+        pin: this.cloudPinInput.value,
+        autoPull: this.cloudAutoPullToggle.checked,
+        autoPush: this.cloudAutoPushToggle.checked,
       });
-      this.updateGistStatusDisplay();
-      this.setGistFeedback(t('gistConfigSaved'), 'success');
-      this.showToast(t('gistConfigSaved'));
+      this.syncCloudConfigUI();
+      this.setCloudFeedback(t('cloudConfigSaved'), 'success');
+      this.showToast(t('cloudConfigSaved'));
     });
 
-    // Disconnect / Clear Token
-    document.getElementById('btn-gist-clear').addEventListener('click', () => {
-      this.dataManager.clearGistConfig();
-      this.syncGistConfigUI();
-      this.setGistFeedback(t('gistDisconnected'), 'success');
-      this.showToast(t('gistDisconnected'));
+    // Clear Config button
+    document.getElementById('btn-cloud-clear').addEventListener('click', () => {
+      this.dataManager.clearCloudConfig();
+      this.syncCloudConfigUI();
+      this.setCloudFeedback(t('cloudCleared'), 'success');
+      this.showToast(t('cloudCleared'));
     });
 
-    // Push to Gist (Upload)
-    this.btnGistPush.addEventListener('click', () => this.runGistPush());
+    // Push to Cloud
+    this.btnCloudPush.addEventListener('click', () => this.runCloudPush());
 
-    // Pull from Gist (Download)
-    this.btnGistPull.addEventListener('click', () => this.runGistPull({ silentStart: false }));
+    // Pull from Cloud (Smart Merge)
+    this.btnCloudPull.addEventListener('click', () => this.runCloudPull());
+
+    // Visibility Auto-Pull (60-second cooldown after last successful sync)
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      const cfg = this.dataManager.getCloudConfig();
+      if (!cfg.autoPull || !cfg.backendUrl || !cfg.pin) return;
+      if (Date.now() - this.dataManager.getLastSyncSuccessAt() < 60_000) return;
+      this.runBackgroundCloudPull();
+    });
 
     this.jsonModal.addEventListener('click', (e) => {
       if (e.target === this.jsonModal) this.closeJsonModal();
@@ -583,11 +599,11 @@ class StemStudioApp {
 
   /**
    * Re-render the entire workspace cleanly from current state and progress
-   * (called after Gist Pull / Auto-Pull and full state refreshes).
+   * (called after Cloud Pull / Auto-Pull and full state refreshes).
    */
   renderAll() {
     this.syncStaticI18n();
-    this.updateGistStatusDisplay();
+    this.updateCloudStatusDisplay();
 
     if (!this.dataManager.getSubject(this.state.subjectId)) {
       this.state.subjectId = 'physics';
@@ -1360,118 +1376,133 @@ class StemStudioApp {
 
   openJsonModal() {
     this.jsonFeedback.hidden = true;
-    this.gistFeedback.hidden = true;
-    this.syncGistConfigUI();
+    this.cloudFeedback.hidden = true;
+    this.syncCloudConfigUI();
     this.jsonModal.hidden = false;
   }
 
   closeJsonModal() {
     this.jsonModal.hidden = true;
-    // Always re-mask token when closing modal
-    if (this.gistTokenInput) {
-      this.gistTokenInput.type = 'password';
-      const eyeBtn = document.getElementById('btn-toggle-token-vis');
+    // Always re-mask PIN when closing modal
+    if (this.cloudPinInput) {
+      this.cloudPinInput.type = 'password';
+      const eyeBtn = document.getElementById('btn-toggle-pin-vis');
       if (eyeBtn) eyeBtn.textContent = '👁';
     }
   }
 
-  syncGistConfigUI() {
-    const cfg = this.dataManager.getGistConfig();
-    if (this.gistTokenInput) this.gistTokenInput.value = cfg.token;
-    if (this.gistIdInput) this.gistIdInput.value = cfg.gistId;
-    if (this.gistAutoPullToggle) this.gistAutoPullToggle.checked = cfg.autoPull;
-    this.updateGistStatusDisplay();
+  syncCloudConfigUI() {
+    const cfg = this.dataManager.getCloudConfig();
+    if (this.cloudUrlInput) this.cloudUrlInput.value = cfg.backendUrl;
+    if (this.cloudPinInput) this.cloudPinInput.value = cfg.pin;
+    if (this.cloudAutoPullToggle) this.cloudAutoPullToggle.checked = cfg.autoPull;
+    if (this.cloudAutoPushToggle) this.cloudAutoPushToggle.checked = cfg.autoPush;
+    this.updateCloudStatusDisplay();
   }
 
-  updateGistStatusDisplay(syncingMsg = null) {
-    if (!this.gistLastSyncedText) return;
-    const cfg = this.dataManager.getGistConfig();
+  updateCloudStatusDisplay(syncingMsg = null) {
+    if (!this.cloudLastSyncedText) return;
+    const cfg = this.dataManager.getCloudConfig();
     const isSyncing = Boolean(syncingMsg);
 
-    if (this.gistSpinner) this.gistSpinner.hidden = !isSyncing;
-    if (this.gistStatusDot) {
-      this.gistStatusDot.hidden = isSyncing;
-      this.gistStatusDot.classList.toggle('connected', Boolean(cfg.token && cfg.gistId));
+    if (this.cloudSpinner) this.cloudSpinner.hidden = !isSyncing;
+    if (this.cloudStatusDot) {
+      this.cloudStatusDot.hidden = isSyncing;
+      this.cloudStatusDot.classList.toggle('connected', Boolean(cfg.backendUrl && cfg.pin));
     }
 
     if (isSyncing) {
-      this.gistLastSyncedText.textContent = syncingMsg;
+      this.cloudLastSyncedText.textContent = syncingMsg;
     } else if (cfg.lastSynced) {
-      this.gistLastSyncedText.textContent = t('gistLastSynced', { time: cfg.lastSynced });
+      this.cloudLastSyncedText.textContent = t('cloudLastSynced', { time: cfg.lastSynced });
     } else {
-      this.gistLastSyncedText.textContent = t('gistNeverSynced');
+      this.cloudLastSyncedText.textContent = t('cloudNeverSynced');
     }
   }
 
-  setGistFeedback(message, type) {
-    if (!this.gistFeedback) return;
-    this.gistFeedback.textContent = message;
-    this.gistFeedback.className = `json-feedback ${type}`;
-    this.gistFeedback.hidden = false;
+  setCloudFeedback(message, type) {
+    if (!this.cloudFeedback) return;
+    this.cloudFeedback.textContent = message;
+    this.cloudFeedback.className = `json-feedback ${type}`;
+    this.cloudFeedback.hidden = false;
   }
 
-  setGistButtonsBusy(busy) {
-    if (this.btnGistPush) this.btnGistPush.disabled = busy;
-    if (this.btnGistPull) this.btnGistPull.disabled = busy;
+  setCloudButtonsBusy(busy) {
+    if (this.btnCloudPush) this.btnCloudPush.disabled = busy;
+    if (this.btnCloudPull) this.btnCloudPull.disabled = busy;
   }
 
-  async runGistPush() {
-    this.dataManager.saveGistConfig({
-      token: this.gistTokenInput.value,
-      gistId: this.gistIdInput.value,
-      autoPull: this.gistAutoPullToggle.checked,
+  async runCloudPush() {
+    this.dataManager.saveCloudConfig({
+      backendUrl: this.cloudUrlInput.value,
+      pin: this.cloudPinInput.value,
+      autoPull: this.cloudAutoPullToggle.checked,
+      autoPush: this.cloudAutoPushToggle.checked,
     });
 
-    this.setGistButtonsBusy(true);
-    this.gistFeedback.hidden = true;
-    this.updateGistStatusDisplay(t('gistSyncingPush'));
+    this.setCloudButtonsBusy(true);
+    this.cloudFeedback.hidden = true;
+    this.updateCloudStatusDisplay(t('cloudSyncingPush'));
 
     try {
-      const res = await this.dataManager.pushToGist();
-      this.gistIdInput.value = res.gistId;
-      this.updateGistStatusDisplay();
-      const msg = res.created ? t('gistPushCreated') : t('gistPushSuccess');
-      this.setGistFeedback(msg, 'success');
+      await this.dataManager.pushToCloud();
+      this.updateCloudStatusDisplay();
+      const msg = t('cloudPushSuccess');
+      this.setCloudFeedback(msg, 'success');
       this.showToast(msg);
     } catch (err) {
-      this.updateGistStatusDisplay();
-      this.setGistFeedback(err.message, 'error');
+      this.updateCloudStatusDisplay();
+      this.setCloudFeedback(err.message, 'error');
     } finally {
-      this.setGistButtonsBusy(false);
+      this.setCloudButtonsBusy(false);
     }
   }
 
-  async runGistPull({ silentStart = false } = {}) {
-    if (!silentStart) {
-      this.dataManager.saveGistConfig({
-        token: this.gistTokenInput.value,
-        gistId: this.gistIdInput.value,
-        autoPull: this.gistAutoPullToggle.checked,
-      });
-      this.setGistButtonsBusy(true);
-      this.gistFeedback.hidden = true;
-      this.updateGistStatusDisplay(t('gistSyncingPull'));
-    }
+  async runCloudPull() {
+    this.dataManager.saveCloudConfig({
+      backendUrl: this.cloudUrlInput.value,
+      pin: this.cloudPinInput.value,
+      autoPull: this.cloudAutoPullToggle.checked,
+      autoPush: this.cloudAutoPushToggle.checked,
+    });
+
+    this.setCloudButtonsBusy(true);
+    this.cloudFeedback.hidden = true;
+    this.updateCloudStatusDisplay(t('cloudSyncingPull'));
 
     try {
-      await this.dataManager.pullFromGist();
-      this.renderAll();
-
-      if (silentStart) {
-        this.showToast(t('gistAutoPullToast'));
+      const res = await this.dataManager.pullFromCloud({ merge: true });
+      if (res.hasChanges) {
+        this.renderAll();
       } else {
-        this.setGistFeedback(t('gistPullSuccess'), 'success');
-        this.showToast(t('gistPullSuccess'));
+        this.updateCloudStatusDisplay();
+      }
+      const msg = res.hasChanges ? t('cloudPullSuccess') : t('cloudPullNoChanges');
+      this.setCloudFeedback(msg, 'success');
+      this.showToast(msg);
+    } catch (err) {
+      this.updateCloudStatusDisplay();
+      this.setCloudFeedback(err.message, 'error');
+    } finally {
+      this.setCloudButtonsBusy(false);
+    }
+  }
+
+  async runBackgroundCloudPull() {
+    if (this._backgroundPullInFlight) return;
+    this._backgroundPullInFlight = true;
+    try {
+      const res = await this.dataManager.pullFromCloud({ merge: true });
+      if (res.hasChanges) {
+        this.renderAll();
+        this.showToast(t('cloudAutoPullToast'));
+      } else {
+        this.updateCloudStatusDisplay();
       }
     } catch (err) {
-      this.updateGistStatusDisplay();
-      if (silentStart) {
-        this.showToast(`Auto-Pull: ${err.message}`);
-      } else {
-        this.setGistFeedback(err.message, 'error');
-      }
+      console.warn('Background Cloud Auto-Pull skipped:', err);
     } finally {
-      if (!silentStart) this.setGistButtonsBusy(false);
+      this._backgroundPullInFlight = false;
     }
   }
 

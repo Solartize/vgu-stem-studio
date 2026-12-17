@@ -24,10 +24,8 @@ const STORAGE_KEYS = {
   CURRICULUM_VERSION: 'vgu_stem_studio_curriculum_version',
   PROGRESS: 'vgu_stem_studio_progress_v1',
   LANG: 'vgu_stem_studio_lang_v1',
-  GIST_CONFIG: 'vgu_stem_studio_gist_config_v1',
+  CLOUD_CONFIG: 'vgu_stem_studio_cloud_config_v1',
 };
-
-const GIST_FILENAME = 'vgu-stem-studio-data.json';
 
 /* ==========================================================================
    BILINGUAL I18N ENGINE (EN / VI)
@@ -344,39 +342,40 @@ export const I18N = {
     calcTelRiemann: 'Riemann Sum (n={n})',
     calcTelExact: 'Exact Integral ∫',
     calcTelErr: 'Approx. Error |Δ|',
-    // GitHub Gist Cloud Sync
+    // Cloud Run Sync (studio-backend)
     dataSyncBtn: '☁ Cloud Sync / JSON',
-    modalTabCloud: '☁ GitHub Gist Cloud Sync',
+    modalTabCloud: '☁ Cloud Run Sync',
     modalTabLocal: '⇄ Local JSON Import / Backup',
-    gistDesc: 'Sync all 4 subjects, progress, flashcards, and wrong-answer history across devices using a private GitHub Secret Gist.',
-    gistTokenLabel: 'GitHub Personal Access Token (requires "gist" scope)',
-    gistTokenPlaceholder: 'ghp_xxxxxxxxxxxxxxxxxxxx',
-    gistIdLabel: 'Gist ID (optional — leave blank to auto-create on first Push)',
-    gistIdPlaceholder: 'Auto-created on first Push, or paste existing Gist ID',
-    gistAutoPullLabel: 'Auto-Pull on Startup',
-    gistAutoPullHint: 'Automatically download latest cloud data when opening VGU STEM Studio.',
-    gistSaveConfigBtn: 'Save Config',
-    gistClearBtn: 'Disconnect / Clear Token',
-    gistPushBtn: '↑ Push to Gist (Upload)',
-    gistPullBtn: '↓ Pull from Gist (Download)',
-    gistLastSynced: 'Last synced: {time}',
-    gistNeverSynced: 'Not synced yet',
-    gistSyncingPush: 'Uploading to GitHub Gist...',
-    gistSyncingPull: 'Downloading from GitHub Gist...',
-    gistConfigSaved: 'GitHub Gist configuration saved locally.',
-    gistDisconnected: 'Disconnected. Token & Gist config cleared from this browser.',
-    gistPushCreated: 'Secret Gist created & synced! Gist ID saved automatically.',
-    gistPushSuccess: 'Successfully pushed all 4 subjects & progress to GitHub Gist!',
-    gistPullSuccess: 'Successfully pulled latest data & progress from GitHub Gist!',
-    gistAutoPullToast: 'Cloud Sync: Latest data pulled from GitHub Gist.',
-    gistErrNoToken: 'Please enter a GitHub Personal Access Token (with "gist" scope) first.',
-    gistErrNoGistId: 'Please enter a Gist ID first, or click "Push to Gist" to create a new Secret Gist.',
-    gistErrAuth: 'Authentication failed (401). Your GitHub Token is invalid or expired.',
-    gistErrForbidden: 'Access denied (403). Make sure your token has the "gist" permission or check rate limits.',
-    gistErrNotFound: 'Gist not found (404). Please verify the Gist ID and token permissions.',
-    gistErrMissingFile: 'The Gist does not contain "vgu-stem-studio-data.json".',
-    gistErrNetwork: 'Network error. Please check your internet connection and try again.',
-    gistErrBadJson: 'Cloud Gist file is not valid VGU STEM Studio JSON.',
+    cloudDesc: 'Sync your personal study progress, flashcards, bookmarks, and wrong-answer history across devices via Google Cloud Run (studio-backend).',
+    cloudUrlLabel: 'Backend URL (Cloud Run)',
+    cloudUrlPlaceholder: 'https://studio-backend-xxxx.a.run.app',
+    cloudPinLabel: 'Personal PIN (x-app-pin)',
+    cloudPinPlaceholder: 'Enter your personal PIN',
+    cloudAutoPullLabel: 'Auto-Pull on Startup & Tab Focus',
+    cloudAutoPullHint: 'Automatically pull and smart-merge cloud progress when opening the app or returning to the tab.',
+    cloudAutoPushLabel: 'Auto-Push Progress',
+    cloudAutoPushHint: 'Automatically push study progress in the background (2.5s debounce) after every change.',
+    cloudSaveConfigBtn: 'Save Config',
+    cloudClearBtn: 'Clear Config',
+    cloudPushBtn: '↑ Push to Cloud',
+    cloudPullBtn: '↓ Pull from Cloud',
+    cloudLastSynced: 'Last synced: {time}',
+    cloudNeverSynced: 'Not synced yet',
+    cloudSyncingPush: 'Pushing progress to Cloud Run...',
+    cloudSyncingPull: 'Pulling progress from Cloud Run...',
+    cloudConfigSaved: 'Cloud Run configuration saved locally.',
+    cloudCleared: 'Cloud Run configuration cleared from this browser.',
+    cloudPushSuccess: 'Successfully pushed personal progress to Cloud Run!',
+    cloudPullSuccess: 'Successfully pulled & merged latest progress from Cloud Run!',
+    cloudPullNoChanges: 'Already up to date with Cloud Run.',
+    cloudAutoPullToast: 'Cloud Sync: New progress synced & merged from Cloud Run.',
+    cloudErrNoUrl: 'Please enter the Cloud Run Backend URL first.',
+    cloudErrNoPin: 'Please enter your Personal PIN first.',
+    cloudErrAuth: 'Authentication failed (401/403). Please check your Personal PIN.',
+    cloudErrNotFound: 'Sync endpoint not found (404). Please verify the Backend URL.',
+    cloudErrServer: 'Cloud Run server error ({status}). Please try again shortly.',
+    cloudErrNetwork: 'Network error or timeout. Please check your connection and Backend URL.',
+    cloudErrBadJson: 'Cloud response is not valid VGU STEM Studio progress JSON.',
   },
   vi: {
     brandSubtitle: 'Cổng Học Tập Kỹ Thuật ECE',
@@ -649,39 +648,40 @@ export const I18N = {
     calcTelRiemann: 'Tổng Riemann (n={n})',
     calcTelExact: 'Tích phân chính xác ∫',
     calcTelErr: 'Sai số xấp xỉ |Δ|',
-    // GitHub Gist Cloud Sync
+    // Cloud Run Sync (studio-backend)
     dataSyncBtn: '☁ Đồng bộ Cloud / JSON',
-    modalTabCloud: '☁ Đồng bộ GitHub Gist',
+    modalTabCloud: '☁ Cloud Run Sync',
     modalTabLocal: '⇄ Nhập / Xuất JSON cục bộ',
-    gistDesc: 'Đồng bộ 2 chiều toàn bộ 4 môn học, tiến độ, trạng thái Flashcard và câu làm sai giữa các thiết bị qua Secret Gist riêng tư.',
-    gistTokenLabel: 'GitHub Personal Access Token (cần cấp quyền "gist")',
-    gistTokenPlaceholder: 'ghp_xxxxxxxxxxxxxxxxxxxx',
-    gistIdLabel: 'Gist ID (tùy chọn — để trống sẽ tự tạo Secret Gist mới khi Push lần đầu)',
-    gistIdPlaceholder: 'Tự động tạo ở lần Push đầu tiên, hoặc dán Gist ID có sẵn',
-    gistAutoPullLabel: 'Tự động tải về khi mở web (Auto-Pull on Startup)',
-    gistAutoPullHint: 'Tự động kéo dữ liệu mới nhất từ Gist mỗi khi khởi động VGU STEM Studio.',
-    gistSaveConfigBtn: 'Lưu cấu hình',
-    gistClearBtn: 'Ngắt kết nối / Xóa Token',
-    gistPushBtn: '↑ Đẩy lên Gist (Push)',
-    gistPullBtn: '↓ Tải từ Gist (Pull)',
-    gistLastSynced: 'Đồng bộ lần cuối: {time}',
-    gistNeverSynced: 'Chưa đồng bộ lần nào',
-    gistSyncingPush: 'Đang tải dữ liệu lên GitHub Gist...',
-    gistSyncingPull: 'Đang tải dữ liệu từ GitHub Gist...',
-    gistConfigSaved: 'Đã lưu cấu hình GitHub Gist trên trình duyệt.',
-    gistDisconnected: 'Đã ngắt kết nối và xóa sạch Token khỏi trình duyệt này.',
-    gistPushCreated: 'Đã tạo Secret Gist mới và đồng bộ thành công! Gist ID đã được tự lưu.',
-    gistPushSuccess: 'Đã đẩy toàn bộ dữ liệu 4 môn & tiến độ lên GitHub Gist!',
-    gistPullSuccess: 'Đã tải dữ liệu mới nhất từ GitHub Gist và làm mới giao diện!',
-    gistAutoPullToast: 'Cloud Sync: Đã tự động đồng bộ dữ liệu mới nhất từ Gist.',
-    gistErrNoToken: 'Vui lòng nhập GitHub Personal Access Token (có quyền "gist") trước.',
-    gistErrNoGistId: 'Vui lòng nhập Gist ID, hoặc nhấn "Đẩy lên Gist" để tự tạo Secret Gist mới.',
-    gistErrAuth: 'Lỗi xác thực (401). GitHub Token không hợp lệ hoặc đã hết hạn.',
-    gistErrForbidden: 'Bị từ chối truy cập (403). Hãy kiểm tra Token đã có quyền "gist" hay chưa.',
-    gistErrNotFound: 'Không tìm thấy Gist (404). Vui lòng kiểm tra lại Gist ID.',
-    gistErrMissingFile: 'Không tìm thấy file "vgu-stem-studio-data.json" trong Gist này.',
-    gistErrNetwork: 'Lỗi kết nối mạng. Vui lòng kiểm tra Internet và thử lại.',
-    gistErrBadJson: 'File trên Gist không đúng định dạng JSON của VGU STEM Studio.',
+    cloudDesc: 'Đồng bộ 2 chiều tiến độ học tập, trạng thái Flashcard, câu đã lưu và câu làm sai giữa các thiết bị qua Google Cloud Run (studio-backend).',
+    cloudUrlLabel: 'URL Backend (Cloud Run)',
+    cloudUrlPlaceholder: 'https://studio-backend-xxxx.a.run.app',
+    cloudPinLabel: 'Mã PIN cá nhân (x-app-pin)',
+    cloudPinPlaceholder: 'Nhập mã PIN cá nhân của bạn',
+    cloudAutoPullLabel: 'Tự động kéo về (Auto-Pull)',
+    cloudAutoPullHint: 'Tự động kéo và gộp thông minh tiến độ từ Cloud khi mở web hoặc quay lại tab.',
+    cloudAutoPushLabel: 'Tự động đẩy lên (Auto-Push)',
+    cloudAutoPushHint: 'Tự động đẩy tiến độ ngầm lên Cloud sau 2.5 giây mỗi khi có thay đổi.',
+    cloudSaveConfigBtn: 'Lưu cấu hình',
+    cloudClearBtn: 'Xóa cấu hình',
+    cloudPushBtn: '↑ Đẩy lên Cloud',
+    cloudPullBtn: '↓ Kéo từ Cloud về',
+    cloudLastSynced: 'Đồng bộ lần cuối: {time}',
+    cloudNeverSynced: 'Chưa đồng bộ lần nào',
+    cloudSyncingPush: 'Đang đẩy tiến độ lên Cloud Run...',
+    cloudSyncingPull: 'Đang kéo tiến độ từ Cloud Run...',
+    cloudConfigSaved: 'Đã lưu cấu hình Cloud Run trên trình duyệt.',
+    cloudCleared: 'Đã xóa cấu hình Cloud Run khỏi trình duyệt này.',
+    cloudPushSuccess: 'Đã đẩy tiến độ học tập lên Cloud Run thành công!',
+    cloudPullSuccess: 'Đã kéo & gộp tiến độ mới nhất từ Cloud Run!',
+    cloudPullNoChanges: 'Tiến độ trên máy đã khớp với Cloud Run.',
+    cloudAutoPullToast: 'Cloud Sync: Đã tự động kéo & gộp tiến độ mới từ Cloud Run.',
+    cloudErrNoUrl: 'Vui lòng nhập URL Backend (Cloud Run) trước.',
+    cloudErrNoPin: 'Vui lòng nhập Mã PIN cá nhân trước.',
+    cloudErrAuth: 'Sai mã PIN hoặc không có quyền truy cập (401/403).',
+    cloudErrNotFound: 'Không tìm thấy endpoint đồng bộ (404). Vui lòng kiểm tra URL Backend.',
+    cloudErrServer: 'Lỗi máy chủ Cloud Run ({status}). Vui lòng thử lại sau.',
+    cloudErrNetwork: 'Lỗi kết nối mạng hoặc hết thời gian chờ. Vui lòng kiểm tra Internet và URL Backend.',
+    cloudErrBadJson: 'Dữ liệu trả về từ Cloud không đúng định dạng tiến độ VGU STEM Studio.',
   },
 };
 
@@ -741,7 +741,10 @@ export class DataManager {
     this.customCurriculumAdditions = this.loadCustomAdditions();
     this._needsLocalProgressCleanup = false;
     this.progress = this.loadProgress();
-    this.gistConfig = this.loadGistConfig();
+    this.cloudConfig = this.loadCloudConfig();
+    this._autoPushTimer = null;
+    this._lastSyncSuccessAt = 0;
+    this._onCloudSyncUpdate = null;
   }
 
   /**
@@ -800,7 +803,7 @@ export class DataManager {
       JSON.stringify(this.progress.skippedQuestions) !== beforeSkipped
     ) {
       this._needsLocalProgressCleanup = false;
-      this.saveProgress();
+      this.saveProgress({ skipAutoPush: true });
     }
 
     return this.curriculum;
@@ -1248,7 +1251,7 @@ export class DataManager {
   }
 
   /**
-   * Strictly filter raw progress data (from localStorage or GitHub Gist)
+   * Strictly filter raw progress data (from localStorage or Cloud Run)
    * using SYNC_PROGRESS_KEYS whitelist. Never copies unknown/legacy keys
    * (such as curriculum, subjects, chapters, questions, mockExamPool, etc.).
    */
@@ -1435,7 +1438,7 @@ export class DataManager {
     }
   }
 
-  saveProgress() {
+  saveProgress({ skipAutoPush = false } = {}) {
     try {
       localStorage.setItem(
         STORAGE_KEYS.PROGRESS,
@@ -1443,6 +1446,9 @@ export class DataManager {
       );
     } catch (err) {
       console.warn('Could not save progress to localStorage:', err);
+    }
+    if (!skipAutoPush) {
+      this.scheduleAutoPush();
     }
   }
 
@@ -2070,23 +2076,38 @@ export class DataManager {
     return this.curriculum;
   }
 
-  /* ==================== GITHUB GIST 2-WAY CLOUD SYNC ==================== */
+  /* ==================== GOOGLE CLOUD RUN 2-WAY SYNC ==================== */
 
-  loadGistConfig() {
+  setOnCloudSyncUpdate(callback) {
+    this._onCloudSyncUpdate = typeof callback === 'function' ? callback : null;
+  }
+
+  getLastSyncSuccessAt() {
+    return this._lastSyncSuccessAt;
+  }
+
+  normalizeBackendUrl(rawUrl) {
+    if (typeof rawUrl !== 'string') return '';
+    return rawUrl.trim().replace(/\/+$/, '');
+  }
+
+  loadCloudConfig() {
     const fallback = {
-      token: '',
-      gistId: '',
-      autoPull: false,
+      backendUrl: '',
+      pin: '',
+      autoPull: true,
+      autoPush: true,
       lastSynced: '',
     };
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.GIST_CONFIG);
+      const raw = localStorage.getItem(STORAGE_KEYS.CLOUD_CONFIG);
       if (!raw) return fallback;
       const parsed = JSON.parse(raw);
       return {
-        token: typeof parsed.token === 'string' ? parsed.token.trim() : '',
-        gistId: typeof parsed.gistId === 'string' ? parsed.gistId.trim() : '',
-        autoPull: Boolean(parsed.autoPull),
+        backendUrl: this.normalizeBackendUrl(parsed.backendUrl),
+        pin: typeof parsed.pin === 'string' ? parsed.pin.trim() : '',
+        autoPull: typeof parsed.autoPull === 'boolean' ? parsed.autoPull : true,
+        autoPush: typeof parsed.autoPush === 'boolean' ? parsed.autoPush : true,
         lastSynced: typeof parsed.lastSynced === 'string' ? parsed.lastSynced : '',
       };
     } catch {
@@ -2094,46 +2115,69 @@ export class DataManager {
     }
   }
 
-  getGistConfig() {
-    return { ...this.gistConfig };
+  getCloudConfig() {
+    return { ...this.cloudConfig };
   }
 
-  saveGistConfig({ token, gistId, autoPull }) {
-    this.gistConfig = {
-      ...this.gistConfig,
-      token: typeof token === 'string' ? token.trim() : this.gistConfig.token,
-      gistId: typeof gistId === 'string' ? gistId.trim() : this.gistConfig.gistId,
-      autoPull: typeof autoPull === 'boolean' ? autoPull : this.gistConfig.autoPull,
+  isCloudConfigured() {
+    return Boolean(this.cloudConfig.backendUrl && this.cloudConfig.pin);
+  }
+
+  saveCloudConfig({ backendUrl, pin, autoPull, autoPush } = {}) {
+    this.cloudConfig = {
+      ...this.cloudConfig,
+      backendUrl:
+        typeof backendUrl === 'string'
+          ? this.normalizeBackendUrl(backendUrl)
+          : this.cloudConfig.backendUrl,
+      pin: typeof pin === 'string' ? pin.trim() : this.cloudConfig.pin,
+      autoPull: typeof autoPull === 'boolean' ? autoPull : this.cloudConfig.autoPull,
+      autoPush: typeof autoPush === 'boolean' ? autoPush : this.cloudConfig.autoPush,
     };
+    if (!this.cloudConfig.autoPush && this._autoPushTimer) {
+      clearTimeout(this._autoPushTimer);
+      this._autoPushTimer = null;
+    }
     try {
-      localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+      localStorage.setItem(STORAGE_KEYS.CLOUD_CONFIG, JSON.stringify(this.cloudConfig));
     } catch {
       // ignore storage errors
     }
-    return this.getGistConfig();
+    return this.getCloudConfig();
   }
 
-  clearGistConfig() {
+  clearCloudConfig() {
+    if (this._autoPushTimer) {
+      clearTimeout(this._autoPushTimer);
+      this._autoPushTimer = null;
+    }
+    this._lastSyncSuccessAt = 0;
     try {
-      localStorage.removeItem(STORAGE_KEYS.GIST_CONFIG);
+      localStorage.removeItem(STORAGE_KEYS.CLOUD_CONFIG);
     } catch {
       // ignore storage errors
     }
-    this.gistConfig = { token: '', gistId: '', autoPull: false, lastSynced: '' };
-    return this.getGistConfig();
+    this.cloudConfig = {
+      backendUrl: '',
+      pin: '',
+      autoPull: true,
+      autoPush: true,
+      lastSynced: '',
+    };
+    return this.getCloudConfig();
   }
 
   formatSyncTimestamp(date = new Date()) {
     const pad = (n) => String(n).padStart(2, '0');
-    return `${pad(date.getHours())}:${pad(date.getMinutes())} ${pad(date.getDate())}/${pad(
-      date.getMonth() + 1
-    )}/${date.getFullYear()}`;
+    return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())} ${pad(
+      date.getDate()
+    )}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
   }
 
   /**
-   * Build cloud sync payload containing STRICTLY the keys in SYNC_PROGRESS_KEYS.
-   * Curriculum arrays (subjects, chapters, formulas, questions, summerExercises,
-   * mockExamPool) and any non-whitelisted keys are NEVER packaged into the Gist.
+   * Build cloud sync payload containing STRICTLY the 7 keys in SYNC_PROGRESS_KEYS.
+   * Static curriculum arrays from ./data/*.json (subjects, chapters, formulas,
+   * questions, summerExercises, mockExamPool) are NEVER packaged for Cloud Run.
    */
   buildUnifiedCloudPayload() {
     const normalizedWrong = this.normalizeWrongList(this.progress.wrongAnswers);
@@ -2167,165 +2211,293 @@ export class DataManager {
     return payload;
   }
 
-  mapGistHttpError(status) {
-    if (status === 401) return new Error(t('gistErrAuth'));
-    if (status === 403) return new Error(t('gistErrForbidden'));
-    if (status === 404) return new Error(t('gistErrNotFound'));
-    return new Error(`GitHub API Error (HTTP ${status})`);
+  /**
+   * Smart Merge: combine local & remote progress without losing data from either device.
+   * - completedChapters, masteredFormulas, quizStats.correctQuestions,
+   *   quizStats.completedProcessTasks: union of unique IDs.
+   * - flashcardProgress: object merge; 'mastered' wins over 'review' on conflict.
+   * - wrongAnswers, savedQuestions, skippedQuestions: merge by questionId via normalize*List;
+   *   skippedQuestions drops any questionId present in merged quizStats.correctQuestions.
+   * Returns { merged, hasChanges }.
+   */
+  mergeProgress(local, remote) {
+    const cleanLocal = this.extractWhitelistedProgress(local).data;
+    const cleanRemote = this.extractWhitelistedProgress(remote).data;
+
+    const unionStrings = (a = [], b = []) => {
+      const seen = new Set();
+      const out = [];
+      for (const item of [...a, ...b]) {
+        if (typeof item === 'string' && item.trim() && !seen.has(item)) {
+          seen.add(item);
+          out.push(item);
+        }
+      }
+      return out;
+    };
+
+    const completedChapters = unionStrings(
+      cleanLocal.completedChapters,
+      cleanRemote.completedChapters
+    );
+    const masteredFormulas = unionStrings(
+      cleanLocal.masteredFormulas,
+      cleanRemote.masteredFormulas
+    );
+    const correctQuestions = unionStrings(
+      cleanLocal.quizStats?.correctQuestions,
+      cleanRemote.quizStats?.correctQuestions
+    );
+    const completedProcessTasks = unionStrings(
+      cleanLocal.quizStats?.completedProcessTasks,
+      cleanRemote.quizStats?.completedProcessTasks
+    );
+
+    const flashcardProgress = { ...(cleanLocal.flashcardProgress || {}) };
+    for (const [vocabId, remoteStatus] of Object.entries(cleanRemote.flashcardProgress || {})) {
+      if (remoteStatus !== 'mastered' && remoteStatus !== 'review') continue;
+      const localStatus = flashcardProgress[vocabId];
+      if (localStatus === 'mastered' || remoteStatus === 'mastered') {
+        flashcardProgress[vocabId] = 'mastered';
+      } else {
+        flashcardProgress[vocabId] = 'review';
+      }
+    }
+
+    const wrongAnswers = this.normalizeWrongList([
+      ...(cleanLocal.wrongAnswers || []),
+      ...(cleanRemote.wrongAnswers || []),
+    ]);
+    const savedQuestions = this.normalizeSavedList([
+      ...(cleanLocal.savedQuestions || []),
+      ...(cleanRemote.savedQuestions || []),
+    ]);
+
+    const correctSet = new Set(correctQuestions);
+    const skippedQuestions = this.normalizeSkippedList([
+      ...(cleanLocal.skippedQuestions || []),
+      ...(cleanRemote.skippedQuestions || []),
+    ]).filter((item) => !correctSet.has(item.questionId));
+
+    const merged = {
+      completedChapters,
+      wrongAnswers,
+      savedQuestions,
+      skippedQuestions,
+      masteredFormulas,
+      flashcardProgress,
+      quizStats: {
+        ...(cleanRemote.quizStats || {}),
+        ...(cleanLocal.quizStats || {}),
+        correctQuestions,
+        completedProcessTasks,
+      },
+    };
+
+    // Determine whether merged differs from cleanLocal
+    const sameIdSet = (arrA = [], arrB = []) => {
+      if (arrA.length !== arrB.length) return false;
+      const setA = new Set(arrA);
+      return arrB.every((id) => setA.has(id));
+    };
+    const sameQuestionIdSet = (listA = [], listB = []) =>
+      sameIdSet(
+        listA.map((x) => x.questionId),
+        listB.map((x) => x.questionId)
+      );
+    const sameFlashcards = (objA = {}, objB = {}) => {
+      const keysA = Object.keys(objA);
+      const keysB = Object.keys(objB);
+      if (keysA.length !== keysB.length) return false;
+      return keysB.every((k) => objA[k] === objB[k]);
+    };
+
+    const hasChanges = !(
+      sameIdSet(cleanLocal.completedChapters, merged.completedChapters) &&
+      sameIdSet(cleanLocal.masteredFormulas, merged.masteredFormulas) &&
+      sameIdSet(cleanLocal.quizStats?.correctQuestions, merged.quizStats.correctQuestions) &&
+      sameIdSet(
+        cleanLocal.quizStats?.completedProcessTasks,
+        merged.quizStats.completedProcessTasks
+      ) &&
+      sameFlashcards(cleanLocal.flashcardProgress, merged.flashcardProgress) &&
+      sameQuestionIdSet(cleanLocal.wrongAnswers, merged.wrongAnswers) &&
+      sameQuestionIdSet(cleanLocal.savedQuestions, merged.savedQuestions) &&
+      sameQuestionIdSet(cleanLocal.skippedQuestions, merged.skippedQuestions)
+    );
+
+    return { merged, hasChanges };
+  }
+
+  scheduleAutoPush() {
+    if (!this.cloudConfig.autoPush || !this.isCloudConfigured()) return;
+    if (this._autoPushTimer) {
+      clearTimeout(this._autoPushTimer);
+    }
+    this._autoPushTimer = setTimeout(async () => {
+      this._autoPushTimer = null;
+      if (!this.cloudConfig.autoPush || !this.isCloudConfigured()) return;
+      try {
+        await this.pushToCloud();
+      } catch (err) {
+        console.warn('Background Auto-Push failed:', err);
+      }
+    }, 2500);
+  }
+
+  mapCloudHttpError(status) {
+    if (status === 401 || status === 403) return new Error(t('cloudErrAuth'));
+    if (status === 404) return new Error(t('cloudErrNotFound'));
+    if (status >= 500) return new Error(t('cloudErrServer', { status }));
+    return new Error(`Cloud Sync Error (HTTP ${status})`);
   }
 
   /**
-   * Push personal user progress + wrongAnswers + userSettings to GitHub Gist.
-   * Creates a new Secret Gist automatically if gistId is blank.
+   * Push STRICTLY the 7 whitelisted progress keys to Google Cloud Run (studio-backend).
+   * POST <backendUrl>/api/sync/stem
    */
-  async pushToGist() {
-    const token = this.gistConfig.token.trim();
-    if (!token) throw new Error(t('gistErrNoToken'));
+  async pushToCloud() {
+    const baseUrl = this.normalizeBackendUrl(this.cloudConfig.backendUrl);
+    const pin = this.cloudConfig.pin.trim();
+    if (!baseUrl) throw new Error(t('cloudErrNoUrl'));
+    if (!pin) throw new Error(t('cloudErrNoPin'));
 
-    const existingId = this.gistConfig.gistId.trim();
-    const isCreate = !existingId;
-    const url = isCreate
-      ? 'https://api.github.com/gists'
-      : `https://api.github.com/gists/${encodeURIComponent(existingId)}`;
+    if (this._autoPushTimer) {
+      clearTimeout(this._autoPushTimer);
+      this._autoPushTimer = null;
+    }
 
-    const body = {
-      description: 'VGU STEM Studio — Personal Progress Sync',
-      files: {
-        [GIST_FILENAME]: {
-          content: JSON.stringify(this.buildUnifiedCloudPayload(), null, 2),
-        },
-      },
-    };
-    if (isCreate) body.public = false;
+    const url = `${baseUrl}/api/sync/stem`;
+    const payload = this.buildUnifiedCloudPayload();
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
     let response;
     try {
       response = await fetch(url, {
-        method: isCreate ? 'POST' : 'PATCH',
+        method: 'POST',
         cache: 'no-store',
+        signal: controller.signal,
         headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json',
           'Content-Type': 'application/json',
+          'x-app-pin': pin,
         },
-        body: JSON.stringify(body),
+        body: JSON.stringify(payload),
       });
     } catch {
-      throw new Error(t('gistErrNetwork'));
+      throw new Error(t('cloudErrNetwork'));
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     if (!response.ok) {
-      throw this.mapGistHttpError(response.status);
+      throw this.mapCloudHttpError(response.status);
     }
 
-    const result = await response.json();
     const syncedTime = this.formatSyncTimestamp();
-    this.gistConfig.gistId = result.id || existingId;
-    this.gistConfig.lastSynced = syncedTime;
+    this.cloudConfig.lastSynced = syncedTime;
+    this._lastSyncSuccessAt = Date.now();
     try {
-      localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+      localStorage.setItem(STORAGE_KEYS.CLOUD_CONFIG, JSON.stringify(this.cloudConfig));
     } catch {
       // ignore storage errors
     }
+    this._onCloudSyncUpdate?.();
 
-    return {
-      gistId: this.gistConfig.gistId,
-      created: isCreate,
-      lastSynced: syncedTime,
-    };
+    return { lastSynced: syncedTime };
   }
 
   /**
-   * Pull ONLY personal user progress & settings from GitHub Gist (cache-busted).
-   * Static curriculum from repo data/*.json (chapters, formulas, questions,
-   * summerExercises, mockExamPool) is NEVER overwritten by Gist data.
+   * Pull ONLY personal user progress from Google Cloud Run (studio-backend).
+   * GET <backendUrl>/api/sync/stem
+   * Static curriculum from ./data/*.json is NEVER overwritten.
    */
-  async pullFromGist() {
-    const token = this.gistConfig.token.trim();
-    const gistId = this.gistConfig.gistId.trim();
-    if (!token) throw new Error(t('gistErrNoToken'));
-    if (!gistId) throw new Error(t('gistErrNoGistId'));
+  async pullFromCloud({ merge = true } = {}) {
+    const baseUrl = this.normalizeBackendUrl(this.cloudConfig.backendUrl);
+    const pin = this.cloudConfig.pin.trim();
+    if (!baseUrl) throw new Error(t('cloudErrNoUrl'));
+    if (!pin) throw new Error(t('cloudErrNoPin'));
 
-    const url = `https://api.github.com/gists/${encodeURIComponent(gistId)}`;
+    const url = `${baseUrl}/api/sync/stem`;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
     let response;
     try {
       response = await fetch(url, {
         method: 'GET',
         cache: 'no-store',
+        signal: controller.signal,
         headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          'x-app-pin': pin,
         },
       });
     } catch {
-      throw new Error(t('gistErrNetwork'));
+      throw new Error(t('cloudErrNetwork'));
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     if (!response.ok) {
-      throw this.mapGistHttpError(response.status);
+      throw this.mapCloudHttpError(response.status);
     }
 
-    const gistData = await response.json();
-    const fileObj = gistData?.files?.[GIST_FILENAME];
-    if (!fileObj) {
-      throw new Error(t('gistErrMissingFile'));
-    }
-
-    let rawContent = fileObj.content || '';
-    if (fileObj.truncated && fileObj.raw_url) {
-      try {
-        const sep = fileObj.raw_url.includes('?') ? '&' : '?';
-        const rawRes = await fetch(`${fileObj.raw_url}${sep}t=${Date.now()}`, {
-          cache: 'no-store',
-        });
-        if (rawRes.ok) rawContent = await rawRes.text();
-      } catch {
-        throw new Error(t('gistErrNetwork'));
-      }
-    }
-
-    let payload;
+    let rawJson;
     try {
-      payload = JSON.parse(rawContent);
+      rawJson = await response.json();
     } catch {
-      throw new Error(t('gistErrBadJson'));
+      throw new Error(t('cloudErrBadJson'));
     }
 
-    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-      throw new Error(t('gistErrBadJson'));
+    if (rawJson !== null && (typeof rawJson !== 'object' || Array.isArray(rawJson))) {
+      throw new Error(t('cloudErrBadJson'));
     }
 
-    const { data: sanitizedProgress, hasLegacyOrExtraKeys, hasProgressData } =
-      this.extractWhitelistedProgress(payload);
-
-    if (!hasProgressData) {
-      throw new Error(t('gistErrBadJson'));
+    // Unwrap common { data: {...} } envelope if present without top-level progress keys
+    let candidate = rawJson || {};
+    if (
+      candidate.data &&
+      typeof candidate.data === 'object' &&
+      !Array.isArray(candidate.data) &&
+      !SYNC_PROGRESS_KEYS.some((k) => Object.prototype.hasOwnProperty.call(candidate, k))
+    ) {
+      candidate = candidate.data;
     }
 
-    // Strictly assign ONLY whitelisted keys from SYNC_PROGRESS_KEYS — never Object.assign(state, gistData)
-    this.applyWhitelistedProgress(sanitizedProgress);
-    this.saveProgress();
+    const { data: sanitizedRemote, hasProgressData } = this.extractWhitelistedProgress(candidate);
+
+    let hasChanges = false;
+    if (merge) {
+      if (hasProgressData) {
+        const mergeRes = this.mergeProgress(this.progress, sanitizedRemote);
+        hasChanges = mergeRes.hasChanges;
+        if (hasChanges) {
+          this.applyWhitelistedProgress(mergeRes.merged);
+          this.saveProgress({ skipAutoPush: true });
+        }
+      }
+    } else {
+      if (!hasProgressData) {
+        throw new Error(t('cloudErrBadJson'));
+      }
+      const before = JSON.stringify(this.buildUnifiedCloudPayload());
+      this.applyWhitelistedProgress(sanitizedRemote);
+      const after = JSON.stringify(this.buildUnifiedCloudPayload());
+      hasChanges = before !== after;
+      this.saveProgress({ skipAutoPush: true });
+    }
 
     const syncedTime = this.formatSyncTimestamp();
-    this.gistConfig.lastSynced = syncedTime;
+    this.cloudConfig.lastSynced = syncedTime;
+    this._lastSyncSuccessAt = Date.now();
     try {
-      localStorage.setItem(STORAGE_KEYS.GIST_CONFIG, JSON.stringify(this.gistConfig));
+      localStorage.setItem(STORAGE_KEYS.CLOUD_CONFIG, JSON.stringify(this.cloudConfig));
     } catch {
       // ignore storage errors
     }
+    this._onCloudSyncUpdate?.();
 
-    // Auto-clean legacy Gist: immediately push back the clean whitelisted structure
-    let cleanedLegacyGist = false;
-    if (hasLegacyOrExtraKeys) {
-      try {
-        await this.pushToGist();
-        cleanedLegacyGist = true;
-      } catch (err) {
-        console.warn('Auto-cleanup push after pulling legacy Gist failed:', err);
-      }
-    }
-
-    return { lastSynced: this.gistConfig.lastSynced, cleanedLegacyGist };
+    return { lastSynced: syncedTime, hasChanges };
   }
 
   getSampleChapterJson(subjectId) {
