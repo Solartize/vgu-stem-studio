@@ -1293,6 +1293,18 @@
             "Related Rates",
             "Implicit"
           ]
+        },
+        {
+          "title": "Exponential Growth & Decay",
+          "title_vi": "Mô hình Tăng trưởng & Phân rã Mũ (Exponential Growth & Decay)",
+          "latex": "\\frac{dy}{dt} = ky \\iff y(t) = y_0 e^{kt}, \\qquad T_{1/2} = \\frac{\\ln 2}{|k|}, \\qquad T_2 = \\frac{\\ln 2}{k}",
+          "explanation": "Models quantities whose instantaneous rate of change is proportional to the current amount: exponential growth when $k > 0$ (doubling time $T_2 = \\frac{\\ln 2}{k}$) and exponential decay when $k < 0$ (half-life $T_{1/2} = \\frac{\\ln 2}{|k|}$).",
+          "explanation_vi": "Mô tả đại lượng có tốc độ biến thiên tức thời tỷ lệ với lượng hiện tại: tăng trưởng mũ khi $k > 0$ (thời gian nhân đôi $T_2 = \\frac{\\ln 2}{k}$) và phân rã mũ khi $k < 0$ (chu kỳ bán rã $T_{1/2} = \\frac{\\ln 2}{|k|}$).",
+          "tags": [
+            "Exponential Growth",
+            "Half-Life",
+            "Differential Equation"
+          ]
         }
       ],
       "questions": [
@@ -2237,6 +2249,78 @@
           ],
           "explanation": "Remember that Figure 10 is the graph of $y = f'(x)$:\n(i) $f''(4) = (f')'(4)$ is the slope of the graph of $f'(x)$ at $x = 4$. On $(3, 6)$, the graph of $f'(x)$ is a straight line segment connecting $(3, -1)$ to $(6, 4)$, so:\n$$f''(4) = \\frac{4 - (-1)}{6 - 3} = \\frac{5}{3}.$$\n(ii) On $[1, 2]$, the graph shows $f'(x) = 2 > 0$. Because $f'(x) > 0$ on $(1, 2)$, $f$ is strictly increasing on $[1, 2]$ (in fact, $f(2) - f(1) = \\int_1^2 f'(x)\\,dx = 2 > 0$). Therefore, $f(2)$ is larger than $f(1)$.\n(iii) Since $f(-1) = 2$, we have $f^{-1}(2) = -1$. Reading directly from the graph of $f'(x)$ at $x = -1$, we see $f'(-1) = 4$. Applying the inverse function derivative formula:\n$$(f^{-1})'(2) = \\frac{1}{f'(f^{-1}(2))} = \\frac{1}{f'(-1)} = \\frac{1}{4}.$$",
           "explanation_vi": "Lưu ý Figure 10 là đồ thị của hàm đạo hàm $y = f'(x)$:\n(i) $f''(4) = (f')'(4)$ chính là hệ số góc của đồ thị $y = f'(x)$ tại $x = 4$. Trên $(3, 6)$, đồ thị là đoạn thẳng nối $(3, -1)$ và $(6, 4)$ nên:\n$$f''(4) = \\frac{4 - (-1)}{6 - 3} = \\frac{5}{3}.$$\n(ii) Trên đoạn $[1, 2]$, đồ thị cho thấy $f'(x) = 2 > 0$. Vì đạo hàm dương nên $f(x)$ đồng biến chặt trên $[1, 2]$ (cụ thể $f(2) - f(1) = \\int_1^2 2\\,dx = 2 > 0$). Vậy $f(2)$ lớn hơn $f(1)$.\n(iii) Từ $f(-1) = 2 \\implies f^{-1}(2) = -1$. Đọc trực tiếp trên đồ thị $y = f'(x)$ tại $x = -1$ được $f'(-1) = 4$. Theo công thức đạo hàm hàm ngược:\n$$(f^{-1})'(2) = \\frac{1}{f'(f^{-1}(2))} = \\frac{1}{f'(-1)} = \\frac{1}{4}.$$"
+        },
+        {
+          "id": "calc-supp-exp-1",
+          "type": "numeric",
+          "source": "Final Exam Supplement — Exponential Growth/Decay",
+          "prompt": "[Final Exam Supplement — Exponential Growth/Decay] A bacterial culture starts with $y_0 = 500$ bacteria and grows at a rate proportional to its size ($\\frac{dy}{dt} = ky$). After $3$ hours, the population reaches $4000$ bacteria. Find the number of bacteria after $5$ hours.",
+          "prompt_vi": "[Bổ sung Cuối kỳ — Tăng trưởng/Phân rã Mũ] Một quần thể vi khuẩn ban đầu có $y_0 = 500$ cá thể và tăng trưởng với tốc độ tỷ lệ với số lượng hiện tại ($\\frac{dy}{dt} = ky$). Sau $3$ giờ, số lượng đạt $4000$ vi khuẩn. Tính số lượng vi khuẩn sau $5$ giờ.",
+          "answer": 16000,
+          "tolerance": 1,
+          "unit": "bacteria",
+          "hints": [
+            "Use the exponential growth model $y(t) = y_0 e^{kt}$ with $y_0 = 500$.",
+            "Plug in $y(3) = 4000$ to solve for $e^{3k} = 8$, which gives $k = \\ln 2$ (or $e^k = 2$).",
+            "Evaluate $y(5) = 500 e^{5k} = 500 \\cdot 2^5$."
+          ],
+          "hints_vi": [
+            "Sử dụng mô hình tăng trưởng mũ $y(t) = y_0 e^{kt}$ với $y_0 = 500$.",
+            "Thay $y(3) = 4000$ để giải $e^{3k} = 8$, suy ra $k = \\ln 2$ (hay $e^k = 2$).",
+            "Tính $y(5) = 500 e^{5k} = 500 \\cdot 2^5$."
+          ],
+          "explanation": "Since $\\frac{dy}{dt} = ky$, the population follows $y(t) = y_0 e^{kt} = 500 e^{kt}$.\nUsing $y(3) = 4000$:\n$$500 e^{3k} = 4000 \\implies e^{3k} = 8 = 2^3 \\implies k = \\ln 2.$$\nTherefore, $y(t) = 500 e^{t \\ln 2} = 500 \\cdot 2^t$. At $t = 5$ hours:\n$$y(5) = 500 \\cdot 2^5 = 500 \\cdot 32 = 16000\\text{ bacteria}.$$",
+          "explanation_vi": "Vì $\\frac{dy}{dt} = ky$, số lượng vi khuẩn tuân theo mô hình $y(t) = y_0 e^{kt} = 500 e^{kt}$.\nTừ dữ kiện $y(3) = 4000$:\n$$500 e^{3k} = 4000 \\implies e^{3k} = 8 = 2^3 \\implies k = \\ln 2.$$\nDo đó $y(t) = 500 e^{t \\ln 2} = 500 \\cdot 2^t$. Tại $t = 5$ giờ:\n$$y(5) = 500 \\cdot 2^5 = 500 \\cdot 32 = 16000\\text{ vi khuẩn}.$$"
+        },
+        {
+          "id": "calc-supp-exp-2",
+          "type": "numeric",
+          "source": "Final Exam Supplement — Exponential Growth/Decay",
+          "prompt": "[Final Exam Supplement — Exponential Growth/Decay] A radioactive isotope has a half-life of $T_{1/2} = 12$ hours. If a sample initially has a mass of $160\\text{ mg}$, how many milligrams remain after $30$ hours? (Round your answer to 2 decimal places.)",
+          "prompt_vi": "[Bổ sung Cuối kỳ — Tăng trưởng/Phân rã Mũ] Một đồng vị phóng xạ có chu kỳ bán rã $T_{1/2} = 12$ giờ. Nếu mẫu ban đầu có khối lượng $160\\text{ mg}$, hỏi còn lại bao nhiêu miligam sau $30$ giờ? (Làm tròn đến 2 chữ số thập phân.)",
+          "answer": 28.28,
+          "tolerance": 0.05,
+          "unit": "mg",
+          "hints": [
+            "Find the decay constant $k = -\\frac{\\ln 2}{T_{1/2}} = -\\frac{\\ln 2}{12}$, or use $y(t) = y_0 \\left(\\frac{1}{2}\\right)^{t / T_{1/2}}$.",
+            "Substitute $y_0 = 160$, $T_{1/2} = 12$, and $t = 30$ to compute $160 \\cdot 2^{-2.5}$."
+          ],
+          "hints_vi": [
+            "Tìm hằng số phân rã $k = -\\frac{\\ln 2}{T_{1/2}} = -\\frac{\\ln 2}{12}$, hoặc dùng trực tiếp $y(t) = y_0 \\left(\\frac{1}{2}\\right)^{t / T_{1/2}}$.",
+            "Thay $y_0 = 160$, $T_{1/2} = 12$ và $t = 30$ để tính $160 \\cdot 2^{-2.5}$."
+          ],
+          "explanation": "From the half-life $T_{1/2} = 12$ hours, the decay constant is $k = -\\frac{\\ln 2}{12}$, so:\n$$y(t) = y_0 e^{kt} = 160 e^{-\\frac{\\ln 2}{12} t} = 160 \\cdot \\left(\\frac{1}{2}\\right)^{t/12}.$$\nAt $t = 30$ hours:\n$$y(30) = 160 \\cdot 2^{-30/12} = 160 \\cdot 2^{-5/2} = \\frac{160}{4\\sqrt{2}} = 20\\sqrt{2} \\approx 28.28\\text{ mg}.$$",
+          "explanation_vi": "Từ chu kỳ bán rã $T_{1/2} = 12$ giờ, hằng số phân rã là $k = -\\frac{\\ln 2}{12}$, nên:\n$$y(t) = y_0 e^{kt} = 160 e^{-\\frac{\\ln 2}{12} t} = 160 \\cdot \\left(\\frac{1}{2}\\right)^{t/12}.$$\nTại $t = 30$ giờ:\n$$y(30) = 160 \\cdot 2^{-30/12} = 160 \\cdot 2^{-5/2} = \\frac{160}{4\\sqrt{2}} = 20\\sqrt{2} \\approx 28.28\\text{ mg}.$$"
+        },
+        {
+          "id": "calc-supp-exp-3",
+          "type": "mcq",
+          "source": "Final Exam Supplement — Exponential Growth/Decay",
+          "prompt": "[Final Exam Supplement — Exponential Growth/Decay] The mass of a decaying substance is modeled by $y(t) = 200 e^{-0.05 t}$ (in grams, with $t$ in minutes). What is the instantaneous rate of change $y'(t)$ at the moment when the mass is $y = 80\\text{ g}$?",
+          "prompt_vi": "[Bổ sung Cuối kỳ — Tăng trưởng/Phân rã Mũ] Khối lượng của một chất phân rã được mô hình hóa bởi $y(t) = 200 e^{-0.05 t}$ (đơn vị gam, với $t$ tính bằng phút). Tốc độ biến thiên tức thời $y'(t)$ tại thời điểm khối lượng còn $y = 80\\text{ g}$ là bao nhiêu?",
+          "options": [
+            "$-10\\text{ g/min}$",
+            "$-4\\text{ g/min}$",
+            "$4\\text{ g/min}$",
+            "$-0.05\\text{ g/min}$"
+          ],
+          "options_vi": [
+            "$-10\\text{ g/phút}$",
+            "$-4\\text{ g/phút}$",
+            "$4\\text{ g/phút}$",
+            "$-0.05\\text{ g/phút}$"
+          ],
+          "answer": 1,
+          "hints": [
+            "Every exponential model $y(t) = y_0 e^{kt}$ satisfies the differential equation $y'(t) = k y(t)$.",
+            "Identify $k = -0.05$ and multiply by the current value $y = 80$."
+          ],
+          "hints_vi": [
+            "Mọi mô hình mũ $y(t) = y_0 e^{kt}$ đều thỏa mãn phương trình vi phân $y'(t) = k y(t)$.",
+            "Xác định $k = -0.05$ rồi nhân với giá trị hiện tại $y = 80$."
+          ],
+          "explanation": "Differentiating $y(t) = 200 e^{-0.05t}$ gives:\n$$y'(t) = -0.05 \\cdot 200 e^{-0.05t} = -0.05\\,y(t).$$\nWhen $y(t) = 80\\text{ g}$, the instantaneous rate of change is:\n$$y'(t) = -0.05 \\times 80 = -4\\text{ g/min}.$$\nCorrect option: (B) $-4\\text{ g/min}$.",
+          "explanation_vi": "Đạo hàm $y(t) = 200 e^{-0.05t}$ ta được:\n$$y'(t) = -0.05 \\cdot 200 e^{-0.05t} = -0.05\\,y(t).$$\nTại thời điểm $y(t) = 80\\text{ g}$, tốc độ biến thiên tức thời là:\n$$y'(t) = -0.05 \\times 80 = -4\\text{ g/phút}.$$\nĐáp án đúng: (B) $-4\\text{ g/phút}$."
         }
       ]
     },
@@ -4057,6 +4141,18 @@
             "Techniques",
             "Integration"
           ]
+        },
+        {
+          "title": "Trapezoidal Rule & Error Bound",
+          "title_vi": "Quy tắc Hình thang & Đánh giá Sai số (Trapezoidal Rule)",
+          "latex": "T_n = \\frac{\\Delta x}{2}\\bigl[f(x_0) + 2f(x_1) + \\dots + 2f(x_{n-1}) + f(x_n)\\bigr], \\qquad |E_T| \\le \\frac{K(b-a)^3}{12n^2} \\;\\bigl(K \\ge \\max_{[a,b]} |f''(x)|\\bigr)",
+          "explanation": "Approximates $\\int_a^b f(x)\\,dx$ using $n$ trapezoids of width $\\Delta x = \\frac{b-a}{n}$. If $f''(x) > 0$ (concave up), $T_n$ overestimates; if $f''(x) < 0$ (concave down), $T_n$ underestimates.",
+          "explanation_vi": "Xấp xỉ tích phân $\\int_a^b f(x)\\,dx$ bằng $n$ hình thang có bề rộng $\\Delta x = \\frac{b-a}{n}$. Nếu $f''(x) > 0$ (lõm lên), $T_n$ xấp xỉ thừa; nếu $f''(x) < 0$ (lõm xuống), $T_n$ xấp xỉ thiếu.",
+          "tags": [
+            "Numerical Integration",
+            "Trapezoidal Rule",
+            "Error Bound"
+          ]
         }
       ],
       "questions": [
@@ -5108,6 +5204,77 @@
           ],
           "explanation": "Dividing $[0, 6]$ into $6$ equal subintervals gives $\\Delta x = \\frac{6 - 0}{6} = 1$, with right-hand endpoints $x_1 = 1, x_2 = 2, x_3 = 3, x_4 = 4, x_5 = 5, x_6 = 6$.\nFrom the graph (Figure 17): $f(1) = 5$, $f(2) = 5$, $f(3) = 4$, $f(4) = 2$, $f(5) = 1$, $f(6) = 2$.\nThe Right Riemann Sum is:\n$$R_6 = \\Delta x\\,[f(1) + f(2) + f(3) + f(4) + f(5) + f(6)] = 1 \\cdot (5 + 5 + 4 + 2 + 1 + 2) = 19.$$\nAnswer: **(A)** $19$.",
           "explanation_vi": "Miền $[0, 6]$ chia thành $6$ hình chữ nhật đều $\\implies \\Delta x = \\frac{6 - 0}{6} = 1$, các đầu mút bên phải là $x_1 = 1, x_2 = 2, x_3 = 3, x_4 = 4, x_5 = 5, x_6 = 6$.\nĐọc tung độ $f(x_i)$ tại các giao điểm lưới trên đồ thị (Figure 17): $f(1) = 5$, $f(2) = 5$, $f(3) = 4$, $f(4) = 2$, $f(5) = 1$, $f(6) = 2$.\nTổng Riemann phải (Right Riemann sum $R_6$):\n$$R_6 = \\Delta x\\,[f(1) + f(2) + f(3) + f(4) + f(5) + f(6)] = 1 \\cdot (5 + 5 + 4 + 2 + 1 + 2) = 19.$$\nĐáp án: **(A)** $19$."
+        },
+        {
+          "id": "calc-supp-trap-1",
+          "type": "numeric",
+          "source": "Final Exam Supplement — Trapezoidal Rule",
+          "prompt": "[Final Exam Supplement — Trapezoidal Rule] Use the Trapezoidal Rule with $n = 4$ subintervals to approximate $\\int_1^3 \\frac{1}{x}\\,dx$. Round your answer to 4 decimal places.",
+          "prompt_vi": "[Bổ sung Cuối kỳ — Quy tắc Hình thang] Sử dụng Quy tắc Hình thang (Trapezoidal Rule) với $n = 4$ đoạn chia để xấp xỉ $\\int_1^3 \\frac{1}{x}\\,dx$. Làm tròn kết quả đến 4 chữ số thập phân.",
+          "answer": 1.1167,
+          "tolerance": 0.001,
+          "unit": "",
+          "hints": [
+            "Compute the step size $\\Delta x = \\frac{3 - 1}{4} = 0.5$ and list the nodes $x_0 = 1, x_1 = 1.5, x_2 = 2, x_3 = 2.5, x_4 = 3$.",
+            "Apply $T_4 = \\frac{\\Delta x}{2}[f(x_0) + 2f(x_1) + 2f(x_2) + 2f(x_3) + f(x_4)]$ with $f(x) = \\frac{1}{x}$."
+          ],
+          "hints_vi": [
+            "Tính bước nhảy $\\Delta x = \\frac{3 - 1}{4} = 0.5$ và liệt kê các mốc $x_0 = 1, x_1 = 1.5, x_2 = 2, x_3 = 2.5, x_4 = 3$.",
+            "Áp dụng $T_4 = \\frac{\\Delta x}{2}[f(x_0) + 2f(x_1) + 2f(x_2) + 2f(x_3) + f(x_4)]$ với $f(x) = \\frac{1}{x}$."
+          ],
+          "explanation": "With $a = 1$, $b = 3$, and $n = 4$, we have $\\Delta x = \\frac{3 - 1}{4} = 0.5$ and nodes $x = 1, 1.5, 2, 2.5, 3$.\n$$T_4 = \\frac{0.5}{2}\\left[f(1) + 2f(1.5) + 2f(2) + 2f(2.5) + f(3)\\right]$$\n$$= \\frac{1}{4}\\left[1 + 2\\left(\\frac{2}{3}\\right) + 2\\left(\\frac{1}{2}\\right) + 2\\left(\\frac{2}{5}\\right) + \\frac{1}{3}\\right] = \\frac{1}{4}\\left[2 + \\frac{5}{3} + \\frac{4}{5}\\right] = \\frac{67}{60} \\approx 1.1167.$$",
+          "explanation_vi": "Với $a = 1$, $b = 3$ và $n = 4$, ta có $\\Delta x = \\frac{3 - 1}{4} = 0.5$ và các mốc $x = 1, 1.5, 2, 2.5, 3$.\n$$T_4 = \\frac{0.5}{2}\\left[f(1) + 2f(1.5) + 2f(2) + 2f(2.5) + f(3)\\right]$$\n$$= \\frac{1}{4}\\left[1 + 2\\left(\\frac{2}{3}\\right) + 2\\left(\\frac{1}{2}\\right) + 2\\left(\\frac{2}{5}\\right) + \\frac{1}{3}\\right] = \\frac{1}{4}\\left[2 + \\frac{5}{3} + \\frac{4}{5}\\right] = \\frac{67}{60} \\approx 1.1167.$$"
+        },
+        {
+          "id": "calc-supp-trap-2",
+          "type": "mcq",
+          "source": "Final Exam Supplement — Trapezoidal Rule",
+          "prompt": "[Final Exam Supplement — Trapezoidal Rule] Suppose $f$ is twice differentiable on $[a, b]$ and $f''(x) < 0$ (concave down) for all $x \\in [a, b]$. How does the Trapezoidal Rule approximation $T_n$ compare to the exact integral $\\int_a^b f(x)\\,dx$?",
+          "prompt_vi": "[Bổ sung Cuối kỳ — Quy tắc Hình thang] Giả sử $f$ khả vi cấp hai trên $[a, b]$ và $f''(x) < 0$ (đồ thị lõm xuống — concave down) với mọi $x \\in [a, b]$. Giá trị xấp xỉ $T_n$ theo Quy tắc Hình thang so với tích phân chính xác $\\int_a^b f(x)\\,dx$ như thế nào?",
+          "options": [
+            "$T_n$ overestimates $\\int_a^b f(x)\\,dx$ because each trapezoid lies above the curve.",
+            "$T_n$ underestimates $\\int_a^b f(x)\\,dx$ because each secant chord lies below the concave-down curve.",
+            "$T_n$ equals $\\int_a^b f(x)\\,dx$ exactly for every $n \\ge 1$.",
+            "It cannot be determined without knowing the sign of $f'(x)$."
+          ],
+          "options_vi": [
+            "$T_n$ xấp xỉ thừa (lớn hơn) $\\int_a^b f(x)\\,dx$ vì mỗi hình thang nằm phía trên đường cong.",
+            "$T_n$ xấp xỉ thiếu (nhỏ hơn) $\\int_a^b f(x)\\,dx$ vì mỗi dây cung nằm phía dưới đường cong lõm xuống.",
+            "$T_n$ luôn bằng chính xác $\\int_a^b f(x)\\,dx$ với mọi $n \\ge 1$.",
+            "Không thể kết luận nếu không biết dấu của $f'(x)$."
+          ],
+          "answer": 1,
+          "hints": [
+            "Visualize a concave-down curve (like $f(x) = -x^2$ or $\\sin x$ on $[0, \\pi]$) and draw the straight line segment connecting two points on the curve.",
+            "Does the top edge (secant chord) of each trapezoid lie above or below the curve when $f''(x) < 0$?"
+          ],
+          "hints_vi": [
+            "Hình dung một đường cong lõm xuống (như $f(x) = -x^2$ hoặc $\\sin x$ trên $[0, \\pi]$) và nối đoạn thẳng giữa hai điểm trên đồ thị.",
+            "Cạnh trên (dây cung) của mỗi hình thang nằm phía trên hay phía dưới đường cong khi $f''(x) < 0$?"
+          ],
+          "explanation": "When $f''(x) < 0$ on $[a, b]$, the graph of $f$ is concave down, so every secant line connecting $(x_{i-1}, f(x_{i-1}))$ and $(x_i, f(x_i))$ lies strictly below the curve. Consequently, each trapezoid has smaller area than the region under $f$, so $T_n < \\int_a^b f(x)\\,dx$ (an underestimate). Conversely, if $f''(x) > 0$ (concave up), $T_n$ overestimates.\nCorrect option: (B).",
+          "explanation_vi": "Khi $f''(x) < 0$ trên $[a, b]$, đồ thị hàm $f$ lõm xuống (concave down), nên mọi dây cung nối hai điểm $(x_{i-1}, f(x_{i-1}))$ và $(x_i, f(x_i))$ đều nằm dưới đường cong. Do đó tổng diện tích các hình thang nhỏ hơn tích phân chính xác: $T_n < \\int_a^b f(x)\\,dx$ (xấp xỉ thiếu). Ngược lại, khi $f''(x) > 0$ (lõm lên), $T_n$ xấp xỉ thừa.\nĐáp án đúng: (B)."
+        },
+        {
+          "id": "calc-supp-trap-3",
+          "type": "essay",
+          "source": "Final Exam Supplement — Trapezoidal Rule",
+          "prompt": "[Final Exam Supplement — Trapezoidal Rule] Find the minimum number of subintervals $n$ required so that the Trapezoidal Rule approximation $T_n$ to $\\int_1^3 \\frac{1}{x}\\,dx$ has error $|E_T| < 10^{-4}$. Show all steps: compute $f''(x)$, determine an upper bound $K$ for $|f''(x)|$ on $[1, 3]$, and solve the error-bound inequality for $n$.",
+          "prompt_vi": "[Bổ sung Cuối kỳ — Quy tắc Hình thang] Tìm số đoạn chia $n$ nguyên dương tối thiểu sao cho xấp xỉ $T_n$ bằng Quy tắc Hình thang cho tích phân $\\int_1^3 \\frac{1}{x}\\,dx$ có sai số $|E_T| < 10^{-4}$. Trình bày đầy đủ các bước: tính $f''(x)$, tìm cận trên $K$ cho $|f''(x)|$ trên $[1, 3]$ và giải bất phương trình tìm $n$.",
+          "answerText": "$f''(x) = \\frac{2}{x^3}$, $K = \\max_{[1,3]} |f''(x)| = 2$, $|E_T| \\le \\frac{2(3-1)^3}{12n^2} = \\frac{4}{3n^2} < 10^{-4} \\implies n > \\sqrt{\\frac{40000}{3}} \\approx 115.47$, so the minimum integer is $n = 116$.",
+          "answerText_vi": "$f''(x) = \\frac{2}{x^3}$, $K = \\max_{[1,3]} |f''(x)| = 2$, $|E_T| \\le \\frac{2(3-1)^3}{12n^2} = \\frac{4}{3n^2} < 10^{-4} \\implies n > \\sqrt{\\frac{40000}{3}} \\approx 115.47$, vậy số đoạn chia tối thiểu là $n = 116$.",
+          "hints": [
+            "Differentiate $f(x) = x^{-1}$ twice to obtain $f''(x) = \\frac{2}{x^3}$.",
+            "Since $\\frac{2}{x^3}$ is positive and decreasing on $[1, 3]$, its maximum occurs at the left endpoint $x = 1$, giving $K = 2$.",
+            "Substitute $a = 1$, $b = 3$, $K = 2$ into $\\frac{K(b-a)^3}{12n^2} < 10^{-4}$ and round $n$ up to the next integer."
+          ],
+          "hints_vi": [
+            "Đạo hàm hai lần hàm $f(x) = x^{-1}$ để thu được $f''(x) = \\frac{2}{x^3}$.",
+            "Vì $\\frac{2}{x^3}$ dương và nghịch biến trên $[1, 3]$, giá trị lớn nhất đạt tại đầu mút trái $x = 1$, nên $K = 2$.",
+            "Thay $a = 1$, $b = 3$, $K = 2$ vào $\\frac{K(b-a)^3}{12n^2} < 10^{-4}$ rồi làm tròn lên số nguyên gần nhất."
+          ],
+          "explanation": "Step 1 — Compute the second derivative:\nFor $f(x) = x^{-1}$, we have $f'(x) = -x^{-2}$ and\n$$f''(x) = \\frac{2}{x^3}.$$\n\nStep 2 — Find an upper bound $K$ on $[1, 3]$:\nOn $[1, 3]$, $|f''(x)| = \\frac{2}{x^3}$ is strictly decreasing, so its maximum occurs at $x = 1$:\n$$K = \\max_{x \\in [1, 3]} \\left|\\frac{2}{x^3}\\right| = \\frac{2}{1^3} = 2.$$\n\nStep 3 — Solve the error-bound inequality:\nUsing $|E_T| \\le \\frac{K(b-a)^3}{12n^2}$ with $a = 1$, $b = 3$, and $K = 2$:\n$$|E_T| \\le \\frac{2(3 - 1)^3}{12n^2} = \\frac{16}{12n^2} = \\frac{4}{3n^2}.$$\nTo guarantee $|E_T| < 10^{-4}$, we require:\n$$\\frac{4}{3n^2} < 10^{-4} \\iff n^2 > \\frac{40000}{3} \\approx 13333.33 \\iff n > \\sqrt{\\frac{40000}{3}} \\approx 115.47.$$\nSince $n$ must be a positive integer, the minimum number of subintervals is $n = 116$.",
+          "explanation_vi": "Bước 1 — Tính đạo hàm cấp hai:\nVới $f(x) = x^{-1}$, ta có $f'(x) = -x^{-2}$ và\n$$f''(x) = \\frac{2}{x^3}.$$\n\nBước 2 — Chặn trên $K$ trên đoạn $[1, 3]$:\nTrên $[1, 3]$, hàm $|f''(x)| = \\frac{2}{x^3}$ nghịch biến ngặt nên đạt giá trị lớn nhất tại $x = 1$:\n$$K = \\max_{x \\in [1, 3]} \\left|\\frac{2}{x^3}\\right| = \\frac{2}{1^3} = 2.$$\n\nBước 3 — Giải bất phương trình sai số:\nÁp dụng công thức $|E_T| \\le \\frac{K(b-a)^3}{12n^2}$ với $a = 1$, $b = 3$, $K = 2$:\n$$|E_T| \\le \\frac{2(3 - 1)^3}{12n^2} = \\frac{16}{12n^2} = \\frac{4}{3n^2}.$$\nĐể đảm bảo $|E_T| < 10^{-4}$, ta cần:\n$$\\frac{4}{3n^2} < 10^{-4} \\iff n^2 > \\frac{40000}{3} \\approx 13333.33 \\iff n > \\sqrt{\\frac{40000}{3}} \\approx 115.47.$$\nVì $n$ phải là số nguyên dương, số đoạn chia tối thiểu cần chọn là $n = 116$."
         }
       ]
     },
@@ -5149,6 +5316,17 @@
           "tags": [
             "Shells",
             "Average Value"
+          ]
+        },
+        {
+          "title": "Arc Length of a Plane Curve",
+          "title_vi": "Độ dài Cung của Đường cong Phẳng (Arc Length)",
+          "latex": "L = \\int_a^b \\sqrt{1 + [f'(x)]^2}\\,dx, \\qquad L = \\int_c^d \\sqrt{1 + [g'(y)]^2}\\,dy",
+          "explanation": "Computes the exact length of a smooth curve $y = f(x)$ on $[a, b]$ (or $x = g(y)$ on $[c, d]$) by integrating the arc-length differential $ds = \\sqrt{dx^2 + dy^2}$.",
+          "explanation_vi": "Tính độ dài chính xác của đường cong trơn $y = f(x)$ trên $[a, b]$ (hoặc $x = g(y)$ trên $[c, d]$) bằng cách lấy tích phân vi phân độ dài cung $ds = \\sqrt{dx^2 + dy^2}$.",
+          "tags": [
+            "Arc Length",
+            "Integration Applications"
           ]
         }
       ],
@@ -6001,6 +6179,77 @@
           ],
           "explanation": "Apply Integration by Parts with $u = x$, $dv = f'(x)\\,dx \\implies du = dx$, $v = f(x)$:\n$$\\int_0^1 x f'(x)\\,dx = [x f(x)]_0^1 - \\int_0^1 f(x)\\,dx = (1\\cdot f(1) - 0\\cdot f(0)) - 2 = 3 - 2 = 1.$$\nAnswer: **(D)** $1$.",
           "explanation_vi": "Áp dụng Integration by parts ($u = x, dv = f'(x)\\,dx \\implies du = dx, v = f(x)$):\n$$\\int_0^1 x f'(x)\\,dx = [x f(x)]_0^1 - \\int_0^1 f(x)\\,dx = (1\\cdot f(1) - 0\\cdot f(0)) - 2 = 3 - 2 = 1.$$\nĐáp án: **(D)** $1$."
+        },
+        {
+          "id": "calc-supp-arc-1",
+          "type": "mcq",
+          "source": "Final Exam Supplement — Arc Length",
+          "prompt": "[Final Exam Supplement — Arc Length] Which definite integral correctly represents the arc length of the curve $y = e^{2x}$ on the interval $[0, 1]$?",
+          "prompt_vi": "[Bổ sung Cuối kỳ — Độ dài Cung] Tích phân xác định nào sau đây biểu diễn đúng độ dài cung của đường cong $y = e^{2x}$ trên đoạn $[0, 1]$?",
+          "options": [
+            "$\\int_0^1 \\sqrt{1 + e^{4x}}\\,dx$",
+            "$\\int_0^1 \\sqrt{1 + 2e^{2x}}\\,dx$",
+            "$\\int_0^1 \\sqrt{1 + 4e^{4x}}\\,dx$",
+            "$\\int_0^1 (1 + 4e^{4x})\\,dx$"
+          ],
+          "options_vi": [
+            "$\\int_0^1 \\sqrt{1 + e^{4x}}\\,dx$",
+            "$\\int_0^1 \\sqrt{1 + 2e^{2x}}\\,dx$",
+            "$\\int_0^1 \\sqrt{1 + 4e^{4x}}\\,dx$",
+            "$\\int_0^1 (1 + 4e^{4x})\\,dx$"
+          ],
+          "answer": 2,
+          "hints": [
+            "Use the arc-length formula $L = \\int_a^b \\sqrt{1 + [f'(x)]^2}\\,dx$.",
+            "Differentiate $f(x) = e^{2x}$ using the Chain Rule, then square $f'(x)$."
+          ],
+          "hints_vi": [
+            "Áp dụng công thức độ dài cung $L = \\int_a^b \\sqrt{1 + [f'(x)]^2}\\,dx$.",
+            "Tính đạo hàm $f(x) = e^{2x}$ bằng quy tắc hàm hợp (Chain Rule), sau đó bình phương $f'(x)$."
+          ],
+          "explanation": "For $f(x) = e^{2x}$, the derivative is $f'(x) = 2e^{2x}$. Squaring gives $[f'(x)]^2 = 4e^{4x}$.\nSubstituting into $L = \\int_0^1 \\sqrt{1 + [f'(x)]^2}\\,dx$ yields:\n$$L = \\int_0^1 \\sqrt{1 + 4e^{4x}}\\,dx.$$\nCorrect option: (C).",
+          "explanation_vi": "Với $f(x) = e^{2x}$, đạo hàm là $f'(x) = 2e^{2x}$. Bình phương lên ta được $[f'(x)]^2 = 4e^{4x}$.\nThay vào công thức $L = \\int_0^1 \\sqrt{1 + [f'(x)]^2}\\,dx$ ta thu được:\n$$L = \\int_0^1 \\sqrt{1 + 4e^{4x}}\\,dx.$$\nĐáp án đúng: (C)."
+        },
+        {
+          "id": "calc-supp-arc-2",
+          "type": "numeric",
+          "source": "Final Exam Supplement — Arc Length",
+          "prompt": "[Final Exam Supplement — Arc Length] Find the exact arc length of the curve $y = \\frac{1}{3}(x^2 + 2)^{3/2}$ on the interval $[0, 3]$.",
+          "prompt_vi": "[Bổ sung Cuối kỳ — Độ dài Cung] Tính độ dài cung chính xác của đường cong $y = \\frac{1}{3}(x^2 + 2)^{3/2}$ trên đoạn $[0, 3]$.",
+          "answer": 12,
+          "tolerance": 0.01,
+          "unit": "",
+          "hints": [
+            "Differentiate using the Chain Rule: $y' = x\\sqrt{x^2 + 2}$.",
+            "Expand $1 + (y')^2 = 1 + x^2(x^2 + 2) = x^4 + 2x^2 + 1$ and recognize it as a perfect square $(x^2 + 1)^2$."
+          ],
+          "hints_vi": [
+            "Tính đạo hàm bằng Chain Rule: $y' = x\\sqrt{x^2 + 2}$.",
+            "Khai triển $1 + (y')^2 = 1 + x^2(x^2 + 2) = x^4 + 2x^2 + 1$ và nhận dạng hằng đẳng thức $(x^2 + 1)^2$."
+          ],
+          "explanation": "Differentiate $y = \\frac{1}{3}(x^2 + 2)^{3/2}$:\n$$y' = \\frac{1}{3} \\cdot \\frac{3}{2}(x^2 + 2)^{1/2} \\cdot 2x = x\\sqrt{x^2 + 2}.$$\nThen simplify the radicand:\n$$1 + (y')^2 = 1 + x^2(x^2 + 2) = x^4 + 2x^2 + 1 = (x^2 + 1)^2.$$\nSince $x^2 + 1 > 0$, we have $\\sqrt{1 + (y')^2} = x^2 + 1$, so:\n$$L = \\int_0^3 (x^2 + 1)\\,dx = \\left[\\frac{x^3}{3} + x\\right]_0^3 = (9 + 3) - 0 = 12.$$",
+          "explanation_vi": "Tính đạo hàm của $y = \\frac{1}{3}(x^2 + 2)^{3/2}$:\n$$y' = \\frac{1}{3} \\cdot \\frac{3}{2}(x^2 + 2)^{1/2} \\cdot 2x = x\\sqrt{x^2 + 2}.$$\nRút gọn biểu thức dưới dấu căn:\n$$1 + (y')^2 = 1 + x^2(x^2 + 2) = x^4 + 2x^2 + 1 = (x^2 + 1)^2.$$\nVì $x^2 + 1 > 0$ nên $\\sqrt{1 + (y')^2} = x^2 + 1$. Do đó:\n$$L = \\int_0^3 (x^2 + 1)\\,dx = \\left[\\frac{x^3}{3} + x\\right]_0^3 = (9 + 3) - 0 = 12.$$"
+        },
+        {
+          "id": "calc-supp-arc-3",
+          "type": "essay",
+          "source": "Final Exam Supplement — Arc Length",
+          "prompt": "[Final Exam Supplement — Arc Length] Compute the exact arc length of the curve $y = \\ln(\\cos x)$ on the interval $\\left[0, \\frac{\\pi}{4}\\right]$. Show all steps, including simplifying the square root and evaluating the definite integral.",
+          "prompt_vi": "[Bổ sung Cuối kỳ — Độ dài Cung] Tính độ dài cung chính xác của đường cong $y = \\ln(\\cos x)$ trên đoạn $\\left[0, \\frac{\\pi}{4}\\right]$. Trình bày đầy đủ các bước rút gọn căn thức và tính tích phân xác định.",
+          "answerText": "$y' = -\\tan x$, $\\sqrt{1 + (y')^2} = \\sqrt{1 + \\tan^2 x} = \\sec x$ on $[0, \\frac{\\pi}{4}]$, so $L = \\int_0^{\\pi/4} \\sec x\\,dx = \\ln(\\sqrt{2} + 1) \\approx 0.8814$.",
+          "answerText_vi": "$y' = -\\tan x$, $\\sqrt{1 + (y')^2} = \\sqrt{1 + \\tan^2 x} = \\sec x$ trên $[0, \\frac{\\pi}{4}]$, suy ra $L = \\int_0^{\\pi/4} \\sec x\\,dx = \\ln(\\sqrt{2} + 1) \\approx 0.8814$.",
+          "hints": [
+            "Differentiate $y = \\ln(\\cos x)$ to get $y' = \\frac{-\\sin x}{\\cos x} = -\\tan x$.",
+            "Use the Pythagorean identity $1 + \\tan^2 x = \\sec^2 x$ and note that $\\sec x > 0$ on $[0, \\frac{\\pi}{4}]$.",
+            "Recall the standard antiderivative $\\int \\sec x\\,dx = \\ln|\\sec x + \\tan x| + C$."
+          ],
+          "hints_vi": [
+            "Đạo hàm $y = \\ln(\\cos x)$ được $y' = \\frac{-\\sin x}{\\cos x} = -\\tan x$.",
+            "Dùng hằng đẳng thức lượng giác $1 + \\tan^2 x = \\sec^2 x$ và lưu ý $\\sec x > 0$ trên $[0, \\frac{\\pi}{4}]$.",
+            "Nhớ nguyên hàm chuẩn $\\int \\sec x\\,dx = \\ln|\\sec x + \\tan x| + C$."
+          ],
+          "explanation": "Step 1 — Differentiate $y = \\ln(\\cos x)$:\n$$y' = \\frac{-\\sin x}{\\cos x} = -\\tan x.$$\n\nStep 2 — Simplify $\\sqrt{1 + (y')^2}$:\n$$1 + (y')^2 = 1 + \\tan^2 x = \\sec^2 x.$$\nOn $\\left[0, \\frac{\\pi}{4}\\right]$, $\\cos x > 0$, so $\\sec x > 0$ and $\\sqrt{\\sec^2 x} = \\sec x$.\n\nStep 3 — Integrate from $0$ to $\\frac{\\pi}{4}$:\n$$L = \\int_0^{\\pi/4} \\sec x\\,dx = \\Bigl[\\ln|\\sec x + \\tan x|\\Bigr]_0^{\\pi/4}$$\n$$= \\ln\\left|\\sec\\frac{\\pi}{4} + \\tan\\frac{\\pi}{4}\\right| - \\ln|\\sec 0 + \\tan 0| = \\ln(\\sqrt{2} + 1) - \\ln(1) = \\ln(\\sqrt{2} + 1) \\approx 0.8814.$$",
+          "explanation_vi": "Bước 1 — Tính đạo hàm $y = \\ln(\\cos x)$:\n$$y' = \\frac{-\\sin x}{\\cos x} = -\\tan x.$$\n\nBước 2 — Rút gọn căn thức $\\sqrt{1 + (y')^2}$:\n$$1 + (y')^2 = 1 + \\tan^2 x = \\sec^2 x.$$\nTrên đoạn $\\left[0, \\frac{\\pi}{4}\\right]$, ta có $\\cos x > 0 \\implies \\sec x > 0$, nên $\\sqrt{\\sec^2 x} = \\sec x$.\n\nBước 3 — Tính tích phân xác định:\n$$L = \\int_0^{\\pi/4} \\sec x\\,dx = \\Bigl[\\ln|\\sec x + \\tan x|\\Bigr]_0^{\\pi/4}$$\n$$= \\ln\\left|\\sec\\frac{\\pi}{4} + \\tan\\frac{\\pi}{4}\\right| - \\ln|\\sec 0 + \\tan 0| = \\ln(\\sqrt{2} + 1) - \\ln(1) = \\ln(\\sqrt{2} + 1) \\approx 0.8814.$$"
         }
       ]
     }
