@@ -91,10 +91,15 @@ export const I18N = {
     tabExam: 'Exam Practice (A1–A4)',
     tabRandom: 'Random Exercises',
     tabMockExam: 'Mock Exam',
+    // Virtual Chapters (Summary & Mock Exam)
+    summaryChapterTitle: 'Summary & Review',
+    summaryChapterDesc: 'All core formulas, glossary terms, and practice exercises combined across every chapter in this subject.',
+    summaryChapterBadge: 'All Chapters',
+    mockExamChapterTitle: 'Mock Exam',
+    mockExamChapterDesc: 'Timed VGU exam simulation with randomized questions and shuffled options.',
+    mockCompletedBadge: '✓ Completed',
+    mockNotTakenBadge: 'Not taken',
     // Random Exercises
-    rndScopeLabel: 'Scope',
-    rndScopeChapter: 'Current Chapter',
-    rndScopeAll: 'All Chapters Mixed',
     rndScopeWrong: 'Review Mistakes',
     rndScopeSaved: 'Saved',
     rndScopeUnanswered: 'Unanswered',
@@ -106,7 +111,7 @@ export const I18N = {
     toastTimeUp: "Time's up! Added to Unanswered for later review.",
     noUnansweredTitle: 'No unanswered or skipped questions!',
     noUnansweredDesc: 'All skipped or timed-out questions in this subject have been cleared.',
-    noUnansweredChapterDesc: 'No unanswered questions in this chapter! Switch Scope to "All Chapters Mixed" or keep practicing.',
+    noUnansweredChapterDesc: 'No unanswered questions in this chapter! Check "Summary & Review" for all chapters or keep practicing.',
     unansweredReviewComplete: 'Unanswered Questions Review Complete',
     closeSidebarLabel: 'Close sidebar',
     openSidebarLabel: 'Open sidebar',
@@ -116,16 +121,16 @@ export const I18N = {
     toastQuestionUnsaved: 'Removed from saved questions.',
     noSavedTitle: 'No saved questions yet',
     noSavedDesc: 'Click the ☆ Save button on any exercise or Mock Exam review card to bookmark it for later.',
-    noSavedChapterDesc: 'No saved questions in this chapter. Switch Scope to "All Chapters Mixed" or bookmark a question.',
-    noWrongChapterDesc: 'No wrong answers in this chapter! Switch Scope to "All Chapters Mixed" or keep practicing.',
+    noSavedChapterDesc: 'No saved questions in this chapter. Check "Summary & Review" for all chapters or bookmark a question.',
+    noWrongChapterDesc: 'No wrong answers in this chapter! Check "Summary & Review" for all chapters or keep practicing.',
     savedReviewComplete: 'Saved Exercises Review Complete',
     rndCountLabel: 'Set Size',
     rndCountAll: 'All',
     rndCountN: '{n} Questions',
     rndShuffleBtn: '↻ Shuffle New Set',
     rndSourceBadge: 'Source: {src}',
-    rndEmptyTitle: 'No exercises available for this scope',
-    rndEmptyDesc: 'Try switching to "All Chapters Mixed" or importing exercises via JSON.',
+    rndEmptyTitle: 'No exercises available in this chapter',
+    rndEmptyDesc: 'Try selecting "Summary & Review" for all chapters or importing exercises via JSON.',
     rndCompleteTitle: 'Random Set Complete',
     rndNewSetBtn: 'Shuffle Another Set',
     // Mock Exam
@@ -397,10 +402,15 @@ export const I18N = {
     tabExam: 'Luyện Đề (A1–A4)',
     tabRandom: 'Bài tập Ngẫu nhiên',
     tabMockExam: 'Thi thử',
+    // Virtual Chapters (Summary & Mock Exam)
+    summaryChapterTitle: 'Chương Tổng kết',
+    summaryChapterDesc: 'Tổng hợp toàn bộ công thức, từ vựng và bài tập ôn luyện của tất cả các chương trong môn học.',
+    summaryChapterBadge: 'Tổng hợp',
+    mockExamChapterTitle: 'Thi thử',
+    mockExamChapterDesc: 'Mô phỏng phòng thi chuẩn VGU có tính giờ, bốc ngẫu nhiên câu hỏi và xáo trộn đáp án.',
+    mockCompletedBadge: '✓ Đã thi',
+    mockNotTakenBadge: 'Chưa thi',
     // Random Exercises
-    rndScopeLabel: 'Phạm vi',
-    rndScopeChapter: 'Chương hiện tại',
-    rndScopeAll: 'Tổng hợp tất cả các chương',
     rndScopeWrong: 'Ôn tập câu làm sai',
     rndScopeSaved: 'Câu đã lưu',
     rndScopeUnanswered: 'Câu chưa làm',
@@ -412,7 +422,7 @@ export const I18N = {
     toastTimeUp: 'Hết giờ! Câu hỏi đã được lưu vào Câu chưa làm để ôn lại sau.',
     noUnansweredTitle: 'Không có câu chưa làm nào!',
     noUnansweredDesc: 'Bạn đã giải xong toàn bộ câu bỏ qua hoặc hết giờ trong môn này.',
-    noUnansweredChapterDesc: 'Không có câu chưa làm nào trong chương này! Hãy chuyển Phạm vi sang "Tổng hợp tất cả các chương" hoặc tiếp tục luyện tập.',
+    noUnansweredChapterDesc: 'Không có câu chưa làm nào trong chương này! Hãy chọn "Chương Tổng kết" để xem toàn môn hoặc tiếp tục luyện tập.',
     unansweredReviewComplete: 'Hoàn thành ôn câu chưa làm',
     closeSidebarLabel: 'Đóng thanh bên',
     openSidebarLabel: 'Mở thanh bên',
@@ -422,16 +432,16 @@ export const I18N = {
     toastQuestionUnsaved: 'Đã bỏ lưu câu hỏi.',
     noSavedTitle: 'Chưa có câu hỏi nào được lưu',
     noSavedDesc: 'Nhấn nút ☆ Lưu câu này ở góc trên thẻ câu hỏi (hoặc phần xem lại Mock Exam) để ghim lại ôn sau.',
-    noSavedChapterDesc: 'Chưa có câu hỏi nào được lưu trong chương này. Hãy chuyển Phạm vi sang "Tổng hợp tất cả các chương" hoặc lưu thêm câu hỏi.',
-    noWrongChapterDesc: 'Bạn không có câu làm sai nào trong chương này! Hãy chuyển Phạm vi sang "Tổng hợp tất cả các chương" hoặc tiếp tục luyện tập.',
+    noSavedChapterDesc: 'Chưa có câu hỏi nào được lưu trong chương này. Hãy chọn "Chương Tổng kết" để xem toàn môn hoặc lưu thêm câu hỏi.',
+    noWrongChapterDesc: 'Bạn không có câu làm sai nào trong chương này! Hãy chọn "Chương Tổng kết" để xem toàn môn hoặc tiếp tục luyện tập.',
     savedReviewComplete: 'Hoàn thành ôn tập câu đã lưu',
     rndCountLabel: 'Số câu',
     rndCountAll: 'Toàn bộ',
     rndCountN: '{n} câu',
     rndShuffleBtn: '↻ Bốc bộ câu hỏi mới',
     rndSourceBadge: 'Nguồn: {src}',
-    rndEmptyTitle: 'Chưa có bài tập cho phạm vi này',
-    rndEmptyDesc: 'Hãy chuyển sang "Tổng hợp tất cả các chương" hoặc nhập thêm bài tập từ JSON.',
+    rndEmptyTitle: 'Chưa có bài tập trong chương này',
+    rndEmptyDesc: 'Hãy chọn "Chương Tổng kết" để luyện toàn môn hoặc nhập thêm bài tập từ JSON.',
     rndCompleteTitle: 'Hoàn thành bộ bài tập ngẫu nhiên',
     rndNewSetBtn: 'Bốc bộ câu hỏi mới',
     // Mock Exam
@@ -1246,6 +1256,7 @@ export class DataManager {
       quizStats: {
         correctQuestions: [],
         completedProcessTasks: [],
+        completedMockExams: [],
       },
     };
   }
@@ -1376,8 +1387,14 @@ export class DataManager {
       ? legacyProgress.completedProcessTasks
       : [];
 
+    const rawCompletedMockExams = Array.isArray(rawQuizStatsObj.completedMockExams)
+      ? rawQuizStatsObj.completedMockExams
+      : [];
+
     const candidates = {
-      completedChapters: rawCompleted.filter((id) => typeof id === 'string' && id.trim()),
+      completedChapters: rawCompleted.filter(
+        (id) => typeof id === 'string' && id.trim() && !this.isVirtualChapter(id)
+      ),
       wrongAnswers: this.normalizeWrongList(rawWrong),
       savedQuestions: this.normalizeSavedList(rawSaved),
       skippedQuestions: this.normalizeSkippedList(rawSkipped),
@@ -1387,6 +1404,9 @@ export class DataManager {
         ...rawQuizStatsObj,
         correctQuestions: rawCorrect.filter((id) => typeof id === 'string' && id.trim()),
         completedProcessTasks: rawProcessTasks.filter((id) => typeof id === 'string' && id.trim()),
+        completedMockExams: rawCompletedMockExams.filter(
+          (id) => typeof id === 'string' && ALL_SUBJECT_KEYS.includes(id.trim())
+        ),
       },
     };
 
@@ -1456,10 +1476,72 @@ export class DataManager {
     return this.curriculum[subjectId] || null;
   }
 
+  getSummaryChapterId(subjectId) {
+    return `${subjectId}-summary`;
+  }
+
+  isSummaryChapter(chapterId) {
+    return typeof chapterId === 'string' && chapterId.endsWith('-summary');
+  }
+
+  getMockExamChapterId(subjectId) {
+    return `${subjectId}-mock-exam`;
+  }
+
+  isMockExamChapter(chapterId) {
+    return typeof chapterId === 'string' && chapterId.endsWith('-mock-exam');
+  }
+
+  isVirtualChapter(chapterId) {
+    return this.isSummaryChapter(chapterId) || this.isMockExamChapter(chapterId);
+  }
+
   getChapter(subjectId, chapterId) {
     const subject = this.getSubject(subjectId);
     if (!subject) return null;
     return subject.chapters.find((ch) => ch.id === chapterId) || subject.chapters[0] || null;
+  }
+
+  /**
+   * Aggregate all formulas across all real chapters of a subject,
+   * tagging each formula with its source chapter for reference.
+   */
+  getAllSubjectFormulas(subjectId) {
+    const subject = this.getSubject(subjectId);
+    if (!subject) return [];
+    const list = [];
+    for (const ch of subject.chapters || []) {
+      for (const f of ch.formulas || []) {
+        list.push({
+          ...f,
+          _sourceChapterId: ch.id,
+          _sourceChapterObj: ch,
+        });
+      }
+    }
+    return list;
+  }
+
+  /**
+   * Aggregate solved / total practice question stats across all real chapters of a subject.
+   */
+  getSubjectQuestionStats(subjectId) {
+    const subject = this.getSubject(subjectId);
+    if (!subject) return { solved: 0, total: 0 };
+    const correctQuestions = this.progress.quizStats?.correctQuestions || [];
+    let solved = 0;
+    let total = 0;
+    const seen = new Set();
+    for (const ch of subject.chapters || []) {
+      const qs = this.getChapterPracticeQuestions(ch);
+      for (const q of qs) {
+        if (!q || !q.id || seen.has(q.id)) continue;
+        seen.add(q.id);
+        total += 1;
+        if (correctQuestions.includes(q.id)) solved += 1;
+      }
+    }
+    return { solved, total };
   }
 
   /**
@@ -1498,10 +1580,10 @@ export class DataManager {
     const subject = this.getSubject(subjectId);
     if (!subject) return [];
 
-    const chapters =
-      scope === 'all'
-        ? subject.chapters
-        : [this.getChapter(subjectId, chapterId)].filter(Boolean);
+    const useAllChapters = scope === 'all' || this.isSummaryChapter(chapterId);
+    const chapters = useAllChapters
+      ? subject.chapters
+      : [this.getChapter(subjectId, chapterId)].filter(Boolean);
 
     const entries = [];
     const seen = new Set();
@@ -1623,6 +1705,7 @@ export class DataManager {
         ...(this.progress.quizStats || {}),
         correctQuestions: this.progress.quizStats?.correctQuestions || [],
         completedProcessTasks: [],
+        completedMockExams: this.progress.quizStats?.completedMockExams || [],
       };
     }
     if (!this.progress.quizStats.completedProcessTasks.includes(taskId)) {
@@ -1635,13 +1718,37 @@ export class DataManager {
     return (this.progress.quizStats?.completedProcessTasks || []).includes(taskId);
   }
 
+  isMockExamCompleted(subjectId) {
+    return (this.progress.quizStats?.completedMockExams || []).includes(subjectId);
+  }
+
+  markMockExamCompleted(subjectId) {
+    if (!ALL_SUBJECT_KEYS.includes(subjectId)) return;
+    if (!this.progress.quizStats || typeof this.progress.quizStats !== 'object') {
+      this.progress.quizStats = {
+        correctQuestions: [],
+        completedProcessTasks: [],
+        completedMockExams: [],
+      };
+    }
+    if (!Array.isArray(this.progress.quizStats.completedMockExams)) {
+      this.progress.quizStats.completedMockExams = [];
+    }
+    if (!this.progress.quizStats.completedMockExams.includes(subjectId)) {
+      this.progress.quizStats.completedMockExams.push(subjectId);
+      this.saveProgress();
+    }
+  }
+
   /* ==================== PROGRESS TRACKING ==================== */
 
   isChapterReviewed(chapterId) {
+    if (this.isVirtualChapter(chapterId)) return false;
     return (this.progress.completedChapters || []).includes(chapterId);
   }
 
   toggleChapterReviewed(chapterId) {
+    if (this.isVirtualChapter(chapterId)) return false;
     if (!Array.isArray(this.progress.completedChapters)) {
       this.progress.completedChapters = [];
     }
@@ -1665,6 +1772,7 @@ export class DataManager {
         ...(this.progress.quizStats || {}),
         correctQuestions: [],
         completedProcessTasks: this.progress.quizStats?.completedProcessTasks || [],
+        completedMockExams: this.progress.quizStats?.completedMockExams || [],
       };
     }
     if (!Array.isArray(this.progress.wrongAnswers)) {
@@ -1927,7 +2035,15 @@ export class DataManager {
       }
     }
 
-    return totalItems === 0 ? 0 : Math.round((completedItems / totalItems) * 100);
+    // Mock Exam counts toward subject mastery (subject cannot reach 100% until Mock Exam is completed)
+    totalItems += 1;
+    if (this.isMockExamCompleted(subjectId)) {
+      completedItems += 1;
+    }
+
+    if (totalItems === 0) return 0;
+    if (completedItems >= totalItems) return 100;
+    return Math.min(99, Math.round((completedItems / totalItems) * 100));
   }
 
   getChapterQuestionStats(chapter) {
@@ -2201,6 +2317,7 @@ export class DataManager {
         ...rawQuizStats,
         correctQuestions: [...(rawQuizStats.correctQuestions || [])],
         completedProcessTasks: [...(rawQuizStats.completedProcessTasks || [])],
+        completedMockExams: [...(rawQuizStats.completedMockExams || [])],
       },
     };
 
@@ -2252,6 +2369,10 @@ export class DataManager {
       cleanLocal.quizStats?.completedProcessTasks,
       cleanRemote.quizStats?.completedProcessTasks
     );
+    const completedMockExams = unionStrings(
+      cleanLocal.quizStats?.completedMockExams,
+      cleanRemote.quizStats?.completedMockExams
+    );
 
     const flashcardProgress = { ...(cleanLocal.flashcardProgress || {}) };
     for (const [vocabId, remoteStatus] of Object.entries(cleanRemote.flashcardProgress || {})) {
@@ -2291,6 +2412,7 @@ export class DataManager {
         ...(cleanLocal.quizStats || {}),
         correctQuestions,
         completedProcessTasks,
+        completedMockExams,
       },
     };
 
@@ -2320,6 +2442,7 @@ export class DataManager {
         cleanLocal.quizStats?.completedProcessTasks,
         merged.quizStats.completedProcessTasks
       ) &&
+      sameIdSet(cleanLocal.quizStats?.completedMockExams, merged.quizStats.completedMockExams) &&
       sameFlashcards(cleanLocal.flashcardProgress, merged.flashcardProgress) &&
       sameQuestionIdSet(cleanLocal.wrongAnswers, merged.wrongAnswers) &&
       sameQuestionIdSet(cleanLocal.savedQuestions, merged.savedQuestions) &&

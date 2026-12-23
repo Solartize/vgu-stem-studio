@@ -168,7 +168,8 @@ button {
   }
 
   .app-shell.sidebar-collapsed .main-content {
-    max-width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
   }
 
   .app-shell.sidebar-collapsed .icon-btn.reopen-sidebar-btn {
@@ -418,6 +419,42 @@ button {
   font-weight: 700;
 }
 
+.chapter-list-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 8px 4px;
+}
+
+.chapter-item.virtual-chapter {
+  background: rgba(255, 255, 255, 0.025);
+  border-color: var(--border-subtle);
+}
+
+.chapter-item.virtual-chapter:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--border-strong);
+}
+
+.chapter-item.virtual-chapter.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.chapter-virtual-icon {
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.chapter-virtual-tag {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.mock-pending-badge {
+  color: var(--warning);
+  font-weight: 600;
+}
+
 /* Sidebar Footer */
 .sidebar-footer {
   padding: 12px 16px 16px;
@@ -505,7 +542,7 @@ button {
   display: flex;
   flex-direction: column;
   padding: 26px 32px 48px;
-  max-width: 1360px;
+  max-width: 1320px;
   margin: 0 auto;
   width: 100%;
   transition: max-width 0.26s cubic-bezier(0.4, 0, 0.2, 1), padding 0.26s ease;
@@ -733,6 +770,23 @@ button {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   gap: 18px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.formula-source-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: -4px;
+}
+
+.formula-source-badge {
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .formula-card {
@@ -1059,7 +1113,9 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .quiz-stage {
-  max-width: 820px;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
 }
 
 .quiz-card {
@@ -2030,7 +2086,21 @@ input[type="range"]::-webkit-slider-thumb {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 18px;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 18px;
+}
+
+#random-een-bar.een-exam-bar {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 18px;
+}
+
+.mock-exam-root {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
 .rnd-controls-bar {

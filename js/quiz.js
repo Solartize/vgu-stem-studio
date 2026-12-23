@@ -66,7 +66,6 @@ export class RandomPracticeEngine {
     this.subjectId = null;
     this.chapterId = null;
     this.mode = 'practice'; // 'practice' | 'wrong' | 'saved' | 'unanswered'
-    this.scope = 'chapter'; // 'chapter' | 'all'
     this.setSize = '10'; // '5' | '10' | '15' | 'all'
     this.eenSectionFilter = 'ALL'; // 'ALL' | 'A1' | 'A2' | 'A3' | 'A4'
 
@@ -82,6 +81,9 @@ export class RandomPracticeEngine {
     this.lastResultCorrect = false;
     this.timedOut = false;
 
+    // Session cache keyed by `${subjectId}::${chapterId}::${mode}` so switching tabs/chapters never reshuffles
+    this.sessionCache = new Map();
+
     // 2-minute per-question countdown timer
     this.timerEnabled = false;
     this.questionDurationSeconds = 120;
@@ -89,13 +91,112 @@ export class RandomPracticeEngine {
     this.questionTimerInterval = null;
   }
 
-  getActiveChapterFilter(chapterId = this.chapterId) {
-    return this.scope === 'all' ? null : chapterId;
+  isSummaryMode(chapterId = this.chapterId) {
+    return this.dataManager.isSummaryChapter(chapterId);
   }
 
-  setContext(subjectId, chapterId, { reshuffle = true } = {}) {
+  getActiveScope(chapterId = this.chapterId) {
+    return this.isSummaryMode(chapterId) ? 'all' : 'chapter';
+  }
+
+  getActiveChapterFilter(chapterId = this.chapterId) {
+    return this.isSummaryMode(chapterId) ? null : chapterId;
+  }
+
+  getCacheKey(subjectId = this.subjectId, chapterId = this.chapterId, mode = this.mode) {
+    return `${subjectId || ''}::${chapterId || ''}::${mode || 'practice'}`;
+  }
+
+  saveCurrentSession() {
+    if (!this.subjectId || !this.chapterId || this.dataManager.isMockExamChapter(this.chapterId)) {
+      return;
+    }
+    this.sessionCache.set(this.getCacheKey(), {
+      queue: this.queue,
+      currentIndex: this.currentIndex,
+      sessionCorrect: this.sessionCorrect,
+      sessionAnswered: this.sessionAnswered,
+      selectedOption: this.selectedOption,
+      numericDraft: this.numericDraft,
+      revealedHints: this.revealedHints,
+      submitted: this.submitted,
+      lastResultCorrect: this.lastResultCorrect,
+      timedOut: this.timedOut,
+      questionSecondsLeft: this.questionSecondsLeft,
+      setSize: this.setSize,
+      eenSectionFilter: this.eenSectionFilter,
+    });
+  }
+
+  getFreshEntriesForMode(mode = this.mode) {
+    const chapterFilter = this.getActiveChapterFilter();
+    if (mode === 'wrong') {
+      return this.dataManager.getWrongQuestionEntries(this.subjectId, chapterFilter);
+    }
+    if (mode === 'saved') {
+      return this.dataManager.getSavedQuestionEntries(this.subjectId, chapterFilter);
+    }
+    if (mode === 'unanswered') {
+      return this.dataManager.getSkippedQuestionEntries(this.subjectId, chapterFilter);
+    }
+    return null;
+  }
+
+  tryRestoreCachedSession() {
+    const cached = this.sessionCache.get(this.getCacheKey());
+    if (!cached || !Array.isArray(cached.queue) || cached.queue.length === 0) {
+      return false;
+    }
+
+    if (this.mode === 'wrong' || this.mode === 'saved' || this.mode === 'unanswered') {
+      // If session was already finished, regenerate so it reflects latest list
+      if (cached.currentIndex >= cached.queue.length) {
+        return false;
+      }
+      const freshEntries = this.getFreshEntriesForMode(this.mode) || [];
+      if (freshEntries.length === 0) {
+        return false;
+      }
+      const cachedIds = new Set(cached.queue.map((e) => e.question?.id));
+      const hasNewItems = freshEntries.some((e) => !cachedIds.has(e.question?.id));
+      if (hasNewItems) {
+        return false;
+      }
+    }
+
+    this.queue = cached.queue;
+    this.currentIndex = cached.currentIndex;
+    this.sessionCorrect = cached.sessionCorrect;
+    this.sessionAnswered = cached.sessionAnswered;
+    this.selectedOption = cached.selectedOption;
+    this.numericDraft = cached.numericDraft;
+    this.revealedHints = cached.revealedHints;
+    this.submitted = cached.submitted;
+    this.lastResultCorrect = cached.lastResultCorrect;
+    this.timedOut = cached.timedOut;
+    this.questionSecondsLeft =
+      typeof cached.questionSecondsLeft === 'number'
+        ? cached.questionSecondsLeft
+        : this.questionDurationSeconds;
+    if (cached.setSize) this.setSize = cached.setSize;
+    if (cached.eenSectionFilter) this.eenSectionFilter = cached.eenSectionFilter;
+    return true;
+  }
+
+  setContext(subjectId, chapterId, { reshuffle = false } = {}) {
+    if (!subjectId || !chapterId || this.dataManager.isMockExamChapter(chapterId)) {
+      this.stopQuestionTimer();
+      return;
+    }
+
     const subjectChanged = this.subjectId !== subjectId;
     const chapterChanged = this.chapterId !== chapterId;
+
+    if (this.subjectId && this.chapterId && (subjectChanged || chapterChanged)) {
+      this.saveCurrentSession();
+      this.stopQuestionTimer();
+    }
+
     this.subjectId = subjectId;
     this.chapterId = chapterId;
 
@@ -103,60 +204,84 @@ export class RandomPracticeEngine {
       this.eenSectionFilter = 'ALL';
     }
 
-    if (this.mode === 'wrong' || this.mode === 'saved' || this.mode === 'unanswered') {
-      // Switching subject or chapter in Sidebar immediately refreshes Review Mistakes / Saved / Unanswered list
-      if (subjectChanged || chapterChanged) {
-        this.generateNewSet();
-      } else {
-        this.render();
-        if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
-          this.startQuestionTimer();
-        }
-      }
-      return;
-    }
-
-    if (reshuffle || subjectChanged || chapterChanged || this.queue.length === 0) {
-      this.generateNewSet();
-    } else {
+    if (!reshuffle && !subjectChanged && !chapterChanged && this.queue.length > 0) {
       this.render();
       if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
         this.startQuestionTimer();
       }
+      return;
     }
+
+    if (!reshuffle && this.tryRestoreCachedSession()) {
+      this.render();
+      if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
+        this.startQuestionTimer();
+      }
+      return;
+    }
+
+    this.generateNewSet();
   }
 
   enterWrongReviewMode(subjectId = null, chapterId = null) {
+    if (this.subjectId && this.chapterId) {
+      this.saveCurrentSession();
+      this.stopQuestionTimer();
+    }
     if (subjectId) {
       this.subjectId = subjectId;
     }
     if (chapterId) {
       this.chapterId = chapterId;
     }
-    this.scope = 'chapter';
     this.mode = 'wrong';
-    this.generateNewSet();
+    if (this.tryRestoreCachedSession()) {
+      this.render();
+      if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
+        this.startQuestionTimer();
+      }
+    } else {
+      this.generateNewSet();
+    }
   }
 
   enterSavedReviewMode(subjectId = null, chapterId = null) {
+    if (this.subjectId && this.chapterId) {
+      this.saveCurrentSession();
+      this.stopQuestionTimer();
+    }
     if (subjectId) {
       this.subjectId = subjectId;
     }
     if (chapterId) {
       this.chapterId = chapterId;
     }
-    this.scope = 'chapter';
     this.mode = 'saved';
-    this.generateNewSet();
+    if (this.tryRestoreCachedSession()) {
+      this.render();
+      if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
+        this.startQuestionTimer();
+      }
+    } else {
+      this.generateNewSet();
+    }
   }
 
   setMode(mode) {
-    if (mode === 'wrong' || mode === 'saved' || mode === 'unanswered') {
-      this.mode = mode;
+    const nextMode =
+      mode === 'wrong' || mode === 'saved' || mode === 'unanswered' ? mode : 'practice';
+    if (nextMode === this.mode) return;
+    this.saveCurrentSession();
+    this.stopQuestionTimer();
+    this.mode = nextMode;
+    if (this.tryRestoreCachedSession()) {
+      this.render();
+      if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
+        this.startQuestionTimer();
+      }
     } else {
-      this.mode = 'practice';
+      this.generateNewSet();
     }
-    this.generateNewSet();
   }
 
   updateWrongBadge(subjectId = this.subjectId, chapterId = this.chapterId) {
@@ -262,6 +387,7 @@ export class RandomPracticeEngine {
     this.timedOut = true;
 
     this.dataManager.markQuestionSkipped(item.subjectId, item.chapterId, item.question.id);
+    this.saveCurrentSession();
     if (this.onProgressChanged) this.onProgressChanged();
     if (this.onToast) this.onToast(t('toastTimeUp'));
     this.render();
@@ -309,7 +435,7 @@ export class RandomPracticeEngine {
       let rawPool = this.dataManager.getRandomExercisePool(
         this.subjectId,
         this.chapterId,
-        this.scope
+        this.getActiveScope()
       );
 
       // Apply EEN 4-section filter (A1–A4) when active
@@ -331,6 +457,7 @@ export class RandomPracticeEngine {
     this.sessionAnswered = 0;
     this.resetQuestionState();
     this.resetQuestionTimer();
+    this.saveCurrentSession();
     this.render();
     if (this.timerEnabled && this.queue.length > 0) {
       this.startQuestionTimer();
@@ -382,14 +509,6 @@ export class RandomPracticeEngine {
             ${t('rndScopeUnanswered')} <span id="rnd-unanswered-badge" class="badge small unanswered-badge">${unansweredCount}</span>
           </button>
         </div>
-
-        <label class="rnd-control-item">
-          <span class="muted-label">${t('rndScopeLabel')}:</span>
-          <select id="rnd-scope-select" class="input-select" style="width:auto; padding:6px 10px; font-size:0.82rem;">
-            <option value="chapter" ${this.scope === 'chapter' ? 'selected' : ''}>${t('rndScopeChapter')}</option>
-            <option value="all" ${this.scope === 'all' ? 'selected' : ''}>${t('rndScopeAll')}</option>
-          </select>
-        </label>
 
         ${
           isPractice
@@ -444,20 +563,14 @@ export class RandomPracticeEngine {
         this.timerEnabled = e.target.checked;
         if (this.timerEnabled) {
           this.resetQuestionTimer();
+          this.saveCurrentSession();
           this.render();
           this.startQuestionTimer();
         } else {
           this.stopQuestionTimer();
+          this.saveCurrentSession();
           this.render();
         }
-      });
-    }
-
-    const scopeSelect = document.getElementById('rnd-scope-select');
-    if (scopeSelect) {
-      scopeSelect.addEventListener('change', (e) => {
-        this.scope = e.target.value;
-        this.generateNewSet();
       });
     }
 
@@ -556,11 +669,12 @@ export class RandomPracticeEngine {
     if (this.queue.length === 0) {
       this.stopQuestionTimer();
       this.progressMetaEl.textContent = '';
+      const isSummary = this.isSummaryMode();
       if (this.mode === 'wrong') {
         this.stageEl.innerHTML = `
           <div class="empty-state">
             <h3>${t('noWrongTitle')}</h3>
-            <p>${this.scope === 'chapter' ? t('noWrongChapterDesc') : t('noWrongDesc')}</p>
+            <p>${isSummary ? t('noWrongDesc') : t('noWrongChapterDesc')}</p>
             <button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">
               ${t('goToChapterQuiz')}
             </button>
@@ -570,7 +684,7 @@ export class RandomPracticeEngine {
         this.stageEl.innerHTML = `
           <div class="empty-state">
             <h3>${t('noSavedTitle')}</h3>
-            <p>${this.scope === 'chapter' ? t('noSavedChapterDesc') : t('noSavedDesc')}</p>
+            <p>${isSummary ? t('noSavedDesc') : t('noSavedChapterDesc')}</p>
             <button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">
               ${t('goToChapterQuiz')}
             </button>
@@ -580,7 +694,7 @@ export class RandomPracticeEngine {
         this.stageEl.innerHTML = `
           <div class="empty-state">
             <h3>${t('noUnansweredTitle')}</h3>
-            <p>${this.scope === 'chapter' ? t('noUnansweredChapterDesc') : t('noUnansweredDesc')}</p>
+            <p>${isSummary ? t('noUnansweredDesc') : t('noUnansweredChapterDesc')}</p>
             <button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">
               ${t('goToChapterQuiz')}
             </button>
@@ -701,7 +815,7 @@ export class RandomPracticeEngine {
     const originBadge =
       this.mode === 'wrong' || this.mode === 'saved' || this.mode === 'unanswered'
         ? `<span class="pill" style="font-size:0.7rem">${this.escapeHtml(subjLabel)} · ${this.escapeHtml(chLabel)}</span>`
-        : this.scope === 'all' && chLabel
+        : this.isSummaryMode() && chLabel
         ? `<span class="pill" style="font-size:0.7rem">${this.escapeHtml(chLabel)}</span>`
         : '';
 
@@ -796,6 +910,7 @@ export class RandomPracticeEngine {
         btn.addEventListener('click', () => {
           if (this.submitted) return;
           this.selectedOption = parseInt(btn.dataset.rndOpt, 10);
+          this.saveCurrentSession();
           this.render();
         });
       });
@@ -804,6 +919,7 @@ export class RandomPracticeEngine {
       if (inp) {
         inp.addEventListener('input', (e) => {
           this.numericDraft = e.target.value;
+          this.saveCurrentSession();
         });
         inp.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' && !this.submitted) this.submitAnswer(item);
@@ -817,6 +933,7 @@ export class RandomPracticeEngine {
       hintBtn.addEventListener('click', () => {
         if (this.revealedHints < (q.hints || []).length) {
           this.revealedHints += 1;
+          this.saveCurrentSession();
           this.render();
         }
       });
@@ -838,6 +955,7 @@ export class RandomPracticeEngine {
         this.currentIndex += 1;
         this.resetQuestionState();
         this.resetQuestionTimer();
+        this.saveCurrentSession();
         this.render();
         if (this.timerEnabled && this.currentIndex < this.queue.length) {
           this.startQuestionTimer();
@@ -856,6 +974,7 @@ export class RandomPracticeEngine {
     this.currentIndex += 1;
     this.resetQuestionState();
     this.resetQuestionTimer();
+    this.saveCurrentSession();
     this.render();
     if (this.timerEnabled && this.currentIndex < this.queue.length) {
       this.startQuestionTimer();
@@ -886,6 +1005,7 @@ export class RandomPracticeEngine {
     if (isCorrect) this.sessionCorrect += 1;
 
     this.dataManager.recordQuestionResult(item.subjectId, item.chapterId, q.id, isCorrect);
+    this.saveCurrentSession();
     if (this.onProgressChanged) this.onProgressChanged();
     this.render();
   }
@@ -1158,6 +1278,8 @@ export class MockExamEngine {
       return { entry, userAns, isRight };
     });
 
+    // Mark Mock Exam as completed for this subject (counts toward Subject Mastery %)
+    this.dataManager.markMockExamCompleted(this.subjectId);
     if (this.onProgressChanged) this.onProgressChanged();
 
     const total = this.questions.length || 1;

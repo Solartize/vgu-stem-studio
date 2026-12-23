@@ -34,15 +34,14 @@
   ></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 
   <!-- Cache-busting Import Map for ES Modules -->
   <script type="importmap">
     {
       "imports": {
-        "./js/dataManager.js": "./js/dataManager.js?v=10",
-        "./js/quiz.js": "./js/quiz.js?v=10",
-        "./js/visualizer.js": "./js/visualizer.js?v=10"
+        "./js/dataManager.js": "./js/dataManager.js?v=11",
+        "./js/quiz.js": "./js/quiz.js?v=11"
       }
     }
   </script>
@@ -178,18 +177,15 @@
         </div>
 
         <!-- Studio Mode Tabs -->
-        <div class="mode-tabs" role="tablist" aria-label="Study Modes">
+        <div id="mode-tabs" class="mode-tabs" role="tablist" aria-label="Study Modes">
           <button id="tab-btn-1" class="mode-tab active" data-tab="formulas" role="tab" aria-selected="true">
             <span class="tab-icon">∑</span> <span class="tab-label">Formula Vault</span>
           </button>
-          <button id="tab-btn-2" class="mode-tab" data-tab="lab" role="tab" aria-selected="false">
-            <span class="tab-icon">◎</span> <span class="tab-label">Interactive Lab</span>
+          <button id="tab-btn-2" class="mode-tab" data-tab="process" role="tab" aria-selected="false" hidden>
+            <span class="tab-icon">⇄</span> <span class="tab-label">Process Builder</span>
           </button>
           <button id="tab-btn-4" class="mode-tab" data-tab="random-practice" role="tab" aria-selected="false">
             <span class="tab-icon">⇄</span> <span class="tab-label">Random Exercises</span>
-          </button>
-          <button id="tab-btn-5" class="mode-tab" data-tab="mock-exam" role="tab" aria-selected="false">
-            <span class="tab-icon">⏱</span> <span class="tab-label">Mock Exam</span>
           </button>
         </div>
       </section>
@@ -215,34 +211,9 @@
         <div id="een-glossary-view" hidden></div>
       </section>
 
-      <!-- ==================== TAB 2: INTERACTIVE LAB / EEN PROCESS BUILDER ==================== -->
-      <section id="panel-lab" class="tab-panel" role="tabpanel">
-        <!-- STEM Canvas Lab View -->
-        <div id="stem-lab-view" class="lab-layout">
-          <!-- Canvas Stage -->
-          <div class="lab-stage-card">
-            <div class="lab-stage-header">
-              <div>
-                <h3 id="lab-title">Interactive Simulation</h3>
-                <p id="lab-subtitle" class="muted-label"></p>
-              </div>
-              <div id="lab-stage-actions" class="lab-stage-actions"></div>
-            </div>
-            <div class="canvas-wrapper">
-              <canvas id="sim-canvas" aria-label="Interactive STEM Simulation Canvas"></canvas>
-            </div>
-            <div id="lab-telemetry" class="telemetry-grid"></div>
-          </div>
-
-          <!-- Dynamic Simulation Controls -->
-          <aside class="lab-controls-card">
-            <h4 class="controls-heading" data-i18n="paramsControls">Parameters &amp; Controls</h4>
-            <div id="lab-controls-body" class="controls-body"></div>
-          </aside>
-        </div>
-
-        <!-- EEN Process Description Builder View -->
-        <div id="een-process-view" hidden></div>
+      <!-- ==================== TAB 2: EEN PROCESS BUILDER (ENGLISH FOR ENGINEERING ONLY) ==================== -->
+      <section id="panel-process" class="tab-panel" role="tabpanel">
+        <div id="een-process-view"></div>
       </section>
 
       <!-- ==================== TAB 3: RANDOM EXERCISES ==================== -->
@@ -441,6 +412,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Entry Point -->
-  <script type="module" src="js/main.js?v=10"></script>
+  <script type="module" src="js/main.js?v=11"></script>
 </body>
 </html>

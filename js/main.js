@@ -2,16 +2,16 @@
  * js/main.js
  * ---------------------------------------------------------------------------
  * Application controller for VGU STEM Studio.
- * Coordinates subject/chapter navigation, Formula Vault rendering, Interactive
- * Lab lifecycle, Random Exercises, Mock Exam, and Cloud Sync / JSON modal.
+ * Coordinates subject/chapter navigation (including virtual Summary & Review
+ * and Mock Exam items), Formula Vault rendering, EEN Glossary/Process Builder,
+ * Random Exercises, Mock Exam, and Cloud Sync / JSON modal.
  */
 
 import { DataManager, renderMath, t, loc, getLang, setLang } from './dataManager.js';
-import { VisualizerController } from './visualizer.js';
 import { RandomPracticeEngine, MockExamEngine } from './quiz.js';
 
 const STATE_KEY = 'vgu_stem_studio_nav_state_v1';
-const VALID_TABS = new Set(['formulas', 'lab', 'random-practice', 'mock-exam']);
+const VALID_TABS = new Set(['formulas', 'process', 'random-practice']);
 
 class StemStudioApp {
   constructor() {
@@ -34,6 +34,7 @@ class StemStudioApp {
     this.subjectNameCrumb = document.getElementById('subject-name-crumb');
     this.chapterTitleEl = document.getElementById('chapter-title');
     this.chapterSummaryEl = document.getElementById('chapter-summary');
+    this.modeTabsEl = document.getElementById('mode-tabs');
 
     this.formulaCountLabel = document.getElementById('formula-count-label');
     this.formulaGridEl = document.getElementById('formula-grid');
@@ -42,7 +43,6 @@ class StemStudioApp {
     // Subject-specific view containers (STEM vs English for Engineering)
     this.stemFormulaView = document.getElementById('stem-formula-view');
     this.eenGlossaryView = document.getElementById('een-glossary-view');
-    this.stemLabView = document.getElementById('stem-lab-view');
     this.eenProcessView = document.getElementById('een-process-view');
 
     // EEN Interactive State
@@ -53,6 +53,7 @@ class StemStudioApp {
       viewMode: 'glossary', // 'glossary' | 'flashcards'
       flashcardIndex: 0,
       flashcardFlipped: false,
+      selectedProcessTaskIdx: 0,
       // Process Builder state keyed by taskId
       processDrafts: {},
       processOrders: {},
@@ -82,15 +83,6 @@ class StemStudioApp {
     this.toastContainer = document.getElementById('toast-container');
 
     // Sub-modules
-    this.visualizer = new VisualizerController({
-      canvas: document.getElementById('sim-canvas'),
-      titleEl: document.getElementById('lab-title'),
-      subtitleEl: document.getElementById('lab-subtitle'),
-      actionsEl: document.getElementById('lab-stage-actions'),
-      telemetryEl: document.getElementById('lab-telemetry'),
-      controlsEl: document.getElementById('lab-controls-body'),
-    });
-
     this.randomPractice = new RandomPracticeEngine({
       controlsEl: document.getElementById('random-controls-bar'),
       eenBarEl: document.getElementById('random-een-bar'),
@@ -170,7 +162,6 @@ class StemStudioApp {
       this.state.chapterId = null;
     }
     this.selectSubject(this.state.subjectId, this.state.chapterId);
-    this.switchTab(this.state.activeTab);
 
     // Non-blocking Startup Auto-Pull + Smart Merge when enabled & configured
     const cfg = this.dataManager.getCloudConfig();
@@ -181,7 +172,7 @@ class StemStudioApp {
 
   /**
    * Switch global language (EN <-> VI), save to localStorage, update all UI
-   * labels, Canvas annotations, Quiz views, and re-render KaTeX formulas.
+   * labels, Quiz views, and re-render KaTeX formulas.
    */
   applyLanguage(lang) {
     setLang(lang);
@@ -190,11 +181,6 @@ class StemStudioApp {
     this.renderChapterList();
     // Preserve active Quiz / Flashcards / Process Builder state — only re-render text & KaTeX
     this.renderActiveChapter({ preserveQuizState: true });
-
-    // Update Canvas Lab without losing parameters
-    if (this.state.activeTab === 'lab' && this.state.subjectId !== 'english_eng') {
-      this.visualizer.refreshLanguage();
-    }
 
     // Re-render Random Practice and Mock Exam in place without losing state
     this.randomPractice.refreshLanguage();
@@ -275,16 +261,28 @@ class StemStudioApp {
       this.showToast(reviewed ? t('toastChapterMarked') : t('toastChapterCleared'));
     });
 
-    // Saved Exercises sidebar shortcut -> Random Exercises in Saved mode (active subject & chapter)
+    // Saved Exercises sidebar shortcut -> Random Exercises in Saved mode
     document.getElementById('btn-saved-shortcut').addEventListener('click', () => {
+      if (this.dataManager.isMockExamChapter(this.state.chapterId)) {
+        this.state.chapterId = this.dataManager.getSummaryChapterId(this.state.subjectId);
+        this.saveNavState();
+        this.renderChapterList();
+        this.renderActiveChapter({ preserveQuizState: true });
+      }
       this.switchTab('random-practice');
       this.randomPractice.enterSavedReviewMode(this.state.subjectId, this.state.chapterId);
       this.refreshProgressUI();
       this.closeMobileSidebar();
     });
 
-    // Review Mistakes sidebar shortcut -> Random Exercises in Review Mistakes mode (active subject & chapter)
+    // Review Mistakes sidebar shortcut -> Random Exercises in Review Mistakes mode
     document.getElementById('btn-review-wrong-shortcut').addEventListener('click', () => {
+      if (this.dataManager.isMockExamChapter(this.state.chapterId)) {
+        this.state.chapterId = this.dataManager.getSummaryChapterId(this.state.subjectId);
+        this.saveNavState();
+        this.renderChapterList();
+        this.renderActiveChapter({ preserveQuizState: true });
+      }
       this.switchTab('random-practice');
       this.randomPractice.enterWrongReviewMode(this.state.subjectId, this.state.chapterId);
       this.refreshProgressUI();
@@ -479,12 +477,36 @@ class StemStudioApp {
 
   /* ==================== NAVIGATION ==================== */
 
+  resolveValidChapterId(subject, preferredChapterId = null) {
+    if (!subject) return null;
+    const summaryId = this.dataManager.getSummaryChapterId(subject.id);
+    const mockExamId = this.dataManager.getMockExamChapterId(subject.id);
+
+    if (preferredChapterId === summaryId || preferredChapterId === mockExamId) {
+      return preferredChapterId;
+    }
+    if (preferredChapterId && subject.chapters.some((c) => c.id === preferredChapterId)) {
+      return preferredChapterId;
+    }
+    return subject.chapters[0] ? subject.chapters[0].id : summaryId;
+  }
+
   selectSubject(subjectId, preferredChapterId = null) {
     const subject = this.dataManager.getSubject(subjectId);
     if (!subject) return;
 
+    const subjectChanged = this.state.subjectId !== subjectId;
+    if (subjectChanged) {
+      this.mockExam.stopTimer();
+    }
+
     this.state.subjectId = subjectId;
     document.body.setAttribute('data-subject', subjectId);
+
+    // Process Builder tab only exists for English for Engineering
+    if (subjectId !== 'english_eng' && this.state.activeTab === 'process') {
+      this.state.activeTab = 'formulas';
+    }
 
     // Update active subject button
     document.querySelectorAll('.subject-btn').forEach((btn) => {
@@ -493,53 +515,41 @@ class StemStudioApp {
       btn.setAttribute('aria-selected', String(active));
     });
 
-    // Pick chapter
-    const chapter =
-      (preferredChapterId && subject.chapters.find((c) => c.id === preferredChapterId)) ||
-      subject.chapters[0];
-
-    this.state.chapterId = chapter ? chapter.id : null;
+    this.state.chapterId = this.resolveValidChapterId(subject, preferredChapterId);
+    this.eenState.selectedProcessTaskIdx = 0;
     this.saveNavState();
 
     this.renderChapterList();
     this.updateModeTabLabels();
-    this.renderActiveChapter();
-
-    // Update Interactive Lab simulation for STEM subjects (or pause for EEN)
-    if (this.state.activeTab === 'lab') {
-      if (subjectId === 'english_eng') {
-        this.visualizer.pause();
-      } else {
-        this.visualizer.mount(subjectId);
-      }
-    }
+    this.renderActiveChapter({ preserveQuizState: false });
   }
 
   updateModeTabLabels() {
     const isEen = this.state.subjectId === 'english_eng';
+    const isMockExam = this.dataManager.isMockExamChapter(this.state.chapterId);
     const tab1 = document.getElementById('tab-btn-1');
     const tab2 = document.getElementById('tab-btn-2');
     const tab4 = document.getElementById('tab-btn-4');
-    const tab5 = document.getElementById('tab-btn-5');
+
+    if (this.modeTabsEl) {
+      this.modeTabsEl.hidden = isMockExam;
+    }
 
     if (tab1) {
       tab1.querySelector('.tab-icon').textContent = isEen ? 'Aa' : '∑';
       tab1.querySelector('.tab-label').textContent = isEen ? t('tabGlossary') : t('tabFormulas');
     }
     if (tab2) {
-      tab2.querySelector('.tab-icon').textContent = isEen ? '⇄' : '◎';
-      tab2.querySelector('.tab-label').textContent = isEen ? t('tabProcess') : t('tabLab');
+      tab2.hidden = !isEen;
+      tab2.querySelector('.tab-icon').textContent = '⇄';
+      tab2.querySelector('.tab-label').textContent = t('tabProcess');
     }
     if (tab4) {
       tab4.querySelector('.tab-label').textContent = t('tabRandom');
     }
-    if (tab5) {
-      tab5.querySelector('.tab-label').textContent = t('tabMockExam');
-    }
 
     this.stemFormulaView.hidden = isEen;
     this.eenGlossaryView.hidden = !isEen;
-    this.stemLabView.hidden = isEen;
     this.eenProcessView.hidden = !isEen;
   }
 
@@ -547,16 +557,33 @@ class StemStudioApp {
     this.state.chapterId = chapterId;
     this.eenState.flashcardIndex = 0;
     this.eenState.flashcardFlipped = false;
+    this.eenState.selectedProcessTaskIdx = 0;
     this.saveNavState();
+    this.updateModeTabLabels();
     this.renderChapterList();
-    this.renderActiveChapter();
+    this.renderActiveChapter({ preserveQuizState: false });
     this.closeMobileSidebar();
   }
 
-  switchTab(tabName) {
-    const safeTab = VALID_TABS.has(tabName) ? tabName : 'formulas';
+  applyActivePanelVisibility({ triggerTabEffects = true } = {}) {
+    const isMockExam = this.dataManager.isMockExamChapter(this.state.chapterId);
+    if (this.modeTabsEl) {
+      this.modeTabsEl.hidden = isMockExam;
+    }
+
+    if (isMockExam) {
+      this.randomPractice.stopQuestionTimer();
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === 'panel-mock-exam');
+      });
+      return;
+    }
+
+    let safeTab = VALID_TABS.has(this.state.activeTab) ? this.state.activeTab : 'formulas';
+    if (safeTab === 'process' && this.state.subjectId !== 'english_eng') {
+      safeTab = 'formulas';
+    }
     this.state.activeTab = safeTab;
-    this.saveNavState();
 
     document.querySelectorAll('.mode-tab').forEach((btn) => {
       const active = btn.dataset.tab === safeTab;
@@ -568,31 +595,37 @@ class StemStudioApp {
       panel.classList.toggle('active', panel.id === `panel-${safeTab}`);
     });
 
+    if (!triggerTabEffects) return;
+
     const isEen = this.state.subjectId === 'english_eng';
-
-    if (safeTab === 'lab') {
-      if (isEen) {
-        this.visualizer.pause();
-        const chapter = this.dataManager.getChapter(this.state.subjectId, this.state.chapterId);
-        this.renderEenProcessBuilder(chapter);
-      } else {
-        this.visualizer.mount(this.state.subjectId);
-      }
-    } else {
-      this.visualizer.pause();
-    }
-
     if (safeTab !== 'random-practice') {
       this.randomPractice.stopQuestionTimer();
     }
 
     if (safeTab === 'formulas') {
       renderMath(isEen ? this.eenGlossaryView : this.formulaGridEl);
+    } else if (safeTab === 'process' && isEen) {
+      const isSummary = this.dataManager.isSummaryChapter(this.state.chapterId);
+      const chapter = isSummary
+        ? null
+        : this.dataManager.getChapter(this.state.subjectId, this.state.chapterId);
+      this.renderEenProcessBuilder(chapter, { isSummary });
     } else if (safeTab === 'random-practice') {
-      this.randomPractice.setContext(this.state.subjectId, this.state.chapterId, { reshuffle: false });
-    } else if (safeTab === 'mock-exam') {
-      this.mockExam.setSubject(this.state.subjectId);
+      this.randomPractice.setContext(this.state.subjectId, this.state.chapterId, {
+        reshuffle: false,
+      });
     }
+  }
+
+  switchTab(tabName) {
+    if (this.dataManager.isMockExamChapter(this.state.chapterId)) return;
+    let safeTab = VALID_TABS.has(tabName) ? tabName : 'formulas';
+    if (safeTab === 'process' && this.state.subjectId !== 'english_eng') {
+      safeTab = 'formulas';
+    }
+    this.state.activeTab = safeTab;
+    this.saveNavState();
+    this.applyActivePanelVisibility({ triggerTabEffects: true });
   }
 
   /* ==================== RENDERING ==================== */
@@ -600,6 +633,7 @@ class StemStudioApp {
   /**
    * Re-render the entire workspace cleanly from current state and progress
    * (called after Cloud Pull / Auto-Pull and full state refreshes).
+   * Preserves in-progress Random Exercises state so tab switching never reshuffles.
    */
   renderAll() {
     this.syncStaticI18n();
@@ -611,11 +645,7 @@ class StemStudioApp {
     }
 
     const subject = this.dataManager.getSubject(this.state.subjectId);
-    const chapter =
-      (this.state.chapterId && subject?.chapters.find((c) => c.id === this.state.chapterId)) ||
-      subject?.chapters?.[0] ||
-      null;
-    this.state.chapterId = chapter ? chapter.id : null;
+    this.state.chapterId = this.resolveValidChapterId(subject, this.state.chapterId);
     this.saveNavState();
 
     document.body.setAttribute('data-subject', this.state.subjectId);
@@ -627,24 +657,12 @@ class StemStudioApp {
 
     this.updateModeTabLabels();
     this.renderChapterList();
-    this.renderActiveChapter({ preserveQuizState: false });
+    this.renderActiveChapter({ preserveQuizState: true });
 
-    if (
-      this.randomPractice.mode === 'wrong' ||
-      this.randomPractice.mode === 'saved' ||
-      this.randomPractice.mode === 'unanswered'
-    ) {
-      this.randomPractice.generateNewSet();
+    if (this.dataManager.isMockExamChapter(this.state.chapterId)) {
+      this.mockExam.refreshLanguage();
     } else if (this.state.activeTab === 'random-practice') {
       this.randomPractice.refreshLanguage();
-    } else if (this.state.activeTab === 'mock-exam') {
-      this.mockExam.refreshLanguage();
-    } else if (this.state.activeTab === 'lab') {
-      if (this.state.subjectId === 'english_eng') {
-        this.visualizer.pause();
-      } else {
-        this.visualizer.mount(this.state.subjectId);
-      }
     }
 
     this.refreshProgressUI();
@@ -657,9 +675,11 @@ class StemStudioApp {
 
     this.chapterListEl.innerHTML = '';
 
+    // 1. Regular curriculum chapters
     subject.chapters.forEach((chapter) => {
       const btn = document.createElement('button');
       btn.className = `chapter-item${chapter.id === this.state.chapterId ? ' active' : ''}`;
+      btn.dataset.chapterId = chapter.id;
       const stats = this.dataManager.getChapterQuestionStats(chapter);
       const reviewed = this.dataManager.isChapterReviewed(chapter.id);
 
@@ -674,44 +694,106 @@ class StemStudioApp {
       this.chapterListEl.appendChild(btn);
     });
 
+    // Visual divider before virtual review & exam entries
+    const divider = document.createElement('div');
+    divider.className = 'chapter-list-divider';
+    divider.setAttribute('role', 'separator');
+    this.chapterListEl.appendChild(divider);
+
+    // 2. Virtual "Summary & Review" chapter (aggregates all chapters in subject)
+    const summaryId = this.dataManager.getSummaryChapterId(subject.id);
+    const subjStats = this.dataManager.getSubjectQuestionStats(subject.id);
+    const summaryBtn = document.createElement('button');
+    summaryBtn.className = `chapter-item virtual-chapter summary-chapter${summaryId === this.state.chapterId ? ' active' : ''}`;
+    summaryBtn.dataset.chapterId = summaryId;
+    summaryBtn.innerHTML = `
+      <span class="chapter-item-title"><span class="chapter-virtual-icon" aria-hidden="true">✦</span> ${this.escapeHtml(t('summaryChapterTitle'))}</span>
+      <span class="chapter-item-meta">
+        <span>${t('quizCount', { solved: subjStats.solved, total: subjStats.total })}</span>
+        <span class="chapter-virtual-tag">${t('summaryChapterBadge')}</span>
+      </span>
+    `;
+    summaryBtn.addEventListener('click', () => this.selectChapter(summaryId));
+    this.chapterListEl.appendChild(summaryBtn);
+
+    // 3. Virtual "Mock Exam" entry (standalone timed exam, counts toward Subject Mastery %)
+    const mockExamId = this.dataManager.getMockExamChapterId(subject.id);
+    const mockCfg = this.mockExam.getExamConfig(subject.id);
+    const mockPoolLen = this.dataManager.getMockExamPool(subject.id).length;
+    const mockCount = Math.min(mockCfg.count, mockPoolLen);
+    const mockDone = this.dataManager.isMockExamCompleted(subject.id);
+
+    const mockBtn = document.createElement('button');
+    mockBtn.className = `chapter-item virtual-chapter mock-exam-chapter${mockExamId === this.state.chapterId ? ' active' : ''}`;
+    mockBtn.dataset.chapterId = mockExamId;
+    mockBtn.innerHTML = `
+      <span class="chapter-item-title"><span class="chapter-virtual-icon" aria-hidden="true">⏱</span> ${this.escapeHtml(t('mockExamChapterTitle'))}</span>
+      <span class="chapter-item-meta">
+        <span>${t('mockQuestionsCount', { n: mockCount })} · ${t('mockMinutes', { m: mockCfg.minutes })}</span>
+        ${mockDone ? `<span class="chapter-check">${t('mockCompletedBadge')}</span>` : `<span class="mock-pending-badge">${t('mockNotTakenBadge')}</span>`}
+      </span>
+    `;
+    mockBtn.addEventListener('click', () => this.selectChapter(mockExamId));
+    this.chapterListEl.appendChild(mockBtn);
+
     this.refreshProgressUI();
   }
 
   renderActiveChapter({ preserveQuizState = false } = {}) {
     const subject = this.dataManager.getSubject(this.state.subjectId);
-    const chapter = this.dataManager.getChapter(this.state.subjectId, this.state.chapterId);
-    if (!subject || !chapter) return;
+    if (!subject) return;
 
     this.subjectCodePill.textContent = subject.code;
     this.subjectNameCrumb.textContent = loc(subject, 'name');
-    this.chapterTitleEl.textContent = loc(chapter, 'title');
-    this.chapterSummaryEl.textContent = loc(chapter, 'summary') || '';
+
+    // Special Case 1: Mock Exam standalone view
+    if (this.dataManager.isMockExamChapter(this.state.chapterId)) {
+      this.chapterTitleEl.textContent = `${t('mockExamChapterTitle')} — ${loc(subject, 'name')}`;
+      this.chapterSummaryEl.textContent = t('mockExamChapterDesc');
+      this.applyActivePanelVisibility({ triggerTabEffects: false });
+      this.mockExam.setSubject(subject.id);
+      return;
+    }
+
+    // Special Case 2: Virtual Summary & Review chapter vs Regular chapter
+    const isSummary = this.dataManager.isSummaryChapter(this.state.chapterId);
+    const chapter = isSummary
+      ? null
+      : this.dataManager.getChapter(this.state.subjectId, this.state.chapterId);
+    if (!isSummary && !chapter) return;
+
+    if (isSummary) {
+      this.chapterTitleEl.textContent = t('summaryChapterTitle');
+      this.chapterSummaryEl.textContent = t('summaryChapterDesc');
+    } else {
+      this.chapterTitleEl.textContent = loc(chapter, 'title');
+      this.chapterSummaryEl.textContent = loc(chapter, 'summary') || '';
+    }
 
     if (subject.id === 'english_eng') {
-      this.renderEenGlossary(chapter);
-      this.renderEenProcessBuilder(chapter);
+      this.renderEenGlossary(chapter, { isSummary });
+      this.renderEenProcessBuilder(chapter, { isSummary });
     } else {
-      this.renderFormulas(chapter);
+      this.renderFormulas(chapter, { isSummary });
       this.updateChapterReviewedButton();
     }
 
-    // Only initialize new Random / Mock sessions when actually changing subject/chapter
+    this.applyActivePanelVisibility({ triggerTabEffects: false });
+
+    // Preserve active Random Exercises state across Cloud Pull / language toggle;
+    // when changing chapters, restore from sessionCache or initialize without forced reshuffle
     if (!preserveQuizState) {
-      this.randomPractice.setContext(subject.id, chapter.id, { reshuffle: true });
-      this.mockExam.setSubject(subject.id);
+      this.randomPractice.setContext(subject.id, this.state.chapterId, { reshuffle: false });
     }
   }
 
   /* ==================== ENGLISH FOR ENGINEERING: AREA 1 (GLOSSARY & FLASHCARDS) ==================== */
 
-  getFilteredEenVocab(currentChapter) {
+  getFilteredEenVocab(currentChapter, { isSummary = false } = {}) {
     const subject = this.dataManager.getSubject('english_eng');
+    const useAll = isSummary || this.eenState.sessionScope === 'all';
     const sourceChapters =
-      this.eenState.sessionScope === 'all' && subject
-        ? subject.chapters
-        : currentChapter
-        ? [currentChapter]
-        : [];
+      useAll && subject ? subject.chapters : currentChapter ? [currentChapter] : [];
 
     const q = this.eenState.searchQuery.trim().toLowerCase();
     const list = [];
@@ -727,6 +809,7 @@ class StemStudioApp {
             item.term,
             item.pos,
             item.definition,
+            item.definition_vi || '',
             item.example,
             ...(item.conditionKeywords || []),
           ]
@@ -734,14 +817,14 @@ class StemStudioApp {
             .toLowerCase();
           if (!hay.includes(q)) continue;
         }
-        list.push({ ...item, sessionTitle: ch.title, status });
+        list.push({ ...item, sessionTitle: loc(ch, 'title'), _chapterObj: ch, status });
       }
     }
     return list;
   }
 
-  renderEenGlossary(chapter) {
-    const reviewed = this.dataManager.isChapterReviewed(this.state.chapterId);
+  renderEenGlossary(chapter, { isSummary = false } = {}) {
+    const reviewed = !isSummary && this.dataManager.isChapterReviewed(this.state.chapterId);
 
     this.eenGlossaryView.innerHTML = `
       <div class="een-toolbar">
@@ -753,10 +836,16 @@ class StemStudioApp {
             placeholder="${t('searchVocabPlaceholder')}"
             value="${this.escapeHtml(this.eenState.searchQuery)}"
           />
-          <select id="een-session-scope" class="input-select" style="width:auto">
-            <option value="current" ${this.eenState.sessionScope === 'current' ? 'selected' : ''}>${t('currentSession')}</option>
-            <option value="all" ${this.eenState.sessionScope === 'all' ? 'selected' : ''}>${t('allSessions')}</option>
-          </select>
+          ${
+            !isSummary
+              ? `
+                <select id="een-session-scope" class="input-select" style="width:auto">
+                  <option value="current" ${this.eenState.sessionScope === 'current' ? 'selected' : ''}>${t('currentSession')}</option>
+                  <option value="all" ${this.eenState.sessionScope === 'all' ? 'selected' : ''}>${t('allSessions')}</option>
+                </select>
+              `
+              : ''
+          }
           <select id="een-mastery-filter" class="input-select" style="width:auto">
             <option value="all" ${this.eenState.masteryFilter === 'all' ? 'selected' : ''}>${t('allStatus')}</option>
             <option value="mastered" ${this.eenState.masteryFilter === 'mastered' ? 'selected' : ''}>${t('statusMastered')}</option>
@@ -773,9 +862,15 @@ class StemStudioApp {
               ${t('flashcardsMode')}
             </button>
           </div>
-          <button id="een-btn-session-done" class="btn btn-secondary ${reviewed ? 'completed' : ''}">
-            ${reviewed ? t('sessionReviewed') : t('markSessionReviewed')}
-          </button>
+          ${
+            !isSummary
+              ? `
+                <button id="een-btn-session-done" class="btn btn-secondary ${reviewed ? 'completed' : ''}">
+                  ${reviewed ? t('sessionReviewed') : t('markSessionReviewed')}
+                </button>
+              `
+              : ''
+          }
         </div>
       </div>
 
@@ -787,49 +882,55 @@ class StemStudioApp {
       this.eenState.searchQuery = e.target.value;
       this.eenState.flashcardIndex = 0;
       this.eenState.flashcardFlipped = false;
-      this.renderEenVocabBody(chapter);
+      this.renderEenVocabBody(chapter, { isSummary });
     });
 
-    document.getElementById('een-session-scope').addEventListener('change', (e) => {
-      this.eenState.sessionScope = e.target.value;
-      this.eenState.flashcardIndex = 0;
-      this.eenState.flashcardFlipped = false;
-      this.renderEenVocabBody(chapter);
-    });
+    const scopeEl = document.getElementById('een-session-scope');
+    if (scopeEl) {
+      scopeEl.addEventListener('change', (e) => {
+        this.eenState.sessionScope = e.target.value;
+        this.eenState.flashcardIndex = 0;
+        this.eenState.flashcardFlipped = false;
+        this.renderEenVocabBody(chapter, { isSummary });
+      });
+    }
 
     document.getElementById('een-mastery-filter').addEventListener('change', (e) => {
       this.eenState.masteryFilter = e.target.value;
       this.eenState.flashcardIndex = 0;
       this.eenState.flashcardFlipped = false;
-      this.renderEenVocabBody(chapter);
+      this.renderEenVocabBody(chapter, { isSummary });
     });
 
     document.getElementById('een-view-glossary').addEventListener('click', () => {
       this.eenState.viewMode = 'glossary';
-      this.renderEenGlossary(chapter);
+      this.renderEenGlossary(chapter, { isSummary });
     });
 
     document.getElementById('een-view-flashcards').addEventListener('click', () => {
       this.eenState.viewMode = 'flashcards';
       this.eenState.flashcardFlipped = false;
-      this.renderEenGlossary(chapter);
+      this.renderEenGlossary(chapter, { isSummary });
     });
 
-    document.getElementById('een-btn-session-done').addEventListener('click', () => {
-      const isNowReviewed = this.dataManager.toggleChapterReviewed(this.state.chapterId);
-      this.refreshProgressUI();
-      this.renderEenGlossary(chapter);
-      this.showToast(isNowReviewed ? t('toastSessionMarked') : t('toastSessionCleared'));
-    });
+    const sessionDoneBtn = document.getElementById('een-btn-session-done');
+    if (sessionDoneBtn) {
+      sessionDoneBtn.addEventListener('click', () => {
+        const isNowReviewed = this.dataManager.toggleChapterReviewed(this.state.chapterId);
+        this.refreshProgressUI();
+        this.renderEenGlossary(chapter, { isSummary });
+        this.showToast(isNowReviewed ? t('toastSessionMarked') : t('toastSessionCleared'));
+      });
+    }
 
-    this.renderEenVocabBody(chapter);
+    this.renderEenVocabBody(chapter, { isSummary });
   }
 
-  renderEenVocabBody(chapter) {
+  renderEenVocabBody(chapter, { isSummary = false } = {}) {
     const bodyEl = document.getElementById('een-vocab-body');
     if (!bodyEl) return;
 
-    const items = this.getFilteredEenVocab(chapter);
+    const items = this.getFilteredEenVocab(chapter, { isSummary });
 
     if (items.length === 0) {
       bodyEl.innerHTML = `
@@ -847,6 +948,10 @@ class StemStudioApp {
       const kwHtml = (card.conditionKeywords || [])
         .map((k) => `<span class="keyword-chip">${this.escapeHtml(k)}</span>`)
         .join('');
+      const sourceBadgeHtml =
+        isSummary && card.sessionTitle
+          ? `<span class="pill formula-source-badge">${this.escapeHtml(card.sessionTitle)}</span>`
+          : '';
 
       bodyEl.innerHTML = `
         <div class="flashcard-stage">
@@ -858,6 +963,7 @@ class StemStudioApp {
           <div id="een-flashcard-scene" class="flashcard-scene ${this.eenState.flashcardFlipped ? 'flipped' : ''}">
             <div class="flashcard-inner">
               <div class="flashcard-face flashcard-front">
+                ${sourceBadgeHtml}
                 <span class="pos-badge">${this.escapeHtml(card.pos || 'term')}</span>
                 <h3>${card.term}</h3>
                 ${kwHtml ? `<div class="keyword-row">${kwHtml}</div>` : ''}
@@ -868,6 +974,7 @@ class StemStudioApp {
                   <strong>${card.term}</strong>
                   <span class="pos-badge">${this.escapeHtml(card.pos || 'term')}</span>
                 </div>
+                ${sourceBadgeHtml}
                 <p class="vocab-def">${loc(card, 'definition')}</p>
                 <p class="vocab-example"><strong>${t('eceExample')}</strong> ${card.example}</p>
                 ${kwHtml ? `<div class="keyword-row"><span class="muted-label" style="font-size:0.75rem">${t('conditionCues')}</span> ${kwHtml}</div>` : ''}
@@ -900,13 +1007,13 @@ class StemStudioApp {
       document.getElementById('fc-prev').addEventListener('click', () => {
         this.eenState.flashcardIndex = (this.eenState.flashcardIndex - 1 + items.length) % items.length;
         this.eenState.flashcardFlipped = false;
-        this.renderEenVocabBody(chapter);
+        this.renderEenVocabBody(chapter, { isSummary });
       });
 
       document.getElementById('fc-next').addEventListener('click', () => {
         this.eenState.flashcardIndex = (this.eenState.flashcardIndex + 1) % items.length;
         this.eenState.flashcardFlipped = false;
-        this.renderEenVocabBody(chapter);
+        this.renderEenVocabBody(chapter, { isSummary });
       });
 
       bodyEl.querySelectorAll('[data-fc-status]').forEach((btn) => {
@@ -915,7 +1022,7 @@ class StemStudioApp {
           const nextStatus = card.status === target ? 'unmarked' : target;
           this.dataManager.setVocabStatus(card.id, nextStatus);
           this.refreshProgressUI();
-          this.renderEenVocabBody(chapter);
+          this.renderEenVocabBody(chapter, { isSummary });
         });
       });
 
@@ -937,9 +1044,14 @@ class StemStudioApp {
                 : item.status === 'review'
                 ? 'status-review'
                 : '';
+            const sourceBadge =
+              isSummary && item.sessionTitle
+                ? `<div class="formula-source-row"><span class="pill formula-source-badge">${this.escapeHtml(item.sessionTitle)}</span></div>`
+                : '';
 
             return `
               <article class="vocab-card ${statusCls}">
+                ${sourceBadge}
                 <div class="vocab-card-top">
                   <h3 class="vocab-term">${item.term}</h3>
                   <span class="pos-badge">${this.escapeHtml(item.pos || 'term')}</span>
@@ -981,7 +1093,7 @@ class StemStudioApp {
         const current = this.dataManager.getVocabStatus(id);
         this.dataManager.setVocabStatus(id, current === target ? 'unmarked' : target);
         this.refreshProgressUI();
-        this.renderEenVocabBody(chapter);
+        this.renderEenVocabBody(chapter, { isSummary });
       });
     });
 
@@ -1031,8 +1143,19 @@ class StemStudioApp {
     };
   }
 
-  renderEenProcessBuilder(chapter) {
-    const tasks = chapter?.processTasks || [];
+  renderEenProcessBuilder(chapter, { isSummary = false } = {}) {
+    let tasks = [];
+    if (isSummary) {
+      const subject = this.dataManager.getSubject('english_eng');
+      for (const ch of subject?.chapters || []) {
+        for (const taskItem of ch.processTasks || []) {
+          tasks.push({ ...taskItem, _sessionTitle: loc(ch, 'title') });
+        }
+      }
+    } else {
+      tasks = chapter?.processTasks || [];
+    }
+
     if (tasks.length === 0) {
       this.eenProcessView.innerHTML = `
         <div class="empty-state">
@@ -1043,7 +1166,10 @@ class StemStudioApp {
       return;
     }
 
-    const task = tasks[0];
+    if (this.eenState.selectedProcessTaskIdx >= tasks.length) {
+      this.eenState.selectedProcessTaskIdx = 0;
+    }
+    const task = tasks[this.eenState.selectedProcessTaskIdx] || tasks[0];
     const order = this.getShuffledStepOrder(task);
     const checked = Boolean(this.eenState.processChecked[task.id]);
     const draft = this.eenState.processDrafts[task.id] || '';
@@ -1056,7 +1182,27 @@ class StemStudioApp {
       ? t('chkPassiveOk')
       : t('chkPassiveNeed');
 
+    const taskPickerHtml =
+      tasks.length > 1
+        ? `
+          <div class="een-exam-bar" style="margin-bottom:18px; max-width:100%;">
+            <div class="een-section-pills">
+              ${tasks
+                .map(
+                  (tk, idx) => `
+                    <button class="een-sec-pill ${idx === this.eenState.selectedProcessTaskIdx ? 'active' : ''}" data-process-task-idx="${idx}">
+                      ${idx + 1}. ${this.escapeHtml(tk.title)}
+                    </button>
+                  `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+        : '';
+
     this.eenProcessView.innerHTML = `
+      ${taskPickerHtml}
       <div class="process-layout">
         <!-- Left: Drag & Drop / Click Sequence Ordering -->
         <section class="process-card">
@@ -1163,6 +1309,14 @@ class StemStudioApp {
       </div>
     `;
 
+    // Task selector buttons (when Summary & Review aggregates multiple process tasks)
+    this.eenProcessView.querySelectorAll('[data-process-task-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.eenState.selectedProcessTaskIdx = parseInt(btn.dataset.processTaskIdx, 10) || 0;
+        this.renderEenProcessBuilder(chapter, { isSummary });
+      });
+    });
+
     // Drag & Drop handlers
     const seqItems = this.eenProcessView.querySelectorAll('.sequence-item');
     seqItems.forEach((el) => {
@@ -1185,7 +1339,7 @@ class StemStudioApp {
           const [moved] = order.splice(srcPos, 1);
           order.splice(targetPos, 0, moved);
           this.eenState.processChecked[task.id] = false;
-          this.renderEenProcessBuilder(chapter);
+          this.renderEenProcessBuilder(chapter, { isSummary });
         }
         this.eenState.dragSrcIndex = null;
       });
@@ -1198,7 +1352,7 @@ class StemStudioApp {
         if (pos > 0) {
           [order[pos - 1], order[pos]] = [order[pos], order[pos - 1]];
           this.eenState.processChecked[task.id] = false;
-          this.renderEenProcessBuilder(chapter);
+          this.renderEenProcessBuilder(chapter, { isSummary });
         }
       });
     });
@@ -1209,7 +1363,7 @@ class StemStudioApp {
         if (pos < order.length - 1) {
           [order[pos], order[pos + 1]] = [order[pos + 1], order[pos]];
           this.eenState.processChecked[task.id] = false;
-          this.renderEenProcessBuilder(chapter);
+          this.renderEenProcessBuilder(chapter, { isSummary });
         }
       });
     });
@@ -1221,19 +1375,19 @@ class StemStudioApp {
         this.refreshProgressUI();
         this.showToast(t('toastProcessVerified'));
       }
-      this.renderEenProcessBuilder(chapter);
+      this.renderEenProcessBuilder(chapter, { isSummary });
     });
 
     document.getElementById('een-btn-shuffle-seq').addEventListener('click', () => {
       delete this.eenState.processOrders[task.id];
       this.eenState.processChecked[task.id] = false;
-      this.renderEenProcessBuilder(chapter);
+      this.renderEenProcessBuilder(chapter, { isSummary });
     });
 
     document.getElementById('een-btn-solve-seq').addEventListener('click', () => {
       this.eenState.processOrders[task.id] = task.steps.map((_, i) => i);
       this.eenState.processChecked[task.id] = true;
-      this.renderEenProcessBuilder(chapter);
+      this.renderEenProcessBuilder(chapter, { isSummary });
     });
 
     // Live paragraph evaluation without losing textarea focus
@@ -1281,14 +1435,16 @@ class StemStudioApp {
 
     document.getElementById('een-btn-toggle-model').addEventListener('click', () => {
       this.eenState.processShowModel[task.id] = !this.eenState.processShowModel[task.id];
-      this.renderEenProcessBuilder(chapter);
+      this.renderEenProcessBuilder(chapter, { isSummary });
     });
 
     renderMath(this.eenProcessView);
   }
 
-  renderFormulas(chapter) {
-    const formulas = chapter.formulas || [];
+  renderFormulas(chapter, { isSummary = false } = {}) {
+    const formulas = isSummary
+      ? this.dataManager.getAllSubjectFormulas(this.state.subjectId)
+      : chapter?.formulas || [];
     this.formulaCountLabel.textContent = t('coreFormulasCount', { n: formulas.length });
 
     if (formulas.length === 0) {
@@ -1306,8 +1462,13 @@ class StemStudioApp {
         const tagsHtml = (f.tags || [])
           .map((tag) => `<span class="tag">${this.escapeHtml(tag)}</span>`)
           .join('');
+        const sourceBadgeHtml =
+          isSummary && f._sourceChapterObj
+            ? `<div class="formula-source-row"><span class="pill formula-source-badge">${this.escapeHtml(loc(f._sourceChapterObj, 'title'))}</span></div>`
+            : '';
         return `
           <article class="formula-card">
+            ${sourceBadgeHtml}
             <div class="formula-card-header">
               <h3 class="formula-card-title">${this.escapeHtml(loc(f, 'title'))}</h3>
               <div class="formula-tags">${tagsHtml}</div>
@@ -1324,6 +1485,10 @@ class StemStudioApp {
   }
 
   updateChapterReviewedButton() {
+    const isVirtual = this.dataManager.isVirtualChapter(this.state.chapterId);
+    this.btnMarkChapterDone.hidden = isVirtual;
+    if (isVirtual) return;
+
     const reviewed = this.dataManager.isChapterReviewed(this.state.chapterId);
     this.btnMarkChapterDone.textContent = reviewed
       ? t('chapterReviewed')
@@ -1336,28 +1501,35 @@ class StemStudioApp {
     this.subjectProgressText.textContent = `${pct}%`;
     this.subjectProgressFill.style.width = `${pct}%`;
 
+    const chapterFilter = this.dataManager.isVirtualChapter(this.state.chapterId)
+      ? null
+      : this.state.chapterId;
+
     const wrongTotal = this.dataManager.getWrongQuestionEntries(
       this.state.subjectId,
-      this.state.chapterId
+      chapterFilter
     ).length;
     this.wrongCountBadge.textContent = String(wrongTotal);
 
     const savedTotal = this.dataManager.getSavedQuestionEntries(
       this.state.subjectId,
-      this.state.chapterId
+      chapterFilter
     ).length;
     if (this.savedCountBadge) {
       this.savedCountBadge.textContent = String(savedTotal);
     }
 
-    this.randomPractice.updateWrongBadge(this.state.subjectId, this.state.chapterId);
+    if (!this.dataManager.isMockExamChapter(this.state.chapterId)) {
+      this.randomPractice.updateWrongBadge(this.state.subjectId, this.state.chapterId);
+    }
 
     // Update chapter list counters without losing scroll position
     const subject = this.dataManager.getSubject(this.state.subjectId);
     if (subject) {
-      const items = this.chapterListEl.querySelectorAll('.chapter-item');
-      subject.chapters.forEach((chapter, idx) => {
-        const item = items[idx];
+      subject.chapters.forEach((chapter) => {
+        const item = this.chapterListEl.querySelector(
+          `.chapter-item[data-chapter-id="${CSS.escape(chapter.id)}"]`
+        );
         if (!item) return;
         const stats = this.dataManager.getChapterQuestionStats(chapter);
         const reviewed = this.dataManager.isChapterReviewed(chapter.id);
@@ -1369,6 +1541,41 @@ class StemStudioApp {
           `;
         }
       });
+
+      // Update Summary & Review virtual item counter
+      const summaryId = this.dataManager.getSummaryChapterId(subject.id);
+      const summaryItem = this.chapterListEl.querySelector(
+        `.chapter-item[data-chapter-id="${CSS.escape(summaryId)}"]`
+      );
+      if (summaryItem) {
+        const subjStats = this.dataManager.getSubjectQuestionStats(subject.id);
+        const meta = summaryItem.querySelector('.chapter-item-meta');
+        if (meta) {
+          meta.innerHTML = `
+            <span>${t('quizCount', { solved: subjStats.solved, total: subjStats.total })}</span>
+            <span class="chapter-virtual-tag">${t('summaryChapterBadge')}</span>
+          `;
+        }
+      }
+
+      // Update Mock Exam virtual item completion status
+      const mockExamId = this.dataManager.getMockExamChapterId(subject.id);
+      const mockItem = this.chapterListEl.querySelector(
+        `.chapter-item[data-chapter-id="${CSS.escape(mockExamId)}"]`
+      );
+      if (mockItem) {
+        const mockCfg = this.mockExam.getExamConfig(subject.id);
+        const mockPoolLen = this.dataManager.getMockExamPool(subject.id).length;
+        const mockCount = Math.min(mockCfg.count, mockPoolLen);
+        const mockDone = this.dataManager.isMockExamCompleted(subject.id);
+        const meta = mockItem.querySelector('.chapter-item-meta');
+        if (meta) {
+          meta.innerHTML = `
+            <span>${t('mockQuestionsCount', { n: mockCount })} · ${t('mockMinutes', { m: mockCfg.minutes })}</span>
+            ${mockDone ? `<span class="chapter-check">${t('mockCompletedBadge')}</span>` : `<span class="mock-pending-badge">${t('mockNotTakenBadge')}</span>`}
+          `;
+        }
+      }
     }
   }
 
