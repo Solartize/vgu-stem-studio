@@ -34,14 +34,14 @@
   ></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
 
   <!-- Cache-busting Import Map for ES Modules -->
   <script type="importmap">
     {
       "imports": {
-        "./js/dataManager.js": "./js/dataManager.js?v=14",
-        "./js/quiz.js": "./js/quiz.js?v=14"
+        "./js/dataManager.js": "./js/dataManager.js?v=15",
+        "./js/quiz.js": "./js/quiz.js?v=15"
       }
     }
   </script>
@@ -125,12 +125,6 @@
         </div>
       </div>
 
-      <!-- Chapter List -->
-      <div class="sidebar-section chapters-section">
-        <div class="section-label" data-i18n="chaptersLabel">Chapters &amp; Lectures</div>
-        <nav id="chapter-list" class="chapter-list" aria-label="Chapters"></nav>
-      </div>
-
       <!-- Sidebar Footer Actions -->
       <div class="sidebar-footer">
         <button id="btn-saved-shortcut" class="sidebar-action-btn saved-outline">
@@ -161,6 +155,44 @@
           <button id="btn-mobile-json" class="icon-btn" aria-label="Import JSON">⇄</button>
         </div>
       </header>
+
+      <!-- Chapter Navigator Panel (Spacious Main-Content Area) -->
+      <section id="chapter-navigator" class="chapter-nav-panel" aria-label="Chapters and Lectures">
+        <div class="chapter-nav-header">
+          <div class="chapter-nav-title-group">
+            <span class="chapter-nav-heading" data-i18n="chaptersLabel">Chapters &amp; Lectures</span>
+            <span id="chapter-nav-subject-badge" class="pill">Physics 1</span>
+            <span id="chapter-nav-active-crumb" class="chapter-nav-active-crumb" hidden></span>
+          </div>
+          <div class="chapter-nav-controls">
+            <div id="chapter-search-wrap" class="chapter-search-wrap">
+              <span class="chapter-search-icon" aria-hidden="true">🔍</span>
+              <input
+                id="chapter-search-input"
+                class="input-text chapter-search-input"
+                type="search"
+                autocomplete="off"
+                placeholder="Search chapters &amp; lectures..."
+              />
+            </div>
+            <button
+              id="btn-toggle-chapter-nav"
+              type="button"
+              class="btn btn-secondary chapter-nav-toggle-btn"
+              aria-expanded="true"
+              aria-controls="chapter-nav-body"
+            >
+              <span id="chapter-nav-toggle-label" data-i18n="collapseChapters">Collapse</span>
+              <span class="chapter-nav-chevron" aria-hidden="true">▴</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="chapter-nav-body" class="chapter-nav-body">
+          <nav id="chapter-list" class="chapter-list" aria-label="Chapters"></nav>
+          <div id="chapter-special-list" class="chapter-special-row" aria-label="Summary and Mock Exam"></div>
+        </div>
+      </section>
 
       <!-- Active Chapter Header -->
       <section class="workspace-header">
@@ -199,6 +231,9 @@
               <span id="formula-count-label" class="muted-label">0 core formulas</span>
             </div>
             <div class="toolbar-right">
+              <button id="btn-mark-all-exercises-done" class="btn btn-secondary btn-mark-all-done" hidden>
+                ✓ Mark All Exercises Done
+              </button>
               <button id="btn-mark-chapter-done" class="btn btn-secondary">
                 Mark Chapter Reviewed
               </button>
@@ -412,6 +447,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Entry Point -->
-  <script type="module" src="js/main.js?v=14"></script>
+  <script type="module" src="js/main.js?v=15"></script>
 </body>
 </html>

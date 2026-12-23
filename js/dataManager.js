@@ -178,6 +178,15 @@ export const I18N = {
     chapterReviewed: '✓ Chapter Reviewed',
     markSessionReviewed: 'Mark Session Reviewed',
     sessionReviewed: '✓ Session Reviewed',
+    markAllDoneBtn: '✓ Mark All Exercises Done',
+    allDoneBadgeBtn: '✓ All Exercises Done ({n}/{n})',
+    confirmUnmarkAllDone: 'Reset completion status for all {n} exercises in this chapter?',
+    toastAllExercisesMarked: 'Marked all {n} exercises in this chapter as completed!',
+    toastAllExercisesCleared: 'Cleared exercise completion marks for this chapter.',
+    chapterSearchPlaceholder: 'Search chapters & lectures...',
+    collapseChapters: 'Collapse',
+    expandChapters: 'Show Chapters',
+    noChaptersMatch: 'No matching chapters found.',
     toastChapterMarked: 'Chapter marked as reviewed!',
     toastChapterCleared: 'Chapter review mark cleared.',
     toastSessionMarked: 'Session marked as reviewed!',
@@ -498,6 +507,15 @@ export const I18N = {
     chapterReviewed: '✓ Đã ôn xong chương',
     markSessionReviewed: 'Đánh dấu đã ôn Session',
     sessionReviewed: '✓ Đã ôn xong Session',
+    markAllDoneBtn: '✓ Đã làm hết bài tập',
+    allDoneBadgeBtn: '✓ Đã xong toàn bộ bài tập ({n}/{n})',
+    confirmUnmarkAllDone: 'Bỏ đánh dấu hoàn thành cho toàn bộ {n} bài tập của chương này?',
+    toastAllExercisesMarked: 'Đã đánh dấu hoàn thành toàn bộ {n} bài tập và lưu đã ôn chương này!',
+    toastAllExercisesCleared: 'Đã bỏ đánh dấu hoàn thành bài tập của chương này.',
+    chapterSearchPlaceholder: 'Tìm nhanh chương, bài giảng...',
+    collapseChapters: 'Thu gọn',
+    expandChapters: 'Mở danh sách chương',
+    noChaptersMatch: 'Không tìm thấy chương nào phù hợp.',
     toastChapterMarked: 'Đã đánh dấu hoàn thành ôn tập chương!',
     toastChapterCleared: 'Đã bỏ đánh dấu ôn tập chương.',
     toastSessionMarked: 'Đã đánh dấu hoàn thành Session!',
@@ -2130,6 +2148,82 @@ export class DataManager {
     const correctQuestions = this.progress.quizStats?.correctQuestions || [];
     const solved = qs.filter((q) => correctQuestions.includes(q.id)).length;
     return { solved, total };
+  }
+
+  areAllChapterQuestionsSolved(chapter) {
+    const qs = this.getChapterPracticeQuestions(chapter);
+    if (qs.length === 0) return false;
+    const correctSet = new Set(this.progress.quizStats?.correctQuestions || []);
+    return qs.every((q) => q && q.id && correctSet.has(q.id));
+  }
+
+  markAllChapterQuestionsDone(subjectId, chapterId) {
+    if (!subjectId || !chapterId || this.isVirtualChapter(chapterId)) return 0;
+    const chapter = this.getChapter(subjectId, chapterId);
+    if (!chapter) return 0;
+
+    const qs = this.getChapterPracticeQuestions(chapter);
+    const qIds = qs.map((q) => q?.id).filter(Boolean);
+    if (qIds.length === 0) return 0;
+
+    if (!this.progress.quizStats || typeof this.progress.quizStats !== 'object') {
+      this.progress.quizStats = {
+        correctQuestions: [],
+        completedProcessTasks: [],
+        completedMockExams: [],
+      };
+    }
+    if (!Array.isArray(this.progress.quizStats.correctQuestions)) {
+      this.progress.quizStats.correctQuestions = [];
+    }
+
+    const existingCorrect = new Set(this.progress.quizStats.correctQuestions);
+    for (const id of qIds) {
+      if (!existingCorrect.has(id)) {
+        existingCorrect.add(id);
+        this.progress.quizStats.correctQuestions.push(id);
+      }
+    }
+
+    const qIdSet = new Set(qIds);
+    if (Array.isArray(this.progress.wrongAnswers)) {
+      this.progress.wrongAnswers = this.progress.wrongAnswers.filter(
+        (item) => !qIdSet.has(item.questionId)
+      );
+    }
+    if (Array.isArray(this.progress.skippedQuestions)) {
+      this.progress.skippedQuestions = this.progress.skippedQuestions.filter(
+        (item) => !qIdSet.has(item.questionId)
+      );
+    }
+
+    if (!Array.isArray(this.progress.completedChapters)) {
+      this.progress.completedChapters = [];
+    }
+    if (!this.progress.completedChapters.includes(chapter.id)) {
+      this.progress.completedChapters.push(chapter.id);
+    }
+
+    this.saveProgress();
+    return qIds.length;
+  }
+
+  unmarkAllChapterQuestionsDone(subjectId, chapterId) {
+    if (!subjectId || !chapterId || this.isVirtualChapter(chapterId)) return 0;
+    const chapter = this.getChapter(subjectId, chapterId);
+    if (!chapter) return 0;
+
+    const qs = this.getChapterPracticeQuestions(chapter);
+    const qIdSet = new Set(qs.map((q) => q?.id).filter(Boolean));
+    if (qIdSet.size === 0) return 0;
+
+    if (Array.isArray(this.progress.quizStats?.correctQuestions)) {
+      this.progress.quizStats.correctQuestions =
+        this.progress.quizStats.correctQuestions.filter((id) => !qIdSet.has(id));
+    }
+
+    this.saveProgress();
+    return qIdSet.size;
   }
 
   /* ==================== NOTEBOOKLM JSON IMPORT / EXPORT ==================== */

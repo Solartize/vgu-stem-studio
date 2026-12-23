@@ -69,7 +69,7 @@ function shuffleQuestionOptions(question) {
    ============================================================================ */
 
 export class RandomPracticeEngine {
-  constructor({ controlsEl, eenBarEl, stageEl, progressMetaEl, dataManager, onProgressChanged, onToast }) {
+  constructor({ controlsEl, eenBarEl, stageEl, progressMetaEl, dataManager, onProgressChanged, onToast, onToggleMarkAllDone }) {
     this.controlsEl = controlsEl;
     this.eenBarEl = eenBarEl;
     this.stageEl = stageEl;
@@ -77,6 +77,7 @@ export class RandomPracticeEngine {
     this.dataManager = dataManager;
     this.onProgressChanged = onProgressChanged;
     this.onToast = onToast;
+    this.onToggleMarkAllDone = onToggleMarkAllDone;
 
     this.subjectId = null;
     this.chapterId = null;
@@ -517,6 +518,17 @@ export class RandomPracticeEngine {
     const isSaved = this.mode === 'saved';
     const isUnanswered = this.mode === 'unanswered';
 
+    const isRegularChapter = !this.dataManager.isVirtualChapter(this.chapterId);
+    const activeChapter = isRegularChapter
+      ? this.dataManager.getChapter(this.subjectId, this.chapterId)
+      : null;
+    const chStats = activeChapter
+      ? this.dataManager.getChapterQuestionStats(activeChapter)
+      : { solved: 0, total: 0 };
+    const showMarkAllBtn = isRegularChapter && activeChapter && chStats.total > 0;
+    const allChapterSolved =
+      showMarkAllBtn && this.dataManager.areAllChapterQuestionsSolved(activeChapter);
+
     this.controlsEl.innerHTML = `
       <div class="rnd-controls-left">
         <div class="quiz-mode-pills">
@@ -552,6 +564,19 @@ export class RandomPracticeEngine {
       </div>
 
       <div class="rnd-controls-right">
+        ${
+          showMarkAllBtn
+            ? `
+              <button
+                id="rnd-btn-mark-all-done"
+                class="btn btn-secondary btn-mark-all-done ${allChapterSolved ? 'completed' : ''}"
+                style="padding:7px 12px; font-size:0.82rem;"
+              >
+                ${allChapterSolved ? t('allDoneBadgeBtn', { n: chStats.total }) : t('markAllDoneBtn')}
+              </button>
+            `
+            : ''
+        }
         <label class="rnd-timer-toggle-wrap ${this.timerEnabled ? 'active' : ''}" for="rnd-timer-toggle">
           <span>⏱ ${t('rndTimerToggle')}</span>
           <span class="toggle-switch compact">
@@ -609,6 +634,13 @@ export class RandomPracticeEngine {
     document.getElementById('rnd-btn-shuffle').addEventListener('click', () => {
       this.generateNewSet();
     });
+
+    const rndMarkAllBtn = document.getElementById('rnd-btn-mark-all-done');
+    if (rndMarkAllBtn) {
+      rndMarkAllBtn.addEventListener('click', () => {
+        if (this.onToggleMarkAllDone) this.onToggleMarkAllDone();
+      });
+    }
   }
 
   renderEenFilterBar() {
