@@ -24,6 +24,21 @@ export function fisherYatesShuffle(items) {
   return arr;
 }
 
+function parseNumericResponse(raw) {
+  const norm = String(raw ?? '').trim().replace(',', '.');
+  if (!norm) return Number.NaN;
+  const fracMatch = norm.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/);
+  if (fracMatch) {
+    const num = parseFloat(fracMatch[1]);
+    const den = parseFloat(fracMatch[2]);
+    if (!Number.isNaN(num) && !Number.isNaN(den) && den !== 0) {
+      return num / den;
+    }
+    return Number.NaN;
+  }
+  return parseFloat(norm);
+}
+
 /**
  * Returns a cloned question with its MCQ options (and options_vi) shuffled
  * via Fisher-Yates and its `answer` index automatically remapped.
@@ -76,6 +91,8 @@ export class RandomPracticeEngine {
 
     this.selectedOption = null;
     this.numericDraft = '';
+    this.essayDraft = '';
+    this.solutionRevealed = false;
     this.revealedHints = 0;
     this.submitted = false;
     this.lastResultCorrect = false;
@@ -118,6 +135,8 @@ export class RandomPracticeEngine {
       sessionAnswered: this.sessionAnswered,
       selectedOption: this.selectedOption,
       numericDraft: this.numericDraft,
+      essayDraft: this.essayDraft,
+      solutionRevealed: this.solutionRevealed,
       revealedHints: this.revealedHints,
       submitted: this.submitted,
       lastResultCorrect: this.lastResultCorrect,
@@ -170,6 +189,8 @@ export class RandomPracticeEngine {
     this.sessionAnswered = cached.sessionAnswered;
     this.selectedOption = cached.selectedOption;
     this.numericDraft = cached.numericDraft;
+    this.essayDraft = cached.essayDraft || '';
+    this.solutionRevealed = Boolean(cached.solutionRevealed);
     this.revealedHints = cached.revealedHints;
     this.submitted = cached.submitted;
     this.lastResultCorrect = cached.lastResultCorrect;
@@ -383,6 +404,7 @@ export class RandomPracticeEngine {
     if (!item || this.submitted) return;
 
     this.submitted = true;
+    this.solutionRevealed = true;
     this.lastResultCorrect = false;
     this.timedOut = true;
 
@@ -467,6 +489,8 @@ export class RandomPracticeEngine {
   resetQuestionState() {
     this.selectedOption = null;
     this.numericDraft = '';
+    this.essayDraft = '';
+    this.solutionRevealed = false;
     this.revealedHints = 0;
     this.submitted = false;
     this.lastResultCorrect = false;
@@ -728,12 +752,27 @@ export class RandomPracticeEngine {
     const options = loc(q, 'options') || [];
     const promptText = loc(q, 'prompt') || '';
     const explanationText = loc(q, 'explanation') || '';
+    const answerText = loc(q, 'answerText') || '';
     const hasMoreHints = this.revealedHints < hints.length;
+    const isEssay = q.type === 'essay';
 
     const subjObj = this.dataManager.getSubject(item.subjectId);
     const subjLabel = subjObj ? loc(subjObj, 'name') : item.subjectName || '';
     const chObj = subjObj?.chapters?.find((c) => c.id === item.chapterId) || null;
     const chLabel = chObj ? loc(chObj, 'title') : item.chapterTitle || '';
+
+    const figureHtml = q.image
+      ? `
+        <div class="quiz-figure-wrap">
+          <img
+            class="quiz-figure-img"
+            src="${this.escapeHtml(q.image)}"
+            alt="${this.escapeHtml(q.source || 'Exercise figure')}"
+            loading="lazy"
+          />
+        </div>
+      `
+      : '';
 
     const hintsHtml =
       this.revealedHints > 0
@@ -777,6 +816,18 @@ export class RandomPracticeEngine {
               .join('')}
           </div>
         `
+        : isEssay
+        ? `
+          <div class="essay-input-wrap">
+            <textarea
+              id="rnd-essay-input"
+              class="essay-scratchpad"
+              rows="4"
+              placeholder="${this.escapeHtml(t('essayScratchpadPlaceholder'))}"
+              ${this.submitted ? 'disabled' : ''}
+            >${this.escapeHtml(this.essayDraft)}</textarea>
+          </div>
+        `
         : `
           <div class="numeric-input-row">
             <input
@@ -798,8 +849,46 @@ export class RandomPracticeEngine {
       ? t('correctBanner')
       : t('wrongBanner');
 
-    const feedbackHtml = this.submitted
-      ? `
+    let feedbackHtml = '';
+    if (isEssay) {
+      if (this.solutionRevealed || this.submitted) {
+        const boxClass = this.submitted
+          ? `feedback-banner ${this.lastResultCorrect ? 'correct' : 'wrong'}`
+          : 'feedback-banner essay-solution-box';
+        const headerHtml = this.submitted
+          ? `<strong>${feedbackBannerTitle}</strong>`
+          : `<strong>${t('showSolutionBtn')}</strong>`;
+        const answerBoxHtml = answerText
+          ? `<div class="essay-answer-box"><strong>${t('expectedLabel')}</strong> ${answerText}</div>`
+          : '';
+        const selfCheckHtml =
+          this.solutionRevealed && !this.submitted
+            ? `
+              <div class="self-check-bar">
+                <span class="self-check-prompt">${t('selfCheckPrompt')}</span>
+                <div class="self-check-actions">
+                  <button id="rnd-btn-self-correct" type="button" class="btn btn-self-correct">
+                    ${t('btnSelfCorrect')}
+                  </button>
+                  <button id="rnd-btn-self-wrong" type="button" class="btn btn-self-wrong">
+                    ${t('btnSelfWrong')}
+                  </button>
+                </div>
+              </div>
+            `
+            : '';
+
+        feedbackHtml = `
+          <div class="${boxClass}">
+            ${headerHtml}
+            ${answerBoxHtml}
+            <div class="essay-explanation-body">${explanationText}</div>
+          </div>
+          ${selfCheckHtml}
+        `;
+      }
+    } else if (this.submitted) {
+      feedbackHtml = `
         <div class="feedback-banner ${this.lastResultCorrect ? 'correct' : 'wrong'}">
           <strong>${feedbackBannerTitle}</strong>
           ${
@@ -809,8 +898,31 @@ export class RandomPracticeEngine {
           }
           <div style="margin-top:6px">${explanationText}</div>
         </div>
-      `
-      : '';
+      `;
+    }
+
+    const typeLabel =
+      q.type === 'mcq'
+        ? t('mcqLabel')
+        : isEssay
+        ? t('essayLabel')
+        : t('numericLabel');
+
+    const primaryActionHtml = this.submitted
+      ? `<button id="rnd-btn-next" class="btn btn-primary">
+           ${this.currentIndex + 1 < total ? t('nextQuestion') : t('viewSummary')}
+         </button>`
+      : isEssay
+      ? !this.solutionRevealed
+        ? `
+          <button id="rnd-btn-skip" type="button" class="btn btn-secondary">${t('skipBtn')}</button>
+          <button id="rnd-btn-reveal-solution" type="button" class="btn btn-primary">${t('showSolutionBtn')}</button>
+        `
+        : `<button id="rnd-btn-skip" type="button" class="btn btn-secondary">${t('skipBtn')}</button>`
+      : `
+        <button id="rnd-btn-skip" type="button" class="btn btn-secondary">${t('skipBtn')}</button>
+        <button id="rnd-btn-submit" class="btn btn-primary">${t('checkAnswer')}</button>
+      `;
 
     const originBadge =
       this.mode === 'wrong' || this.mode === 'saved' || this.mode === 'unanswered'
@@ -828,7 +940,7 @@ export class RandomPracticeEngine {
       <article class="quiz-card">
         <div class="quiz-card-top">
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <span class="quiz-type-badge">${q.section ? t('sectionPrefix', { sec: q.section }) : ''}${q.type === 'mcq' ? t('mcqLabel') : t('numericLabel')}</span>
+            <span class="quiz-type-badge ${isEssay ? 'essay-badge' : ''}">${q.section ? t('sectionPrefix', { sec: q.section }) : ''}${typeLabel}</span>
             ${q.source ? `<span class="tag">${this.escapeHtml(q.source)}</span>` : ''}
             ${originBadge}
           </div>
@@ -848,6 +960,7 @@ export class RandomPracticeEngine {
         </div>
 
         <div class="quiz-prompt">${promptText}</div>
+        ${figureHtml}
 
         ${answerInputHtml}
         ${hintsHtml}
@@ -871,16 +984,7 @@ export class RandomPracticeEngine {
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            ${
-              !this.submitted
-                ? `
-                  <button id="rnd-btn-skip" type="button" class="btn btn-secondary">${t('skipBtn')}</button>
-                  <button id="rnd-btn-submit" class="btn btn-primary">${t('checkAnswer')}</button>
-                `
-                : `<button id="rnd-btn-next" class="btn btn-primary">
-                     ${this.currentIndex + 1 < total ? t('nextQuestion') : t('viewSummary')}
-                   </button>`
-            }
+            ${primaryActionHtml}
           </div>
         </div>
       </article>
@@ -914,6 +1018,34 @@ export class RandomPracticeEngine {
           this.render();
         });
       });
+    } else if (q.type === 'essay') {
+      const textarea = document.getElementById('rnd-essay-input');
+      if (textarea) {
+        textarea.addEventListener('input', (e) => {
+          this.essayDraft = e.target.value;
+          this.saveCurrentSession();
+        });
+      }
+
+      const revealBtn = document.getElementById('rnd-btn-reveal-solution');
+      if (revealBtn) {
+        revealBtn.addEventListener('click', () => {
+          this.stopQuestionTimer();
+          this.solutionRevealed = true;
+          this.saveCurrentSession();
+          this.render();
+        });
+      }
+
+      const selfCorrectBtn = document.getElementById('rnd-btn-self-correct');
+      if (selfCorrectBtn) {
+        selfCorrectBtn.addEventListener('click', () => this.submitEssaySelfCheck(item, true));
+      }
+
+      const selfWrongBtn = document.getElementById('rnd-btn-self-wrong');
+      if (selfWrongBtn) {
+        selfWrongBtn.addEventListener('click', () => this.submitEssaySelfCheck(item, false));
+      }
     } else {
       const inp = document.getElementById('rnd-numeric-input');
       if (inp) {
@@ -981,6 +1113,23 @@ export class RandomPracticeEngine {
     }
   }
 
+  submitEssaySelfCheck(item, isCorrect) {
+    if (this.submitted) return;
+    const q = item.question;
+    this.stopQuestionTimer();
+    this.solutionRevealed = true;
+    this.submitted = true;
+    this.lastResultCorrect = Boolean(isCorrect);
+    this.timedOut = false;
+    this.sessionAnswered += 1;
+    if (isCorrect) this.sessionCorrect += 1;
+
+    this.dataManager.recordQuestionResult(item.subjectId, item.chapterId, q.id, Boolean(isCorrect));
+    this.saveCurrentSession();
+    if (this.onProgressChanged) this.onProgressChanged();
+    this.render();
+  }
+
   submitAnswer(item) {
     const q = item.question;
     let isCorrect = false;
@@ -989,9 +1138,7 @@ export class RandomPracticeEngine {
       if (this.selectedOption === null) return;
       isCorrect = this.selectedOption === q.answer;
     } else {
-      const norm = this.numericDraft.trim().replace(',', '.');
-      if (!norm) return;
-      const val = parseFloat(norm);
+      const val = parseNumericResponse(this.numericDraft);
       if (Number.isNaN(val)) return;
       const tol = typeof q.tolerance === 'number' ? q.tolerance : 0.05;
       isCorrect = Math.abs(val - q.answer) <= tol;
@@ -1070,7 +1217,8 @@ export class RandomPracticeEngine {
     return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 }
 
@@ -1261,7 +1409,7 @@ export class MockExamEngine {
       if (q.type === 'mcq') {
         isRight = userAns === q.answer;
       } else if (typeof userAns === 'string' && userAns.trim() !== '') {
-        const parsed = parseFloat(userAns.trim().replace(',', '.'));
+        const parsed = parseNumericResponse(userAns);
         const tol = typeof q.tolerance === 'number' ? q.tolerance : 0.05;
         isRight = !Number.isNaN(parsed) && Math.abs(parsed - q.answer) <= tol;
       }

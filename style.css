@@ -1193,6 +1193,131 @@ input[type="range"]::-webkit-slider-thumb {
   font-size: 1.05rem;
   line-height: 1.65;
   color: var(--text-primary);
+  white-space: pre-line;
+}
+
+.quiz-type-badge.essay-badge {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+}
+
+.quiz-figure-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.quiz-figure-img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.essay-input-wrap {
+  width: 100%;
+}
+
+.essay-scratchpad {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: #0b1120;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.essay-scratchpad:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.essay-scratchpad:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.feedback-banner.essay-solution-box {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid var(--accent-border);
+  color: var(--text-primary);
+}
+
+.essay-answer-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.65);
+  border-left: 3px solid var(--accent);
+  font-size: 0.92rem;
+}
+
+.essay-explanation-body {
+  margin-top: 8px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.self-check-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-strong);
+}
+
+.self-check-prompt {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.self-check-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-self-correct {
+  background: var(--success-soft);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: var(--success);
+}
+
+.btn-self-correct:hover {
+  background: rgba(52, 211, 153, 0.25);
+  border-color: var(--success);
+}
+
+.btn-self-wrong {
+  background: var(--danger-soft);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: var(--danger);
+}
+
+.btn-self-wrong:hover {
+  background: rgba(248, 113, 113, 0.25);
+  border-color: var(--danger);
 }
 
 .quiz-options {

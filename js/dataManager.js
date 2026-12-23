@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 9;
+const CURRICULUM_VERSION = 10;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
@@ -204,6 +204,12 @@ export const I18N = {
     questionCounter: 'Question {cur} / {total}',
     mcqLabel: 'Multiple Choice',
     numericLabel: 'Numeric Answer',
+    essayLabel: 'Essay / Self-Check',
+    essayScratchpadPlaceholder: 'Optional: draft your steps or key notes here...',
+    showSolutionBtn: 'Show Detailed Solution',
+    selfCheckPrompt: 'How did you do?',
+    btnSelfCorrect: '✓ I got it right',
+    btnSelfWrong: '✕ Needs review',
     sectionPrefix: 'Section {sec} · ',
     scoreLabel: 'Score: {c}/{a}',
     numericPlaceholder: 'Enter numeric value...',
@@ -515,6 +521,12 @@ export const I18N = {
     questionCounter: 'Câu {cur} / {total}',
     mcqLabel: 'Trắc nghiệm',
     numericLabel: 'Điền đáp án số',
+    essayLabel: 'Tự luận (Tự chấm)',
+    essayScratchpadPlaceholder: 'Nháp nhanh (không bắt buộc): ghi các bước làm hoặc ý chính tại đây...',
+    showSolutionBtn: 'Xem lời giải chi tiết',
+    selfCheckPrompt: 'Bạn tự đánh giá bài làm thế nào?',
+    btnSelfCorrect: '✓ Tôi làm đúng',
+    btnSelfWrong: '✕ Chưa làm được / Làm sai',
     sectionPrefix: 'Phần {sec} · ',
     scoreLabel: 'Điểm: {c}/{a}',
     numericPlaceholder: 'Nhập giá trị số...',
@@ -867,7 +879,12 @@ export class DataManager {
     const normalizedQuestions = rawQuestions.map((q, idx) => ({
       ...q,
       id: q.id || `${chapterId}-q-${Date.now()}-${idx}`,
-      type: q.type || (Array.isArray(q.options) ? 'mcq' : 'numeric'),
+      type:
+        q.type === 'essay' || q.type === 'mcq' || q.type === 'numeric'
+          ? q.type
+          : Array.isArray(q.options)
+          ? 'mcq'
+          : 'numeric',
       hints: Array.isArray(q.hints) ? q.hints : [],
     }));
     const normalizedVocab = (Array.isArray(rawChapter.vocabulary) ? rawChapter.vocabulary : []).map(
@@ -1621,7 +1638,7 @@ export class DataManager {
     const seen = new Set();
 
     const addEntry = (q, chapterId, chapterObj) => {
-      if (!q || !q.id || seen.has(q.id)) return;
+      if (!q || !q.id || q.type === 'essay' || seen.has(q.id)) return;
       seen.add(q.id);
       pool.push({
         subjectId,
