@@ -34,14 +34,14 @@
   ></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=17" />
 
   <!-- Cache-busting Import Map for ES Modules -->
   <script type="importmap">
     {
       "imports": {
-        "./js/dataManager.js": "./js/dataManager.js?v=16",
-        "./js/quiz.js": "./js/quiz.js?v=16"
+        "./js/dataManager.js": "./js/dataManager.js?v=17",
+        "./js/quiz.js": "./js/quiz.js?v=17"
       }
     }
   </script>
@@ -136,7 +136,7 @@
           <span id="wrong-count-badge" class="badge">0</span>
         </button>
         <button id="btn-open-json-modal" class="sidebar-action-btn">
-          <span data-i18n="dataSyncBtn">☁ Cloud Sync / JSON</span>
+          <span data-i18n="dataSyncBtn">☁ Cloud Sync</span>
         </button>
       </div>
     </aside>
@@ -152,7 +152,7 @@
             <button class="lang-btn active" data-lang="en">EN</button>
             <button class="lang-btn" data-lang="vi">VI</button>
           </div>
-          <button id="btn-mobile-json" class="icon-btn" aria-label="Import JSON">⇄</button>
+          <button id="btn-mobile-json" class="icon-btn" aria-label="Cloud Sync">☁</button>
         </div>
       </header>
 
@@ -255,10 +255,12 @@
       <section id="panel-random-practice" class="tab-panel" role="tabpanel">
         <div class="rnd-header-row">
           <div id="random-controls-bar" class="rnd-controls-bar"></div>
-          <div id="random-progress-meta" class="mono-stat"></div>
         </div>
         <!-- EEN 5-Section Filter Bar (A1–A5) -->
         <div id="random-een-bar" class="een-exam-bar" hidden></div>
+        <div id="random-status-bar" class="rnd-status-bar" hidden>
+          <span id="random-progress-meta" class="mono-stat"></span>
+        </div>
         <div id="random-stage" class="quiz-stage"></div>
       </section>
 
@@ -269,30 +271,20 @@
     </main>
   </div>
 
-  <!-- ==================== DATA & CLOUD SYNC MODAL ==================== -->
+  <!-- ==================== CLOUD RUN SYNC MODAL ==================== -->
   <div id="json-modal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="json-modal-title">
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h3 id="json-modal-title" data-i18n="modalTitle">Import / Update Curriculum JSON</h3>
+          <h3 id="json-modal-title" data-i18n="modalTitle">Cloud Run Sync</h3>
           <p class="muted-label" data-i18n="modalSubtitle">
-            Paste JSON exported from NotebookLM to add new chapters or practice questions without editing code.
+            Sync your personal study progress, flashcards, bookmarks, and wrong-answer history via Google Cloud Run.
           </p>
         </div>
         <button id="btn-close-json-modal" class="icon-btn" aria-label="Close modal">✕</button>
       </div>
 
-      <!-- Modal Sub-Tabs: Cloud Sync vs Local JSON -->
-      <div class="modal-tabs" role="tablist">
-        <button class="modal-tab active" data-modal-tab="cloud" role="tab" aria-selected="true" data-i18n="modalTabCloud">
-          ☁ Cloud Run Sync
-        </button>
-        <button class="modal-tab" data-modal-tab="local" role="tab" aria-selected="false" data-i18n="modalTabLocal">
-          ⇄ Local JSON Import / Backup
-        </button>
-      </div>
-
-      <!-- TAB A: CLOUD RUN SYNC (studio-backend) -->
+      <!-- CLOUD RUN SYNC (studio-backend) -->
       <div id="modal-panel-cloud" class="modal-panel active">
         <div class="modal-body">
           <p class="muted-label" data-i18n="cloudDesc">
@@ -397,49 +389,6 @@
           </div>
         </div>
       </div>
-
-      <!-- TAB B: LOCAL JSON IMPORT / BACKUP -->
-      <div id="modal-panel-local" class="modal-panel" hidden>
-        <div class="modal-body">
-          <div class="modal-controls-row">
-            <label class="field-group">
-              <span data-i18n="targetSubjectLabel">Target Subject</span>
-              <select id="json-target-subject" class="input-select">
-                <option value="auto" data-i18n="autoDetectOpt">Auto-detect from JSON</option>
-                <option value="physics">Physics 1 (ECE-PHY101)</option>
-                <option value="linalg">Linear Algebra (ECE-MAT102)</option>
-                <option value="calculus">Calculus 1 (ECE-MAT101)</option>
-                <option value="english_eng">English for Engineering (ECE-EEN)</option>
-              </select>
-            </label>
-            <div class="modal-quick-btns">
-              <button id="btn-insert-sample-json" class="btn btn-ghost" data-i18n="loadSampleBtn">Load Sample Chapter JSON</button>
-              <button id="btn-export-backup" class="btn btn-secondary" data-i18n="exportBackupBtn">Export Backup (.json)</button>
-            </div>
-          </div>
-
-          <label class="field-group">
-            <span data-i18n="jsonPayloadLabel">JSON Payload (supports full subject, single chapter/session, array, or { chapterId, questions/mcqs })</span>
-            <textarea
-              id="json-input-area"
-              class="json-textarea"
-              rows="11"
-              spellcheck="false"
-              placeholder='{ "id": "phy-lec-6", "title": "Lecture 6: Potential Energy & Conservation", "summary": "...", "formulas": [...], "questions": [...] }'
-            ></textarea>
-          </label>
-
-          <div id="json-feedback" class="json-feedback" hidden></div>
-        </div>
-
-        <div class="modal-footer">
-          <button id="btn-reset-curriculum" class="btn btn-danger-ghost" data-i18n="resetDefaultBtn">Reset to Default Data</button>
-          <div class="modal-footer-right">
-            <button id="btn-cancel-json" class="btn btn-ghost" data-i18n="cancelBtn">Cancel</button>
-            <button id="btn-apply-json" class="btn btn-primary" data-i18n="mergeSaveBtn">Merge &amp; Save to LocalStorage</button>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -447,6 +396,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Entry Point -->
-  <script type="module" src="js/main.js?v=16"></script>
+  <script type="module" src="js/main.js?v=17"></script>
 </body>
 </html>

@@ -71,11 +71,8 @@ class StemStudioApp {
       dragSrcIndex: null,
     };
 
-    // Modal DOM (Local JSON + Cloud Run Sync)
+    // Modal DOM (Cloud Run Sync)
     this.jsonModal = document.getElementById('json-modal');
-    this.jsonTargetSubject = document.getElementById('json-target-subject');
-    this.jsonInputArea = document.getElementById('json-input-area');
-    this.jsonFeedback = document.getElementById('json-feedback');
 
     this.cloudUrlInput = document.getElementById('cloud-url-input');
     this.cloudPinInput = document.getElementById('cloud-pin-input');
@@ -352,27 +349,12 @@ class StemStudioApp {
     }
     this.backdrop.addEventListener('click', () => this.closeMobileSidebar());
 
-    // JSON Import/Backup & Cloud Sync Modal
+    // Cloud Run Sync Modal
     const openModal = () => this.openJsonModal();
     document.getElementById('btn-open-json-modal').addEventListener('click', openModal);
     document.getElementById('btn-mobile-json').addEventListener('click', openModal);
     document.getElementById('btn-close-json-modal').addEventListener('click', () => this.closeJsonModal());
-    document.getElementById('btn-cancel-json').addEventListener('click', () => this.closeJsonModal());
     document.getElementById('btn-cancel-cloud').addEventListener('click', () => this.closeJsonModal());
-
-    // Modal sub-tabs (Cloud Sync vs Local JSON)
-    document.querySelectorAll('.modal-tab').forEach((tabBtn) => {
-      tabBtn.addEventListener('click', () => {
-        const target = tabBtn.dataset.modalTab;
-        document.querySelectorAll('.modal-tab').forEach((b) => {
-          const active = b.dataset.modalTab === target;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        document.getElementById('modal-panel-cloud').hidden = target !== 'cloud';
-        document.getElementById('modal-panel-local').hidden = target !== 'local';
-      });
-    });
 
     // Eye button to show/hide Personal PIN
     document.getElementById('btn-toggle-pin-vis').addEventListener('click', (e) => {
@@ -432,57 +414,6 @@ class StemStudioApp {
 
     this.jsonModal.addEventListener('click', (e) => {
       if (e.target === this.jsonModal) this.closeJsonModal();
-    });
-
-    document.getElementById('btn-insert-sample-json').addEventListener('click', () => {
-      const target =
-        this.jsonTargetSubject.value === 'auto'
-          ? this.state.subjectId
-          : this.jsonTargetSubject.value;
-      this.jsonInputArea.value = this.dataManager.getSampleChapterJson(target);
-      this.setJsonFeedback(t('sampleLoadedMsg'), 'success');
-    });
-
-    document.getElementById('btn-export-backup').addEventListener('click', () => {
-      this.dataManager.exportBackup();
-      this.showToast(t('toastBackupDownloaded'));
-    });
-
-    document.getElementById('btn-apply-json').addEventListener('click', () => {
-      const raw = this.jsonInputArea.value.trim();
-      if (!raw) {
-        this.setJsonFeedback(t('pasteFirstMsg'), 'error');
-        return;
-      }
-      try {
-        const result = this.dataManager.importAndMergeJson(
-          raw,
-          this.jsonTargetSubject.value,
-          this.state.subjectId
-        );
-        this.setJsonFeedback(
-          t('mergeSuccessMsg', {
-            a: result.chaptersAdded,
-            u: result.chaptersUpdated,
-            q: result.questionsAdded,
-          }),
-          'success'
-        );
-        this.selectSubject(this.state.subjectId, this.state.chapterId);
-        this.showToast(t('toastCurriculumUpdated'));
-      } catch (err) {
-        this.setJsonFeedback(err.message, 'error');
-      }
-    });
-
-    document.getElementById('btn-reset-curriculum').addEventListener('click', () => {
-      if (!window.confirm(t('confirmReset'))) {
-        return;
-      }
-      this.dataManager.resetToDefaults();
-      this.selectSubject(this.state.subjectId);
-      this.closeJsonModal();
-      this.showToast(t('toastCurriculumReset'));
     });
 
     // Keyboard escape closes modal
@@ -1814,8 +1745,7 @@ class StemStudioApp {
   /* ==================== MODAL & TOAST HELPERS ==================== */
 
   openJsonModal() {
-    this.jsonFeedback.hidden = true;
-    this.cloudFeedback.hidden = true;
+    if (this.cloudFeedback) this.cloudFeedback.hidden = true;
     this.syncCloudConfigUI();
     this.jsonModal.hidden = false;
   }
@@ -1943,12 +1873,6 @@ class StemStudioApp {
     } finally {
       this._backgroundPullInFlight = false;
     }
-  }
-
-  setJsonFeedback(message, type) {
-    this.jsonFeedback.textContent = message;
-    this.jsonFeedback.className = `json-feedback ${type}`;
-    this.jsonFeedback.hidden = false;
   }
 
   showToast(message) {

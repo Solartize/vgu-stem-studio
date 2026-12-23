@@ -25,18 +25,24 @@ export function fisherYatesShuffle(items) {
 }
 
 function parseNumericResponse(raw) {
-  const norm = String(raw ?? '').trim().replace(',', '.');
+  const norm = String(raw ?? '').trim().replace(/,/g, '.');
   if (!norm) return Number.NaN;
-  const fracMatch = norm.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/);
+  const fracMatch = norm.match(
+    /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*\/\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/
+  );
   if (fracMatch) {
-    const num = parseFloat(fracMatch[1]);
-    const den = parseFloat(fracMatch[2]);
-    if (!Number.isNaN(num) && !Number.isNaN(den) && den !== 0) {
+    const num = Number(fracMatch[1]);
+    const den = Number(fracMatch[2]);
+    if (Number.isFinite(num) && Number.isFinite(den) && den !== 0) {
       return num / den;
     }
     return Number.NaN;
   }
-  return parseFloat(norm);
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(norm)) {
+    return Number.NaN;
+  }
+  const parsed = Number(norm);
+  return Number.isFinite(parsed) ? parsed : Number.NaN;
 }
 
 /**
@@ -830,6 +836,16 @@ export class RandomPracticeEngine {
     });
   }
 
+  setProgressMeta(text) {
+    if (!this.progressMetaEl) return;
+    const val = text || '';
+    this.progressMetaEl.textContent = val;
+    const bar = this.progressMetaEl.closest('.rnd-status-bar');
+    if (bar) {
+      bar.hidden = !val;
+    }
+  }
+
   renderClassicList() {
     this.stopQuestionTimer();
     const orderedPool = this.getOrderedPracticePool();
@@ -850,7 +866,7 @@ export class RandomPracticeEngine {
       return true;
     });
 
-    this.progressMetaEl.textContent = `${solvedCount}/${allCount}`;
+    this.setProgressMeta(allCount > 0 ? `${solvedCount}/${allCount}` : '');
 
     if (allCount === 0) {
       this.stageEl.innerHTML = `
@@ -1023,7 +1039,7 @@ export class RandomPracticeEngine {
 
     if (this.queue.length === 0) {
       this.stopQuestionTimer();
-      this.progressMetaEl.textContent = '';
+      this.setProgressMeta('');
       const isSummary = this.isSummaryMode();
       if (this.mode === 'wrong') {
         this.stageEl.innerHTML = `
@@ -1095,7 +1111,9 @@ export class RandomPracticeEngine {
     const item = this.queue[this.currentIndex];
     const q = item.question;
     const total = this.queue.length;
-    this.progressMetaEl.textContent = t('questionCounter', { cur: this.currentIndex + 1, total });
+    this.setProgressMeta(
+      isClassicPractice ? '' : t('questionCounter', { cur: this.currentIndex + 1, total })
+    );
 
     const hints = loc(q, 'hints') || [];
     const options = loc(q, 'options') || [];
@@ -1408,7 +1426,9 @@ export class RandomPracticeEngine {
     const bookmarkBtn = document.getElementById('rnd-btn-bookmark');
     if (bookmarkBtn) {
       bookmarkBtn.addEventListener('click', () => {
-        const saved = this.dataManager.toggleSavedQuestion(item.subjectId, item.chapterId, q.id);
+        const subjId = item.subjectId || this.subjectId;
+        const chapId = item.chapterId || this.chapterId;
+        const saved = this.dataManager.toggleSavedQuestion(subjId, chapId, q.id);
         if (this.onProgressChanged) this.onProgressChanged();
         if (this.onToast) {
           this.onToast(saved ? t('toastQuestionSaved') : t('toastQuestionUnsaved'));
@@ -1517,9 +1537,11 @@ export class RandomPracticeEngine {
   }
 
   skipQuestion(item) {
-    if (this.submitted) return;
+    if (this.submitted || !item || !item.question) return;
     this.stopQuestionTimer();
-    this.dataManager.markQuestionSkipped(item.subjectId, item.chapterId, item.question.id);
+    const subjId = item.subjectId || this.subjectId;
+    const chapId = item.chapterId || this.chapterId;
+    this.dataManager.markQuestionSkipped(subjId, chapId, item.question.id);
     if (this.onProgressChanged) this.onProgressChanged();
     if (this.onToast) this.onToast(t('toastQuestionSkipped'));
 
@@ -1534,8 +1556,10 @@ export class RandomPracticeEngine {
   }
 
   submitEssaySelfCheck(item, isCorrect) {
-    if (this.submitted) return;
+    if (this.submitted || !item || !item.question) return;
     const q = item.question;
+    const subjId = item.subjectId || this.subjectId;
+    const chapId = item.chapterId || this.chapterId;
     this.stopQuestionTimer();
     this.solutionRevealed = true;
     this.submitted = true;
@@ -1544,25 +1568,56 @@ export class RandomPracticeEngine {
     this.sessionAnswered += 1;
     if (isCorrect) this.sessionCorrect += 1;
 
-    this.dataManager.recordQuestionResult(item.subjectId, item.chapterId, q.id, Boolean(isCorrect));
+    this.dataManager.recordQuestionResult(subjId, chapId, q.id, Boolean(isCorrect));
     this.saveCurrentSession();
     if (this.onProgressChanged) this.onProgressChanged();
     this.render();
   }
 
   submitAnswer(item) {
+    if (this.submitted || !item || !item.question) return;
     const q = item.question;
     let isCorrect = false;
 
     if (q.type === 'mcq') {
-      if (this.selectedOption === null) return;
+      if (
+        this.selectedOption === null ||
+        this.selectedOption === undefined ||
+        Number.isNaN(this.selectedOption)
+      ) {
+        if (this.onToast) this.onToast(t('toastSelectOption'));
+        return;
+      }
       isCorrect = this.selectedOption === q.answer;
     } else {
-      const val = parseNumericResponse(this.numericDraft);
-      if (Number.isNaN(val)) return;
+      const inp = document.getElementById('rnd-numeric-input');
+      if (inp) {
+        this.numericDraft = inp.value;
+      }
+      const rawDraft = String(this.numericDraft ?? '').trim();
+      if (!rawDraft) {
+        if (this.onToast) this.onToast(t('toastEnterNumeric'));
+        if (inp) inp.focus();
+        return;
+      }
+      const val = parseNumericResponse(rawDraft);
+      if (!Number.isFinite(val)) {
+        if (this.onToast) this.onToast(t('toastInvalidNumeric'));
+        if (inp) inp.focus();
+        return;
+      }
+      const expected =
+        typeof q.answer === 'number' ? q.answer : parseNumericResponse(q.answer);
+      if (!Number.isFinite(expected)) {
+        if (this.onToast) this.onToast(t('toastInvalidNumeric'));
+        return;
+      }
       const tol = typeof q.tolerance === 'number' ? q.tolerance : 0.05;
-      isCorrect = Math.abs(val - q.answer) <= tol;
+      isCorrect = Math.abs(val - expected) <= tol;
     }
+
+    const subjId = item.subjectId || this.subjectId;
+    const chapId = item.chapterId || this.chapterId;
 
     this.stopQuestionTimer();
     this.submitted = true;
@@ -1571,7 +1626,7 @@ export class RandomPracticeEngine {
     this.sessionAnswered += 1;
     if (isCorrect) this.sessionCorrect += 1;
 
-    this.dataManager.recordQuestionResult(item.subjectId, item.chapterId, q.id, isCorrect);
+    this.dataManager.recordQuestionResult(subjId, chapId, q.id, isCorrect);
     this.saveCurrentSession();
     if (this.onProgressChanged) this.onProgressChanged();
     this.render();
@@ -1596,7 +1651,7 @@ export class RandomPracticeEngine {
         ? t('unansweredReviewComplete')
         : t('rndCompleteTitle');
 
-    this.progressMetaEl.textContent = t('sessionComplete');
+    this.setProgressMeta(t('sessionComplete'));
     this.stageEl.innerHTML = `
       <div class="quiz-card" style="text-align:center; align-items:center; padding:36px 24px;">
         <span class="pill">${summaryBadge}</span>

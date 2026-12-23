@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 20;
+const CURRICULUM_VERSION = 21;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
@@ -243,6 +243,9 @@ export const I18N = {
     allHintsShown: 'All {total} Hints Shown',
     stepLabel: 'STEP {n}',
     checkAnswer: 'Check Answer',
+    toastSelectOption: 'Please select an answer option first.',
+    toastEnterNumeric: 'Please enter a numeric answer first.',
+    toastInvalidNumeric: 'Invalid number format. Enter a number, decimal, or fraction (e.g. 0, -5/8, 1.25).',
     nextQuestion: 'Next Question →',
     viewSummary: 'View Summary',
     correctBanner: '✓ Correct!',
@@ -311,9 +314,9 @@ export const I18N = {
     showModelPara: 'Show Model Paragraph',
     hideModelPara: 'Hide Model Paragraph',
     modelDescLabel: 'Model Technical Description:',
-    // JSON Modal
-    modalTitle: 'Import / Update Curriculum JSON',
-    modalSubtitle: 'Paste JSON exported from NotebookLM to add new chapters or practice questions without editing code.',
+    // Cloud Sync Modal
+    modalTitle: 'Cloud Run Sync',
+    modalSubtitle: 'Sync your personal study progress, flashcards, bookmarks, and wrong-answer history via Google Cloud Run.',
     targetSubjectLabel: 'Target Subject',
     autoDetectOpt: 'Auto-detect from JSON',
     loadSampleBtn: 'Load Sample Chapter JSON',
@@ -381,7 +384,7 @@ export const I18N = {
     calcTelExact: 'Exact Integral ∫',
     calcTelErr: 'Approx. Error |Δ|',
     // Cloud Run Sync (studio-backend)
-    dataSyncBtn: '☁ Cloud Sync / JSON',
+    dataSyncBtn: '☁ Cloud Sync',
     modalTabCloud: '☁ Cloud Run Sync',
     modalTabLocal: '⇄ Local JSON Import / Backup',
     cloudDesc: 'Sync your personal study progress, flashcards, bookmarks, and wrong-answer history across devices via Google Cloud Run (studio-backend).',
@@ -587,6 +590,9 @@ export const I18N = {
     allHintsShown: 'Đã hiện đủ {total} bước gợi ý',
     stepLabel: 'BƯỚC {n}',
     checkAnswer: 'Kiểm tra đáp án',
+    toastSelectOption: 'Vui lòng chọn một đáp án trước khi kiểm tra.',
+    toastEnterNumeric: 'Vui lòng nhập đáp án số trước khi kiểm tra.',
+    toastInvalidNumeric: 'Định dạng số không hợp lệ. Hãy nhập số nguyên, số thập phân hoặc phân số (VD: 0, -5/8, 1.25).',
     nextQuestion: 'Câu tiếp theo →',
     viewSummary: 'Xem tổng kết',
     correctBanner: '✓ Chính xác!',
@@ -655,9 +661,9 @@ export const I18N = {
     showModelPara: 'Xem đoạn văn mẫu chuẩn',
     hideModelPara: 'Ẩn đoạn văn mẫu',
     modelDescLabel: 'Đoạn mô tả kỹ thuật mẫu (Model Answer):',
-    // JSON Modal
-    modalTitle: 'Nhập / Cập nhật Dữ liệu JSON',
-    modalSubtitle: 'Dán đoạn JSON xuất từ NotebookLM để tự động thêm chương/Session hoặc bài tập mới mà không cần sửa code.',
+    // Cloud Sync Modal
+    modalTitle: 'Đồng bộ Cloud Run',
+    modalSubtitle: 'Đồng bộ tiến độ học tập, Flashcard, câu đã lưu và câu làm sai giữa các thiết bị qua Google Cloud Run.',
     targetSubjectLabel: 'Môn học đích',
     autoDetectOpt: 'Tự nhận diện từ JSON',
     loadSampleBtn: 'Tải mẫu JSON chương mới',
@@ -725,7 +731,7 @@ export const I18N = {
     calcTelExact: 'Tích phân chính xác ∫',
     calcTelErr: 'Sai số xấp xỉ |Δ|',
     // Cloud Run Sync (studio-backend)
-    dataSyncBtn: '☁ Đồng bộ Cloud / JSON',
+    dataSyncBtn: '☁ Đồng bộ Cloud',
     modalTabCloud: '☁ Cloud Run Sync',
     modalTabLocal: '⇄ Nhập / Xuất JSON cục bộ',
     cloudDesc: 'Đồng bộ 2 chiều tiến độ học tập, trạng thái Flashcard, câu đã lưu và câu làm sai giữa các thiết bị qua Google Cloud Run (studio-backend).',

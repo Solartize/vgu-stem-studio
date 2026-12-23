@@ -2363,19 +2363,36 @@ input[type="range"]::-webkit-slider-thumb {
 /* ==================== RANDOM EXERCISES & MOCK EXAM ==================== */
 .rnd-header-row {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
   width: 100%;
   max-width: 860px;
-  margin: 0 auto 18px;
+  margin: 0 auto 14px;
+}
+
+.rnd-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.rnd-status-bar[hidden] {
+  display: none;
 }
 
 #random-een-bar.een-exam-bar {
   width: 100%;
   max-width: 860px;
-  margin: 0 auto 18px;
+  margin: 0 auto 14px;
 }
 
 .mock-exam-root {
@@ -2390,12 +2407,14 @@ input[type="range"]::-webkit-slider-thumb {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  flex: 1;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
   min-width: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 10px 14px;
+  padding: 12px 14px;
 }
 
 .rnd-controls-left,
@@ -2987,6 +3006,89 @@ input[type="range"]::-webkit-slider-thumb {
   .chapter-nav-active-crumb {
     max-width: 100%;
   }
+
+  /* Random Practice Controls — Full-width balanced layout on Mobile & Tablet */
+  .rnd-header-row {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .rnd-controls-bar {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .rnd-controls-left,
+  .rnd-controls-right {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .rnd-controls-bar .quiz-mode-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .rnd-controls-bar .quiz-mode-pills .pill-toggle {
+    width: 100%;
+    min-height: 38px;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .rnd-controls-bar .practice-style-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+
+  .rnd-controls-bar .practice-style-pills .pill-toggle {
+    width: 100%;
+    min-height: 36px;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 8px;
+  }
+
+  .rnd-controls-bar .rnd-control-item {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 38px;
+  }
+
+  .rnd-controls-bar .rnd-timer-toggle-wrap {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 38px;
+    padding: 7px 12px;
+  }
+
+  .rnd-controls-bar #rnd-btn-mark-all-done,
+  .rnd-controls-bar #rnd-btn-shuffle {
+    width: 100%;
+    min-height: 38px;
+    justify-content: center;
+  }
+
+  .rnd-status-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 @media (max-width: 640px) {
@@ -3015,5 +3117,10 @@ input[type="range"]::-webkit-slider-thumb {
 
   .classic-q-topbar {
     justify-content: space-between;
+  }
+
+  .rnd-controls-bar .quiz-mode-pills .pill-toggle {
+    font-size: 0.74rem;
+    padding: 6px 6px;
   }
 }
