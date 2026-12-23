@@ -2375,12 +2375,13 @@ input[type="range"]::-webkit-slider-thumb {
   white-space: nowrap;
 }
 
-/* Saved chapter filter select in Random Practice controls */
-.rnd-saved-chapter-select {
+/* Unified chapter filter select for Review modes (wrong / saved / unanswered) */
+.rnd-review-chapter-select {
   width: auto;
   max-width: 280px;
   padding: 6px 10px;
   font-size: 0.82rem;
+  text-overflow: ellipsis;
 }
 
 .rnd-controls-bar {
@@ -2996,12 +2997,13 @@ input[type="range"]::-webkit-slider-thumb {
   white-space: nowrap;
 }
 
-/* Saved chapter filter select in Random Practice controls */
-.rnd-saved-chapter-select {
+/* Unified chapter filter select for Review modes (wrong / saved / unanswered) */
+.rnd-review-chapter-select {
   width: auto;
   max-width: 280px;
   padding: 6px 10px;
   font-size: 0.82rem;
+  text-overflow: ellipsis;
 }
 
 .rnd-controls-bar {
@@ -3061,7 +3063,7 @@ input[type="range"]::-webkit-slider-thumb {
     min-height: 38px;
   }
 
-  .rnd-controls-bar .rnd-saved-chapter-select {
+  .rnd-controls-bar .rnd-review-chapter-select {
     flex: 1;
     max-width: 100%;
     min-width: 0;

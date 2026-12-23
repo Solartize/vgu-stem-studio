@@ -1603,13 +1603,9 @@ class StemStudioApp {
     this.subjectProgressText.textContent = `${pct}%`;
     this.subjectProgressFill.style.width = `${pct}%`;
 
-    const chapterFilter = this.dataManager.isVirtualChapter(this.state.chapterId)
-      ? null
-      : this.state.chapterId;
-
     const wrongTotal = this.dataManager.getWrongQuestionEntries(
       this.state.subjectId,
-      chapterFilter
+      null
     ).length;
     this.wrongCountBadge.textContent = String(wrongTotal);
 

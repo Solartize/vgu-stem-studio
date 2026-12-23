@@ -88,7 +88,7 @@ export class RandomPracticeEngine {
     this.subjectId = null;
     this.chapterId = null;
     this.mode = 'practice'; // 'practice' | 'wrong' | 'saved' | 'unanswered'
-    this.savedChapterFilter = 'all'; // 'all' | chapterId
+    this.reviewChapterFilter = 'all'; // 'all' | chapterId | '__mock_exam__'
     this.practiceStyle = 'random'; // 'random' | 'classic'
     this.unsolvedOnly = true;
     this.classicFilter = 'all'; // 'all' | 'unsolved' | 'solved'
@@ -133,9 +133,32 @@ export class RandomPracticeEngine {
     return this.isSummaryMode(chapterId) ? null : chapterId;
   }
 
+  isReviewMode(mode = this.mode) {
+    return mode === 'wrong' || mode === 'saved' || mode === 'unanswered';
+  }
+
+  getReviewEntries(mode = this.mode, subjectId = this.subjectId, chapterFilter = null) {
+    if (!subjectId) return [];
+    const fetchAll = (chId) => {
+      if (mode === 'wrong') return this.dataManager.getWrongQuestionEntries(subjectId, chId);
+      if (mode === 'saved') return this.dataManager.getSavedQuestionEntries(subjectId, chId);
+      if (mode === 'unanswered') return this.dataManager.getSkippedQuestionEntries(subjectId, chId);
+      return [];
+    };
+
+    if (chapterFilter === '__mock_exam__') {
+      const subjectObj = this.dataManager.getSubject(subjectId);
+      const regularIds = new Set((subjectObj?.chapters || []).map((c) => c.id));
+      return fetchAll(null).filter((entry) => !regularIds.has(entry.chapterId));
+    }
+
+    const effectiveFilter = !chapterFilter || chapterFilter === 'all' ? null : chapterFilter;
+    return fetchAll(effectiveFilter);
+  }
+
   getCacheKey(subjectId = this.subjectId, chapterId = this.chapterId, mode = this.mode) {
-    if (mode === 'saved') {
-      return `${subjectId || ''}::saved::${this.savedChapterFilter || 'all'}`;
+    if (this.isReviewMode(mode)) {
+      return `${subjectId || ''}::${mode}::${this.reviewChapterFilter || 'all'}`;
     }
     const styleSuffix = mode === 'practice' ? `::${this.practiceStyle}` : '';
     return `${subjectId || ''}::${chapterId || ''}::${mode || 'practice'}${styleSuffix}`;
@@ -169,16 +192,8 @@ export class RandomPracticeEngine {
   }
 
   getFreshEntriesForMode(mode = this.mode) {
-    const chapterFilter = this.getActiveChapterFilter();
-    if (mode === 'wrong') {
-      return this.dataManager.getWrongQuestionEntries(this.subjectId, chapterFilter);
-    }
-    if (mode === 'saved') {
-      const savedFilter = this.savedChapterFilter === 'all' ? null : this.savedChapterFilter;
-      return this.dataManager.getSavedQuestionEntries(this.subjectId, savedFilter);
-    }
-    if (mode === 'unanswered') {
-      return this.dataManager.getSkippedQuestionEntries(this.subjectId, chapterFilter);
+    if (this.isReviewMode(mode)) {
+      return this.getReviewEntries(mode, this.subjectId, this.reviewChapterFilter);
     }
     return null;
   }
@@ -252,7 +267,7 @@ export class RandomPracticeEngine {
 
     if (subjectChanged) {
       this.eenSectionFilter = 'ALL';
-      this.savedChapterFilter = 'all';
+      this.reviewChapterFilter = 'all';
     }
 
     if (!reshuffle && !subjectChanged && !chapterChanged && this.queue.length > 0) {
@@ -286,6 +301,7 @@ export class RandomPracticeEngine {
       this.chapterId = chapterId;
     }
     this.mode = 'wrong';
+    this.reviewChapterFilter = 'all';
     if (this.tryRestoreCachedSession()) {
       this.render();
       if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
@@ -308,7 +324,7 @@ export class RandomPracticeEngine {
       this.chapterId = chapterId;
     }
     this.mode = 'saved';
-    this.savedChapterFilter = 'all';
+    this.reviewChapterFilter = 'all';
     if (this.tryRestoreCachedSession()) {
       this.render();
       if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
@@ -400,10 +416,9 @@ export class RandomPracticeEngine {
     return 'unsolved';
   }
 
-  updateWrongBadge(subjectId = this.subjectId, chapterId = this.chapterId) {
-    const chFilter = this.getActiveChapterFilter(chapterId);
+  updateWrongBadge(subjectId = this.subjectId) {
     const wrongCount = String(
-      this.dataManager.getWrongQuestionEntries(subjectId, chFilter).length
+      this.getReviewEntries('wrong', subjectId, null).length
     );
     const rndBadge = document.getElementById('rnd-wrong-badge');
     if (rndBadge) rndBadge.textContent = wrongCount;
@@ -411,13 +426,13 @@ export class RandomPracticeEngine {
     if (quizBadge) quizBadge.textContent = wrongCount;
 
     const savedCount = String(
-      this.dataManager.getSavedQuestionEntries(subjectId, null).length
+      this.getReviewEntries('saved', subjectId, null).length
     );
     const rndSavedBadge = document.getElementById('rnd-saved-badge');
     if (rndSavedBadge) rndSavedBadge.textContent = savedCount;
 
     const unansweredCount = String(
-      this.dataManager.getSkippedQuestionEntries(subjectId, chFilter).length
+      this.getReviewEntries('unanswered', subjectId, null).length
     );
     const rndUnansweredBadge = document.getElementById('rnd-unanswered-badge');
     if (rndUnansweredBadge) rndUnansweredBadge.textContent = unansweredCount;
@@ -519,34 +534,15 @@ export class RandomPracticeEngine {
   }
 
   generateNewSet() {
-    const chapterFilter = this.getActiveChapterFilter();
     this.allSolvedEmpty = false;
 
-    if (this.mode === 'wrong') {
-      const wrongEntries = this.dataManager.getWrongQuestionEntries(
+    if (this.isReviewMode(this.mode)) {
+      const reviewEntries = this.getReviewEntries(
+        this.mode,
         this.subjectId,
-        chapterFilter
+        this.reviewChapterFilter
       );
-      this.queue = fisherYatesShuffle(wrongEntries).map((entry) => ({
-        ...entry,
-        question: shuffleQuestionOptions(entry.question),
-      }));
-    } else if (this.mode === 'saved') {
-      const savedFilter = this.savedChapterFilter === 'all' ? null : this.savedChapterFilter;
-      const savedEntries = this.dataManager.getSavedQuestionEntries(
-        this.subjectId,
-        savedFilter
-      );
-      this.queue = fisherYatesShuffle(savedEntries).map((entry) => ({
-        ...entry,
-        question: shuffleQuestionOptions(entry.question),
-      }));
-    } else if (this.mode === 'unanswered') {
-      const skippedEntries = this.dataManager.getSkippedQuestionEntries(
-        this.subjectId,
-        chapterFilter
-      );
-      this.queue = fisherYatesShuffle(skippedEntries).map((entry) => ({
+      this.queue = fisherYatesShuffle(reviewEntries).map((entry) => ({
         ...entry,
         question: shuffleQuestionOptions(entry.question),
       }));
@@ -611,34 +607,30 @@ export class RandomPracticeEngine {
 
   renderControls() {
     if (!this.controlsEl) return;
-    const chapterFilter = this.getActiveChapterFilter();
-    const wrongCount = this.dataManager.getWrongQuestionEntries(
-      this.subjectId,
-      chapterFilter
-    ).length;
-    const savedCount = this.dataManager.getSavedQuestionEntries(
-      this.subjectId,
-      null
-    ).length;
-    const unansweredCount = this.dataManager.getSkippedQuestionEntries(
-      this.subjectId,
-      chapterFilter
-    ).length;
+    const wrongCount = this.getReviewEntries('wrong', this.subjectId, null).length;
+    const savedCount = this.getReviewEntries('saved', this.subjectId, null).length;
+    const unansweredCount = this.getReviewEntries('unanswered', this.subjectId, null).length;
     const isPractice = this.mode === 'practice';
     const isWrong = this.mode === 'wrong';
     const isSaved = this.mode === 'saved';
     const isUnanswered = this.mode === 'unanswered';
+    const isReview = this.isReviewMode(this.mode);
     const isPracticeRandom = isPractice && this.practiceStyle === 'random';
     const isPracticeClassic = isPractice && this.practiceStyle === 'classic';
 
     const subjectObj = this.dataManager.getSubject(this.subjectId);
     const regularChapters = subjectObj?.chapters || [];
-    if (
-      isSaved &&
-      this.savedChapterFilter !== 'all' &&
-      !regularChapters.some((ch) => ch.id === this.savedChapterFilter)
-    ) {
-      this.savedChapterFilter = 'all';
+    const activeReviewTotal = isWrong ? wrongCount : isSaved ? savedCount : unansweredCount;
+    const mockExtraCount = isReview
+      ? this.getReviewEntries(this.mode, this.subjectId, '__mock_exam__').length
+      : 0;
+
+    if (isReview && this.reviewChapterFilter !== 'all') {
+      const validRegular = regularChapters.some((ch) => ch.id === this.reviewChapterFilter);
+      const validMock = this.reviewChapterFilter === '__mock_exam__' && mockExtraCount > 0;
+      if (!validRegular && !validMock) {
+        this.reviewChapterFilter = 'all';
+      }
     }
 
     const isRegularChapter = !this.dataManager.isVirtualChapter(this.chapterId);
@@ -670,25 +662,29 @@ export class RandomPracticeEngine {
         </div>
 
         ${
-          isSaved
+          isReview
             ? `
-              <label class="rnd-control-item rnd-saved-filter-item">
+              <label class="rnd-control-item rnd-review-filter-item">
                 <span class="muted-label">${t('savedChapterFilterLabel')}:</span>
-                <select id="rnd-saved-chapter-select" class="input-select rnd-saved-chapter-select">
-                  <option value="all" ${this.savedChapterFilter === 'all' ? 'selected' : ''}>
-                    ${this.escapeHtml(t('savedAllChapters', { n: savedCount }))}
+                <select id="rnd-review-chapter-select" class="input-select rnd-review-chapter-select">
+                  <option value="all" ${this.reviewChapterFilter === 'all' ? 'selected' : ''}>
+                    ${this.escapeHtml(t('savedAllChapters', { n: activeReviewTotal }))}
                   </option>
                   ${regularChapters
                     .map((ch) => {
-                      const chSavedCount = this.dataManager.getSavedQuestionEntries(
-                        this.subjectId,
-                        ch.id
-                      ).length;
+                      const chCount = this.getReviewEntries(this.mode, this.subjectId, ch.id).length;
                       return `<option value="${this.escapeHtml(ch.id)}" ${
-                        this.savedChapterFilter === ch.id ? 'selected' : ''
-                      }>${this.escapeHtml(loc(ch, 'title'))} (${chSavedCount})</option>`;
+                        this.reviewChapterFilter === ch.id ? 'selected' : ''
+                      }>${this.escapeHtml(loc(ch, 'title'))} (${chCount})</option>`;
                     })
                     .join('')}
+                  ${
+                    mockExtraCount > 0
+                      ? `<option value="__mock_exam__" ${
+                          this.reviewChapterFilter === '__mock_exam__' ? 'selected' : ''
+                        }>${this.escapeHtml(t('mockExamChapterTitle'))} (${mockExtraCount})</option>`
+                      : ''
+                  }
                 </select>
               </label>
             `
@@ -706,32 +702,6 @@ export class RandomPracticeEngine {
                   ☰ ${t('practiceModeClassic')}
                 </button>
               </div>
-            `
-            : ''
-        }
-
-        ${
-          isSaved
-            ? `
-              <label class="rnd-control-item rnd-saved-filter-item">
-                <span class="muted-label">${t('savedChapterFilterLabel')}:</span>
-                <select id="rnd-saved-chapter-select" class="input-select rnd-saved-chapter-select">
-                  <option value="all" ${this.savedChapterFilter === 'all' ? 'selected' : ''}>
-                    ${this.escapeHtml(t('savedAllChapters', { n: savedCount }))}
-                  </option>
-                  ${regularChapters
-                    .map((ch) => {
-                      const chSavedCount = this.dataManager.getSavedQuestionEntries(
-                        this.subjectId,
-                        ch.id
-                      ).length;
-                      return `<option value="${this.escapeHtml(ch.id)}" ${
-                        this.savedChapterFilter === ch.id ? 'selected' : ''
-                      }>${this.escapeHtml(loc(ch, 'title'))} (${chSavedCount})</option>`;
-                    })
-                    .join('')}
-                </select>
-              </label>
             `
             : ''
         }
@@ -810,10 +780,10 @@ export class RandomPracticeEngine {
       if (this.mode !== 'unanswered') this.setMode('unanswered');
     });
 
-    const savedChapterSelect = document.getElementById('rnd-saved-chapter-select');
-    if (savedChapterSelect) {
-      savedChapterSelect.addEventListener('change', (e) => {
-        this.savedChapterFilter = e.target.value || 'all';
+    const reviewChapterSelect = document.getElementById('rnd-review-chapter-select');
+    if (reviewChapterSelect) {
+      reviewChapterSelect.addEventListener('change', (e) => {
+        this.reviewChapterFilter = e.target.value || 'all';
         this.generateNewSet();
       });
     }
@@ -1081,38 +1051,14 @@ export class RandomPracticeEngine {
       return;
     }
 
-    const chapterFilter = this.getActiveChapterFilter();
-
-    if (this.mode === 'wrong' && this.queue.length === 0) {
-      const freshWrong = this.dataManager.getWrongQuestionEntries(
+    if (this.isReviewMode(this.mode) && this.queue.length === 0) {
+      const freshReview = this.getReviewEntries(
+        this.mode,
         this.subjectId,
-        chapterFilter
+        this.reviewChapterFilter
       );
-      if (freshWrong.length > 0) {
-        this.queue = fisherYatesShuffle(freshWrong).map((entry) => ({
-          ...entry,
-          question: shuffleQuestionOptions(entry.question),
-        }));
-      }
-    } else if (this.mode === 'saved' && this.queue.length === 0) {
-      const savedFilter = this.savedChapterFilter === 'all' ? null : this.savedChapterFilter;
-      const freshSaved = this.dataManager.getSavedQuestionEntries(
-        this.subjectId,
-        savedFilter
-      );
-      if (freshSaved.length > 0) {
-        this.queue = fisherYatesShuffle(freshSaved).map((entry) => ({
-          ...entry,
-          question: shuffleQuestionOptions(entry.question),
-        }));
-      }
-    } else if (this.mode === 'unanswered' && this.queue.length === 0) {
-      const freshSkipped = this.dataManager.getSkippedQuestionEntries(
-        this.subjectId,
-        chapterFilter
-      );
-      if (freshSkipped.length > 0) {
-        this.queue = fisherYatesShuffle(freshSkipped).map((entry) => ({
+      if (freshReview.length > 0) {
+        this.queue = fisherYatesShuffle(freshReview).map((entry) => ({
           ...entry,
           question: shuffleQuestionOptions(entry.question),
         }));
@@ -1122,37 +1068,41 @@ export class RandomPracticeEngine {
     if (this.queue.length === 0) {
       this.stopQuestionTimer();
       this.setProgressMeta('');
-      const isSummary = this.isSummaryMode();
+      const hasChapterFilter = this.reviewChapterFilter !== 'all';
       if (this.mode === 'wrong') {
         this.stageEl.innerHTML = `
           <div class="empty-state">
             <h3>${t('noWrongTitle')}</h3>
-            <p>${isSummary ? t('noWrongDesc') : t('noWrongChapterDesc')}</p>
-            <button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">
-              ${t('goToChapterQuiz')}
-            </button>
+            <p>${hasChapterFilter ? t('noWrongInFilterDesc') : t('noWrongDesc')}</p>
+            ${
+              hasChapterFilter
+                ? `<button id="rnd-btn-show-all-chapters" class="btn btn-primary" style="margin-top:12px">${t('showAllChaptersBtn')}</button>`
+                : `<button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">${t('goToChapterQuiz')}</button>`
+            }
           </div>
         `;
       } else if (this.mode === 'saved') {
-        const emptySavedDesc =
-          this.savedChapterFilter !== 'all' ? t('noSavedInFilterDesc') : t('noSavedDesc');
         this.stageEl.innerHTML = `
           <div class="empty-state">
             <h3>${t('noSavedTitle')}</h3>
-            <p>${emptySavedDesc}</p>
-            <button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">
-              ${t('goToChapterQuiz')}
-            </button>
+            <p>${hasChapterFilter ? t('noSavedInFilterDesc') : t('noSavedDesc')}</p>
+            ${
+              hasChapterFilter
+                ? `<button id="rnd-btn-show-all-chapters" class="btn btn-primary" style="margin-top:12px">${t('showAllChaptersBtn')}</button>`
+                : `<button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">${t('goToChapterQuiz')}</button>`
+            }
           </div>
         `;
       } else if (this.mode === 'unanswered') {
         this.stageEl.innerHTML = `
           <div class="empty-state">
             <h3>${t('noUnansweredTitle')}</h3>
-            <p>${isSummary ? t('noUnansweredDesc') : t('noUnansweredChapterDesc')}</p>
-            <button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">
-              ${t('goToChapterQuiz')}
-            </button>
+            <p>${hasChapterFilter ? t('noUnansweredInFilterDesc') : t('noUnansweredDesc')}</p>
+            ${
+              hasChapterFilter
+                ? `<button id="rnd-btn-show-all-chapters" class="btn btn-primary" style="margin-top:12px">${t('showAllChaptersBtn')}</button>`
+                : `<button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">${t('goToChapterQuiz')}</button>`
+            }
           </div>
         `;
       } else if (this.mode === 'practice' && this.practiceStyle === 'random' && this.allSolvedEmpty) {
@@ -1172,6 +1122,14 @@ export class RandomPracticeEngine {
             <p>${t('rndEmptyDesc')}</p>
           </div>
         `;
+      }
+
+      const showAllChaptersBtn = document.getElementById('rnd-btn-show-all-chapters');
+      if (showAllChaptersBtn) {
+        showAllChaptersBtn.addEventListener('click', () => {
+          this.reviewChapterFilter = 'all';
+          this.generateNewSet();
+        });
       }
 
       const showAllBtn = document.getElementById('rnd-btn-show-all');
