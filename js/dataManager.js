@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 22;
+const CURRICULUM_VERSION = 23;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
@@ -137,6 +137,9 @@ export const I18N = {
     noSavedTitle: 'No saved questions yet',
     noSavedDesc: 'Click the ☆ Save button on any exercise or Mock Exam review card to bookmark it for later.',
     noSavedChapterDesc: 'No saved questions in this chapter. Check "Summary & Review" for all chapters or bookmark a question.',
+    savedChapterFilterLabel: 'Chapter',
+    savedAllChapters: 'All Chapters ({n})',
+    noSavedInFilterDesc: "No saved questions in this chapter. Switch to 'All Chapters' to view your other bookmarks.",
     noWrongChapterDesc: 'No wrong answers in this chapter! Check "Summary & Review" for all chapters or keep practicing.',
     savedReviewComplete: 'Saved Exercises Review Complete',
     rndCountLabel: 'Set Size',
@@ -484,6 +487,9 @@ export const I18N = {
     noSavedTitle: 'Chưa có câu hỏi nào được lưu',
     noSavedDesc: 'Nhấn nút ☆ Lưu câu này ở góc trên thẻ câu hỏi (hoặc phần xem lại Mock Exam) để ghim lại ôn sau.',
     noSavedChapterDesc: 'Chưa có câu hỏi nào được lưu trong chương này. Hãy chọn "Chương Tổng kết" để xem toàn môn hoặc lưu thêm câu hỏi.',
+    savedChapterFilterLabel: 'Lọc theo chương',
+    savedAllChapters: 'Tất cả các chương ({n})',
+    noSavedInFilterDesc: "Chưa có câu hỏi nào được lưu trong chương này. Hãy chọn 'Tất cả các chương' để xem các câu đã lưu khác.",
     noWrongChapterDesc: 'Bạn không có câu làm sai nào trong chương này! Hãy chọn "Chương Tổng kết" để xem toàn môn hoặc tiếp tục luyện tập.',
     savedReviewComplete: 'Hoàn thành ôn tập câu đã lưu',
     rndCountLabel: 'Số câu',
@@ -813,6 +819,30 @@ export function renderMath(element) {
     ],
     throwOnError: false,
     strict: 'ignore',
+  });
+
+  // Prevent orphan punctuation wrapping immediately after inline KaTeX nodes
+  element.querySelectorAll('.katex').forEach((katexEl) => {
+    if (katexEl.closest('.katex-display, .katex-nowrap')) return;
+    const next = katexEl.nextSibling;
+    if (!next || next.nodeType !== Node.TEXT_NODE || !next.nodeValue) return;
+    const match = next.nodeValue.match(/^([:.,;?!)]+)/);
+    if (!match) return;
+
+    const punct = match[1];
+    const remainder = next.nodeValue.slice(punct.length);
+
+    const wrapper = document.createElement('span');
+    wrapper.className = 'katex-nowrap';
+    katexEl.parentNode.insertBefore(wrapper, katexEl);
+    wrapper.appendChild(katexEl);
+    wrapper.appendChild(document.createTextNode(punct));
+
+    if (remainder) {
+      next.nodeValue = remainder;
+    } else {
+      next.remove();
+    }
   });
 }
 

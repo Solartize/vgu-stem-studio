@@ -416,27 +416,7 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
-}
-
-.chapter-search-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.chapter-search-icon {
-  position: absolute;
-  left: 10px;
-  font-size: 0.82rem;
-  opacity: 0.7;
-  pointer-events: none;
-}
-
-.chapter-search-input {
-  width: 240px;
-  padding: 7px 12px 7px 32px;
-  font-size: 0.82rem;
+  flex-shrink: 0;
 }
 
 .chapter-nav-toggle-btn {
@@ -465,8 +445,7 @@ button {
   gap: 12px;
 }
 
-.chapter-nav-panel.collapsed .chapter-nav-body,
-.chapter-nav-panel.collapsed .chapter-search-wrap {
+.chapter-nav-panel.collapsed .chapter-nav-body {
   display: none;
 }
 
@@ -483,16 +462,6 @@ button {
   gap: 10px;
   padding-top: 12px;
   border-top: 1px solid var(--border-subtle);
-}
-
-.chapter-empty-search {
-  grid-column: 1 / -1;
-  padding: 14px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.86rem;
-  border: 1px dashed var(--border-subtle);
-  border-radius: var(--radius-sm);
 }
 
 .chapter-item {
@@ -2401,6 +2370,19 @@ input[type="range"]::-webkit-slider-thumb {
   margin: 0 auto;
 }
 
+/* Prevent orphan punctuation wrapping after inline KaTeX formulas */
+.katex-nowrap {
+  white-space: nowrap;
+}
+
+/* Saved chapter filter select in Random Practice controls */
+.rnd-saved-chapter-select {
+  width: auto;
+  max-width: 280px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
 .rnd-controls-bar {
   display: flex;
   flex-wrap: wrap;
@@ -2986,17 +2968,12 @@ input[type="range"]::-webkit-slider-thumb {
     margin-bottom: 18px;
   }
 
+  .chapter-nav-header {
+    gap: 10px;
+  }
+
   .chapter-nav-controls {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .chapter-search-wrap {
-    flex: 1 1 180px;
-  }
-
-  .chapter-search-input {
-    width: 100%;
+    margin-left: auto;
   }
 
   .chapter-list {
@@ -3014,7 +2991,20 @@ input[type="range"]::-webkit-slider-thumb {
     width: 100%;
   }
 
-  .rnd-controls-bar {
+  /* Prevent orphan punctuation wrapping after inline KaTeX formulas */
+.katex-nowrap {
+  white-space: nowrap;
+}
+
+/* Saved chapter filter select in Random Practice controls */
+.rnd-saved-chapter-select {
+  width: auto;
+  max-width: 280px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.rnd-controls-bar {
     width: 100%;
     flex-direction: column;
     align-items: stretch;
@@ -3069,6 +3059,12 @@ input[type="range"]::-webkit-slider-thumb {
     width: 100%;
     justify-content: space-between;
     min-height: 38px;
+  }
+
+  .rnd-controls-bar .rnd-saved-chapter-select {
+    flex: 1;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .rnd-controls-bar .rnd-timer-toggle-wrap {

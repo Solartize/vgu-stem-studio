@@ -88,6 +88,7 @@ export class RandomPracticeEngine {
     this.subjectId = null;
     this.chapterId = null;
     this.mode = 'practice'; // 'practice' | 'wrong' | 'saved' | 'unanswered'
+    this.savedChapterFilter = 'all'; // 'all' | chapterId
     this.practiceStyle = 'random'; // 'random' | 'classic'
     this.unsolvedOnly = true;
     this.classicFilter = 'all'; // 'all' | 'unsolved' | 'solved'
@@ -133,6 +134,9 @@ export class RandomPracticeEngine {
   }
 
   getCacheKey(subjectId = this.subjectId, chapterId = this.chapterId, mode = this.mode) {
+    if (mode === 'saved') {
+      return `${subjectId || ''}::saved::${this.savedChapterFilter || 'all'}`;
+    }
     const styleSuffix = mode === 'practice' ? `::${this.practiceStyle}` : '';
     return `${subjectId || ''}::${chapterId || ''}::${mode || 'practice'}${styleSuffix}`;
   }
@@ -170,7 +174,8 @@ export class RandomPracticeEngine {
       return this.dataManager.getWrongQuestionEntries(this.subjectId, chapterFilter);
     }
     if (mode === 'saved') {
-      return this.dataManager.getSavedQuestionEntries(this.subjectId, chapterFilter);
+      const savedFilter = this.savedChapterFilter === 'all' ? null : this.savedChapterFilter;
+      return this.dataManager.getSavedQuestionEntries(this.subjectId, savedFilter);
     }
     if (mode === 'unanswered') {
       return this.dataManager.getSkippedQuestionEntries(this.subjectId, chapterFilter);
@@ -194,8 +199,11 @@ export class RandomPracticeEngine {
         return false;
       }
       const cachedIds = new Set(cached.queue.map((e) => e.question?.id));
-      const hasNewItems = freshEntries.some((e) => !cachedIds.has(e.question?.id));
-      if (hasNewItems) {
+      const freshIds = new Set(freshEntries.map((e) => e.question?.id));
+      const hasDiff =
+        cachedIds.size !== freshIds.size ||
+        freshEntries.some((e) => !cachedIds.has(e.question?.id));
+      if (hasDiff) {
         return false;
       }
     }
@@ -244,6 +252,7 @@ export class RandomPracticeEngine {
 
     if (subjectChanged) {
       this.eenSectionFilter = 'ALL';
+      this.savedChapterFilter = 'all';
     }
 
     if (!reshuffle && !subjectChanged && !chapterChanged && this.queue.length > 0) {
@@ -299,6 +308,7 @@ export class RandomPracticeEngine {
       this.chapterId = chapterId;
     }
     this.mode = 'saved';
+    this.savedChapterFilter = 'all';
     if (this.tryRestoreCachedSession()) {
       this.render();
       if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
@@ -401,7 +411,7 @@ export class RandomPracticeEngine {
     if (quizBadge) quizBadge.textContent = wrongCount;
 
     const savedCount = String(
-      this.dataManager.getSavedQuestionEntries(subjectId, chFilter).length
+      this.dataManager.getSavedQuestionEntries(subjectId, null).length
     );
     const rndSavedBadge = document.getElementById('rnd-saved-badge');
     if (rndSavedBadge) rndSavedBadge.textContent = savedCount;
@@ -522,9 +532,10 @@ export class RandomPracticeEngine {
         question: shuffleQuestionOptions(entry.question),
       }));
     } else if (this.mode === 'saved') {
+      const savedFilter = this.savedChapterFilter === 'all' ? null : this.savedChapterFilter;
       const savedEntries = this.dataManager.getSavedQuestionEntries(
         this.subjectId,
-        chapterFilter
+        savedFilter
       );
       this.queue = fisherYatesShuffle(savedEntries).map((entry) => ({
         ...entry,
@@ -607,7 +618,7 @@ export class RandomPracticeEngine {
     ).length;
     const savedCount = this.dataManager.getSavedQuestionEntries(
       this.subjectId,
-      chapterFilter
+      null
     ).length;
     const unansweredCount = this.dataManager.getSkippedQuestionEntries(
       this.subjectId,
@@ -619,6 +630,16 @@ export class RandomPracticeEngine {
     const isUnanswered = this.mode === 'unanswered';
     const isPracticeRandom = isPractice && this.practiceStyle === 'random';
     const isPracticeClassic = isPractice && this.practiceStyle === 'classic';
+
+    const subjectObj = this.dataManager.getSubject(this.subjectId);
+    const regularChapters = subjectObj?.chapters || [];
+    if (
+      isSaved &&
+      this.savedChapterFilter !== 'all' &&
+      !regularChapters.some((ch) => ch.id === this.savedChapterFilter)
+    ) {
+      this.savedChapterFilter = 'all';
+    }
 
     const isRegularChapter = !this.dataManager.isVirtualChapter(this.chapterId);
     const activeChapter = isRegularChapter
@@ -649,6 +670,32 @@ export class RandomPracticeEngine {
         </div>
 
         ${
+          isSaved
+            ? `
+              <label class="rnd-control-item rnd-saved-filter-item">
+                <span class="muted-label">${t('savedChapterFilterLabel')}:</span>
+                <select id="rnd-saved-chapter-select" class="input-select rnd-saved-chapter-select">
+                  <option value="all" ${this.savedChapterFilter === 'all' ? 'selected' : ''}>
+                    ${this.escapeHtml(t('savedAllChapters', { n: savedCount }))}
+                  </option>
+                  ${regularChapters
+                    .map((ch) => {
+                      const chSavedCount = this.dataManager.getSavedQuestionEntries(
+                        this.subjectId,
+                        ch.id
+                      ).length;
+                      return `<option value="${this.escapeHtml(ch.id)}" ${
+                        this.savedChapterFilter === ch.id ? 'selected' : ''
+                      }>${this.escapeHtml(loc(ch, 'title'))} (${chSavedCount})</option>`;
+                    })
+                    .join('')}
+                </select>
+              </label>
+            `
+            : ''
+        }
+
+        ${
           isPractice
             ? `
               <div class="practice-style-pills" role="group" aria-label="Practice style">
@@ -659,6 +706,32 @@ export class RandomPracticeEngine {
                   ☰ ${t('practiceModeClassic')}
                 </button>
               </div>
+            `
+            : ''
+        }
+
+        ${
+          isSaved
+            ? `
+              <label class="rnd-control-item rnd-saved-filter-item">
+                <span class="muted-label">${t('savedChapterFilterLabel')}:</span>
+                <select id="rnd-saved-chapter-select" class="input-select rnd-saved-chapter-select">
+                  <option value="all" ${this.savedChapterFilter === 'all' ? 'selected' : ''}>
+                    ${this.escapeHtml(t('savedAllChapters', { n: savedCount }))}
+                  </option>
+                  ${regularChapters
+                    .map((ch) => {
+                      const chSavedCount = this.dataManager.getSavedQuestionEntries(
+                        this.subjectId,
+                        ch.id
+                      ).length;
+                      return `<option value="${this.escapeHtml(ch.id)}" ${
+                        this.savedChapterFilter === ch.id ? 'selected' : ''
+                      }>${this.escapeHtml(loc(ch, 'title'))} (${chSavedCount})</option>`;
+                    })
+                    .join('')}
+                </select>
+              </label>
             `
             : ''
         }
@@ -736,6 +809,14 @@ export class RandomPracticeEngine {
     document.getElementById('rnd-mode-unanswered').addEventListener('click', () => {
       if (this.mode !== 'unanswered') this.setMode('unanswered');
     });
+
+    const savedChapterSelect = document.getElementById('rnd-saved-chapter-select');
+    if (savedChapterSelect) {
+      savedChapterSelect.addEventListener('change', (e) => {
+        this.savedChapterFilter = e.target.value || 'all';
+        this.generateNewSet();
+      });
+    }
 
     const styleRandomBtn = document.getElementById('rnd-style-random');
     if (styleRandomBtn) {
@@ -1014,9 +1095,10 @@ export class RandomPracticeEngine {
         }));
       }
     } else if (this.mode === 'saved' && this.queue.length === 0) {
+      const savedFilter = this.savedChapterFilter === 'all' ? null : this.savedChapterFilter;
       const freshSaved = this.dataManager.getSavedQuestionEntries(
         this.subjectId,
-        chapterFilter
+        savedFilter
       );
       if (freshSaved.length > 0) {
         this.queue = fisherYatesShuffle(freshSaved).map((entry) => ({
@@ -1052,10 +1134,12 @@ export class RandomPracticeEngine {
           </div>
         `;
       } else if (this.mode === 'saved') {
+        const emptySavedDesc =
+          this.savedChapterFilter !== 'all' ? t('noSavedInFilterDesc') : t('noSavedDesc');
         this.stageEl.innerHTML = `
           <div class="empty-state">
             <h3>${t('noSavedTitle')}</h3>
-            <p>${isSummary ? t('noSavedDesc') : t('noSavedChapterDesc')}</p>
+            <p>${emptySavedDesc}</p>
             <button id="rnd-btn-back-practice" class="btn btn-primary" style="margin-top:12px">
               ${t('goToChapterQuiz')}
             </button>
