@@ -152,7 +152,7 @@
           "id": "een-1-q1",
           "section": "A1",
           "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary] In an AC circuit, the combined opposition to current flow due to both resistance and reactance is called:",
+          "prompt": "In an AC circuit, the combined opposition to current flow due to both resistance and reactance is called:",
           "options": [
             "Impedance",
             "Conductance",
@@ -170,14 +170,14 @@
           ],
           "explanation": "Impedance ($Z = R + jX$) represents the total opposition to AC current combining resistance and reactance.",
           "explanation_vi": "Impedance (Trở kháng, $Z = R + jX$) là tổng trở cản trở dòng AC gồm cả điện trở và điện kháng.",
-          "prompt_vi": "[A1 — Từ vựng Kỹ thuật] Trong mạch xoay chiều AC, tổng sự cản trở dòng điện kết hợp cả điện trở (resistance) và điện kháng (reactance) được gọi là gì?",
+          "prompt_vi": "Trong mạch xoay chiều AC, tổng sự cản trở dòng điện kết hợp cả điện trở (resistance) và điện kháng (reactance) được gọi là gì?",
           "source": "Session 1-3 · Core Circuit Vocabulary"
         },
         {
           "id": "een-1-q2",
           "section": "A2",
           "type": "mcq",
-          "prompt": "[A2 — Technical Reading] \"The buck converter operates at $92\\%$ efficiency, provided that the load current is at least $200\\text{ mA}$ and at most $2.0\\text{ A}$.\" When is $92\\%$ efficiency guaranteed?",
+          "prompt": "\"The buck converter operates at $92\\%$ efficiency, provided that the load current is at least $200\\text{ mA}$ and at most $2.0\\text{ A}$.\" When is $92\\%$ efficiency guaranteed?",
           "options": [
             "When $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$",
             "When $I_{\\text{load}} < 200\\text{ mA}$",
@@ -195,14 +195,14 @@
           ],
           "explanation": "'Provided that' introduces a mandatory operating window: $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$.",
           "explanation_vi": "'Provided that' đặt ra vùng làm việc bắt buộc: $200\\text{ mA} \\le I_{\\text{load}} \\le 2.0\\text{ A}$.",
-          "prompt_vi": "[A2 — Đọc hiểu Kỹ thuật] \"The buck converter operates at $92\\%$ efficiency, provided that the load current is at least $200\\text{ mA}$ and at most $2.0\\text{ A}$.\" Hiệu suất $92\\%$ được đảm bảo khi nào?",
+          "prompt_vi": "\"The buck converter operates at $92\\%$ efficiency, provided that the load current is at least $200\\text{ mA}$ and at most $2.0\\text{ A}$.\" Hiệu suất $92\\%$ được đảm bảo khi nào?",
           "source": "Session 1-3 · Specification Conditions"
         },
         {
           "id": "een-1-q3",
           "section": "A3",
           "type": "mcq",
-          "prompt": "[A3 — Datasheet & Spec] A circuit protection note states: \"The relay shall disconnect the load only if the bus voltage drops below $10.5\\text{ V}$.\" What does 'shall' signify in engineering specifications?",
+          "prompt": "A circuit protection note states: \"The relay shall disconnect the load only if the bus voltage drops below $10.5\\text{ V}$.\" What does 'shall' signify in engineering specifications?",
           "options": [
             "A mandatory requirement",
             "An optional recommendation",
@@ -220,14 +220,14 @@
           ],
           "explanation": "In engineering standards and datasheets, 'shall' indicates a binding, mandatory requirement.",
           "explanation_vi": "Trong tiêu chuẩn kỹ thuật và Datasheet, 'shall' luôn biểu thị yêu cầu bắt buộc (Mandatory Requirement).",
-          "prompt_vi": "[A3 — Datasheet & Thông số] Ghi chú bảo vệ mạch viết: \"The relay shall disconnect the load only if the bus voltage drops below $10.5\\text{ V}$.\" Từ 'shall' trong thông số kỹ thuật mang ý nghĩa gì?",
+          "prompt_vi": "Ghi chú bảo vệ mạch viết: \"The relay shall disconnect the load only if the bus voltage drops below $10.5\\text{ V}$.\" Từ 'shall' trong thông số kỹ thuật mang ý nghĩa gì?",
           "source": "Session 1-3 · IEEE/IEC Spec Language"
         },
         {
           "id": "een-1-q4",
           "section": "A4",
           "type": "mcq",
-          "prompt": "[A4 — Technical Communication] Which sentence best follows formal, objective engineering style?",
+          "prompt": "Which sentence best follows formal, objective engineering style?",
           "options": [
             "Excessive current is limited by a $220\\,\\Omega$ series resistor.",
             "We put a $220\\,\\Omega$ resistor in series so it won't fry the LED.",
@@ -245,14 +245,14 @@
           ],
           "explanation": "Formal technical communication uses objective passive voice, precise terminology, and exact values with units.",
           "explanation_vi": "Câu A dùng thể bị động khách quan, thuật ngữ chính xác và ghi rõ giá trị kèm đơn vị ($220\\,\\Omega$).",
-          "prompt_vi": "[A4 — Giao tiếp Kỹ thuật] Câu nào sau đây tuân thủ đúng nhất văn phong kỹ thuật trang trọng và khách quan?",
+          "prompt_vi": "Câu nào sau đây tuân thủ đúng nhất văn phong kỹ thuật trang trọng và khách quan?",
           "source": "Session 1-3 · Formal Engineering Style"
         },
         {
           "id": "een-1-q5",
           "section": "A1",
           "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary] A ______ is a device that detects or measures a physical quantity (such as temperature or pressure) and converts it into an electrical signal that an electronic system can process.",
+          "prompt": "A ______ is a device that detects or measures a physical quantity (such as temperature or pressure) and converts it into an electrical signal that an electronic system can process.",
           "options": [
             "sensor",
             "actuator",
@@ -270,14 +270,14 @@
           ],
           "explanation": "A sensor detects a physical quantity and converts it into an electrical signal; an actuator performs the reverse conversion.",
           "explanation_vi": "Định nghĩa chuẩn trong Session 3: Sensor (cảm biến) thu nhận đại lượng vật lý và chuyển đổi thành tín hiệu điện, ngược lại với Actuator (cơ cấu chấp hành).",
-          "prompt_vi": "[A1 — Từ vựng Kỹ thuật] Một ______ là thiết bị phát hiện hoặc đo một đại lượng vật lý (như nhiệt độ hay áp suất) và chuyển đổi nó thành tín hiệu điện để hệ thống điện tử xử lý.",
+          "prompt_vi": "Một ______ là thiết bị phát hiện hoặc đo một đại lượng vật lý (như nhiệt độ hay áp suất) và chuyển đổi nó thành tín hiệu điện để hệ thống điện tử xử lý.",
           "source": "Solution Session 3 · Mini-Lecture 1"
         },
         {
           "id": "een-1-q6",
           "section": "A2",
           "type": "mcq",
-          "prompt": "[A2 — Technical Reading & Signal Words] Read the technical statement: \"Analog signals vary continuously. In contrast, digital signals use discrete values.\" What is the function of the signal phrase \"In contrast\"?",
+          "prompt": "Read the technical statement: \"Analog signals vary continuously. In contrast, digital signals use discrete values.\" What is the function of the signal phrase \"In contrast\"?",
           "options": [
             "It introduces a comparison between two different technical concepts.",
             "It introduces a final result or conclusion.",
@@ -295,7 +295,7 @@
           ],
           "explanation": "\"In contrast\" is a contrast/comparison signal phrase used to highlight differences between analog (continuous) and digital (discrete) signals.",
           "explanation_vi": "Cụm từ nối 'In contrast' dùng để đối chiếu hai khái niệm kỹ thuật khác nhau (tín hiệu tương tự liên tục vs. tín hiệu số rời rạc), còn 'Therefore' mới chỉ kết quả/kết luận.",
-          "prompt_vi": "[A2 — Đọc hiểu & Từ nối] Đọc câu kỹ thuật: \"Analog signals vary continuously. In contrast, digital signals use discrete values.\" Chức năng của cụm từ tín hiệu \"In contrast\" là gì?",
+          "prompt_vi": "Đọc câu kỹ thuật: \"Analog signals vary continuously. In contrast, digital signals use discrete values.\" Chức năng của cụm từ tín hiệu \"In contrast\" là gì?",
           "source": "Solution Session 3 · Signal Word Activity"
         },
         {
@@ -303,8 +303,8 @@
           "section": "A1",
           "type": "mcq",
           "source": "Solution Session 2 · Match Problem to Discipline",
-          "prompt": "[A1 — ECE Disciplines] According to the ECE discipline mapping in Session 2, which engineering problems correspond to 'Communications', 'Control', and 'Embedded systems', respectively?",
-          "prompt_vi": "[A1 — Phân ngành ECE] Theo bảng ghép bài toán với phân ngành ECE trong Solution Session 2, ba bài toán nào lần lượt tương ứng với 'Communications', 'Control' và 'Embedded systems'?",
+          "prompt": "According to the ECE discipline mapping in Session 2, which engineering problems correspond to 'Communications', 'Control', and 'Embedded systems', respectively?",
+          "prompt_vi": "Theo bảng ghép bài toán với phân ngành ECE trong Solution Session 2, ba bài toán nào lần lượt tương ứng với 'Communications', 'Control' và 'Embedded systems'?",
           "options": [
             "Video transmission; Motor speed control; Automatic irrigation",
             "Solar farm; Sensor amplifier; Video transmission",
@@ -328,8 +328,8 @@
           "section": "A1",
           "type": "mcq",
           "source": "Solution Session 1 · Engineering English Skills",
-          "prompt": "[A1 — Engineering English Skills] In Session 1's skill-matching table, which English skills are primarily required for (1) 'Reading a datasheet' and (2) 'Checking an AI answer'?",
-          "prompt_vi": "[A1 — Kỹ năng Tiếng Anh Kỹ thuật] Trong bảng ghép tình huống ở Solution Session 1, hai kỹ năng tiếng Anh tương ứng với (1) 'Reading a datasheet' và (2) 'Checking an AI answer' là gì?",
+          "prompt": "In Session 1's skill-matching table, which English skills are primarily required for (1) 'Reading a datasheet' and (2) 'Checking an AI answer'?",
+          "prompt_vi": "Trong bảng ghép tình huống ở Solution Session 1, hai kỹ năng tiếng Anh tương ứng với (1) 'Reading a datasheet' và (2) 'Checking an AI answer' là gì?",
           "options": [
             "(1) Information extraction; (2) Technical verification",
             "(1) Presentation; (2) Listening + note-taking",
@@ -353,8 +353,8 @@
           "section": "A2",
           "type": "mcq",
           "source": "Solution Session 3 · Main Idea vs Detail",
-          "prompt": "[A2 — Main Idea vs. Detail] Consider three statements from the Session 3 mini-lecture on sensors:\n(A) Sensors can measure temperature, pressure, light, and motion.\n(B) Sensors connect the physical world to electronic systems.\n(C) A temperature sensor can be used in a smart thermostat.\nWhich statement expresses the MAIN IDEA?",
-          "prompt_vi": "[A2 — Ý chính vs. Chi tiết] Xét 3 phát biểu từ bài giảng ngắn Session 3 về cảm biến:\n(A) Sensors can measure temperature, pressure, light, and motion.\n(B) Sensors connect the physical world to electronic systems.\n(C) A temperature sensor can be used in a smart thermostat.\nPhát biểu nào là Ý CHÍNH (Main Idea)?",
+          "prompt": "Consider three statements from the Session 3 mini-lecture on sensors:\n(A) Sensors can measure temperature, pressure, light, and motion.\n(B) Sensors connect the physical world to electronic systems.\n(C) A temperature sensor can be used in a smart thermostat.\nWhich statement expresses the MAIN IDEA?",
+          "prompt_vi": "Xét 3 phát biểu từ bài giảng ngắn Session 3 về cảm biến:\n(A) Sensors can measure temperature, pressure, light, and motion.\n(B) Sensors connect the physical world to electronic systems.\n(C) A temperature sensor can be used in a smart thermostat.\nPhát biểu nào là Ý CHÍNH (Main Idea)?",
           "options": [
             "Statement B — because it states the overarching role of sensors, whereas A and C are supporting details/examples.",
             "Statement A — because it lists the highest number of physical quantities.",
@@ -378,8 +378,8 @@
           "section": "A2",
           "type": "mcq",
           "source": "Solution Session 3 · Signal Word Activity",
-          "prompt": "[A2 — Signal Words] Read the sentence: \"The sensor detects temperature changes. Therefore, the system can respond automatically.\" What logical function does the signal word 'Therefore' serve?",
-          "prompt_vi": "[A2 — Từ tín hiệu] Đọc câu: \"The sensor detects temperature changes. Therefore, the system can respond automatically.\" Từ tín hiệu 'Therefore' thực hiện chức năng logic nào?",
+          "prompt": "Read the sentence: \"The sensor detects temperature changes. Therefore, the system can respond automatically.\" What logical function does the signal word 'Therefore' serve?",
+          "prompt_vi": "Đọc câu: \"The sensor detects temperature changes. Therefore, the system can respond automatically.\" Từ tín hiệu 'Therefore' thực hiện chức năng logic nào?",
           "options": [
             "It introduces a logical result or conclusion.",
             "It contrasts two opposite technical concepts.",
@@ -403,8 +403,8 @@
           "section": "A4",
           "type": "mcq",
           "source": "Solution Session 1 · Communication Challenge",
-          "prompt": "[A4 — Clarifying Technical Requirements] An instructor gives an ambiguous instruction: \"Write a short report about a sensor and submit it next week.\" Which set of clarifying questions best reflects engineering communication practice from Session 1?",
-          "prompt_vi": "[A4 — Làm rõ Yêu cầu Kỹ thuật] Giảng viên giao yêu cầu mơ hồ: \"Write a short report about a sensor and submit it next week.\" Bộ câu hỏi làm rõ nào phản ánh đúng nhất kỹ năng giao tiếp kỹ thuật ở Session 1?",
+          "prompt": "An instructor gives an ambiguous instruction: \"Write a short report about a sensor and submit it next week.\" Which set of clarifying questions best reflects engineering communication practice from Session 1?",
+          "prompt_vi": "Giảng viên giao yêu cầu mơ hồ: \"Write a short report about a sensor and submit it next week.\" Bộ câu hỏi làm rõ nào phản ánh đúng nhất kỹ năng giao tiếp kỹ thuật ở Session 1?",
           "options": [
             "Which sensor, required length/sections, format, datasheet/source rules, AI policy, exact deadline, and grading rubric?",
             "Only ask whether the report needs a colorful cover page.",
@@ -428,8 +428,8 @@
           "section": "A5",
           "type": "mcq",
           "source": "Solution Session 1 · Part F (AI Limitations)",
-          "prompt": "[A5 — AI Literacy] According to Session 1 (Part F), which of the following is a documented risk when relying uncritically on AI in engineering studies?",
-          "prompt_vi": "[A5 — AI & Kiểm chứng] Theo Solution Session 1 (Phần F), đâu là rủi ro có thật khi tin tưởng mù quáng vào AI trong học tập ngành kỹ thuật?",
+          "prompt": "According to Session 1 (Part F), which of the following is a documented risk when relying uncritically on AI in engineering studies?",
+          "prompt_vi": "Theo Solution Session 1 (Phần F), đâu là rủi ro có thật khi tin tưởng mù quáng vào AI trong học tập ngành kỹ thuật?",
           "options": [
             "AI can produce incorrect units, fabricated references, wrong calculations, or nonexistent component specifications.",
             "AI can only translate vocabulary and never makes numerical or conceptual mistakes.",
@@ -453,8 +453,8 @@
           "section": "A5",
           "type": "mcq",
           "source": "Solution Session 1 · Part G (AI Use Policy)",
-          "prompt": "[A5 — Academic Integrity & AI Use] Under the Session 1 (Part G) classification ('Acceptable' / 'Acceptable with disclosure' / 'Not acceptable'), how should submitting an AI-written lab report as your own independent work without verification or attribution be classified?",
-          "prompt_vi": "[A5 — Liêm chính Học thuật & Dùng AI] Theo phân loại 3 mức của Session 1 Phần G ('Acceptable' / 'Acceptable with disclosure' / 'Not acceptable'), việc nộp báo cáo thí nghiệm do AI viết như bài làm độc lập của mình mà không kiểm chứng hay khai báo thuộc nhóm nào?",
+          "prompt": "Under the Session 1 (Part G) classification ('Acceptable' / 'Acceptable with disclosure' / 'Not acceptable'), how should submitting an AI-written lab report as your own independent work without verification or attribution be classified?",
+          "prompt_vi": "Theo phân loại 3 mức của Session 1 Phần G ('Acceptable' / 'Acceptable with disclosure' / 'Not acceptable'), việc nộp báo cáo thí nghiệm do AI viết như bài làm độc lập của mình mà không kiểm chứng hay khai báo thuộc nhóm nào?",
           "options": [
             "Not acceptable",
             "Acceptable without disclosure",
@@ -478,8 +478,8 @@
           "section": "A5",
           "type": "mcq",
           "source": "Solution Session 2 · AI Verification Task",
-          "prompt": "[A5 — AI Verification] An AI tool outputs the simplified statement: \"Bandwidth is simply the speed of a communication system.\" According to Session 2, how should an ECE student evaluate this claim?",
-          "prompt_vi": "[A5 — Kiểm chứng AI] Một công cụ AI viết câu giải thích đơn giản: \"Bandwidth is simply the speed of a communication system.\" Theo Solution Session 2, sinh viên ECE cần đánh giá nhận định này thế nào?",
+          "prompt": "An AI tool outputs the simplified statement: \"Bandwidth is simply the speed of a communication system.\" According to Session 2, how should an ECE student evaluate this claim?",
+          "prompt_vi": "Một công cụ AI viết câu giải thích đơn giản: \"Bandwidth is simply the speed of a communication system.\" Theo Solution Session 2, sinh viên ECE cần đánh giá nhận định này thế nào?",
           "options": [
             "Inaccurate — bandwidth (width of a frequency range in Hz) and data rate (bit/s) are related, but they are not the same concept.",
             "Completely correct — bandwidth and data rate are exact synonyms in electrical engineering.",
@@ -503,8 +503,8 @@
           "section": "A5",
           "type": "essay",
           "source": "Solution Session 2 · Part C (AI Evaluation)",
-          "prompt": "[Part C — AI Evaluation Self-Check] Evaluate the following AI-generated statement from Session 2:\n\"Bandwidth is simply the speed of a communication system.\"\n1) State whether the statement is technically accurate.\n2) Explain the conceptual error (distinguishing units and definitions).\n3) Rewrite the statement accurately in 2–3 formal engineering sentences.",
-          "prompt_vi": "[Phần C — Tự luận Kiểm chứng AI (Tự chấm)] Đánh giá phát biểu do AI tạo ra từ Session 2:\n\"Bandwidth is simply the speed of a communication system.\"\n1) Khẳng định phát biểu đúng hay sai về mặt kỹ thuật.\n2) Giải thích lỗi sai khái niệm (phân biệt rõ định nghĩa và đơn vị đo).\n3) Viết lại chính xác thành 2–3 câu tiếng Anh kỹ thuật chuẩn.",
+          "prompt": "Evaluate the following AI-generated statement from Session 2:\n\"Bandwidth is simply the speed of a communication system.\"\n1) State whether the statement is technically accurate.\n2) Explain the conceptual error (distinguishing units and definitions).\n3) Rewrite the statement accurately in 2–3 formal engineering sentences.",
+          "prompt_vi": "Đánh giá phát biểu do AI tạo ra từ Session 2:\n\"Bandwidth is simply the speed of a communication system.\"\n1) Khẳng định phát biểu đúng hay sai về mặt kỹ thuật.\n2) Giải thích lỗi sai khái niệm (phân biệt rõ định nghĩa và đơn vị đo).\n3) Viết lại chính xác thành 2–3 câu tiếng Anh kỹ thuật chuẩn.",
           "answerText": "No — Bandwidth (frequency range width, Hz) and data rate (bits per second, bit/s) are related but distinct concepts.",
           "hints": [
             "State clearly: 'No, this statement is inaccurate because it oversimplifies a key distinction.'",
@@ -669,7 +669,7 @@
           "id": "een-4-q1",
           "section": "A1",
           "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary] Which microcontroller mechanism pauses normal program execution to handle an urgent external hardware signal?",
+          "prompt": "Which microcontroller mechanism pauses normal program execution to handle an urgent external hardware signal?",
           "options": [
             "Hardware Interrupt",
             "Pull-down Resistor",
@@ -687,14 +687,14 @@
           ],
           "explanation": "A hardware interrupt immediately suspends the main loop to execute an Interrupt Service Routine (ISR).",
           "explanation_vi": "Hardware Interrupt (Ngắt phần cứng) tạm dừng vòng lặp chính ngay lập tức để chạy trình phục vụ ngắt (ISR).",
-          "prompt_vi": "[A1 — Từ vựng Kỹ thuật] Cơ chế nào của vi điều khiển tạm dừng luồng chương trình chính để xử lý ngay một tín hiệu phần cứng khẩn cấp từ bên ngoài?",
+          "prompt_vi": "Cơ chế nào của vi điều khiển tạm dừng luồng chương trình chính để xử lý ngay một tín hiệu phần cứng khẩn cấp từ bên ngoài?",
           "source": "Session 4 · MCU Peripherals"
         },
         {
           "id": "een-4-q2",
           "section": "A2",
           "type": "mcq",
-          "prompt": "[A2 — Technical Reading] Which sentence accurately paraphrases: \"The microcontroller enters sleep mode only if no UART bytes are received for at least 5 seconds\"?",
+          "prompt": "Which sentence accurately paraphrases: \"The microcontroller enters sleep mode only if no UART bytes are received for at least 5 seconds\"?",
           "options": [
             "A minimum 5-second idle period on the UART line is a necessary condition for the MCU to enter sleep mode.",
             "The MCU enters sleep mode every 5 seconds regardless of UART activity.",
@@ -712,14 +712,14 @@
           ],
           "explanation": "Accurate technical paraphrasing preserves both the logical qualifier ('only if' = necessary condition) and the numeric bound ('at least 5 s' = minimum 5 s).",
           "explanation_vi": "Câu A giữ nguyên hoàn hảo cả logic điều kiện cần ('only if') và cận dưới thời gian ('at least 5 s' = minimum 5 s).",
-          "prompt_vi": "[A2 — Đọc hiểu Kỹ thuật] Câu nào diễn giải lại (paraphrase) chính xác nhất: \"The microcontroller enters sleep mode only if no UART bytes are received for at least 5 seconds\"?",
+          "prompt_vi": "Câu nào diễn giải lại (paraphrase) chính xác nhất: \"The microcontroller enters sleep mode only if no UART bytes are received for at least 5 seconds\"?",
           "source": "Session 4 · Part 5 Paraphrasing"
         },
         {
           "id": "een-4-q3",
           "section": "A3",
           "type": "mcq",
-          "prompt": "[A3 — Datasheet & Spec] A 10-bit ADC uses a $3.3\\text{ V}$ reference. A specification note states: \"Input voltage shall not exceed $V_{\\text{REF}} + 0.3\\text{ V}$.\" What is the absolute maximum allowed input voltage?",
+          "prompt": "A 10-bit ADC uses a $3.3\\text{ V}$ reference. A specification note states: \"Input voltage shall not exceed $V_{\\text{REF}} + 0.3\\text{ V}$.\" What is the absolute maximum allowed input voltage?",
           "options": [
             "$3.6\\text{ V}$",
             "$3.3\\text{ V}$",
@@ -737,14 +737,14 @@
           ],
           "explanation": "$V_{\\max} = 3.3\\text{ V} + 0.3\\text{ V} = 3.6\\text{ V}$.",
           "explanation_vi": "Điện áp ngõ vào tối đa cho phép là $V_{\\max} = 3.3\\text{ V} + 0.3\\text{ V} = 3.6\\text{ V}$.",
-          "prompt_vi": "[A3 — Datasheet & Thông số] Một ADC 10-bit dùng điện áp tham chiếu $3.3\\text{ V}$. Thông số ghi: \"Input voltage shall not exceed $V_{\\text{REF}} + 0.3\\text{ V}$.\" Điện áp ngõ vào tối đa tuyệt đối cho phép là bao nhiêu?",
+          "prompt_vi": "Một ADC 10-bit dùng điện áp tham chiếu $3.3\\text{ V}$. Thông số ghi: \"Input voltage shall not exceed $V_{\\text{REF}} + 0.3\\text{ V}$.\" Điện áp ngõ vào tối đa tuyệt đối cho phép là bao nhiêu?",
           "source": "Session 4 · ADC Input Limits"
         },
         {
           "id": "een-4-q4",
           "section": "A4",
           "type": "mcq",
-          "prompt": "[A4 — Technical Communication] Which rewrite best converts \"The MCU reads the sensor and then turns on the fan\" into formal technical passive voice?",
+          "prompt": "Which rewrite best converts \"The MCU reads the sensor and then turns on the fan\" into formal technical passive voice?",
           "options": [
             "First, the sensor signal is sampled by the MCU; subsequently, the cooling fan is activated.",
             "First, we read the sensor with the MCU and turn the fan on.",
@@ -762,14 +762,14 @@
           ],
           "explanation": "Present Simple Passive ('is sampled', 'is activated') with formal connectors ('First', 'subsequently') is the gold standard for engineering descriptions.",
           "explanation_vi": "Câu A chuẩn văn phong kỹ thuật nhất: dùng bị động hiện tại đơn ('is sampled', 'is activated') cùng từ nối trang trọng ('First', 'subsequently').",
-          "prompt_vi": "[A4 — Giao tiếp Kỹ thuật] Câu viết lại nào chuyển \"The MCU reads the sensor and then turns on the fan\" sang thể bị động kỹ thuật trang trọng tốt nhất?",
+          "prompt_vi": "Câu viết lại nào chuyển \"The MCU reads the sensor and then turns on the fan\" sang thể bị động kỹ thuật trang trọng tốt nhất?",
           "source": "Session 4 · Technical Passive Voice"
         },
         {
           "id": "een-4-q5",
           "section": "A1",
           "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary & Paraphrasing] In technical specifications, the statement \"The cooling fan operates only if the temperature exceeds $40^\\circ\\text{C}$\" means:",
+          "prompt": "In technical specifications, the statement \"The cooling fan operates only if the temperature exceeds $40^\\circ\\text{C}$\" means:",
           "options": [
             "Exceeding $40^\\circ\\text{C}$ is a necessary condition for the fan to operate.",
             "The fan always operates when the temperature is below $40^\\circ\\text{C}$.",
@@ -787,7 +787,7 @@
           ],
           "explanation": "In technical English, 'only if' expresses a necessary condition — the cooling fan cannot operate unless the temperature exceeds $40^\\circ\\text{C}$.",
           "explanation_vi": "Trong tiếng Anh kỹ thuật (Session 4), cụm 'only if' biểu thị điều kiện cần (necessary condition) — quạt không thể chạy nếu nhiệt độ chưa vượt $40^\\circ\\text{C}$.",
-          "prompt_vi": "[A1 — Từ khóa Điều kiện] Trong thông số kỹ thuật, phát biểu \"The cooling fan operates only if the temperature exceeds $40^\\circ\\text{C}$\" có nghĩa là gì?",
+          "prompt_vi": "Trong thông số kỹ thuật, phát biểu \"The cooling fan operates only if the temperature exceeds $40^\\circ\\text{C}$\" có nghĩa là gì?",
           "source": "Session 4 · Part 5 Special Qualifiers"
         },
         {
@@ -795,8 +795,8 @@
           "section": "A1",
           "type": "mcq",
           "source": "Session 4 · Activity 1 (Homonyms in Context)",
-          "prompt": "[A1 — Technical Meaning in Context] In the sentence \"The sensor is connected to a common ground, and the circuit draws power from a battery,\" what do the engineering terms 'ground' and 'draws power' mean?",
-          "prompt_vi": "[A1 — Nghĩa Kỹ thuật trong Ngữ cảnh] Trong câu \"The sensor is connected to a common ground, and the circuit draws power from a battery\", hai thuật ngữ 'ground' và 'draws power' có nghĩa là gì?",
+          "prompt": "In the sentence \"The sensor is connected to a common ground, and the circuit draws power from a battery,\" what do the engineering terms 'ground' and 'draws power' mean?",
+          "prompt_vi": "Trong câu \"The sensor is connected to a common ground, and the circuit draws power from a battery\", hai thuật ngữ 'ground' và 'draws power' có nghĩa là gì?",
           "options": [
             "'Ground' is a shared $0\\text{ V}$ electrical reference node; 'draws power' means the circuit consumes/takes electrical power from the battery.",
             "'Ground' means placing the PCB on soil; 'draws power' means sketching a circuit diagram.",
@@ -820,8 +820,8 @@
           "section": "A2",
           "type": "mcq",
           "source": "Session 4 · Part 2 (Skimming vs. Scanning)",
-          "prompt": "[A2 — Reading Strategies] You open a 40-page microcontroller textbook chapter to quickly find the exact operating temperature range and the number of I/O pins without reading every sentence. Which reading strategy are you using?",
-          "prompt_vi": "[A2 — Chiến lược Đọc hiểu] Bạn mở một chương sách 40 trang về vi điều khiển để tìm nhanh dải nhiệt độ làm việc và số chân I/O mà không đọc từng câu. Bạn đang dùng chiến lược đọc nào?",
+          "prompt": "You open a 40-page microcontroller textbook chapter to quickly find the exact operating temperature range and the number of I/O pins without reading every sentence. Which reading strategy are you using?",
+          "prompt_vi": "Bạn mở một chương sách 40 trang về vi điều khiển để tìm nhanh dải nhiệt độ làm việc và số chân I/O mà không đọc từng câu. Bạn đang dùng chiến lược đọc nào?",
           "options": [
             "Scanning — searching fast and selectively for targeted values, keywords, and specifications.",
             "Skimming — reading titles and first sentences to grasp only the general topic.",
@@ -843,8 +843,8 @@
           "section": "A2",
           "type": "mcq",
           "source": "Session 4 · Activity 2 (Sentence Classification)",
-          "prompt": "[A2 — Text Classification] Classify the following two technical sentences from Session 4 Activity 2:\n(1) \"Assume that the sensor has been properly calibrated.\"\n(2) \"A higher measurement resolution does not necessarily imply greater accuracy.\"",
-          "prompt_vi": "[A2 — Phân loại Câu Kỹ thuật] Phân loại 2 câu sau trong Activity 2 (Session 4):\n(1) \"Assume that the sensor has been properly calibrated.\"\n(2) \"A higher measurement resolution does not necessarily imply greater accuracy.\"",
+          "prompt": "Classify the following two technical sentences from Session 4 Activity 2:\n(1) \"Assume that the sensor has been properly calibrated.\"\n(2) \"A higher measurement resolution does not necessarily imply greater accuracy.\"",
+          "prompt_vi": "Phân loại 2 câu sau trong Activity 2 (Session 4):\n(1) \"Assume that the sensor has been properly calibrated.\"\n(2) \"A higher measurement resolution does not necessarily imply greater accuracy.\"",
           "options": [
             "(1) Assumption; (2) Limitation",
             "(1) Definition; (2) Example",
@@ -868,8 +868,8 @@
           "section": "A3",
           "type": "mcq",
           "source": "Session 4 · Part 5 Sample 1 (ADC Quantization)",
-          "prompt": "[A3 — ADC Specifications] According to Session 4 (Sample 1), an ideal $N$-bit ADC with a fixed reference voltage produces $2^N$ quantization levels. How many discrete quantization levels does an ideal $10$-bit ADC provide, and does increasing $N$ automatically guarantee higher accuracy?",
-          "prompt_vi": "[A3 — Thông số ADC] Theo Session 4 (Sample 1), một ADC $N$-bit lý tưởng với điện áp tham chiếu cố định có $2^N$ mức lượng tử hóa. Một ADC $10$-bit lý tưởng có bao nhiêu mức, và tăng $N$ có tự động đảm bảo độ chính xác cao hơn không?",
+          "prompt": "According to Session 4 (Sample 1), an ideal $N$-bit ADC with a fixed reference voltage produces $2^N$ quantization levels. How many discrete quantization levels does an ideal $10$-bit ADC provide, and does increasing $N$ automatically guarantee higher accuracy?",
+          "prompt_vi": "Theo Session 4 (Sample 1), một ADC $N$-bit lý tưởng với điện áp tham chiếu cố định có $2^N$ mức lượng tử hóa. Một ADC $10$-bit lý tưởng có bao nhiêu mức, và tăng $N$ có tự động đảm bảo độ chính xác cao hơn không?",
           "options": [
             "$1024$ levels ($2^{10}$); NO — noise and reference-voltage errors may still limit overall accuracy.",
             "$20$ levels ($2 \\times 10$); YES — more bits always guarantee perfect accuracy.",
@@ -893,8 +893,8 @@
           "section": "A4",
           "type": "mcq",
           "source": "Session 4 · Part 1 (Everyday vs. Technical English)",
-          "prompt": "[A4 — Technical Register] Which sentence is the most precise technical English rewrite of the everyday expression: \"The battery runs out quickly\"?",
-          "prompt_vi": "[A4 — Văn phong Kỹ thuật] Câu nào chuyển đổi chính xác nhất câu đời thường \"The battery runs out quickly\" sang tiếng Anh kỹ thuật (Session 4 Slide 2)?",
+          "prompt": "Which sentence is the most precise technical English rewrite of the everyday expression: \"The battery runs out quickly\"?",
+          "prompt_vi": "Câu nào chuyển đổi chính xác nhất câu đời thường \"The battery runs out quickly\" sang tiếng Anh kỹ thuật (Session 4 Slide 2)?",
           "options": [
             "The battery discharges rapidly under high-load conditions.",
             "The battery dies super fast when you use it a lot.",
@@ -918,8 +918,8 @@
           "section": "A4",
           "type": "mcq",
           "source": "Session 4 · Part 5 (Preserving Meaning in Paraphrasing)",
-          "prompt": "[A4 — Precision Paraphrasing] Original: \"The microcontroller may activate an alarm when the temperature exceeds a predefined threshold.\" Which paraphrase preserves the exact technical meaning?",
-          "prompt_vi": "[A4 — Paraphrase giữ đúng Nghĩa Kỹ thuật] Câu gốc: \"The microcontroller may activate an alarm when the temperature exceeds a predefined threshold.\" Câu viết lại nào giữ nguyên chính xác nghĩa kỹ thuật?",
+          "prompt": "Original: \"The microcontroller may activate an alarm when the temperature exceeds a predefined threshold.\" Which paraphrase preserves the exact technical meaning?",
+          "prompt_vi": "Câu gốc: \"The microcontroller may activate an alarm when the temperature exceeds a predefined threshold.\" Câu viết lại nào giữ nguyên chính xác nghĩa kỹ thuật?",
           "options": [
             "If the temperature rises above a preset limit, the microcontroller can trigger an alarm.",
             "The microcontroller always activates an alarm whenever the temperature increases.",
@@ -943,8 +943,8 @@
           "section": "A5",
           "type": "mcq",
           "source": "Session 4 · Part 6 (Critical Comparison of AI Simplification)",
-          "prompt": "[A5 — AI Verification] An original text states: \"Some temperature sensors produce analog voltages, whereas others provide digital outputs. An ADC may be required... Higher resolution does not necessarily improve overall accuracy.\" A flawed AI summary writes: \"All temperature sensors produce analog voltages, MCUs read them directly, and higher ADC resolution always improves accuracy.\" What is the fundamental flaw demonstrated here?",
-          "prompt_vi": "[A5 — Kiểm chứng AI] Đoạn gốc nói: một số cảm biến là analog, số khác là digital; có thể cần ADC; độ phân giải cao hơn không nhất thiết tăng độ chính xác. Đoạn AI rút gọn sai viết: mọi cảm biến đều là analog, MCU đọc trực tiếp không cần chuyển đổi, và tăng độ phân giải luôn tăng độ chính xác. Bản chất lỗi sai ở đây là gì?",
+          "prompt": "An original text states: \"Some temperature sensors produce analog voltages, whereas others provide digital outputs. An ADC may be required... Higher resolution does not necessarily improve overall accuracy.\" A flawed AI summary writes: \"All temperature sensors produce analog voltages, MCUs read them directly, and higher ADC resolution always improves accuracy.\" What is the fundamental flaw demonstrated here?",
+          "prompt_vi": "Đoạn gốc nói: một số cảm biến là analog, số khác là digital; có thể cần ADC; độ phân giải cao hơn không nhất thiết tăng độ chính xác. Đoạn AI rút gọn sai viết: mọi cảm biến đều là analog, MCU đọc trực tiếp không cần chuyển đổi, và tăng độ phân giải luôn tăng độ chính xác. Bản chất lỗi sai ở đây là gì?",
           "options": [
             "The AI deleted qualifiers ('some', 'may', 'does not necessarily') and introduced false absolute generalizations ('all', 'directly', 'always'), proving fluency does not equal accuracy.",
             "The AI used sentences that were too long for a first-year ECE student.",
@@ -968,8 +968,8 @@
           "section": "A4",
           "type": "essay",
           "source": "Session 4 · Part B (Technical Paraphrasing)",
-          "prompt": "[Part B — Technical Paraphrasing Self-Check] Paraphrase the following two technical statements from Session 4 without losing any conditions, quantifiers, or technical meaning:\n(1) \"When the measured temperature exceeds a predefined threshold, the controller activates an alarm to warn the user.\"\n(2) \"Although increasing ADC resolution allows smaller voltage differences to be distinguished, it does not necessarily improve the overall accuracy of the measurement system.\"",
-          "prompt_vi": "[Phần B — Tự luận Diễn giải Kỹ thuật (Tự chấm)] Viết lại (paraphrase) 2 câu kỹ thuật sau từ Session 4 mà vẫn giữ nguyên vẹn điều kiện, giới hạn và nghĩa kỹ thuật:\n(1) \"When the measured temperature exceeds a predefined threshold, the controller activates an alarm to warn the user.\"\n(2) \"Although increasing ADC resolution allows smaller voltage differences to be distinguished, it does not necessarily improve the overall accuracy of the measurement system.\"",
+          "prompt": "Paraphrase the following two technical statements from Session 4 without losing any conditions, quantifiers, or technical meaning:\n(1) \"When the measured temperature exceeds a predefined threshold, the controller activates an alarm to warn the user.\"\n(2) \"Although increasing ADC resolution allows smaller voltage differences to be distinguished, it does not necessarily improve the overall accuracy of the measurement system.\"",
+          "prompt_vi": "Viết lại (paraphrase) 2 câu kỹ thuật sau từ Session 4 mà vẫn giữ nguyên vẹn điều kiện, giới hạn và nghĩa kỹ thuật:\n(1) \"When the measured temperature exceeds a predefined threshold, the controller activates an alarm to warn the user.\"\n(2) \"Although increasing ADC resolution allows smaller voltage differences to be distinguished, it does not necessarily improve the overall accuracy of the measurement system.\"",
           "answerText": "Divide complex sentences / change structure while preserving 'predefined threshold', 'allows', and 'does not necessarily'.",
           "hints": [
             "For (1), you can split into two clear sentences (Technique C, Slide 15) using 'preset limit' and 'alerts the user'.",
@@ -987,8 +987,8 @@
           "section": "A5",
           "type": "essay",
           "source": "Session 4 · Part C (AI Evaluation — ADC & Sensors)",
-          "prompt": "[Part C — AI Evaluation Self-Check] Compare the original paragraph and the flawed AI-style simplification from Session 4 (Slides 24–25):\n• Original: \"Some temperature sensors produce analog voltages, whereas others provide digital outputs. When an analog sensor is connected to a microcontroller, an ADC may be required to convert its output into digital data. Although increasing ADC resolution allows smaller voltage differences to be distinguished, it does not necessarily improve the overall accuracy of the measurement system.\"\n• Flawed AI Output: \"All temperature sensors produce analog voltages. Microcontrollers can read these voltages directly without conversion. Increasing ADC resolution always makes temperature measurements more accurate.\"\nTask: (1) Complete a Verification Table identifying all 3 errors and disappeared conditions. (2) Rewrite the simplified paragraph accurately.",
-          "prompt_vi": "[Phần C — Tự luận Kiểm chứng AI (Tự chấm)] Đối chiếu đoạn gốc và đoạn AI rút gọn bị lỗi từ Session 4 (Slide 24–25):\n• Đoạn gốc: Một số cảm biến nhiệt độ xuất áp analog, số khác xuất dữ liệu số; khi nối cảm biến analog với MCU có thể cần ADC; tăng độ phân giải ADC cho phép phân biệt bước áp nhỏ hơn nhưng không nhất thiết tăng độ chính xác tổng thể.\n• Đoạn AI lỗi: \"All temperature sensors produce analog voltages. Microcontrollers can read these voltages directly without conversion. Increasing ADC resolution always makes temperature measurements more accurate.\"\nYêu cầu: (1) Lập bảng kiểm lỗi (Verification Table) chỉ ra đủ 3 lỗi sai và các điều kiện bị mất. (2) Viết lại đoạn đơn giản hóa cho chính xác.",
+          "prompt": "Compare the original paragraph and the flawed AI-style simplification from Session 4 (Slides 24–25):\n• Original: \"Some temperature sensors produce analog voltages, whereas others provide digital outputs. When an analog sensor is connected to a microcontroller, an ADC may be required to convert its output into digital data. Although increasing ADC resolution allows smaller voltage differences to be distinguished, it does not necessarily improve the overall accuracy of the measurement system.\"\n• Flawed AI Output: \"All temperature sensors produce analog voltages. Microcontrollers can read these voltages directly without conversion. Increasing ADC resolution always makes temperature measurements more accurate.\"\nTask: (1) Complete a Verification Table identifying all 3 errors and disappeared conditions. (2) Rewrite the simplified paragraph accurately.",
+          "prompt_vi": "Đối chiếu đoạn gốc và đoạn AI rút gọn bị lỗi từ Session 4 (Slide 24–25):\n• Đoạn gốc: Một số cảm biến nhiệt độ xuất áp analog, số khác xuất dữ liệu số; khi nối cảm biến analog với MCU có thể cần ADC; tăng độ phân giải ADC cho phép phân biệt bước áp nhỏ hơn nhưng không nhất thiết tăng độ chính xác tổng thể.\n• Đoạn AI lỗi: \"All temperature sensors produce analog voltages. Microcontrollers can read these voltages directly without conversion. Increasing ADC resolution always makes temperature measurements more accurate.\"\nYêu cầu: (1) Lập bảng kiểm lỗi (Verification Table) chỉ ra đủ 3 lỗi sai và các điều kiện bị mất. (2) Viết lại đoạn đơn giản hóa cho chính xác.",
           "answerText": "3 errors: (1) 'All' ignores digital sensors; (2) MCUs require an ADC for analog voltage; (3) higher resolution does not 'always' improve accuracy.",
           "hints": [
             "Error 1: 'Some... whereas others provide digital outputs' was distorted into 'All... analog'.",
@@ -1168,7 +1168,7 @@
           "id": "een-5-q1",
           "section": "A1",
           "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary] Which datasheet parameter measures the standby current consumed by a voltage regulator under zero-load conditions?",
+          "prompt": "Which datasheet parameter measures the standby current consumed by a voltage regulator under zero-load conditions?",
           "options": [
             "Quiescent Current",
             "Saturation Current",
@@ -1186,14 +1186,14 @@
           ],
           "explanation": "Quiescent current ($I_Q$) is the idle current drawn by the IC itself when no external load current is supplied.",
           "explanation_vi": "Quiescent Current ($I_Q$, dòng tĩnh) là dòng tiêu thụ không tải của chính bản thân IC ổn áp.",
-          "prompt_vi": "[A1 — Từ vựng Datasheet] Thông số datasheet nào đo dòng điện chờ mà bộ ổn áp tiêu thụ ở trạng thái không tải?",
+          "prompt_vi": "Thông số datasheet nào đo dòng điện chờ mà bộ ổn áp tiêu thụ ở trạng thái không tải?",
           "source": "Session 5 · Datasheet Terminology"
         },
         {
           "id": "een-5-q2",
           "section": "A2",
           "type": "mcq",
-          "prompt": "[A2 — Technical Reading] Why do semiconductor datasheets include a warning under 'Absolute Maximum Ratings'?",
+          "prompt": "Why do semiconductor datasheets include a warning under 'Absolute Maximum Ratings'?",
           "options": [
             "Operating continuously at these limits can degrade reliability or permanently damage the device.",
             "These ratings represent the most energy-efficient operating point.",
@@ -1209,14 +1209,14 @@
           ],
           "explanation": "Absolute Maximum Ratings are stress limits; prolonged exposure causes reliability degradation or permanent damage.",
           "explanation_vi": "Absolute Maximum Ratings là ngưỡng chịu đựng cực hạn; vận hành liên tục ở mức này sẽ làm giảm độ tin cậy hoặc hỏng IC vĩnh viễn.",
-          "prompt_vi": "[A2 — Đọc hiểu Datasheet] Tại sao datasheet bán dẫn luôn có cảnh báo ở mục 'Absolute Maximum Ratings'?",
+          "prompt_vi": "Tại sao datasheet bán dẫn luôn có cảnh báo ở mục 'Absolute Maximum Ratings'?",
           "source": "Session 5 · Datasheet Warnings"
         },
         {
           "id": "een-5-q3",
           "section": "A3",
           "type": "mcq",
-          "prompt": "[A3 — Datasheet & Spec] An LDO datasheet lists: Output = $3.3\\text{ V}$, Dropout Voltage (max) = $0.4\\text{ V}$ at $500\\text{ mA}$. What is the minimum input voltage $V_{\\text{IN}}$ needed to guarantee regulation at $500\\text{ mA}$?",
+          "prompt": "An LDO datasheet lists: Output = $3.3\\text{ V}$, Dropout Voltage (max) = $0.4\\text{ V}$ at $500\\text{ mA}$. What is the minimum input voltage $V_{\\text{IN}}$ needed to guarantee regulation at $500\\text{ mA}$?",
           "options": [
             "$3.7\\text{ V}$",
             "$2.9\\text{ V}$",
@@ -1234,14 +1234,14 @@
           ],
           "explanation": "$V_{\\text{IN(min)}} = V_{\\text{OUT}} + V_{\\text{DO}} = 3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$.",
           "explanation_vi": "Điện áp ngõ vào tối thiểu cần thiết là $V_{\\text{IN(min)}} = 3.3\\text{ V} + 0.4\\text{ V} = 3.7\\text{ V}$.",
-          "prompt_vi": "[A3 — Thông số LDO] Một LDO có $V_{\\text{OUT}} = 3.3\\text{ V}$ và Dropout Voltage (max) $= 0.4\\text{ V}$ tại $500\\text{ mA}$. Điện áp ngõ vào tối thiểu $V_{\\text{IN}}$ để đảm bảo ổn áp tại $500\\text{ mA}$ là bao nhiêu?",
+          "prompt_vi": "Một LDO có $V_{\\text{OUT}} = 3.3\\text{ V}$ và Dropout Voltage (max) $= 0.4\\text{ V}$ tại $500\\text{ mA}$. Điện áp ngõ vào tối thiểu $V_{\\text{IN}}$ để đảm bảo ổn áp tại $500\\text{ mA}$ là bao nhiêu?",
           "source": "Session 5 · LDO Datasheet Calculation"
         },
         {
           "id": "een-5-q4",
           "section": "A4",
           "type": "mcq",
-          "prompt": "[A4 — Technical Communication] When summarizing a datasheet table in an engineering report, which statement is most accurate?",
+          "prompt": "When summarizing a datasheet table in an engineering report, which statement is most accurate?",
           "options": [
             "The sensor requires a supply voltage between $2.7\\text{ V}$ and $5.5\\text{ V}$ and draws a typical current of $1.2\\text{ mA}$.",
             "The sensor needs around 3 to 5 volts and uses very little electricity.",
@@ -1259,14 +1259,14 @@
           ],
           "explanation": "Precise reporting retains exact numeric boundaries, qualifier type ('typical'), and explicit SI units.",
           "explanation_vi": "Câu A giữ chính xác khoảng điện áp, nêu rõ loại thông số ('typical') và đầy đủ đơn vị SI.",
-          "prompt_vi": "[A4 — Báo cáo Thông số] Khi tóm tắt bảng datasheet vào báo cáo kỹ thuật, câu nào chính xác nhất?",
+          "prompt_vi": "Khi tóm tắt bảng datasheet vào báo cáo kỹ thuật, câu nào chính xác nhất?",
           "source": "Session 5 · Technical Reporting"
         },
         {
           "id": "een-5-q5",
           "section": "A3",
           "type": "mcq",
-          "prompt": "[A3 — Datasheet & Specifications] A sensor datasheet states: \"Supply voltage shall be at most $3.3\\text{ V}$.\" Which operating voltage violates this specification?",
+          "prompt": "A sensor datasheet states: \"Supply voltage shall be at most $3.3\\text{ V}$.\" Which operating voltage violates this specification?",
           "options": [
             "$3.5\\text{ V}$",
             "$3.3\\text{ V}$",
@@ -1284,14 +1284,14 @@
           ],
           "explanation": "'Shall' denotes a mandatory requirement and 'at most' sets the upper bound ($\\le 3.3\\text{ V}$), so $3.5\\text{ V}$ violates the specification.",
           "explanation_vi": "Từ khóa 'shall' biểu thị yêu cầu bắt buộc (requirement) và 'at most' là cận trên tối đa ($\\le 3.3\\text{ V}$), nên $3.5\\text{ V}$ vi phạm giới hạn cho phép.",
-          "prompt_vi": "[A3 — Điều kiện Datasheet] Datasheet cảm biến ghi: \"Supply voltage shall be at most $3.3\\text{ V}$.\" Mức điện áp nào vi phạm thông số này?",
+          "prompt_vi": "Datasheet cảm biến ghi: \"Supply voltage shall be at most $3.3\\text{ V}$.\" Mức điện áp nào vi phạm thông số này?",
           "source": "Session 5 · Upper Bound Conditions"
         },
         {
           "id": "een-5-q6",
           "section": "A3",
           "type": "mcq",
-          "prompt": "[A3 — Circuit Calculations & Specifications] A $12\\text{ V}$ DC source is connected across a $4\\text{ k}\\Omega$ resistor. According to Ohm's Law, what is the resulting current?",
+          "prompt": "A $12\\text{ V}$ DC source is connected across a $4\\text{ k}\\Omega$ resistor. According to Ohm's Law, what is the resulting current?",
           "options": [
             "$3\\text{ mA}$",
             "$0.33\\text{ mA}$",
@@ -1309,14 +1309,14 @@
           ],
           "explanation": "By Ohm's Law, $I = \\frac{12\\text{ V}}{4000\\,\\Omega} = 0.003\\text{ A} = 3\\text{ mA}$.",
           "explanation_vi": "Áp dụng định luật Ohm: $I = \\frac{V}{R} = \\frac{12\\text{ V}}{4000\\,\\Omega} = 0.003\\text{ A} = 3\\text{ mA}$.",
-          "prompt_vi": "[A3 — Tính toán Mạch cơ bản] Một nguồn DC $12\\text{ V}$ nối ngang qua điện trở $4\\text{ k}\\Omega$. Theo định luật Ohm, dòng điện chạy qua là bao nhiêu?",
+          "prompt_vi": "Một nguồn DC $12\\text{ V}$ nối ngang qua điện trở $4\\text{ k}\\Omega$. Theo định luật Ohm, dòng điện chạy qua là bao nhiêu?",
           "source": "Session 5 · Activity 5 Q1"
         },
         {
           "id": "een-5-q7",
           "section": "A1",
           "type": "mcq",
-          "prompt": "[A1 — Proportional Relationships] In a simple DC circuit, if a fixed resistance is doubled while the applied voltage stays constant, the electric current ______.",
+          "prompt": "In a simple DC circuit, if a fixed resistance is doubled while the applied voltage stays constant, the electric current ______.",
           "options": [
             "is halved",
             "doubles",
@@ -1334,14 +1334,14 @@
           ],
           "explanation": "Since $I = V/R$ is inversely proportional to $R$ at constant $V$, doubling $R$ halves the current ('is halved').",
           "explanation_vi": "Vì cường độ dòng điện tỉ lệ nghịch với điện trở ($I = V/R$) khi điện áp $V$ không đổi, nên khi $R$ tăng gấp đôi thì $I$ giảm đi một nửa ('is halved').",
-          "prompt_vi": "[A1 — Quan hệ Tỉ lệ] Trong mạch DC đơn giản, nếu điện trở cố định tăng gấp đôi trong khi điện áp đặt vào không đổi thì dòng điện sẽ ______.",
+          "prompt_vi": "Trong mạch DC đơn giản, nếu điện trở cố định tăng gấp đôi trong khi điện áp đặt vào không đổi thì dòng điện sẽ ______.",
           "source": "Session 5 · Activity 5 Q3"
         },
         {
           "id": "een-5-q8",
           "section": "A2",
           "type": "mcq",
-          "prompt": "[A2 — Circuit Behavior Explanation] Two resistors, $R_1 = 1\\text{ k}\\Omega$ and $R_2 = 2\\text{ k}\\Omega$, are connected in series across a $9\\text{ V}$ DC source. Which statement accurately describes this circuit according to Kirchhoff's Voltage Law?",
+          "prompt": "Two resistors, $R_1 = 1\\text{ k}\\Omega$ and $R_2 = 2\\text{ k}\\Omega$, are connected in series across a $9\\text{ V}$ DC source. Which statement accurately describes this circuit according to Kirchhoff's Voltage Law?",
           "options": [
             "The same current of $3\\text{ mA}$ flows through both resistors, and their voltage drops of $3\\text{ V}$ and $6\\text{ V}$ sum to $9\\text{ V}$.",
             "The voltage across both resistors is $9\\text{ V}$, while the total current splits into $3\\text{ mA}$ and $6\\text{ mA}$.",
@@ -1359,14 +1359,14 @@
           ],
           "explanation": "In series, $I = 9\\text{ V} / 3\\text{ k}\\Omega = 3\\text{ mA}$ flows through both resistors, creating drops $V_1 = 3\\text{ V}$ and $V_2 = 6\\text{ V}$ that sum to $9\\text{ V}$ by KVL.",
           "explanation_vi": "Trong mạch nối tiếp, dòng $I = 3\\text{ mA}$ qua cả hai điện trở, sụt áp $V_1 = 3\\text{ V}$ và $V_2 = 6\\text{ V}$ có tổng đúng bằng $9\\text{ V}$ theo định luật Kirchhoff về điện áp (KVL).",
-          "prompt_vi": "[A2 — Giải thích Hành vi Mạch] Hai điện trở $R_1 = 1\\text{ k}\\Omega$ và $R_2 = 2\\text{ k}\\Omega$ mắc nối tiếp với nguồn $9\\text{ V}$ DC. Phát biểu nào mô tả đúng theo định luật KVL?",
+          "prompt_vi": "Hai điện trở $R_1 = 1\\text{ k}\\Omega$ và $R_2 = 2\\text{ k}\\Omega$ mắc nối tiếp với nguồn $9\\text{ V}$ DC. Phát biểu nào mô tả đúng theo định luật KVL?",
           "source": "Session 5 · Part 5 Example 3"
         },
         {
           "id": "een-5-q9",
           "section": "A5",
           "type": "mcq",
-          "prompt": "[A5 — AI Literacy & Verification] When using an AI tool to revise a technical circuit explanation for an engineering report, which verification rule must you strictly apply?",
+          "prompt": "When using an AI tool to revise a technical circuit explanation for an engineering report, which verification rule must you strictly apply?",
           "options": [
             "Ensure the AI does not invent components, operating conditions, numerical values, or change physical units.",
             "Allow the AI to replace exact numerical thresholds with general adjectives like 'high' or 'low'.",
@@ -1384,7 +1384,7 @@
           ],
           "explanation": "Engineering AI Literacy requires verifying that AI never hallucinates components/conditions or alters numeric values, SI units, or boundary qualifiers.",
           "explanation_vi": "Quy tắc cốt lõi của AI Literacy (Session 5 & 7): luôn kiểm chứng để AI không tự bịa thêm linh kiện, điều kiện làm việc, thông số hay làm sai lệch đơn vị vật lý.",
-          "prompt_vi": "[A5 — AI & Kiểm chứng] Khi dùng công cụ AI để biên tập lại đoạn giải thích mạch điện cho báo cáo kỹ thuật, bạn bắt buộc phải áp dụng quy tắc kiểm chứng nào?",
+          "prompt_vi": "Khi dùng công cụ AI để biên tập lại đoạn giải thích mạch điện cho báo cáo kỹ thuật, bạn bắt buộc phải áp dụng quy tắc kiểm chứng nào?",
           "source": "Session 5 · Part 7 AI Verification"
         },
         {
@@ -1392,8 +1392,8 @@
           "section": "A1",
           "type": "mcq",
           "source": "Session 5 · Part 2 (Technical Collocations)",
-          "prompt": "[A1 — Engineering Collocations] Which sentence uses the correct ECE prepositions and technical collocations for voltage, current, and power?",
-          "prompt_vi": "[A1 — Cụm từ kết hợp ECE] Câu nào sử dụng đúng giới từ và cụm từ kết hợp chuyên ngành cho điện áp (voltage), dòng điện (current) và công suất (power)?",
+          "prompt": "Which sentence uses the correct ECE prepositions and technical collocations for voltage, current, and power?",
+          "prompt_vi": "Câu nào sử dụng đúng giới từ và cụm từ kết hợp chuyên ngành cho điện áp (voltage), dòng điện (current) và công suất (power)?",
           "options": [
             "A $9\\text{ V}$ voltage is applied across the resistor, current flows through the resistor, and power is dissipated by the resistor as heat.",
             "A $9\\text{ V}$ voltage flows through the resistor, current is applied across the resistor, and power is kept inside the wire.",
@@ -1415,8 +1415,8 @@
           "section": "A1",
           "type": "mcq",
           "source": "Session 5 · Part 6 (Magnetic Circuit Vocabulary)",
-          "prompt": "[A1 — Magnetic Circuit Quantities] In the magnetic-to-electric circuit analogy (Session 5, Part 6), which magnetic quantity is measured in $\\text{A-turn/Wb}$ and acts as the analog of electrical resistance $R$?",
-          "prompt_vi": "[A1 — Đại lượng Mạch từ] Trong phép tương tự giữa mạch từ và mạch điện (Session 5, Phần 6), đại lượng từ nào có đơn vị $\\text{A-turn/Wb}$ và đóng vai trò tương tự điện trở $R$?",
+          "prompt": "In the magnetic-to-electric circuit analogy (Session 5, Part 6), which magnetic quantity is measured in $\\text{A-turn/Wb}$ and acts as the analog of electrical resistance $R$?",
+          "prompt_vi": "Trong phép tương tự giữa mạch từ và mạch điện (Session 5, Phần 6), đại lượng từ nào có đơn vị $\\text{A-turn/Wb}$ và đóng vai trò tương tự điện trở $R$?",
           "options": [
             "Magnetic reluctance ($\\mathcal{R}$)",
             "Magnetic flux density ($B$)",
@@ -1440,8 +1440,8 @@
           "section": "A3",
           "type": "mcq",
           "source": "Session 5 · Activity 5 Q2 & Part 4.4 (Power)",
-          "prompt": "[A3 — Equations & Scaling] A resistor carries a current of $2\\text{ mA}$ with $10\\text{ V}$ across it. What is its resistance $R$, and if the voltage across this constant ohmic resistor is later doubled to $20\\text{ V}$, by what factor does its dissipated power increase?",
-          "prompt_vi": "[A3 — Công thức & Tỉ lệ] Một điện trở có dòng $2\\text{ mA}$ chạy qua khi đặt điện áp $10\\text{ V}$ ngang qua nó. Điện trở $R$ bằng bao nhiêu, và nếu tăng gấp đôi điện áp lên $20\\text{ V}$ (giữ nguyên $R$), công suất tiêu tán tăng lên mấy lần?",
+          "prompt": "A resistor carries a current of $2\\text{ mA}$ with $10\\text{ V}$ across it. What is its resistance $R$, and if the voltage across this constant ohmic resistor is later doubled to $20\\text{ V}$, by what factor does its dissipated power increase?",
+          "prompt_vi": "Một điện trở có dòng $2\\text{ mA}$ chạy qua khi đặt điện áp $10\\text{ V}$ ngang qua nó. Điện trở $R$ bằng bao nhiêu, và nếu tăng gấp đôi điện áp lên $20\\text{ V}$ (giữ nguyên $R$), công suất tiêu tán tăng lên mấy lần?",
           "options": [
             "$R = 5\\text{ k}\\Omega$; dissipated power increases by a factor of four ($4\\times$).",
             "$R = 20\\,\\Omega$; dissipated power doubles ($2\\times$).",
@@ -1465,8 +1465,8 @@
           "section": "A3",
           "type": "mcq",
           "source": "Session 5 · Part 6 (Inductance Equation)",
-          "prompt": "[A3 — Reading Equations Aloud] How is the ideal linear inductor equation $v_L = L\\frac{di}{dt}$ accurately read and interpreted in technical English (Session 5, Slide 18)?",
-          "prompt_vi": "[A3 — Đọc & Giải thích Công thức] Phương trình cuộn cảm tuyến tính lý tưởng $v_L = L\\frac{di}{dt}$ được đọc và diễn giải chính xác nhất bằng tiếng Anh kỹ thuật như thế nào (Session 5, Slide 18)?",
+          "prompt": "How is the ideal linear inductor equation $v_L = L\\frac{di}{dt}$ accurately read and interpreted in technical English (Session 5, Slide 18)?",
+          "prompt_vi": "Phương trình cuộn cảm tuyến tính lý tưởng $v_L = L\\frac{di}{dt}$ được đọc và diễn giải chính xác nhất bằng tiếng Anh kỹ thuật như thế nào (Session 5, Slide 18)?",
           "options": [
             "The voltage across an inductor equals its inductance multiplied by the rate of change of current; an ideal inductor opposes rapid changes in current.",
             "The voltage across an inductor equals its inductance divided by constant DC current.",
@@ -1490,8 +1490,8 @@
           "section": "A4",
           "type": "mcq",
           "source": "Session 5 · Activity 1 (Improving Circuit Sentences)",
-          "prompt": "[A4 — Everyday to Technical English] Which pair accurately rewrites the two flawed everyday sentences from Session 5 Activity 1?\n(1) \"The voltage flows through the resistor.\"\n(2) \"The capacitor keeps electricity inside it.\"",
-          "prompt_vi": "[A4 — Chuyển sang Tiếng Anh Kỹ thuật] Cặp câu nào sửa chính xác nhất hai câu sai thường gặp ở Activity 1 Session 5?\n(1) \"The voltage flows through the resistor.\"\n(2) \"The capacitor keeps electricity inside it.\"",
+          "prompt": "Which pair accurately rewrites the two flawed everyday sentences from Session 5 Activity 1?\n(1) \"The voltage flows through the resistor.\"\n(2) \"The capacitor keeps electricity inside it.\"",
+          "prompt_vi": "Cặp câu nào sửa chính xác nhất hai câu sai thường gặp ở Activity 1 Session 5?\n(1) \"The voltage flows through the resistor.\"\n(2) \"The capacitor keeps electricity inside it.\"",
           "options": [
             "(1) A voltage is applied across the resistor (or: Current flows through the resistor). (2) The capacitor stores energy in an electric field.",
             "(1) Voltage moves faster through the resistor. (2) The capacitor stores electricity in a magnetic field.",
@@ -1515,8 +1515,8 @@
           "section": "A5",
           "type": "mcq",
           "source": "Session 5 · Activity 7 (Flawed AI Circuit Explanation)",
-          "prompt": "[A5 — Detecting AI Technical Errors] An AI explanation claims: \"A resistor of $2\\text{ k}\\Omega$ connected across a $6\\text{ V}$ battery carries a current of $3\\text{ amperes}$, and capacitors store energy in magnetic fields while inductors store energy in electric fields.\" Which errors are present?",
-          "prompt_vi": "[A5 — Bắt lỗi Sai của AI] Một đoạn giải thích của AI viết: \"A resistor of $2\\text{ k}\\Omega$ connected across a $6\\text{ V}$ battery carries a current of $3\\text{ amperes}$, and capacitors store energy in magnetic fields while inductors store energy in electric fields.\" Những lỗi sai nào xuất hiện trong câu này?",
+          "prompt": "An AI explanation claims: \"A resistor of $2\\text{ k}\\Omega$ connected across a $6\\text{ V}$ battery carries a current of $3\\text{ amperes}$, and capacitors store energy in magnetic fields while inductors store energy in electric fields.\" Which errors are present?",
+          "prompt_vi": "Một đoạn giải thích của AI viết: \"A resistor of $2\\text{ k}\\Omega$ connected across a $6\\text{ V}$ battery carries a current of $3\\text{ amperes}$, and capacitors store energy in magnetic fields while inductors store energy in electric fields.\" Những lỗi sai nào xuất hiện trong câu này?",
           "options": [
             "A unit/magnitude error ($I = 6\\text{ V}/2000\\,\\Omega = 3\\text{ mA}$, not $3\\text{ A}$ — off by $1000\\times$) AND swapped energy-storage fields (capacitors use electric fields; inductors use magnetic fields).",
             "Only the unit is wrong; capacitors indeed store energy in magnetic fields.",
@@ -1540,8 +1540,8 @@
           "section": "A4",
           "type": "essay",
           "source": "Session 5 · Part B (Part 8 Writing Task)",
-          "prompt": "[Part B — Technical Writing Self-Check] Write a 120–150-word technical paragraph explaining how voltage, current, and resistance are related (Session 5, Part 8). Your paragraph must include:\n1) Definitions of voltage, current, and resistance.\n2) Ohm's law expressed in English.\n3) Direct and inverse proportionality (stating which quantity stays constant).\n4) One numerical example (e.g., $6\\text{ V}$ across $2\\text{ k}\\Omega$).\n5) At least one condition or assumption (ideal ohmic element).",
-          "prompt_vi": "[Phần B — Tự luận Viết Kỹ thuật (Tự chấm)] Viết đoạn văn kỹ thuật 120–150 từ giải thích mối liên hệ giữa điện áp, dòng điện và điện trở (Session 5, Phần 8). Bắt buộc gồm:\n1) Định nghĩa Voltage, Current, Resistance.\n2) Phát biểu định luật Ohm bằng tiếng Anh.\n3) Giải thích tỉ lệ thuận & tỉ lệ nghịch (nêu rõ đại lượng nào giữ không đổi).\n4) Một ví dụ số kèm đơn vị chuẩn (vd: $6\\text{ V}$ đặt qua $2\\text{ k}\\Omega$).\n5) Ít nhất một giả định/điều kiện (phần tử ohmic lý tưởng, $R$ không đổi).",
+          "prompt": "Write a 120–150-word technical paragraph explaining how voltage, current, and resistance are related (Session 5, Part 8). Your paragraph must include:\n1) Definitions of voltage, current, and resistance.\n2) Ohm's law expressed in English.\n3) Direct and inverse proportionality (stating which quantity stays constant).\n4) One numerical example (e.g., $6\\text{ V}$ across $2\\text{ k}\\Omega$).\n5) At least one condition or assumption (ideal ohmic element).",
+          "prompt_vi": "Viết đoạn văn kỹ thuật 120–150 từ giải thích mối liên hệ giữa điện áp, dòng điện và điện trở (Session 5, Phần 8). Bắt buộc gồm:\n1) Định nghĩa Voltage, Current, Resistance.\n2) Phát biểu định luật Ohm bằng tiếng Anh.\n3) Giải thích tỉ lệ thuận & tỉ lệ nghịch (nêu rõ đại lượng nào giữ không đổi).\n4) Một ví dụ số kèm đơn vị chuẩn (vd: $6\\text{ V}$ đặt qua $2\\text{ k}\\Omega$).\n5) Ít nhất một giả định/điều kiện (phần tử ohmic lý tưởng, $R$ không đổi).",
           "answerText": "Include definitions, V = IR in words, direct/inverse proportionality with constant variable, 6 V / 2 kΩ = 3 mA example, and ohmic assumption.",
           "hints": [
             "Use precise collocations: voltage across, current flows through, directly/inversely proportional.",
@@ -1559,8 +1559,8 @@
           "section": "A5",
           "type": "essay",
           "source": "Session 5 · Part C (Activity 7 AI Verification)",
-          "prompt": "[Part C — AI Evaluation Self-Check] Identify ALL FOUR technical errors in this flawed AI-style explanation from Session 5 (Activity 7), explain why each is misleading, and write a corrected version:\n\"Ohm's law states that current is directly proportional to resistance when voltage is constant. Therefore, if resistance doubles, current also doubles. A resistor of 2 kΩ connected across a 6 V battery carries a current of 3 amperes. Capacitors store energy in magnetic fields, while inductors store energy in electric fields. Ohm's law applies to every electrical component under all operating conditions.\"",
-          "prompt_vi": "[Phần C — Tự luận Kiểm chứng AI (Tự chấm)] Tìm ĐỦ 4 LỖI SAI KỸ THUẬT trong đoạn giải thích của AI ở Session 5 (Activity 7), giải thích lý do sai và viết lại bản đúng:\n\"Ohm's law states that current is directly proportional to resistance when voltage is constant. Therefore, if resistance doubles, current also doubles. A resistor of 2 kΩ connected across a 6 V battery carries a current of 3 amperes. Capacitors store energy in magnetic fields, while inductors store energy in electric fields. Ohm's law applies to every electrical component under all operating conditions.\"",
+          "prompt": "Identify ALL FOUR technical errors in this flawed AI-style explanation from Session 5 (Activity 7), explain why each is misleading, and write a corrected version:\n\"Ohm's law states that current is directly proportional to resistance when voltage is constant. Therefore, if resistance doubles, current also doubles. A resistor of 2 kΩ connected across a 6 V battery carries a current of 3 amperes. Capacitors store energy in magnetic fields, while inductors store energy in electric fields. Ohm's law applies to every electrical component under all operating conditions.\"",
+          "prompt_vi": "Tìm ĐỦ 4 LỖI SAI KỸ THUẬT trong đoạn giải thích của AI ở Session 5 (Activity 7), giải thích lý do sai và viết lại bản đúng:\n\"Ohm's law states that current is directly proportional to resistance when voltage is constant. Therefore, if resistance doubles, current also doubles. A resistor of 2 kΩ connected across a 6 V battery carries a current of 3 amperes. Capacitors store energy in magnetic fields, while inductors store energy in electric fields. Ohm's law applies to every electrical component under all operating conditions.\"",
           "answerText": "4 errors: (1) I is inversely proportional to R (halves, not doubles); (2) 6 V / 2 kΩ = 3 mA, not 3 A; (3) Capacitor=electric field, Inductor=magnetic field; (4) Ohm's law applies only to ohmic elements under constant-R conditions.",
           "hints": [
             "Check Error 1: In $I = V/R$ at constant $V$, what happens when $R$ doubles?",
@@ -1737,7 +1737,7 @@
           "id": "een-7-q1",
           "section": "A1",
           "type": "mcq",
-          "prompt": "[A1 — Engineering Vocabulary] Which stage amplifies and filters a weak analog sensor output before feeding it into a microcontroller's ADC?",
+          "prompt": "Which stage amplifies and filters a weak analog sensor output before feeding it into a microcontroller's ADC?",
           "options": [
             "Signal Conditioning",
             "Clock Gating",
@@ -1755,14 +1755,14 @@
           ],
           "explanation": "Signal conditioning prepares raw analog sensor outputs (via amplification, filtering, and impedance matching) for accurate ADC conversion.",
           "explanation_vi": "Signal Conditioning (Điều hòa tín hiệu) khuếch đại, lọc nhiễu và phối hợp trở kháng cho tín hiệu cảm biến trước khi số hóa bằng ADC.",
-          "prompt_vi": "[A1 — Từ vựng Nhúng] Tầng nào thực hiện khuếch đại và lọc nhiễu tín hiệu cảm biến tương tự yếu trước khi đưa vào ADC của vi điều khiển?",
+          "prompt_vi": "Tầng nào thực hiện khuếch đại và lọc nhiễu tín hiệu cảm biến tương tự yếu trước khi đưa vào ADC của vi điều khiển?",
           "source": "Session 7 · Embedded Signal Chain"
         },
         {
           "id": "een-7-q2",
           "section": "A2",
           "type": "mcq",
-          "prompt": "[A2 — Technical Reading] \"If the Wi-Fi link drops, telemetry records are buffered in local flash memory and uploaded only if connectivity is restored.\" What happens during a Wi-Fi outage?",
+          "prompt": "\"If the Wi-Fi link drops, telemetry records are buffered in local flash memory and uploaded only if connectivity is restored.\" What happens during a Wi-Fi outage?",
           "options": [
             "Sensor readings are stored locally in flash memory until Wi-Fi reconnects.",
             "All sensor readings are permanently discarded.",
@@ -1780,14 +1780,14 @@
           ],
           "explanation": "During an outage, records are buffered locally in flash memory and transmitted once Wi-Fi connectivity returns.",
           "explanation_vi": "Khi mất Wi-Fi, dữ liệu được lưu đệm tại bộ nhớ Flash cục bộ và gửi lên lại ngay khi kết nối được khôi phục.",
-          "prompt_vi": "[A2 — Đọc hiểu Kỹ thuật] \"If the Wi-Fi link drops, telemetry records are buffered in local flash memory and uploaded only if connectivity is restored.\" Chuyện gì xảy ra khi mất kết nối Wi-Fi?",
+          "prompt_vi": "\"If the Wi-Fi link drops, telemetry records are buffered in local flash memory and uploaded only if connectivity is restored.\" Chuyện gì xảy ra khi mất kết nối Wi-Fi?",
           "source": "Session 7 · Telemetry Buffering"
         },
         {
           "id": "een-7-q3",
           "section": "A3",
           "type": "mcq",
-          "prompt": "[A3 — Datasheet & Spec] A smart water node sleeps for $58\\text{ s}$ at $20\\,\\mu\\text{A}$ and transmits for $2\\text{ s}$ at $100\\text{ mA}$ per $60\\text{ s}$ cycle. Which stage dominates total battery consumption?",
+          "prompt": "A smart water node sleeps for $58\\text{ s}$ at $20\\,\\mu\\text{A}$ and transmits for $2\\text{ s}$ at $100\\text{ mA}$ per $60\\text{ s}$ cycle. Which stage dominates total battery consumption?",
           "options": [
             "The $2\\text{ s}$ active transmission phase",
             "The $58\\text{ s}$ deep sleep phase",
@@ -1805,14 +1805,14 @@
           ],
           "explanation": "Transmission consumes $200\\text{ mC}$ per cycle versus only $1.16\\text{ mC}$ during sleep, so active transmission dominates battery usage.",
           "explanation_vi": "Pha truyền Wi-Fi $2\\text{ s}$ tiêu thụ $200\\text{ mC}$ so với chỉ $1.16\\text{ mC}$ lúc ngủ, nên chiếm gần như toàn bộ năng lượng pin.",
-          "prompt_vi": "[A3 — Tính toán Năng lượng IoT] Một nút đo nước thông minh ngủ $58\\text{ s}$ ở dòng $20\\,\\mu\\text{A}$ và phát Wi-Fi $2\\text{ s}$ ở dòng $100\\text{ mA}$ mỗi chu kỳ $60\\text{ s}$. Pha nào tiêu thụ phần lớn năng lượng pin?",
+          "prompt_vi": "Một nút đo nước thông minh ngủ $58\\text{ s}$ ở dòng $20\\,\\mu\\text{A}$ và phát Wi-Fi $2\\text{ s}$ ở dòng $100\\text{ mA}$ mỗi chu kỳ $60\\text{ s}$. Pha nào tiêu thụ phần lớn năng lượng pin?",
           "source": "Session 7 · Power Budget Spec"
         },
         {
           "id": "een-7-q4",
           "section": "A4",
           "type": "mcq",
-          "prompt": "[A4 — Technical Communication] Which set of sequence connectors creates the clearest logical flow for a 5-step embedded process description?",
+          "prompt": "Which set of sequence connectors creates the clearest logical flow for a 5-step embedded process description?",
           "options": [
             "First, ... Next, ... Then, ... After that, ... Finally, ...",
             "However, ... Although, ... Nevertheless, ... Yet, ... Still, ...",
@@ -1828,14 +1828,14 @@
           ],
           "explanation": "'First, Next, Then, After that, Finally' clearly signpost chronological stages in an embedded workflow.",
           "explanation_vi": "Bộ từ nối 'First, Next, Then, After that, Finally' đánh dấu mạch lạc từng công đoạn theo thứ tự thời gian.",
-          "prompt_vi": "[A4 — Từ nối Quy trình] Bộ từ nối trình tự nào tạo mạch logic rõ ràng nhất cho đoạn văn mô tả quy trình hệ thống nhúng 5 bước?",
+          "prompt_vi": "Bộ từ nối trình tự nào tạo mạch logic rõ ràng nhất cho đoạn văn mô tả quy trình hệ thống nhúng 5 bước?",
           "source": "Session 7 · Part 5.2 Sequence Connectors"
         },
         {
           "id": "een-7-q5",
           "section": "A4",
           "type": "mcq",
-          "prompt": "[A4 — Technical Process Description / IPO Model] In a microcontroller-based water monitoring system, which stage of the IPO (Input-Process-Output) model corresponds to comparing the compensated TDS value against a preset threshold?",
+          "prompt": "In a microcontroller-based water monitoring system, which stage of the IPO (Input-Process-Output) model corresponds to comparing the compensated TDS value against a preset threshold?",
           "options": [
             "Process",
             "Input",
@@ -1853,7 +1853,7 @@
           ],
           "explanation": "In the IPO model, sensor acquisition is Input, MCU temperature compensation and threshold comparison are Process, and OLED display/alerts are Output.",
           "explanation_vi": "Theo mô hình IPO (Session 7): Cảm biến đo dữ liệu là Input, vi điều khiển tính bù nhiệt và so sánh ngưỡng là Process, hiển thị OLED/cảnh báo là Output.",
-          "prompt_vi": "[A4 — Mô hình IPO] Trong hệ thống giám sát nước dùng vi điều khiển, bước so sánh giá trị TDS đã bù nhiệt với ngưỡng định trước thuộc giai đoạn nào của mô hình IPO?",
+          "prompt_vi": "Trong hệ thống giám sát nước dùng vi điều khiển, bước so sánh giá trị TDS đã bù nhiệt với ngưỡng định trước thuộc giai đoạn nào của mô hình IPO?",
           "source": "Session 7 · Part 3.2 IPO Model"
         },
         {
@@ -1861,8 +1861,8 @@
           "section": "A1",
           "type": "mcq",
           "source": "Session 7 · Activity 2 & Part 2.3 (Hardware Vocabulary)",
-          "prompt": "[A1 — Computer & Embedded Vocabulary] Which statement accurately distinguishes RAM, Flash memory, a Microcontroller (MCU), and an Embedded System (Session 7, Part 2)?",
-          "prompt_vi": "[A1 — Từ vựng Máy tính & Nhúng] Phát biểu nào phân biệt chính xác RAM, bộ nhớ Flash, Vi điều khiển (MCU) và Hệ thống nhúng (Session 7, Phần 2)?",
+          "prompt": "Which statement accurately distinguishes RAM, Flash memory, a Microcontroller (MCU), and an Embedded System (Session 7, Part 2)?",
+          "prompt_vi": "Phát biểu nào phân biệt chính xác RAM, bộ nhớ Flash, Vi điều khiển (MCU) và Hệ thống nhúng (Session 7, Phần 2)?",
           "options": [
             "RAM is volatile temporary working memory; Flash is non-volatile memory; an MCU is an integrated chip (CPU + memory + I/O), whereas an embedded system is a complete functional system.",
             "RAM permanently stores firmware without power; Flash is volatile; MCU and embedded system are identical terms.",
@@ -1886,8 +1886,8 @@
           "section": "A2",
           "type": "mcq",
           "source": "Session 7 · Part 4.3 (Temperature-Controlled Fan)",
-          "prompt": "[A2 — Embedded System Reading] In the Session 7 temperature-controlled fan system (turn ON above $28^\\circ\\text{C}$, turn OFF below $26^\\circ\\text{C}$, retain previous state from $26^\\circ\\text{C}$ to $28^\\circ\\text{C}$), the fan is currently ON and the temperature drops to $27^\\circ\\text{C}$. What happens, and why is a driver circuit included?",
-          "prompt_vi": "[A2 — Đọc hiểu Hệ thống Quạt Nhiệt] Trong hệ thống quạt điều khiển theo nhiệt độ (Session 7: BẬT trên $28^\\circ\\text{C}$, TẮT dưới $26^\\circ\\text{C}$, giữ nguyên trạng thái cũ từ $26^\\circ\\text{C}$ đến $28^\\circ\\text{C}$), quạt đang BẬT và nhiệt độ giảm xuống $27^\\circ\\text{C}$. Chuyện gì xảy ra, và mạch driver có vai trò gì?",
+          "prompt": "In the Session 7 temperature-controlled fan system (turn ON above $28^\\circ\\text{C}$, turn OFF below $26^\\circ\\text{C}$, retain previous state from $26^\\circ\\text{C}$ to $28^\\circ\\text{C}$), the fan is currently ON and the temperature drops to $27^\\circ\\text{C}$. What happens, and why is a driver circuit included?",
+          "prompt_vi": "Trong hệ thống quạt điều khiển theo nhiệt độ (Session 7: BẬT trên $28^\\circ\\text{C}$, TẮT dưới $26^\\circ\\text{C}$, giữ nguyên trạng thái cũ từ $26^\\circ\\text{C}$ đến $28^\\circ\\text{C}$), quạt đang BẬT và nhiệt độ giảm xuống $27^\\circ\\text{C}$. Chuyện gì xảy ra, và mạch driver có vai trò gì?",
           "options": [
             "The fan stays ON (retains its previous state); the driver circuit supplies suitable electrical power to the fan based on the MCU's control signal.",
             "The fan immediately turns OFF; the driver circuit measures the surrounding temperature.",
@@ -1911,8 +1911,8 @@
           "section": "A3",
           "type": "mcq",
           "source": "Session 7 · Part 4.1–4.2 (Block Diagram & Specs)",
-          "prompt": "[A3 — System Architecture & Specs] Based on the Session 7 Temperature-Controlled Fan block diagram, which specification pairing is completely accurate?",
-          "prompt_vi": "[A3 — Sơ đồ khối & Thông số] Dựa vào sơ đồ khối hệ thống quạt điều khiển nhiệt độ ở Session 7, cặp thông số nào hoàn toàn chính xác?",
+          "prompt": "Based on the Session 7 Temperature-Controlled Fan block diagram, which specification pairing is completely accurate?",
+          "prompt_vi": "Dựa vào sơ đồ khối hệ thống quạt điều khiển nhiệt độ ở Session 7, cặp thông số nào hoàn toàn chính xác?",
           "options": [
             "Interface: I²C digital transfer; Sampling interval: once every second; Program storage: non-volatile memory; At exactly $28^\\circ\\text{C}$: retains previous state.",
             "Interface: USB 3.0; Sampling interval: once every minute; Program storage: RAM only; At exactly $28^\\circ\\text{C}$: always turns ON.",
@@ -1936,8 +1936,8 @@
           "section": "A4",
           "type": "mcq",
           "source": "Session 7 · Activity 6 & Part 5.6 (Tense & Technical Accuracy)",
-          "prompt": "[A4 — Grammar & Technical Accuracy] Look at two flawed student sentences from Session 7 Activity 6:\n(1) \"The program was stored in RAM permanently.\"\n(2) \"The motor directly receives enough power from an MCU GPIO pin.\"\nWhich option corrects BOTH the grammar/tense and the technical accuracy?",
-          "prompt_vi": "[A4 — Ngữ pháp & Độ chính xác Kỹ thuật] Xét 2 câu lỗi từ Activity 6 Session 7:\n(1) \"The program was stored in RAM permanently.\"\n(2) \"The motor directly receives enough power from an MCU GPIO pin.\"\nĐáp án nào sửa đúng CẢ ngữ pháp/thì lẫn kiến thức kỹ thuật?",
+          "prompt": "Look at two flawed student sentences from Session 7 Activity 6:\n(1) \"The program was stored in RAM permanently.\"\n(2) \"The motor directly receives enough power from an MCU GPIO pin.\"\nWhich option corrects BOTH the grammar/tense and the technical accuracy?",
+          "prompt_vi": "Xét 2 câu lỗi từ Activity 6 Session 7:\n(1) \"The program was stored in RAM permanently.\"\n(2) \"The motor directly receives enough power from an MCU GPIO pin.\"\nĐáp án nào sửa đúng CẢ ngữ pháp/thì lẫn kiến thức kỹ thuật?",
           "options": [
             "(1) The program is stored permanently in non-volatile flash memory. (2) The MCU sends a control signal from a GPIO pin to a driver circuit, which supplies power to the motor.",
             "(1) The program is stored permanently in RAM. (2) The motor receives power directly from the GPIO pin.",
@@ -1961,8 +1961,8 @@
           "section": "A5",
           "type": "mcq",
           "source": "Session 7 · Activity 8 (Flawed AI Process Revision)",
-          "prompt": "[A5 — AI Revision Verification] An AI revises the Session 7 fan description as: \"The intelligent system uses advanced artificial intelligence... When temperature exceeds $26^\\circ\\text{C}$, the fan activates, and it stops at $28^\\circ\\text{C}$. The MCU supplies power directly to the fan, ensuring maximum efficiency.\" Which set lists ALL the major errors introduced by the AI?",
-          "prompt_vi": "[A5 — Kiểm chứng Bản sửa của AI] AI sửa đoạn mô tả quạt ở Session 7 thành: \"The intelligent system uses advanced artificial intelligence... When temperature exceeds $26^\\circ\\text{C}$, the fan activates, and it stops at $28^\\circ\\text{C}$. The MCU supplies power directly to the fan, ensuring maximum efficiency.\" Đáp án nào liệt kê ĐỦ các lỗi chính do AI tạo ra?",
+          "prompt": "An AI revises the Session 7 fan description as: \"The intelligent system uses advanced artificial intelligence... When temperature exceeds $26^\\circ\\text{C}$, the fan activates, and it stops at $28^\\circ\\text{C}$. The MCU supplies power directly to the fan, ensuring maximum efficiency.\" Which set lists ALL the major errors introduced by the AI?",
+          "prompt_vi": "AI sửa đoạn mô tả quạt ở Session 7 thành: \"The intelligent system uses advanced artificial intelligence... When temperature exceeds $26^\\circ\\text{C}$, the fan activates, and it stops at $28^\\circ\\text{C}$. The MCU supplies power directly to the fan, ensuring maximum efficiency.\" Đáp án nào liệt kê ĐỦ các lỗi chính do AI tạo ra?",
           "options": [
             "Unsupported claims ('advanced artificial intelligence', 'maximum efficiency'), inverted thresholds ($28^\\circ\\text{C}$ ON / $26^\\circ\\text{C}$ OFF swapped & hysteresis omitted), and wrong power path (driver circuit omitted).",
             "Only the claim about 'advanced artificial intelligence' is wrong; the thresholds and direct MCU power are accurate.",
@@ -1984,8 +1984,8 @@
           "section": "A4",
           "type": "essay",
           "source": "Session 7 · Part B (Part 6 Guided Writing)",
-          "prompt": "[Part B — Technical Process Writing Self-Check] Write a 120–150-word technical process paragraph explaining how an automatic lighting embedded system works (Session 7, Part 6.2 & Activity 7). Requirements:\n• Introduce the system purpose and main components (light sensor, motion sensor, MCU, switching circuit).\n• Follow Input → Process → Output in logical order using at least FOUR sequence connectors.\n• Include at least ONE conditional sentence ('If...', 'Otherwise...').\n• Use Present Simple tense for normal repeated operation.",
-          "prompt_vi": "[Phần B — Tự luận Mô tả Quy trình (Tự chấm)] Viết đoạn văn 120–150 từ mô tả quy trình hoạt động của hệ thống chiếu sáng tự động (Automatic Lighting System — Session 7, Phần 6.2 & Activity 7). Yêu cầu:\n• Giới thiệu mục đích và các linh kiện chính (cảm biến ánh sáng, cảm biến chuyển động, MCU, mạch đóng cắt).\n• Theo trình tự Input → Process → Output với ít nhất 4 từ nối trình tự.\n• Có ít nhất 1 câu điều kiện ('If...', 'Otherwise...').\n• Dùng thì Hiện tại đơn cho chu trình lặp lại.",
+          "prompt": "Write a 120–150-word technical process paragraph explaining how an automatic lighting embedded system works (Session 7, Part 6.2 & Activity 7). Requirements:\n• Introduce the system purpose and main components (light sensor, motion sensor, MCU, switching circuit).\n• Follow Input → Process → Output in logical order using at least FOUR sequence connectors.\n• Include at least ONE conditional sentence ('If...', 'Otherwise...').\n• Use Present Simple tense for normal repeated operation.",
+          "prompt_vi": "Viết đoạn văn 120–150 từ mô tả quy trình hoạt động của hệ thống chiếu sáng tự động (Automatic Lighting System — Session 7, Phần 6.2 & Activity 7). Yêu cầu:\n• Giới thiệu mục đích và các linh kiện chính (cảm biến ánh sáng, cảm biến chuyển động, MCU, mạch đóng cắt).\n• Theo trình tự Input → Process → Output với ít nhất 4 từ nối trình tự.\n• Có ít nhất 1 câu điều kiện ('If...', 'Otherwise...').\n• Dùng thì Hiện tại đơn cho chu trình lặp lại.",
           "answerText": "Include purpose, 4 components, IPO order with sequence connectors, conditional logic (dark + motion), and repeated operation in Present Simple.",
           "hints": [
             "Use the 5-element structure (Slide 33): Introduction → Components → Input → Processing → Output (+ Repetition).",
@@ -2003,8 +2003,8 @@
           "section": "A5",
           "type": "essay",
           "source": "Session 7 · Part C (Activity 8 AI Evaluation)",
-          "prompt": "[Part C — AI Evaluation Self-Check] Critically evaluate the flawed AI-style revision of the Temperature-Controlled Fan from Session 7 (Activity 8, Slide 38):\n\"The intelligent temperature-control system uses advanced artificial intelligence to continuously analyze temperature. When the temperature exceeds 26°C, the controller activates the cooling fan. The fan automatically stops when the temperature reaches 28°C. The microcontroller supplies power directly to the fan, ensuring maximum efficiency.\"\nTask: (1) List all technical errors in a Verification Table. (2) Write the accurate revised paragraph.",
-          "prompt_vi": "[Phần C — Tự luận Kiểm chứng AI (Tự chấm)] Đánh giá bản biên tập bị lỗi của AI về Hệ thống Quạt điều khiển nhiệt độ (Session 7, Activity 8, Slide 38):\n\"The intelligent temperature-control system uses advanced artificial intelligence to continuously analyze temperature. When the temperature exceeds 26°C, the controller activates the cooling fan. The fan automatically stops when the temperature reaches 28°C. The microcontroller supplies power directly to the fan, ensuring maximum efficiency.\"\nYêu cầu: (1) Lập bảng kiểm lỗi chi tiết. (2) Viết lại đoạn văn chính xác theo tài liệu gốc.",
+          "prompt": "Critically evaluate the flawed AI-style revision of the Temperature-Controlled Fan from Session 7 (Activity 8, Slide 38):\n\"The intelligent temperature-control system uses advanced artificial intelligence to continuously analyze temperature. When the temperature exceeds 26°C, the controller activates the cooling fan. The fan automatically stops when the temperature reaches 28°C. The microcontroller supplies power directly to the fan, ensuring maximum efficiency.\"\nTask: (1) List all technical errors in a Verification Table. (2) Write the accurate revised paragraph.",
+          "prompt_vi": "Đánh giá bản biên tập bị lỗi của AI về Hệ thống Quạt điều khiển nhiệt độ (Session 7, Activity 8, Slide 38):\n\"The intelligent temperature-control system uses advanced artificial intelligence to continuously analyze temperature. When the temperature exceeds 26°C, the controller activates the cooling fan. The fan automatically stops when the temperature reaches 28°C. The microcontroller supplies power directly to the fan, ensuring maximum efficiency.\"\nYêu cầu: (1) Lập bảng kiểm lỗi chi tiết. (2) Viết lại đoạn văn chính xác theo tài liệu gốc.",
           "answerText": "Errors: invented 'advanced AI' & 'maximum efficiency'; swapped 26°C/28°C thresholds & dropped hysteresis; MCU cannot directly power fan (needs driver circuit).",
           "hints": [
             "Check thresholds: ON when > 28°C, OFF when < 26°C, retain previous state in [26°C, 28°C].",
@@ -2180,8 +2180,8 @@
           "section": "A1",
           "type": "mcq",
           "source": "Session 9 · Part 2.4 (Control Vocabulary)",
-          "prompt": "[A1 — Control System Vocabulary] Match the definitions from Session 9: (1) desired value of the controlled quantity, (2) external influence affecting system behavior, and (3) difference between desired and measured values.",
-          "prompt_vi": "[A1 — Từ vựng Hệ thống Điều khiển] Ghép đúng 3 định nghĩa từ Session 9: (1) giá trị mong muốn của đại lượng điều khiển, (2) tác động bên ngoài ảnh hưởng hệ thống, và (3) hiệu giữa giá trị mong muốn và giá trị đo được.",
+          "prompt": "Match the definitions from Session 9: (1) desired value of the controlled quantity, (2) external influence affecting system behavior, and (3) difference between desired and measured values.",
+          "prompt_vi": "Ghép đúng 3 định nghĩa từ Session 9: (1) giá trị mong muốn của đại lượng điều khiển, (2) tác động bên ngoài ảnh hưởng hệ thống, và (3) hiệu giữa giá trị mong muốn và giá trị đo được.",
           "options": [
             "(1) Setpoint (reference); (2) Disturbance; (3) Control error",
             "(1) Actuator; (2) Feedback; (3) Overshoot",
@@ -2203,8 +2203,8 @@
           "section": "A1",
           "type": "mcq",
           "source": "Session 9 · Part 2.3 (Controller vs. Actuator)",
-          "prompt": "[A1 — Component Distinctions] Which statement accurately distinguishes a 'controller', a 'sensor', and an 'actuator' in a closed-loop control system?",
-          "prompt_vi": "[A1 — Phân biệt Chức năng Linh kiện] Phát biểu nào phân biệt chính xác vai trò của 'controller', 'sensor' và 'actuator' trong hệ thống điều khiển vòng kín?",
+          "prompt": "Which statement accurately distinguishes a 'controller', a 'sensor', and an 'actuator' in a closed-loop control system?",
+          "prompt_vi": "Phát biểu nào phân biệt chính xác vai trò của 'controller', 'sensor' và 'actuator' trong hệ thống điều khiển vòng kín?",
           "options": [
             "The sensor measures the physical output, the controller determines the control action from the error, and the actuator produces the physical action.",
             "The actuator measures the output, the sensor determines the control law, and the controller directly generates heat.",
@@ -2226,8 +2226,8 @@
           "section": "A2",
           "type": "mcq",
           "source": "Session 9 · Part 4.3 (Room Temperature Control Reading)",
-          "prompt": "[A2 — Control System Reading] In the Session 9 hysteresis heating system (ON if $T < 22^\\circ\\text{C}$, OFF if $T > 24^\\circ\\text{C}$, retain state for $22^\\circ\\text{C} \\le T \\le 24^\\circ\\text{C}$), why is it classified as closed-loop, and what happens if the heater is currently ON and room temperature rises to $23^\\circ\\text{C}$?",
-          "prompt_vi": "[A2 — Đọc hiểu Hệ thống Sưởi] Trong hệ thống sưởi điều khiển trễ ở Session 9 (BẬT khi $T < 22^\\circ\\text{C}$, TẮT khi $T > 24^\\circ\\text{C}$, giữ trạng thái trong $[22^\\circ\\text{C}, 24^\\circ\\text{C}]$), tại sao nó là vòng kín và chuyện gì xảy ra khi máy sưởi đang BẬT và nhiệt độ tăng lên $23^\\circ\\text{C}$?",
+          "prompt": "In the Session 9 hysteresis heating system (ON if $T < 22^\\circ\\text{C}$, OFF if $T > 24^\\circ\\text{C}$, retain state for $22^\\circ\\text{C} \\le T \\le 24^\\circ\\text{C}$), why is it classified as closed-loop, and what happens if the heater is currently ON and room temperature rises to $23^\\circ\\text{C}$?",
+          "prompt_vi": "Trong hệ thống sưởi điều khiển trễ ở Session 9 (BẬT khi $T < 22^\\circ\\text{C}$, TẮT khi $T > 24^\\circ\\text{C}$, giữ trạng thái trong $[22^\\circ\\text{C}, 24^\\circ\\text{C}]$), tại sao nó là vòng kín và chuyện gì xảy ra khi máy sưởi đang BẬT và nhiệt độ tăng lên $23^\\circ\\text{C}$?",
           "options": [
             "Closed-loop because the controller receives temperature feedback from a sensor; at $23^\\circ\\text{C}$ the heater stays ON until $T > 24^\\circ\\text{C}$.",
             "Closed-loop because it uses electricity; at $23^\\circ\\text{C}$ the heater switches OFF immediately.",
@@ -2251,8 +2251,8 @@
           "section": "A2",
           "type": "mcq",
           "source": "Session 9 · Part 4.3 Q6 & Part 3.4 (Thermal Inertia & Feedback)",
-          "prompt": "[A2 — Interpreting System Dynamics] According to Session 9 (Part 4.3 Q6), why might room temperature continue to increase briefly even after the heater has been switched off?",
-          "prompt_vi": "[A2 — Giải thích Động lực học Hệ thống] Theo Session 9 (Phần 4.3 Q6), tại sao nhiệt độ phòng có thể vẫn tiếp tục tăng nhẹ trong chốc lát sau khi máy sưởi đã tắt?",
+          "prompt": "According to Session 9 (Part 4.3 Q6), why might room temperature continue to increase briefly even after the heater has been switched off?",
+          "prompt_vi": "Theo Session 9 (Phần 4.3 Q6), tại sao nhiệt độ phòng có thể vẫn tiếp tục tăng nhẹ trong chốc lát sau khi máy sưởi đã tắt?",
           "options": [
             "Because of thermal inertia and stored heat in the heating equipment and room.",
             "Because the controller must be faulty whenever overshoot occurs.",
@@ -2274,8 +2274,8 @@
           "section": "A3",
           "type": "mcq",
           "source": "Session 9 · Part 3.6 & Part 5.5 (Error Equation & Response Graph)",
-          "prompt": "[A3 — Control Error & Step Response] Using the conventional negative-feedback error equation $e(t) = r(t) - y_m(t)$, if the reference temperature is $r = 24^\\circ\\text{C}$ and the measured temperature rises from $20^\\circ\\text{C}$ to a peak of $24.8^\\circ\\text{C}$ before settling near $24^\\circ\\text{C}$, what are (1) the initial error and (2) the technical term for reaching $24.8^\\circ\\text{C}$?",
-          "prompt_vi": "[A3 — Phương trình Sai số & Đồ thị Đáp ứng] Dùng công thức sai số hồi tiếp âm $e(t) = r(t) - y_m(t)$, nếu giá trị đặt là $r = 24^\\circ\\text{C}$ và nhiệt độ đo tăng từ $20^\\circ\\text{C}$ lên đỉnh $24.8^\\circ\\text{C}$ rồi xác lập gần $24^\\circ\\text{C}$, hãy xác định (1) sai số ban đầu và (2) thuật ngữ kỹ thuật mô tả hiện tượng đạt $24.8^\\circ\\text{C}$.",
+          "prompt": "Using the conventional negative-feedback error equation $e(t) = r(t) - y_m(t)$, if the reference temperature is $r = 24^\\circ\\text{C}$ and the measured temperature rises from $20^\\circ\\text{C}$ to a peak of $24.8^\\circ\\text{C}$ before settling near $24^\\circ\\text{C}$, what are (1) the initial error and (2) the technical term for reaching $24.8^\\circ\\text{C}$?",
+          "prompt_vi": "Dùng công thức sai số hồi tiếp âm $e(t) = r(t) - y_m(t)$, nếu giá trị đặt là $r = 24^\\circ\\text{C}$ và nhiệt độ đo tăng từ $20^\\circ\\text{C}$ lên đỉnh $24.8^\\circ\\text{C}$ rồi xác lập gần $24^\\circ\\text{C}$, hãy xác định (1) sai số ban đầu và (2) thuật ngữ kỹ thuật mô tả hiện tượng đạt $24.8^\\circ\\text{C}$.",
           "options": [
             "(1) $e(0) = +4^\\circ\\text{C}$; (2) Overshoot (of $0.8^\\circ\\text{C}$ above the setpoint)",
             "(1) $e(0) = -4^\\circ\\text{C}$; (2) Steady state",
@@ -2299,8 +2299,8 @@
           "section": "A4",
           "type": "mcq",
           "source": "Session 9 · Part 5.6 & Activity 6 (Avoiding Misleading Claims)",
-          "prompt": "[A4 — Precise Control-System Language] Which technical sentence avoids the misleading overclaims listed in Session 9 (Part 5.6)?",
-          "prompt_vi": "[A4 — Ngôn ngữ Kỹ thuật Chính xác] Câu kỹ thuật nào tránh được các lỗi khẳng định quá mức/gây hiểu lầm nêu trong Session 9 (Phần 5.6)?",
+          "prompt": "Which technical sentence avoids the misleading overclaims listed in Session 9 (Part 5.6)?",
+          "prompt_vi": "Câu kỹ thuật nào tránh được các lỗi khẳng định quá mức/gây hiểu lầm nêu trong Session 9 (Phần 5.6)?",
           "options": [
             "Feedback can improve regulation, but system stability depends on the controller and process design, and the output requires time to approach the setpoint.",
             "Feedback always guarantees complete stability and keeps the temperature strictly constant at all times.",
@@ -2322,8 +2322,8 @@
           "section": "A5",
           "type": "mcq",
           "source": "Session 9 · Part 7.3–7.4 (Flawed AI Control Explanation)",
-          "prompt": "[A5 — AI Verification in Control Systems] An AI explanation states: \"A closed-loop system always produces an output exactly equal to the setpoint, and external disturbances do not affect closed-loop systems because feedback eliminates their effects completely.\" How should you verify this claim?",
-          "prompt_vi": "[A5 — Kiểm chứng AI về Hệ thống Điều khiển] AI giải thích: \"A closed-loop system always produces an output exactly equal to the setpoint, and external disturbances do not affect closed-loop systems because feedback eliminates their effects completely.\" Bạn kiểm chứng nhận định này thế nào?",
+          "prompt": "An AI explanation states: \"A closed-loop system always produces an output exactly equal to the setpoint, and external disturbances do not affect closed-loop systems because feedback eliminates their effects completely.\" How should you verify this claim?",
+          "prompt_vi": "AI giải thích: \"A closed-loop system always produces an output exactly equal to the setpoint, and external disturbances do not affect closed-loop systems because feedback eliminates their effects completely.\" Bạn kiểm chứng nhận định này thế nào?",
           "options": [
             "Incorrect — disturbances still affect closed-loop systems (feedback only helps detect and compensate for deviations), and practical systems face sensor error, delays, and finite tracking accuracy.",
             "Correct — negative feedback mathematically forces $e(t) = 0$ at every instant regardless of disturbances.",
@@ -2345,8 +2345,8 @@
           "section": "A4",
           "type": "essay",
           "source": "Session 9 · Part B (Part 6.3 Technical Writing)",
-          "prompt": "[Part B — Control System Description Self-Check] Write a 120–150-word technical paragraph explaining how an automatic water-level control system works (Session 9, Part 6.3 & Activity 7). Include:\n• Purpose & 4 main components (water-level sensor, controller, pump, driver).\n• Reference/thresholds, measured output, and feedback mechanism.\n• Conditional statements (lower/upper thresholds + hysteresis) & at least 2 passive-voice sentences.\n• At least one operating limitation.",
-          "prompt_vi": "[Phần B — Tự luận Mô tả Hệ thống Điều khiển (Tự chấm)] Viết đoạn văn kỹ thuật 120–150 từ mô tả hoạt động của hệ thống điều khiển mực nước tự động (Automatic Water-Level Control System — Session 9, Phần 6.3 & Activity 7). Cần đủ:\n• Mục đích & 4 thành phần chính (cảm biến mực nước, bộ điều khiển, máy bơm, mạch driver).\n• Ngưỡng đặt, tín hiệu đo và cơ chế hồi tiếp.\n• Câu điều kiện ngưỡng trên/dưới + giữ trạng thái trễ & ít nhất 2 câu bị động.\n• Ít nhất một giới hạn vận hành.",
+          "prompt": "Write a 120–150-word technical paragraph explaining how an automatic water-level control system works (Session 9, Part 6.3 & Activity 7). Include:\n• Purpose & 4 main components (water-level sensor, controller, pump, driver).\n• Reference/thresholds, measured output, and feedback mechanism.\n• Conditional statements (lower/upper thresholds + hysteresis) & at least 2 passive-voice sentences.\n• At least one operating limitation.",
+          "prompt_vi": "Viết đoạn văn kỹ thuật 120–150 từ mô tả hoạt động của hệ thống điều khiển mực nước tự động (Automatic Water-Level Control System — Session 9, Phần 6.3 & Activity 7). Cần đủ:\n• Mục đích & 4 thành phần chính (cảm biến mực nước, bộ điều khiển, máy bơm, mạch driver).\n• Ngưỡng đặt, tín hiệu đo và cơ chế hồi tiếp.\n• Câu điều kiện ngưỡng trên/dưới + giữ trạng thái trễ & ít nhất 2 câu bị động.\n• Ít nhất một giới hạn vận hành.",
           "answerText": "Describe purpose, 4 components, sensor → controller threshold comparison (hysteresis), pump driver actuation, feedback loop, passive voice, and limitations.",
           "hints": [
             "Follow the 6-element template (Slide 44): Introduction → Components → Reference/Measurement → Processing → Control Action → Feedback & Limitations.",
@@ -2364,8 +2364,8 @@
           "section": "A5",
           "type": "essay",
           "source": "Session 9 · Part C (Part 7.3–7.4 AI Evaluation)",
-          "prompt": "[Part C — AI Evaluation Self-Check] Identify ALL FIVE errors in this flawed AI explanation from Session 9 (Slides 54–55), complete the Verification Table, and write a corrected explanation:\n\"A closed-loop control system always produces an output that is exactly equal to the desired value. The sensor determines the control action and directly supplies power to the heater. The controller does not need to compare the desired and measured values because feedback automatically removes all errors. When the heater is activated, the room temperature immediately reaches the desired value. External disturbances do not affect closed-loop systems because feedback eliminates their effects completely.\"",
-          "prompt_vi": "[Phần C — Tự luận Kiểm chứng AI (Tự chấm)] Tìm ĐỦ 5 LỖI SAI trong đoạn giải thích AI ở Session 9 (Slide 54–55), lập bảng kiểm lỗi và viết lại bản đúng:\n\"A closed-loop control system always produces an output that is exactly equal to the desired value. The sensor determines the control action and directly supplies power to the heater. The controller does not need to compare the desired and measured values because feedback automatically removes all errors. When the heater is activated, the room temperature immediately reaches the desired value. External disturbances do not affect closed-loop systems because feedback eliminates their effects completely.\"",
+          "prompt": "Identify ALL FIVE errors in this flawed AI explanation from Session 9 (Slides 54–55), complete the Verification Table, and write a corrected explanation:\n\"A closed-loop control system always produces an output that is exactly equal to the desired value. The sensor determines the control action and directly supplies power to the heater. The controller does not need to compare the desired and measured values because feedback automatically removes all errors. When the heater is activated, the room temperature immediately reaches the desired value. External disturbances do not affect closed-loop systems because feedback eliminates their effects completely.\"",
+          "prompt_vi": "Tìm ĐỦ 5 LỖI SAI trong đoạn giải thích AI ở Session 9 (Slide 54–55), lập bảng kiểm lỗi và viết lại bản đúng:\n\"A closed-loop control system always produces an output that is exactly equal to the desired value. The sensor determines the control action and directly supplies power to the heater. The controller does not need to compare the desired and measured values because feedback automatically removes all errors. When the heater is activated, the room temperature immediately reaches the desired value. External disturbances do not affect closed-loop systems because feedback eliminates their effects completely.\"",
           "answerText": "5 errors: (1) no guaranteed exact tracking; (2) sensor measures only (controller decides, driver powers heater); (3) controller must compare r and y_m; (4) thermal inertia prevents instant change; (5) disturbances still affect the system.",
           "hints": [
             "Check each of the 5 sentences one by one against the Session 9 Slide 55 Verification Worksheet."
@@ -2506,8 +2506,8 @@
           "section": "A1",
           "type": "mcq",
           "source": "Session 10 · Activity 2 & Part 2.2 (Telecom Vocabulary)",
-          "prompt": "[A1 — Telecommunications Vocabulary] Complete the three definitions from Session 10 Activity 2:\n(1) A reduction in signal strength during propagation is called ______.\n(2) The rate of successful data delivery is called ______.\n(3) Changing a carrier parameter to represent information is called ______.",
-          "prompt_vi": "[A1 — Từ vựng Viễn thông] Hoàn thành 3 định nghĩa từ Activity 2 Session 10:\n(1) Sự suy giảm cường độ tín hiệu khi truyền đi gọi là ______.\n(2) Tốc độ chuyển giao dữ liệu thành công gọi là ______.\n(3) Thay đổi tham số sóng mang để biểu diễn thông tin gọi là ______.",
+          "prompt": "Complete the three definitions from Session 10 Activity 2:\n(1) A reduction in signal strength during propagation is called ______.\n(2) The rate of successful data delivery is called ______.\n(3) Changing a carrier parameter to represent information is called ______.",
+          "prompt_vi": "Hoàn thành 3 định nghĩa từ Activity 2 Session 10:\n(1) Sự suy giảm cường độ tín hiệu khi truyền đi gọi là ______.\n(2) Tốc độ chuyển giao dữ liệu thành công gọi là ______.\n(3) Thay đổi tham số sóng mang để biểu diễn thông tin gọi là ______.",
           "options": [
             "(1) attenuation; (2) throughput; (3) modulation",
             "(1) amplification; (2) latency; (3) interference",
@@ -2529,8 +2529,8 @@
           "section": "A1",
           "type": "mcq",
           "source": "Session 10 · Part 2.2 (Important Distinctions)",
-          "prompt": "[A1 — Key Telecom Distinctions] According to Session 10 (Part 2.2), which statement about frequency, bandwidth, data rate, and throughput is TRUE?",
-          "prompt_vi": "[A1 — Phân biệt Khái niệm Viễn thông] Theo Session 10 (Phần 2.2), phát biểu nào về tần số (frequency), băng thông (bandwidth), tốc độ dữ liệu (data rate) và thông lượng (throughput) là ĐÚNG?",
+          "prompt": "According to Session 10 (Part 2.2), which statement about frequency, bandwidth, data rate, and throughput is TRUE?",
+          "prompt_vi": "Theo Session 10 (Phần 2.2), phát biểu nào về tần số (frequency), băng thông (bandwidth), tốc độ dữ liệu (data rate) và thông lượng (throughput) là ĐÚNG?",
           "options": [
             "Frequency is not the same as bandwidth, bandwidth is not necessarily equal to data rate, and data rate is not always equal to measured throughput.",
             "Frequency, bandwidth, and data rate are identical quantities measured in bits per second.",
@@ -2552,8 +2552,8 @@
           "section": "A2",
           "type": "mcq",
           "source": "Session 10 · Part 4.2 (Wireless Communication Reading)",
-          "prompt": "[A2 — Wireless Communication Reading] Based on the Session 10 passage 'How Wireless Communication Works' (Part 4.2 Q5–Q6), does increasing distance ALWAYS reduce the achievable data rate by a fixed linear amount, and is digital communication completely immune to noise?",
-          "prompt_vi": "[A2 — Đọc hiểu Truyền thông Không dây] Dựa theo bài đọc Session 10 (Phần 4.2 Q5–Q6 & Phần 3.4), tăng khoảng cách có LUÔN làm giảm tốc độ dữ liệu theo một lượng tuyến tính cố định không, và truyền thông số có hoàn toàn miễn nhiễm với nhiễu không?",
+          "prompt": "Based on the Session 10 passage 'How Wireless Communication Works' (Part 4.2 Q5–Q6), does increasing distance ALWAYS reduce the achievable data rate by a fixed linear amount, and is digital communication completely immune to noise?",
+          "prompt_vi": "Dựa theo bài đọc Session 10 (Phần 4.2 Q5–Q6 & Phần 3.4), tăng khoảng cách có LUÔN làm giảm tốc độ dữ liệu theo một lượng tuyến tính cố định không, và truyền thông số có hoàn toàn miễn nhiễm với nhiễu không?",
           "options": [
             "No to both — achievable data rate depends on multiple factors (bandwidth, antennas, interference, protocol adaptation), and digital communication can still suffer bit errors from noise.",
             "Yes to both — distance linearly determines data rate and digital signals are immune to noise.",
@@ -2577,8 +2577,8 @@
           "section": "A3",
           "type": "mcq",
           "source": "Session 10 · Part 3.5 (Frequency & Period)",
-          "prompt": "[A3 — Signal Equations] For a sinusoidal signal $x(t) = A\\sin(2\\pi f t)$ with $T = \\frac{1}{f}$, if the frequency increases from $500\\text{ Hz}$ to $1000\\text{ Hz}$ (doubles), what happens to the period $T$?",
-          "prompt_vi": "[A3 — Công thức Tín hiệu] Với tín hiệu hình sin $x(t) = A\\sin(2\\pi f t)$ có $T = \\frac{1}{f}$, nếu tần số tăng gấp đôi từ $500\\text{ Hz}$ lên $1000\\text{ Hz}$ thì chu kỳ $T$ thay đổi thế nào?",
+          "prompt": "For a sinusoidal signal $x(t) = A\\sin(2\\pi f t)$ with $T = \\frac{1}{f}$, if the frequency increases from $500\\text{ Hz}$ to $1000\\text{ Hz}$ (doubles), what happens to the period $T$?",
+          "prompt_vi": "Với tín hiệu hình sin $x(t) = A\\sin(2\\pi f t)$ có $T = \\frac{1}{f}$, nếu tần số tăng gấp đôi từ $500\\text{ Hz}$ lên $1000\\text{ Hz}$ thì chu kỳ $T$ thay đổi thế nào?",
           "options": [
             "The period is halved, decreasing from $2\\text{ ms}$ to $1\\text{ ms}$ (inversely proportional to frequency).",
             "The period doubles, increasing from $2\\text{ ms}$ to $4\\text{ ms}$.",
@@ -2602,8 +2602,8 @@
           "section": "A3",
           "type": "mcq",
           "source": "Session 10 · Part 6.4 & 6.8 (Dataset & Quantitative Expressions)",
-          "prompt": "[A3 — Reading Numerical Data & Trends] In the Session 10 wireless dataset, throughput falls from $80\\text{ Mbit/s}$ at $1\\text{ m}$ to $12\\text{ Mbit/s}$ at $20\\text{ m}$, while latency rises from $8\\text{ ms}$ at $1\\text{ m}$ to $38\\text{ ms}$ at $20\\text{ m}$. Which quantitative statement is 100% accurate?",
-          "prompt_vi": "[A3 — Đọc Dữ liệu Số & Xu hướng] Trong bộ dữ liệu không dây Session 10, thông lượng giảm từ $80\\text{ Mbit/s}$ (ở $1\\text{ m}$) xuống $12\\text{ Mbit/s}$ (ở $20\\text{ m}$), còn độ trễ tăng từ $8\\text{ ms}$ lên $38\\text{ ms}$. Phát biểu định lượng nào chính xác 100%?",
+          "prompt": "In the Session 10 wireless dataset, throughput falls from $80\\text{ Mbit/s}$ at $1\\text{ m}$ to $12\\text{ Mbit/s}$ at $20\\text{ m}$, while latency rises from $8\\text{ ms}$ at $1\\text{ m}$ to $38\\text{ ms}$ at $20\\text{ m}$. Which quantitative statement is 100% accurate?",
+          "prompt_vi": "Trong bộ dữ liệu không dây Session 10, thông lượng giảm từ $80\\text{ Mbit/s}$ (ở $1\\text{ m}$) xuống $12\\text{ Mbit/s}$ (ở $20\\text{ m}$), còn độ trễ tăng từ $8\\text{ ms}$ lên $38\\text{ ms}$. Phát biểu định lượng nào chính xác 100%?",
           "options": [
             "Throughput decreased by $68\\text{ Mbit/s}$ (to $12\\text{ Mbit/s}$), while latency increased by $30\\text{ ms}$ (to $38\\text{ ms}$).",
             "Throughput decreased by $12\\text{ Mbit/s}$ and latency increased by $38\\text{ ms}$.",
@@ -2627,8 +2627,8 @@
           "section": "A4",
           "type": "mcq",
           "source": "Session 10 · Part 1.3 & Part 5.4 (Qualified Technical Comparison)",
-          "prompt": "[A4 — Technical Comparison Language] Which sentence best transforms the unqualified claim \"Wi-Fi is better than Bluetooth\" into accurate engineering comparison English (Session 10, Slide 7 & 39)?",
-          "prompt_vi": "[A4 — Ngôn ngữ So sánh Kỹ thuật] Câu nào chuyển nhận định thiếu điều kiện \"Wi-Fi is better than Bluetooth\" thành câu so sánh kỹ thuật chuẩn nhất (Session 10, Slide 7 & 39)?",
+          "prompt": "Which sentence best transforms the unqualified claim \"Wi-Fi is better than Bluetooth\" into accurate engineering comparison English (Session 10, Slide 7 & 39)?",
+          "prompt_vi": "Câu nào chuyển nhận định thiếu điều kiện \"Wi-Fi is better than Bluetooth\" thành câu so sánh kỹ thuật chuẩn nhất (Session 10, Slide 7 & 39)?",
           "options": [
             "Wi-Fi generally supports higher data throughput for local-area networking, whereas Bluetooth LE may be more suitable for certain low-power peripheral or sensor applications.",
             "Wi-Fi is universally better than Bluetooth because it is always faster in every possible condition.",
@@ -2652,8 +2652,8 @@
           "section": "A5",
           "type": "mcq",
           "source": "Session 10 · Part 5.4, 6.7 & Part 8 (Verifying AI Comparisons & Data Claims)",
-          "prompt": "[A5 — Verifying AI Comparisons & Trends] An AI-generated comparison table and summary claims: \"Bluetooth is ALWAYS lower power than Wi-Fi, and based on the 1–20 m dataset, EVERY wireless communication system ALWAYS has higher latency when distance increases.\" Why must these claims be rejected or modified during verification?",
-          "prompt_vi": "[A5 — Kiểm chứng Bảng So sánh & Xu hướng từ AI] Bảng so sánh và tóm tắt của AI viết: \"Bluetooth is ALWAYS lower power than Wi-Fi, and based on the 1–20 m dataset, EVERY wireless communication system ALWAYS has higher latency when distance increases.\" Tại sao cần từ chối hoặc sửa đổi các nhận định này?",
+          "prompt": "An AI-generated comparison table and summary claims: \"Bluetooth is ALWAYS lower power than Wi-Fi, and based on the 1–20 m dataset, EVERY wireless communication system ALWAYS has higher latency when distance increases.\" Why must these claims be rejected or modified during verification?",
+          "prompt_vi": "Bảng so sánh và tóm tắt của AI viết: \"Bluetooth is ALWAYS lower power than Wi-Fi, and based on the 1–20 m dataset, EVERY wireless communication system ALWAYS has higher latency when distance increases.\" Tại sao cần từ chối hoặc sửa đổi các nhận định này?",
           "options": [
             "Both statements make unsupported absolute generalizations ('always', 'every') without specifying device modes/standards or recognizing that one synthetic dataset does not establish a universal law.",
             "Only the Bluetooth claim is wrong; one 5-point dataset is enough to prove a universal law for every wireless system.",
@@ -2677,8 +2677,8 @@
           "section": "A4",
           "type": "essay",
           "source": "Session 10 · Part B (Part 5.5 & 6.6 Writing Tasks)",
-          "prompt": "[Part B — Comparison & Data Description Self-Check] Complete BOTH short technical writing drills from Session 10:\n(Task 1 — Comparison, ~100–120 words): Compare Bluetooth and Wi-Fi (1 similarity, 3 differences, 4 comparative expressions, 1 advantage & limitation each, and a qualified conclusion).\n(Task 2 — Data Description, ~80 words): Describe the wireless throughput/latency dataset ($1\\text{ m}$: $80\\text{ Mbit/s}$, $8\\text{ ms}$; $10\\text{ m}$: $49\\text{ Mbit/s}$, $14\\text{ ms}$; $20\\text{ m}$: $12\\text{ Mbit/s}$, $38\\text{ ms}$), using 'decreased by/to' or 'increased by/to' and stating one limitation.",
-          "prompt_vi": "[Phần B — Tự luận So sánh & Mô tả Dữ liệu (Tự chấm)] Hoàn thành 2 bài viết ngắn chuẩn Session 10:\n(Bài 1 — So sánh, ~100–120 từ): So sánh Bluetooth và Wi-Fi (1 điểm giống, 3 điểm khác, ≥4 cụm từ so sánh, ưu/nhược điểm và kết luận theo điều kiện ứng dụng).\n(Bài 2 — Mô tả dữ liệu, ~80 từ): Mô tả bộ dữ liệu tốc độ/độ trễ không dây ($1\\text{ m}$: $80\\text{ Mbit/s}$, $8\\text{ ms}$; $10\\text{ m}$: $49\\text{ Mbit/s}$, $14\\text{ ms}$; $20\\text{ m}$: $12\\text{ Mbit/s}$, $38\\text{ ms}$), dùng chuẩn 'by/to' và nêu 1 giới hạn dữ liệu.",
+          "prompt": "Complete BOTH short technical writing drills from Session 10:\n(Task 1 — Comparison, ~100–120 words): Compare Bluetooth and Wi-Fi (1 similarity, 3 differences, 4 comparative expressions, 1 advantage & limitation each, and a qualified conclusion).\n(Task 2 — Data Description, ~80 words): Describe the wireless throughput/latency dataset ($1\\text{ m}$: $80\\text{ Mbit/s}$, $8\\text{ ms}$; $10\\text{ m}$: $49\\text{ Mbit/s}$, $14\\text{ ms}$; $20\\text{ m}$: $12\\text{ Mbit/s}$, $38\\text{ ms}$), using 'decreased by/to' or 'increased by/to' and stating one limitation.",
+          "prompt_vi": "Hoàn thành 2 bài viết ngắn chuẩn Session 10:\n(Bài 1 — So sánh, ~100–120 từ): So sánh Bluetooth và Wi-Fi (1 điểm giống, 3 điểm khác, ≥4 cụm từ so sánh, ưu/nhược điểm và kết luận theo điều kiện ứng dụng).\n(Bài 2 — Mô tả dữ liệu, ~80 từ): Mô tả bộ dữ liệu tốc độ/độ trễ không dây ($1\\text{ m}$: $80\\text{ Mbit/s}$, $8\\text{ ms}$; $10\\text{ m}$: $49\\text{ Mbit/s}$, $14\\text{ ms}$; $20\\text{ m}$: $12\\text{ Mbit/s}$, $38\\text{ ms}$), dùng chuẩn 'by/to' và nêu 1 giới hạn dữ liệu.",
           "answerText": "Use qualified comparative language (both, whereas, in contrast, neither is universally better) and precise numerical trends (by vs. to) with dataset limitations.",
           "hints": [
             "Avoid unqualified absolutes like 'always', 'never', or 'universally best'.",
@@ -2696,8 +2696,8 @@
           "section": "A5",
           "type": "essay",
           "source": "Session 10 · Part C (Part 8 AI Verification)",
-          "prompt": "[Part C — AI Evaluation Self-Check] Evaluate this AI-generated summary of a Bluetooth vs. Wi-Fi comparison and throughput dataset (Session 10, Part 8):\n\"Wi-Fi is always better than Bluetooth because it has wider bandwidth, which means its speed is identical to its bandwidth. Digital wireless signals are completely immune to noise. In the 1–20 m test, throughput dropped by 12 Mbit/s and latency increased by 38 ms, proving that every wireless system always experiences higher latency at greater distances.\"\nTask: Identify ALL FIVE errors in a Verification Table and write a corrected 4–5 sentence technical summary.",
-          "prompt_vi": "[Phần C — Tự luận Kiểm chứng AI (Tự chấm)] Đánh giá đoạn tóm tắt do AI tạo về so sánh Bluetooth/Wi-Fi và dữ liệu thông lượng (Session 10, Phần 8):\n\"Wi-Fi is always better than Bluetooth because it has wider bandwidth, which means its speed is identical to its bandwidth. Digital wireless signals are completely immune to noise. In the 1–20 m test, throughput dropped by 12 Mbit/s and latency increased by 38 ms, proving that every wireless system always experiences higher latency at greater distances.\"\nYêu cầu: Chỉ ra ĐỦ 5 LỖI SAI trong bảng kiểm chứng và viết lại đoạn tóm tắt chuẩn 4–5 câu.",
+          "prompt": "Evaluate this AI-generated summary of a Bluetooth vs. Wi-Fi comparison and throughput dataset (Session 10, Part 8):\n\"Wi-Fi is always better than Bluetooth because it has wider bandwidth, which means its speed is identical to its bandwidth. Digital wireless signals are completely immune to noise. In the 1–20 m test, throughput dropped by 12 Mbit/s and latency increased by 38 ms, proving that every wireless system always experiences higher latency at greater distances.\"\nTask: Identify ALL FIVE errors in a Verification Table and write a corrected 4–5 sentence technical summary.",
+          "prompt_vi": "Đánh giá đoạn tóm tắt do AI tạo về so sánh Bluetooth/Wi-Fi và dữ liệu thông lượng (Session 10, Phần 8):\n\"Wi-Fi is always better than Bluetooth because it has wider bandwidth, which means its speed is identical to its bandwidth. Digital wireless signals are completely immune to noise. In the 1–20 m test, throughput dropped by 12 Mbit/s and latency increased by 38 ms, proving that every wireless system always experiences higher latency at greater distances.\"\nYêu cầu: Chỉ ra ĐỦ 5 LỖI SAI trong bảng kiểm chứng và viết lại đoạn tóm tắt chuẩn 4–5 câu.",
           "answerText": "5 errors: (1) 'always better' unqualified; (2) speed/data rate != bandwidth; (3) digital signals are NOT immune to noise; (4) 'by' vs 'to' confused (dropped BY 68 Mbit/s TO 12 Mbit/s; latency rose BY 30 ms TO 38 ms); (5) overgeneralized one dataset into a universal law.",
           "hints": [
             "Check each technical principle from Session 10: qualified comparison, bandwidth vs data rate, digital noise limits, 'by' vs 'to', and dataset scope."
@@ -2755,8 +2755,8 @@
       "hints": [
         "Compare sensors (physical -> electrical) with actuators (electrical -> physical action)."
       ],
-      "prompt": "[A1 — Engineering Vocabulary] Which device converts an electrical control signal into mechanical motion or physical action?",
-      "prompt_vi": "[A1 — Từ vựng Kỹ thuật] Thiết bị nào chuyển đổi tín hiệu điều khiển điện thành chuyển động cơ học hoặc tác động vật lý?"
+      "prompt": "Which device converts an electrical control signal into mechanical motion or physical action?",
+      "prompt_vi": "Thiết bị nào chuyển đổi tín hiệu điều khiển điện thành chuyển động cơ học hoặc tác động vật lý?"
     },
     {
       "source": "VGU 90-Min Pool · Session 10",
@@ -2778,8 +2778,8 @@
       "hints": [
         "Think of the opposite of amplification (gain)."
       ],
-      "prompt": "[A1 — Engineering Vocabulary] The unintended reduction in signal amplitude as it travels along a transmission line is called:",
-      "prompt_vi": "[A1 — Từ vựng Kỹ thuật] Sự suy giảm biên độ tín hiệu ngoài ý muốn khi tín hiệu truyền dọc đường truyền được gọi là gì?"
+      "prompt": "The unintended reduction in signal amplitude as it travels along a transmission line is called:",
+      "prompt_vi": "Sự suy giảm biên độ tín hiệu ngoài ý muốn khi tín hiệu truyền dọc đường truyền được gọi là gì?"
     },
     {
       "source": "VGU 90-Min Pool · Session 4 & 5",
@@ -2801,8 +2801,8 @@
       "hints": [
         "Normal readings must lie inside $[0.2\\text{ V}, 3.1\\text{ V}]$."
       ],
-      "prompt": "[A2 — Technical Reading] \"The firmware logs an error flag whenever the sensor voltage falls below $0.2\\text{ V}$ or exceeds $3.1\\text{ V}$.\" Which reading is considered NORMAL?",
-      "prompt_vi": "[A2 — Đọc hiểu Kỹ thuật] \"The firmware logs an error flag whenever the sensor voltage falls below $0.2\\text{ V}$ or exceeds $3.1\\text{ V}$.\" Giá trị đo nào được xem là BÌNH THƯỜNG?"
+      "prompt": "\"The firmware logs an error flag whenever the sensor voltage falls below $0.2\\text{ V}$ or exceeds $3.1\\text{ V}$.\" Which reading is considered NORMAL?",
+      "prompt_vi": "\"The firmware logs an error flag whenever the sensor voltage falls below $0.2\\text{ V}$ or exceeds $3.1\\text{ V}$.\" Giá trị đo nào được xem là BÌNH THƯỜNG?"
     },
     {
       "source": "VGU 90-Min Pool · Session 3 & 7",
@@ -2824,8 +2824,8 @@
       "hints": [
         "\"Consequently\" is a formal synonym for \"Therefore\" or \"As a result\"."
       ],
-      "prompt": "[A2 — Technical Reading] \"Consequently, increasing the sampling frequency improves time resolution.\" What logical relationship does \"Consequently\" express?",
-      "prompt_vi": "[A2 — Đọc hiểu Kỹ thuật] \"Consequently, increasing the sampling frequency improves time resolution.\" Từ nối \"Consequently\" biểu thị mối quan hệ logic nào?"
+      "prompt": "\"Consequently, increasing the sampling frequency improves time resolution.\" What logical relationship does \"Consequently\" express?",
+      "prompt_vi": "\"Consequently, increasing the sampling frequency improves time resolution.\" Từ nối \"Consequently\" biểu thị mối quan hệ logic nào?"
     },
     {
       "source": "VGU 90-Min Pool · Session 5 & 7",
@@ -2847,8 +2847,8 @@
       "hints": [
         "Compare required load current ($150\\text{ mA}$) against the absolute pin limit ($20\\text{ mA}$)."
       ],
-      "prompt": "[A3 — Datasheet & Spec] A GPIO pin datasheet specifies: $I_{\\text{OH(max)}} = 20\\text{ mA}$ at $V_{\\text{DD}} = 3.3\\text{ V}$. Can this pin directly drive a $150\\text{ mA}$ relay coil?",
-      "prompt_vi": "[A3 — Datasheet & Thông số] Datasheet chân GPIO ghi $I_{\\text{OH(max)}} = 20\\text{ mA}$ tại $V_{\\text{DD}} = 3.3\\text{ V}$. Chân này có thể kéo trực tiếp cuộn dây rơ-le $150\\text{ mA}$ không?"
+      "prompt": "A GPIO pin datasheet specifies: $I_{\\text{OH(max)}} = 20\\text{ mA}$ at $V_{\\text{DD}} = 3.3\\text{ V}$. Can this pin directly drive a $150\\text{ mA}$ relay coil?",
+      "prompt_vi": "Datasheet chân GPIO ghi $I_{\\text{OH(max)}} = 20\\text{ mA}$ tại $V_{\\text{DD}} = 3.3\\text{ V}$. Chân này có thể kéo trực tiếp cuộn dây rơ-le $150\\text{ mA}$ không?"
     },
     {
       "source": "VGU 90-Min Pool · Session 5",
@@ -2872,8 +2872,8 @@
         "Parallel equivalent resistance: $R_{\\text{eq}} = 10\\text{ k}\\Omega / 2 = 5\\text{ k}\\Omega$.",
         "Total current: $I = 5\\text{ V} / 5\\text{ k}\\Omega = 1.0\\text{ mA}$."
       ],
-      "prompt": "[A3 — Datasheet & Spec] Two $10\\text{ k}\\Omega$ resistors are connected in parallel across a $5\\text{ V}$ supply. What is the total current drawn from the supply?",
-      "prompt_vi": "[A3 — Mạch điện Cơ bản] Hai điện trở $10\\text{ k}\\Omega$ mắc song song với nguồn $5\\text{ V}$. Tổng dòng điện lấy từ nguồn là bao nhiêu?"
+      "prompt": "Two $10\\text{ k}\\Omega$ resistors are connected in parallel across a $5\\text{ V}$ supply. What is the total current drawn from the supply?",
+      "prompt_vi": "Hai điện trở $10\\text{ k}\\Omega$ mắc song song với nguồn $5\\text{ V}$. Tổng dòng điện lấy từ nguồn là bao nhiêu?"
     },
     {
       "source": "VGU 90-Min Pool · Session 7",
@@ -2895,8 +2895,8 @@
       "hints": [
         "Present Simple Passive follows the structure: subject + is/are + past participle (V3/ed)."
       ],
-      "prompt": "[A4 — Technical Communication] Which sentence correctly uses Present Simple Passive for an embedded system process description?",
-      "prompt_vi": "[A4 — Giao tiếp Kỹ thuật] Câu nào dùng đúng thì Hiện tại đơn dạng Bị động cho mô tả quy trình hệ thống nhúng?"
+      "prompt": "Which sentence correctly uses Present Simple Passive for an embedded system process description?",
+      "prompt_vi": "Câu nào dùng đúng thì Hiện tại đơn dạng Bị động cho mô tả quy trình hệ thống nhúng?"
     },
     {
       "source": "VGU 90-Min Pool · Session 1 & 5",
@@ -2918,16 +2918,16 @@
       "hints": [
         "Look for \"shall\" + exact numerical threshold + SI unit + objective tone."
       ],
-      "prompt": "[A4 — Technical Communication] When documenting a safety requirement in a lab specification, which wording is unambiguous and IEEE-compliant?",
-      "prompt_vi": "[A4 — Giao tiếp Kỹ thuật] Khi viết yêu cầu an toàn trong tài liệu phòng thí nghiệm, cách diễn đạt nào rõ ràng và đúng chuẩn IEEE?"
+      "prompt": "When documenting a safety requirement in a lab specification, which wording is unambiguous and IEEE-compliant?",
+      "prompt_vi": "Khi viết yêu cầu an toàn trong tài liệu phòng thí nghiệm, cách diễn đạt nào rõ ràng và đúng chuẩn IEEE?"
     },
     {
       "id": "een-mock-9",
       "section": "A1",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 5",
-      "prompt": "[A1 — Engineering Vocabulary] Which electrical quantity represents the opposition to establishing magnetic flux in a magnetic circuit, measured in $\\text{A-turn/Wb}$?",
-      "prompt_vi": "[A1 — Từ vựng Kỹ thuật] Đại lượng nào biểu thị sự cản trở việc thiết lập từ thông trong mạch từ, đo bằng $\\text{A-turn/Wb}$?",
+      "prompt": "Which electrical quantity represents the opposition to establishing magnetic flux in a magnetic circuit, measured in $\\text{A-turn/Wb}$?",
+      "prompt_vi": "Đại lượng nào biểu thị sự cản trở việc thiết lập từ thông trong mạch từ, đo bằng $\\text{A-turn/Wb}$?",
       "options": [
         "Reluctance",
         "Capacitance",
@@ -2949,8 +2949,8 @@
       "section": "A1",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 9",
-      "prompt": "[A1 — Engineering Vocabulary] In a closed-loop control system, the unwanted external factor (such as cold air entering through an open window) that perturbs the controlled process is called a:",
-      "prompt_vi": "[A1 — Từ vựng Kỹ thuật] Trong hệ thống điều khiển vòng kín, yếu tố bên ngoài ngoài ý muốn (như gió lạnh lùa qua cửa sổ mở) làm ảnh hưởng đối tượng điều khiển gọi là gì?",
+      "prompt": "In a closed-loop control system, the unwanted external factor (such as cold air entering through an open window) that perturbs the controlled process is called a:",
+      "prompt_vi": "Trong hệ thống điều khiển vòng kín, yếu tố bên ngoài ngoài ý muốn (như gió lạnh lùa qua cửa sổ mở) làm ảnh hưởng đối tượng điều khiển gọi là gì?",
       "options": [
         "Disturbance",
         "Setpoint",
@@ -2972,8 +2972,8 @@
       "section": "A1",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 7",
-      "prompt": "[A1 — Engineering Vocabulary] Which type of memory loses its stored working data when power is removed?",
-      "prompt_vi": "[A1 — Từ vựng Kỹ thuật] Loại bộ nhớ nào bị mất toàn bộ dữ liệu làm việc đang lưu khi ngắt nguồn điện?",
+      "prompt": "Which type of memory loses its stored working data when power is removed?",
+      "prompt_vi": "Loại bộ nhớ nào bị mất toàn bộ dữ liệu làm việc đang lưu khi ngắt nguồn điện?",
       "options": [
         "RAM (volatile memory)",
         "Flash memory (non-volatile)",
@@ -2995,8 +2995,8 @@
       "section": "A1",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 10",
-      "prompt": "[A1 — Engineering Vocabulary] What is the technical distinction between 'noise' and 'interference' in telecommunications?",
-      "prompt_vi": "[A1 — Từ vựng Kỹ thuật] Điểm khác biệt kỹ thuật giữa 'noise' và 'interference' trong viễn thông là gì?",
+      "prompt": "What is the technical distinction between 'noise' and 'interference' in telecommunications?",
+      "prompt_vi": "Điểm khác biệt kỹ thuật giữa 'noise' và 'interference' trong viễn thông là gì?",
       "options": [
         "Noise is an unwanted, often random disturbance, whereas interference is an unwanted influence from other signals or nearby transmitters.",
         "Noise occurs only in cables, whereas interference occurs only in batteries.",
@@ -3018,8 +3018,8 @@
       "section": "A2",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 4",
-      "prompt": "[A2 — Technical Reading] Identify the information category of this textbook sentence: \"In the ideal case, the connecting wires are assumed to have zero electrical resistance.\"",
-      "prompt_vi": "[A2 — Đọc hiểu Kỹ thuật] Xác định loại thông tin của câu trích từ giáo trình sau: \"In the ideal case, the connecting wires are assumed to have zero electrical resistance.\"",
+      "prompt": "Identify the information category of this textbook sentence: \"In the ideal case, the connecting wires are assumed to have zero electrical resistance.\"",
+      "prompt_vi": "Xác định loại thông tin của câu trích từ giáo trình sau: \"In the ideal case, the connecting wires are assumed to have zero electrical resistance.\"",
       "options": [
         "Assumption",
         "Practical application example",
@@ -3041,8 +3041,8 @@
       "section": "A2",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 9",
-      "prompt": "[A2 — Technical Reading] A timer-controlled fan runs for exactly 10 minutes after a user presses a button and does not measure room temperature. How is this system classified?",
-      "prompt_vi": "[A2 — Đọc hiểu Kỹ thuật] Một chiếc quạt hẹn giờ chạy đúng 10 phút sau khi người dùng nhấn nút và không đo nhiệt độ phòng. Hệ thống này được phân loại là gì?",
+      "prompt": "A timer-controlled fan runs for exactly 10 minutes after a user presses a button and does not measure room temperature. How is this system classified?",
+      "prompt_vi": "Một chiếc quạt hẹn giờ chạy đúng 10 phút sau khi người dùng nhấn nút và không đo nhiệt độ phòng. Hệ thống này được phân loại là gì?",
       "options": [
         "An open-loop control system (no output feedback)",
         "A closed-loop hysteresis control system",
@@ -3064,8 +3064,8 @@
       "section": "A2",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 7 & 9",
-      "prompt": "[A2 — Technical Reading] Why do many temperature controllers use two separate thresholds (e.g., $22^\\circ\\text{C}$ and $24^\\circ\\text{C}$) instead of a single threshold ($23^\\circ\\text{C}$)?",
-      "prompt_vi": "[A2 — Đọc hiểu Kỹ thuật] Tại sao nhiều bộ điều khiển nhiệt độ dùng hai ngưỡng tách biệt (vd: $22^\\circ\\text{C}$ và $24^\\circ\\text{C}$) thay vì một ngưỡng duy nhất ($23^\\circ\\text{C}$)?",
+      "prompt": "Why do many temperature controllers use two separate thresholds (e.g., $22^\\circ\\text{C}$ and $24^\\circ\\text{C}$) instead of a single threshold ($23^\\circ\\text{C}$)?",
+      "prompt_vi": "Tại sao nhiều bộ điều khiển nhiệt độ dùng hai ngưỡng tách biệt (vd: $22^\\circ\\text{C}$ và $24^\\circ\\text{C}$) thay vì một ngưỡng duy nhất ($23^\\circ\\text{C}$)?",
       "options": [
         "To create a hysteresis band that prevents rapid, frequent ON/OFF switching near the setpoint.",
         "To make the system open-loop and eliminate the need for a sensor.",
@@ -3087,8 +3087,8 @@
       "section": "A2",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 10",
-      "prompt": "[A2 — Technical Reading] \"As the distance between devices increases, the received signal power generally decreases under comparable propagation conditions.\" Why is the qualifier 'generally' important in this sentence?",
-      "prompt_vi": "[A2 — Đọc hiểu Kỹ thuật] \"As the distance between devices increases, the received signal power generally decreases under comparable propagation conditions.\" Tại sao từ giới hạn 'generally' lại quan trọng trong câu này?",
+      "prompt": "\"As the distance between devices increases, the received signal power generally decreases under comparable propagation conditions.\" Why is the qualifier 'generally' important in this sentence?",
+      "prompt_vi": "\"As the distance between devices increases, the received signal power generally decreases under comparable propagation conditions.\" Tại sao từ giới hạn 'generally' lại quan trọng trong câu này?",
       "options": [
         "Because local effects such as reflections, multipath fading, obstacles, or antenna alignment can cause exceptions in real environments.",
         "Because distance has no effect on electromagnetic wave propagation.",
@@ -3110,8 +3110,8 @@
       "section": "A3",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 4",
-      "prompt": "[A3 — Datasheet & Spec] How many discrete quantization levels does an ideal $12$-bit ADC with a fixed reference voltage provide?",
-      "prompt_vi": "[A3 — Datasheet & Thông số] Một bộ ADC $12$-bit lý tưởng với điện áp tham chiếu cố định cung cấp bao nhiêu mức lượng tử hóa rời rạc?",
+      "prompt": "How many discrete quantization levels does an ideal $12$-bit ADC with a fixed reference voltage provide?",
+      "prompt_vi": "Một bộ ADC $12$-bit lý tưởng với điện áp tham chiếu cố định cung cấp bao nhiêu mức lượng tử hóa rời rạc?",
       "options": [
         "$4096$ ($2^{12}$)",
         "$1024$ ($2^{10}$)",
@@ -3135,8 +3135,8 @@
       "section": "A3",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 5",
-      "prompt": "[A3 — Circuits & Equations] A $6\\text{ V}$ DC source is connected across a $2\\text{ k}\\Omega$ resistor. What is the electrical power dissipated by the resistor?",
-      "prompt_vi": "[A3 — Mạch điện & Công thức] Một nguồn DC $6\\text{ V}$ nối ngang qua điện trở $2\\text{ k}\\Omega$. Công suất điện tiêu tán trên điện trở là bao nhiêu?",
+      "prompt": "A $6\\text{ V}$ DC source is connected across a $2\\text{ k}\\Omega$ resistor. What is the electrical power dissipated by the resistor?",
+      "prompt_vi": "Một nguồn DC $6\\text{ V}$ nối ngang qua điện trở $2\\text{ k}\\Omega$. Công suất điện tiêu tán trên điện trở là bao nhiêu?",
       "options": [
         "$18\\text{ mW}$",
         "$18\\text{ W}$",
@@ -3160,8 +3160,8 @@
       "section": "A3",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 9",
-      "prompt": "[A3 — Control Systems Spec] In a negative-feedback temperature controller, the setpoint is $r = 25^\\circ\\text{C}$ and the sensor measures $y_m = 21.5^\\circ\\text{C}$. What is the control error $e = r - y_m$?",
-      "prompt_vi": "[A3 — Thông số Hệ điều khiển] Trong bộ điều khiển nhiệt độ hồi tiếp âm, giá trị đặt là $r = 25^\\circ\\text{C}$ và cảm biến đo được $y_m = 21.5^\\circ\\text{C}$. Sai số điều khiển $e = r - y_m$ bằng bao nhiêu?",
+      "prompt": "In a negative-feedback temperature controller, the setpoint is $r = 25^\\circ\\text{C}$ and the sensor measures $y_m = 21.5^\\circ\\text{C}$. What is the control error $e = r - y_m$?",
+      "prompt_vi": "Trong bộ điều khiển nhiệt độ hồi tiếp âm, giá trị đặt là $r = 25^\\circ\\text{C}$ và cảm biến đo được $y_m = 21.5^\\circ\\text{C}$. Sai số điều khiển $e = r - y_m$ bằng bao nhiêu?",
       "options": [
         "$+3.5^\\circ\\text{C}$",
         "$-3.5^\\circ\\text{C}$",
@@ -3183,8 +3183,8 @@
       "section": "A3",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 10",
-      "prompt": "[A3 — Telecom Data Spec] During a wireless range test, measured throughput drops from $60\\text{ Mbit/s}$ to $25\\text{ Mbit/s}$. Which expression states both the final value and the amount of change accurately?",
-      "prompt_vi": "[A3 — Dữ liệu Viễn thông] Trong bài đo khoảng cách không dây, thông lượng đo được giảm từ $60\\text{ Mbit/s}$ xuống $25\\text{ Mbit/s}$. Cách diễn đạt nào nêu chính xác cả giá trị cuối và lượng giảm?",
+      "prompt": "During a wireless range test, measured throughput drops from $60\\text{ Mbit/s}$ to $25\\text{ Mbit/s}$. Which expression states both the final value and the amount of change accurately?",
+      "prompt_vi": "Trong bài đo khoảng cách không dây, thông lượng đo được giảm từ $60\\text{ Mbit/s}$ xuống $25\\text{ Mbit/s}$. Cách diễn đạt nào nêu chính xác cả giá trị cuối và lượng giảm?",
       "options": [
         "Throughput decreased by $35\\text{ Mbit/s}$ to $25\\text{ Mbit/s}$.",
         "Throughput decreased by $25\\text{ Mbit/s}$ to $35\\text{ Mbit/s}$.",
@@ -3206,8 +3206,8 @@
       "section": "A4",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 4",
-      "prompt": "[A4 — Technical Communication] Which sentence accurately paraphrases: \"The circuit operates reliably, provided that the supply voltage remains within $3.0\\text{ V}$ to $3.6\\text{ V}$\"?",
-      "prompt_vi": "[A4 — Giao tiếp Kỹ thuật] Câu nào diễn giải lại (paraphrase) chính xác nhất: \"The circuit operates reliably, provided that the supply voltage remains within $3.0\\text{ V}$ to $3.6\\text{ V}$\"?",
+      "prompt": "Which sentence accurately paraphrases: \"The circuit operates reliably, provided that the supply voltage remains within $3.0\\text{ V}$ to $3.6\\text{ V}$\"?",
+      "prompt_vi": "Câu nào diễn giải lại (paraphrase) chính xác nhất: \"The circuit operates reliably, provided that the supply voltage remains within $3.0\\text{ V}$ to $3.6\\text{ V}$\"?",
       "options": [
         "Reliable circuit operation requires the supply voltage to stay between $3.0\\text{ V}$ and $3.6\\text{ V}$.",
         "The circuit always operates reliably at any voltage above $3.0\\text{ V}$.",
@@ -3229,8 +3229,8 @@
       "section": "A4",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 5",
-      "prompt": "[A4 — Technical Communication] Which rewrite best converts the everyday sentence \"The current gets smaller because the resistance gets bigger\" into formal ECE English?",
-      "prompt_vi": "[A4 — Giao tiếp Kỹ thuật] Câu viết lại nào chuyển câu thông thường \"The current gets smaller because the resistance gets bigger\" sang tiếng Anh ECE trang trọng tốt nhất?",
+      "prompt": "Which rewrite best converts the everyday sentence \"The current gets smaller because the resistance gets bigger\" into formal ECE English?",
+      "prompt_vi": "Câu viết lại nào chuyển câu thông thường \"The current gets smaller because the resistance gets bigger\" sang tiếng Anh ECE trang trọng tốt nhất?",
       "options": [
         "As resistance increases at constant voltage, the electric current decreases proportionally (inversely).",
         "Electricity slows down when the resistor becomes bigger.",
@@ -3252,8 +3252,8 @@
       "section": "A4",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 7",
-      "prompt": "[A4 — Technical Communication] When describing the normal, recurring operation of an embedded system versus a specific completed lab test from yesterday, which verb tenses should you use?",
-      "prompt_vi": "[A4 — Giao tiếp Kỹ thuật] Khi mô tả hoạt động lặp lại bình thường của một hệ thống nhúng so với một thí nghiệm đã hoàn tất hôm qua, bạn nên dùng những thì động từ nào?",
+      "prompt": "When describing the normal, recurring operation of an embedded system versus a specific completed lab test from yesterday, which verb tenses should you use?",
+      "prompt_vi": "Khi mô tả hoạt động lặp lại bình thường của một hệ thống nhúng so với một thí nghiệm đã hoàn tất hôm qua, bạn nên dùng những thì động từ nào?",
       "options": [
         "Simple present for normal recurring operation; simple past for the completed experiment.",
         "Simple past for normal recurring operation; future tense for the completed experiment.",
@@ -3275,8 +3275,8 @@
       "section": "A4",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 10",
-      "prompt": "[A4 — Technical Communication] Which sentence uses appropriate comparative language to contrast wired and wireless communication (Session 10, Slide 42)?",
-      "prompt_vi": "[A4 — Giao tiếp Kỹ thuật] Câu nào sử dụng ngôn ngữ so sánh phù hợp để đối chiếu truyền thông có dây và không dây (Session 10, Slide 42)?",
+      "prompt": "Which sentence uses appropriate comparative language to contrast wired and wireless communication (Session 10, Slide 42)?",
+      "prompt_vi": "Câu nào sử dụng ngôn ngữ so sánh phù hợp để đối chiếu truyền thông có dây và không dây (Session 10, Slide 42)?",
       "options": [
         "Wired communication generally provides a physically defined path, whereas wireless communication enables greater mobility; actual performance depends on the technology and operating conditions.",
         "Wired communication is always infinitely faster and wireless communication never works reliably.",
@@ -3298,8 +3298,8 @@
       "section": "A5",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 1 & 2",
-      "prompt": "[A5 — AI Literacy & Verification] Why is the AI-generated statement \"Bandwidth is simply the speed of a communication system\" flagged as an error during technical verification?",
-      "prompt_vi": "[A5 — AI & Kiểm chứng] Tại sao câu giải thích của AI \"Bandwidth is simply the speed of a communication system\" bị đánh dấu lỗi khi kiểm chứng kỹ thuật?",
+      "prompt": "Why is the AI-generated statement \"Bandwidth is simply the speed of a communication system\" flagged as an error during technical verification?",
+      "prompt_vi": "Tại sao câu giải thích của AI \"Bandwidth is simply the speed of a communication system\" bị đánh dấu lỗi khi kiểm chứng kỹ thuật?",
       "options": [
         "It conflates two distinct quantities: bandwidth (frequency range in Hz) and data rate (bits per second).",
         "It uses too many mathematical equations for an introductory course.",
@@ -3321,8 +3321,8 @@
       "section": "A5",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 4",
-      "prompt": "[A5 — AI Literacy & Verification] When you ask an AI tool to simplify a dense ECE textbook paragraph, which failure mode must you specifically check for?",
-      "prompt_vi": "[A5 — AI & Kiểm chứng] Khi yêu cầu công cụ AI đơn giản hóa một đoạn giáo trình ECE khó, dạng lỗi nào bạn cần đặc biệt kiểm tra?",
+      "prompt": "When you ask an AI tool to simplify a dense ECE textbook paragraph, which failure mode must you specifically check for?",
+      "prompt_vi": "Khi yêu cầu công cụ AI đơn giản hóa một đoạn giáo trình ECE khó, dạng lỗi nào bạn cần đặc biệt kiểm tra?",
       "options": [
         "The AI may remove conditions, assumptions, or limitations ('may', 'provided that', 'does not necessarily') and turn them into false absolutes ('always', 'all').",
         "The AI will always refuse to simplify paragraphs that contain SI units.",
@@ -3344,8 +3344,8 @@
       "section": "A5",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 5",
-      "prompt": "[A5 — AI Literacy & Verification] Spot the technical error in this AI-generated circuit note: \"Since Ohm's law applies to every electronic component under all conditions, a $5\\text{ k}\\Omega$ resistor connected across $10\\text{ V}$ carries $2\\text{ A}$ of current.\"",
-      "prompt_vi": "[A5 — AI & Kiểm chứng] Chỉ ra lỗi sai kỹ thuật trong ghi chú mạch do AI tạo: \"Since Ohm's law applies to every electronic component under all conditions, a $5\\text{ k}\\Omega$ resistor connected across $10\\text{ V}$ carries $2\\text{ A}$ of current.\"",
+      "prompt": "Spot the technical error in this AI-generated circuit note: \"Since Ohm's law applies to every electronic component under all conditions, a $5\\text{ k}\\Omega$ resistor connected across $10\\text{ V}$ carries $2\\text{ A}$ of current.\"",
+      "prompt_vi": "Chỉ ra lỗi sai kỹ thuật trong ghi chú mạch do AI tạo: \"Since Ohm's law applies to every electronic component under all conditions, a $5\\text{ k}\\Omega$ resistor connected across $10\\text{ V}$ carries $2\\text{ A}$ of current.\"",
       "options": [
         "Two errors: Ohm's law does NOT apply to every component under all conditions (only ohmic elements at constant $R$), and $10\\text{ V}/5\\text{ k}\\Omega = 2\\text{ mA}$, not $2\\text{ A}$.",
         "Only the current is slightly off; Ohm's law applies universally to diodes and transistors.",
@@ -3367,8 +3367,8 @@
       "section": "A5",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 7",
-      "prompt": "[A5 — AI Literacy & Verification] During an AI-assisted revision of an embedded fan-control paragraph, the AI adds the sentence: \"The microcontroller supplies electrical power directly from its GPIO pin to drive the $12\\text{ V}$ cooling fan.\" What decision should you log in your AI-use table?",
-      "prompt_vi": "[A5 — AI & Kiểm chứng] Khi nhờ AI sửa đoạn văn mô tả quạt nhúng, AI thêm câu: \"The microcontroller supplies electrical power directly from its GPIO pin to drive the $12\\text{ V}$ cooling fan.\" Bạn nên ghi quyết định nào vào bảng AI-use log?",
+      "prompt": "During an AI-assisted revision of an embedded fan-control paragraph, the AI adds the sentence: \"The microcontroller supplies electrical power directly from its GPIO pin to drive the $12\\text{ V}$ cooling fan.\" What decision should you log in your AI-use table?",
+      "prompt_vi": "Khi nhờ AI sửa đoạn văn mô tả quạt nhúng, AI thêm câu: \"The microcontroller supplies electrical power directly from its GPIO pin to drive the $12\\text{ V}$ cooling fan.\" Bạn nên ghi quyết định nào vào bảng AI-use log?",
       "options": [
         "Reject / Modify — a GPIO pin outputs only a low-power control signal; a separate driver circuit supplies electrical power to the fan.",
         "Accept — modern microcontrollers directly output $12\\text{ V}$ high current on every GPIO pin.",
@@ -3390,8 +3390,8 @@
       "section": "A5",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 9",
-      "prompt": "[A5 — AI Literacy & Verification] Which AI-generated claim about closed-loop control systems is technically FALSE?",
-      "prompt_vi": "[A5 — AI & Kiểm chứng] Nhận định nào do AI tạo ra về hệ thống điều khiển vòng kín sau đây là SAI về mặt kỹ thuật?",
+      "prompt": "Which AI-generated claim about closed-loop control systems is technically FALSE?",
+      "prompt_vi": "Nhận định nào do AI tạo ra về hệ thống điều khiển vòng kín sau đây là SAI về mặt kỹ thuật?",
       "options": [
         "\"Adding feedback automatically guarantees system stability and instantaneously eliminates all external disturbances.\"",
         "\"A feedback sensor measures the actual output and sends the measurement to the controller.\"",
@@ -3413,8 +3413,8 @@
       "section": "A5",
       "type": "mcq",
       "source": "VGU 90-Min Pool · Session 1 & 10",
-      "prompt": "[A5 — AI Literacy & Verification] Which student workflow demonstrates responsible, acceptable AI use with proper verification for a Session 10 technology comparison assignment?",
-      "prompt_vi": "[A5 — AI & Kiểm chứng] Quy trình làm bài nào thể hiện việc sử dụng AI có trách nhiệm, được chấp nhận và kiểm chứng đúng chuẩn cho bài tập so sánh công nghệ Session 10?",
+      "prompt": "Which student workflow demonstrates responsible, acceptable AI use with proper verification for a Session 10 technology comparison assignment?",
+      "prompt_vi": "Quy trình làm bài nào thể hiện việc sử dụng AI có trách nhiệm, được chấp nhận và kiểm chứng đúng chuẩn cho bài tập so sánh công nghệ Session 10?",
       "options": [
         "Drafting your own comparison, asking AI for grammar/clarity feedback without adding facts, verifying every claim against datasheets/notes, rejecting unsupported absolutes, and including an AI-use disclosure statement.",
         "Copying an AI-generated comparison table directly into the report without checking versions, units, or sources, and omitting disclosure.",

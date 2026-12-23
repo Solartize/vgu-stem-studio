@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 19;
+const CURRICULUM_VERSION = 20;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
