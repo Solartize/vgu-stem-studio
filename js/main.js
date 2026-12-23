@@ -1663,7 +1663,15 @@ class StemStudioApp {
         this.renderEenGlossary(chapter, { isSummary: false });
       }
       if (!this.dataManager.isMockExamChapter(this.state.chapterId)) {
-        this.randomPractice.renderControls();
+        if (
+          this.randomPractice.mode === 'practice' &&
+          this.randomPractice.practiceStyle === 'classic' &&
+          this.randomPractice.classicView === 'list'
+        ) {
+          this.randomPractice.render();
+        } else {
+          this.randomPractice.renderControls();
+        }
       }
       this.refreshProgressUI();
       this.showToast(t('toastAllExercisesMarked', { n: count }));
@@ -1679,7 +1687,15 @@ class StemStudioApp {
         this.renderEenGlossary(chapter, { isSummary: false });
       }
       if (!this.dataManager.isMockExamChapter(this.state.chapterId)) {
-        this.randomPractice.renderControls();
+        if (
+          this.randomPractice.mode === 'practice' &&
+          this.randomPractice.practiceStyle === 'classic' &&
+          this.randomPractice.classicView === 'list'
+        ) {
+          this.randomPractice.render();
+        } else {
+          this.randomPractice.renderControls();
+        }
       }
       this.refreshProgressUI();
       this.showToast(t('toastAllExercisesCleared'));

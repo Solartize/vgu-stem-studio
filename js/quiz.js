@@ -82,6 +82,11 @@ export class RandomPracticeEngine {
     this.subjectId = null;
     this.chapterId = null;
     this.mode = 'practice'; // 'practice' | 'wrong' | 'saved' | 'unanswered'
+    this.practiceStyle = 'random'; // 'random' | 'classic'
+    this.unsolvedOnly = true;
+    this.classicFilter = 'all'; // 'all' | 'unsolved' | 'solved'
+    this.classicView = 'list'; // 'list' | 'question'
+    this.allSolvedEmpty = false;
     this.setSize = '10'; // '5' | '10' | '15' | 'all'
     this.eenSectionFilter = 'ALL'; // 'ALL' | 'A1' | 'A2' | 'A3' | 'A4' | 'A5'
 
@@ -122,7 +127,8 @@ export class RandomPracticeEngine {
   }
 
   getCacheKey(subjectId = this.subjectId, chapterId = this.chapterId, mode = this.mode) {
-    return `${subjectId || ''}::${chapterId || ''}::${mode || 'practice'}`;
+    const styleSuffix = mode === 'practice' ? `::${this.practiceStyle}` : '';
+    return `${subjectId || ''}::${chapterId || ''}::${mode || 'practice'}${styleSuffix}`;
   }
 
   saveCurrentSession() {
@@ -145,6 +151,10 @@ export class RandomPracticeEngine {
       questionSecondsLeft: this.questionSecondsLeft,
       setSize: this.setSize,
       eenSectionFilter: this.eenSectionFilter,
+      classicFilter: this.classicFilter,
+      classicView: this.classicView,
+      unsolvedOnly: this.unsolvedOnly,
+      allSolvedEmpty: this.allSolvedEmpty,
     });
   }
 
@@ -202,6 +212,10 @@ export class RandomPracticeEngine {
         : this.questionDurationSeconds;
     if (cached.setSize) this.setSize = cached.setSize;
     if (cached.eenSectionFilter) this.eenSectionFilter = cached.eenSectionFilter;
+    if (cached.classicFilter) this.classicFilter = cached.classicFilter;
+    if (cached.classicView) this.classicView = cached.classicView;
+    if (typeof cached.unsolvedOnly === 'boolean') this.unsolvedOnly = cached.unsolvedOnly;
+    this.allSolvedEmpty = Boolean(cached.allSolvedEmpty);
     return true;
   }
 
@@ -296,6 +310,18 @@ export class RandomPracticeEngine {
     this.saveCurrentSession();
     this.stopQuestionTimer();
     this.mode = nextMode;
+    if (this.mode === 'practice' && this.practiceStyle === 'classic') {
+      if (!this.tryRestoreCachedSession()) {
+        this.classicView = 'list';
+        this.generateNewSet();
+      } else {
+        this.render();
+        if (this.classicView === 'question' && this.timerEnabled && !this.submitted) {
+          this.startQuestionTimer();
+        }
+      }
+      return;
+    }
     if (this.tryRestoreCachedSession()) {
       this.render();
       if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
@@ -304,6 +330,58 @@ export class RandomPracticeEngine {
     } else {
       this.generateNewSet();
     }
+  }
+
+  setPracticeStyle(style) {
+    const nextStyle = style === 'classic' ? 'classic' : 'random';
+    if (nextStyle === this.practiceStyle && this.mode === 'practice') return;
+    this.saveCurrentSession();
+    this.stopQuestionTimer();
+    this.mode = 'practice';
+    this.practiceStyle = nextStyle;
+
+    if (nextStyle === 'classic') {
+      if (!this.tryRestoreCachedSession()) {
+        this.classicView = 'list';
+        this.generateNewSet();
+      } else {
+        this.render();
+        if (this.classicView === 'question' && this.timerEnabled && !this.submitted) {
+          this.startQuestionTimer();
+        }
+      }
+      return;
+    }
+
+    if (this.tryRestoreCachedSession()) {
+      this.render();
+      if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
+        this.startQuestionTimer();
+      }
+    } else {
+      this.generateNewSet();
+    }
+  }
+
+  getOrderedPracticePool() {
+    let rawPool = this.dataManager.getRandomExercisePool(
+      this.subjectId,
+      this.chapterId,
+      this.getActiveScope()
+    );
+    if (this.subjectId === 'english_eng' && this.eenSectionFilter !== 'ALL') {
+      rawPool = rawPool.filter((entry) => entry.question?.section === this.eenSectionFilter);
+    }
+    return rawPool;
+  }
+
+  getQuestionStatus(questionId) {
+    if (!questionId) return 'unsolved';
+    const correctList = this.dataManager.progress?.quizStats?.correctQuestions || [];
+    if (correctList.includes(questionId)) return 'solved';
+    const wrongList = this.dataManager.progress?.wrongAnswers || [];
+    if (wrongList.some((item) => item.questionId === questionId)) return 'wrong';
+    return 'unsolved';
   }
 
   updateWrongBadge(subjectId = this.subjectId, chapterId = this.chapterId) {
@@ -426,6 +504,7 @@ export class RandomPracticeEngine {
 
   generateNewSet() {
     const chapterFilter = this.getActiveChapterFilter();
+    this.allSolvedEmpty = false;
 
     if (this.mode === 'wrong') {
       const wrongEntries = this.dataManager.getWrongQuestionEntries(
@@ -454,17 +533,32 @@ export class RandomPracticeEngine {
         ...entry,
         question: shuffleQuestionOptions(entry.question),
       }));
+    } else if (this.practiceStyle === 'classic') {
+      // Classic List mode: preserve exact original order without shuffling
+      this.queue = this.getOrderedPracticePool();
+      this.classicView = 'list';
+      this.currentIndex = 0;
+      this.sessionCorrect = 0;
+      this.sessionAnswered = 0;
+      this.resetQuestionState();
+      this.resetQuestionTimer();
+      this.saveCurrentSession();
+      this.render();
+      return;
     } else {
-      let rawPool = this.dataManager.getRandomExercisePool(
-        this.subjectId,
-        this.chapterId,
-        this.getActiveScope()
-      );
+      let rawPool = this.getOrderedPracticePool();
+      const hadRawQuestions = rawPool.length > 0;
 
-      // Apply EEN 5-section filter (A1–A5) when active
-      if (this.subjectId === 'english_eng' && this.eenSectionFilter !== 'ALL') {
-        rawPool = rawPool.filter((entry) => entry.question?.section === this.eenSectionFilter);
+      if (this.unsolvedOnly) {
+        const correctSet = new Set(
+          this.dataManager.progress?.quizStats?.correctQuestions || []
+        );
+        rawPool = rawPool.filter(
+          (entry) => entry.question && !correctSet.has(entry.question.id)
+        );
       }
+
+      this.allSolvedEmpty = hadRawQuestions && this.unsolvedOnly && rawPool.length === 0;
 
       const shuffled = fisherYatesShuffle(rawPool);
       const limit = this.setSize === 'all' ? shuffled.length : parseInt(this.setSize, 10) || 10;
@@ -517,6 +611,8 @@ export class RandomPracticeEngine {
     const isWrong = this.mode === 'wrong';
     const isSaved = this.mode === 'saved';
     const isUnanswered = this.mode === 'unanswered';
+    const isPracticeRandom = isPractice && this.practiceStyle === 'random';
+    const isPracticeClassic = isPractice && this.practiceStyle === 'classic';
 
     const isRegularChapter = !this.dataManager.isVirtualChapter(this.chapterId);
     const activeChapter = isRegularChapter
@@ -549,6 +645,21 @@ export class RandomPracticeEngine {
         ${
           isPractice
             ? `
+              <div class="practice-style-pills" role="group" aria-label="Practice style">
+                <button id="rnd-style-random" class="pill-toggle ${isPracticeRandom ? 'active' : ''}">
+                  ↻ ${t('practiceModeRandom')}
+                </button>
+                <button id="rnd-style-classic" class="pill-toggle ${isPracticeClassic ? 'active' : ''}">
+                  ☰ ${t('practiceModeClassic')}
+                </button>
+              </div>
+            `
+            : ''
+        }
+
+        ${
+          isPracticeRandom
+            ? `
               <label class="rnd-control-item">
                 <span class="muted-label">${t('rndCountLabel')}:</span>
                 <select id="rnd-count-select" class="input-select" style="width:auto; padding:6px 10px; font-size:0.82rem;">
@@ -557,6 +668,14 @@ export class RandomPracticeEngine {
                   <option value="15" ${this.setSize === '15' ? 'selected' : ''}>${t('rndCountN', { n: 15 })}</option>
                   <option value="all" ${this.setSize === 'all' ? 'selected' : ''}>${t('rndCountAll')}</option>
                 </select>
+              </label>
+
+              <label class="rnd-timer-toggle-wrap ${this.unsolvedOnly ? 'active' : ''}" for="rnd-unsolved-only-toggle">
+                <span>${t('rndUnsolvedOnly')}</span>
+                <span class="toggle-switch compact">
+                  <input id="rnd-unsolved-only-toggle" type="checkbox" ${this.unsolvedOnly ? 'checked' : ''} />
+                  <span class="toggle-slider"></span>
+                </span>
               </label>
             `
             : ''
@@ -584,9 +703,15 @@ export class RandomPracticeEngine {
             <span class="toggle-slider"></span>
           </span>
         </label>
-        <button id="rnd-btn-shuffle" class="btn btn-primary" style="padding:7px 14px; font-size:0.82rem;">
-          ${t('rndShuffleBtn')}
-        </button>
+        ${
+          !isPracticeClassic
+            ? `
+              <button id="rnd-btn-shuffle" class="btn btn-primary" style="padding:7px 14px; font-size:0.82rem;">
+                ${t('rndShuffleBtn')}
+              </button>
+            `
+            : ''
+        }
       </div>
     `;
 
@@ -606,6 +731,24 @@ export class RandomPracticeEngine {
       if (this.mode !== 'unanswered') this.setMode('unanswered');
     });
 
+    const styleRandomBtn = document.getElementById('rnd-style-random');
+    if (styleRandomBtn) {
+      styleRandomBtn.addEventListener('click', () => this.setPracticeStyle('random'));
+    }
+
+    const styleClassicBtn = document.getElementById('rnd-style-classic');
+    if (styleClassicBtn) {
+      styleClassicBtn.addEventListener('click', () => this.setPracticeStyle('classic'));
+    }
+
+    const unsolvedToggle = document.getElementById('rnd-unsolved-only-toggle');
+    if (unsolvedToggle) {
+      unsolvedToggle.addEventListener('change', (e) => {
+        this.unsolvedOnly = e.target.checked;
+        this.generateNewSet();
+      });
+    }
+
     const timerToggle = document.getElementById('rnd-timer-toggle');
     if (timerToggle) {
       timerToggle.addEventListener('change', (e) => {
@@ -614,7 +757,9 @@ export class RandomPracticeEngine {
           this.resetQuestionTimer();
           this.saveCurrentSession();
           this.render();
-          this.startQuestionTimer();
+          if (!(this.mode === 'practice' && this.practiceStyle === 'classic' && this.classicView === 'list')) {
+            this.startQuestionTimer();
+          }
         } else {
           this.stopQuestionTimer();
           this.saveCurrentSession();
@@ -631,9 +776,12 @@ export class RandomPracticeEngine {
       });
     }
 
-    document.getElementById('rnd-btn-shuffle').addEventListener('click', () => {
-      this.generateNewSet();
-    });
+    const shuffleBtn = document.getElementById('rnd-btn-shuffle');
+    if (shuffleBtn) {
+      shuffleBtn.addEventListener('click', () => {
+        this.generateNewSet();
+      });
+    }
 
     const rndMarkAllBtn = document.getElementById('rnd-btn-mark-all-done');
     if (rndMarkAllBtn) {
@@ -682,9 +830,159 @@ export class RandomPracticeEngine {
     });
   }
 
+  renderClassicList() {
+    this.stopQuestionTimer();
+    const orderedPool = this.getOrderedPracticePool();
+
+    const decorated = orderedPool.map((entry, idx) => ({
+      entry,
+      origIndex: idx,
+      status: this.getQuestionStatus(entry.question?.id),
+    }));
+
+    const allCount = decorated.length;
+    const solvedCount = decorated.filter((d) => d.status === 'solved').length;
+    const unsolvedCount = allCount - solvedCount;
+
+    const filtered = decorated.filter((d) => {
+      if (this.classicFilter === 'solved') return d.status === 'solved';
+      if (this.classicFilter === 'unsolved') return d.status !== 'solved';
+      return true;
+    });
+
+    this.progressMetaEl.textContent = `${solvedCount}/${allCount}`;
+
+    if (allCount === 0) {
+      this.stageEl.innerHTML = `
+        <div class="empty-state">
+          <h3>${t('rndEmptyTitle')}</h3>
+          <p>${t('rndEmptyDesc')}</p>
+        </div>
+      `;
+      return;
+    }
+
+    const filterBarHtml = `
+      <div class="classic-list-toolbar">
+        <div class="quiz-mode-pills">
+          <button class="pill-toggle ${this.classicFilter === 'all' ? 'active' : ''}" data-classic-filter="all">
+            ${t('classicFilterAll')} <span class="badge small">${allCount}</span>
+          </button>
+          <button class="pill-toggle ${this.classicFilter === 'unsolved' ? 'active' : ''}" data-classic-filter="unsolved">
+            ${t('classicFilterUnsolved')} <span class="badge small unanswered-badge">${unsolvedCount}</span>
+          </button>
+          <button class="pill-toggle ${this.classicFilter === 'solved' ? 'active' : ''}" data-classic-filter="solved">
+            ${t('classicFilterSolved')} <span class="badge small solved-badge">${solvedCount}</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    const listBodyHtml =
+      filtered.length === 0
+        ? `
+          <div class="empty-state">
+            <h3>${this.classicFilter === 'unsolved' ? t('rndAllSolvedTitle') : t('rndEmptyTitle')}</h3>
+            <p>${this.classicFilter === 'unsolved' ? t('rndAllSolvedDesc') : t('rndEmptyDesc')}</p>
+          </div>
+        `
+        : `
+          <div class="classic-question-list">
+            ${filtered
+              .map(({ entry, origIndex, status }, fIdx) => {
+                const q = entry.question;
+                const isEssay = q.type === 'essay';
+                const typeLabel =
+                  q.type === 'mcq'
+                    ? t('mcqLabel')
+                    : isEssay
+                    ? t('essayLabel')
+                    : t('numericLabel');
+                const promptText = loc(q, 'prompt') || '';
+                const isSaved = this.dataManager.isQuestionSaved(q.id);
+
+                const statusCls =
+                  status === 'solved'
+                    ? 'solved'
+                    : status === 'wrong'
+                    ? 'wrong'
+                    : 'unsolved';
+                const statusLabel =
+                  status === 'solved'
+                    ? t('statusSolved')
+                    : status === 'wrong'
+                    ? t('statusWrong')
+                    : t('statusUnsolved');
+
+                const chObj = this.isSummaryMode()
+                  ? this.dataManager
+                      .getSubject(entry.subjectId)
+                      ?.chapters?.find((c) => c.id === entry.chapterId)
+                  : null;
+                const chLabel = chObj ? loc(chObj, 'title') : '';
+
+                return `
+                  <button
+                    type="button"
+                    class="classic-q-item status-${statusCls}"
+                    data-classic-open="${fIdx}"
+                  >
+                    <div class="classic-q-main">
+                      <div class="classic-q-meta">
+                        <span class="classic-q-num">#${origIndex + 1}</span>
+                        <span class="quiz-type-badge ${isEssay ? 'essay-badge' : ''}">${q.section ? t('sectionPrefix', { sec: q.section }) : ''}${typeLabel}</span>
+                        ${q.source ? `<span class="tag">${this.escapeHtml(q.source)}</span>` : ''}
+                        ${chLabel ? `<span class="pill" style="font-size:0.68rem;">${this.escapeHtml(chLabel)}</span>` : ''}
+                        ${isSaved ? `<span class="classic-q-star" aria-label="Bookmarked">★</span>` : ''}
+                      </div>
+                      <div class="classic-q-preview">${promptText}</div>
+                    </div>
+                    <span class="classic-status-badge ${statusCls}">${statusLabel}</span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+    this.stageEl.innerHTML = `${filterBarHtml}${listBodyHtml}`;
+
+    this.stageEl.querySelectorAll('[data-classic-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.classicFilter = btn.dataset.classicFilter;
+        this.saveCurrentSession();
+        this.renderClassicList();
+      });
+    });
+
+    this.stageEl.querySelectorAll('[data-classic-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.classicOpen, 10) || 0;
+        this.queue = filtered.map((d) => d.entry);
+        this.currentIndex = idx;
+        this.classicView = 'question';
+        this.resetQuestionState();
+        this.resetQuestionTimer();
+        this.saveCurrentSession();
+        this.render();
+        if (this.timerEnabled && this.queue.length > 0) {
+          this.startQuestionTimer();
+        }
+      });
+    });
+
+    renderMath(this.stageEl);
+  }
+
   render() {
     this.renderControls();
     this.renderEenFilterBar();
+
+    const isClassicPractice = this.mode === 'practice' && this.practiceStyle === 'classic';
+    if (isClassicPractice && this.classicView === 'list') {
+      this.renderClassicList();
+      return;
+    }
 
     const chapterFilter = this.getActiveChapterFilter();
 
@@ -757,6 +1055,16 @@ export class RandomPracticeEngine {
             </button>
           </div>
         `;
+      } else if (this.mode === 'practice' && this.practiceStyle === 'random' && this.allSolvedEmpty) {
+        this.stageEl.innerHTML = `
+          <div class="empty-state">
+            <h3>🎉 ${t('rndAllSolvedTitle')}</h3>
+            <p>${t('rndAllSolvedDesc')}</p>
+            <button id="rnd-btn-show-all" class="btn btn-primary" style="margin-top:12px">
+              ${t('rndShowAllBtn')}
+            </button>
+          </div>
+        `;
       } else {
         this.stageEl.innerHTML = `
           <div class="empty-state">
@@ -764,6 +1072,14 @@ export class RandomPracticeEngine {
             <p>${t('rndEmptyDesc')}</p>
           </div>
         `;
+      }
+
+      const showAllBtn = document.getElementById('rnd-btn-show-all');
+      if (showAllBtn) {
+        showAllBtn.addEventListener('click', () => {
+          this.unsolvedOnly = false;
+          this.generateNewSet();
+        });
       }
 
       const backBtn = document.getElementById('rnd-btn-back-practice');
@@ -969,7 +1285,27 @@ export class RandomPracticeEngine {
       ? `<span id="rnd-question-timer" class="rnd-timer-badge ${this.getTimerStateClass()}">⏱ ${this.formatQuestionTimer(this.questionSecondsLeft)}</span>`
       : '';
 
+    const classicNavBarHtml = isClassicPractice
+      ? `
+        <div class="classic-q-topbar">
+          <button id="classic-btn-back" type="button" class="btn btn-secondary" style="padding:7px 12px; font-size:0.82rem;">
+            ${t('backToClassicList')}
+          </button>
+          <span class="mono-stat">${t('questionCounter', { cur: this.currentIndex + 1, total })}</span>
+          <div class="classic-q-nav-btns">
+            <button id="classic-btn-prev" type="button" class="btn btn-secondary" style="padding:7px 12px; font-size:0.82rem;" ${this.currentIndex === 0 ? 'disabled' : ''}>
+              ${t('classicPrevBtn')}
+            </button>
+            <button id="classic-btn-next" type="button" class="btn btn-primary" style="padding:7px 12px; font-size:0.82rem;" ${this.currentIndex >= total - 1 ? 'disabled' : ''}>
+              ${t('classicNextBtn')}
+            </button>
+          </div>
+        </div>
+      `
+      : '';
+
     this.stageEl.innerHTML = `
+      ${classicNavBarHtml}
       <article class="quiz-card">
         <div class="quiz-card-top">
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -1029,6 +1365,45 @@ export class RandomPracticeEngine {
 
   bindQuestionEvents(item) {
     const q = item.question;
+
+    const classicBackBtn = document.getElementById('classic-btn-back');
+    if (classicBackBtn) {
+      classicBackBtn.addEventListener('click', () => {
+        this.stopQuestionTimer();
+        this.classicView = 'list';
+        this.resetQuestionState();
+        this.saveCurrentSession();
+        this.render();
+      });
+    }
+
+    const classicPrevBtn = document.getElementById('classic-btn-prev');
+    if (classicPrevBtn) {
+      classicPrevBtn.addEventListener('click', () => {
+        if (this.currentIndex > 0) {
+          this.currentIndex -= 1;
+          this.resetQuestionState();
+          this.resetQuestionTimer();
+          this.saveCurrentSession();
+          this.render();
+          if (this.timerEnabled) this.startQuestionTimer();
+        }
+      });
+    }
+
+    const classicNextBtn = document.getElementById('classic-btn-next');
+    if (classicNextBtn) {
+      classicNextBtn.addEventListener('click', () => {
+        if (this.currentIndex < this.queue.length - 1) {
+          this.currentIndex += 1;
+          this.resetQuestionState();
+          this.resetQuestionTimer();
+          this.saveCurrentSession();
+          this.render();
+          if (this.timerEnabled) this.startQuestionTimer();
+        }
+      });
+    }
 
     const bookmarkBtn = document.getElementById('rnd-btn-bookmark');
     if (bookmarkBtn) {
@@ -1117,6 +1492,18 @@ export class RandomPracticeEngine {
     const nextBtn = document.getElementById('rnd-btn-next');
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
+        if (
+          this.mode === 'practice' &&
+          this.practiceStyle === 'classic' &&
+          this.currentIndex + 1 >= this.queue.length
+        ) {
+          this.stopQuestionTimer();
+          this.classicView = 'list';
+          this.resetQuestionState();
+          this.saveCurrentSession();
+          this.render();
+          return;
+        }
         this.currentIndex += 1;
         this.resetQuestionState();
         this.resetQuestionTimer();
