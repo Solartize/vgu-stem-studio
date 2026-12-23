@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 12;
+const CURRICULUM_VERSION = 18;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
@@ -88,7 +88,7 @@ export const I18N = {
     tabQuiz: 'Practice Quiz',
     tabGlossary: 'Glossary & Flashcards',
     tabProcess: 'Process Builder',
-    tabExam: 'Exam Practice (A1–A4)',
+    tabExam: 'Exam Practice (A1–A5)',
     tabRandom: 'Random Exercises',
     tabMockExam: 'Mock Exam',
     // Virtual Chapters (Summary & Mock Exam)
@@ -144,6 +144,8 @@ export const I18N = {
     mockTimerToggleHint: 'Auto-submits when time expires. Hints & explanations stay hidden during the exam.',
     mockStartBtn: 'Start Random Mock Exam',
     mockPoolInfo: 'Exam Bank: {pool} verified questions (randomized questions & shuffled options each attempt)',
+    mockScope_physics: 'Final Exam Scope: Lecture 3, 4, 5+ (Excludes Midterm Lec 1–2)',
+    mockScope_linalg: 'Final Exam Scope: Lecture 3, 6+ (Excludes Midterm Lec 1–2)',
     mockTimeLeft: 'Time Left',
     mockUntimed: 'Untimed Mode',
     mockQuestionGrid: 'Question Navigator',
@@ -193,7 +195,7 @@ export const I18N = {
     noFormulasDesc: 'Use "Import / Backup JSON" to add formulas from NotebookLM.',
     paramsControls: 'Parameters & Controls',
     chapterPractice: 'Chapter Practice',
-    examPracticeBtn: 'Exam Practice (A1–A4)',
+    examPracticeBtn: 'Exam Practice (A1–A5)',
     reviewWrongBtn: 'Review Wrong Answers',
     // Quiz
     noWrongTitle: 'No wrong answers to review!',
@@ -230,11 +232,12 @@ export const I18N = {
     practiceAgain: 'Practice Again',
     reviewWrongCount: 'Review Wrong Answers ({n})',
     // EEN Exam Bar
-    eenAllSec: 'All (A1–A4)',
+    eenAllSec: 'All (A1–A5)',
     eenA1: 'A1: Vocab',
     eenA2: 'A2: Reading',
     eenA3: 'A3: Datasheet',
     eenA4: 'A4: Tech Comm',
+    eenA5: 'A5: AI Literacy',
     eenScopeSession: 'Current Session Only',
     eenScopeFull: 'Full VGU Mock Exam (All Sessions)',
     eenTimerLabel: '90-Min Exam',
@@ -405,7 +408,7 @@ export const I18N = {
     tabQuiz: 'Luyện Đề',
     tabGlossary: 'Từ Vựng & Flashcards',
     tabProcess: 'Mô Tả Quy Trình',
-    tabExam: 'Luyện Đề (A1–A4)',
+    tabExam: 'Luyện Đề (A1–A5)',
     tabRandom: 'Bài tập Ngẫu nhiên',
     tabMockExam: 'Thi thử',
     // Virtual Chapters (Summary & Mock Exam)
@@ -461,6 +464,8 @@ export const I18N = {
     mockTimerToggleHint: 'Tự động nộp bài khi hết giờ. Toàn bộ gợi ý & lời giải được ẩn trong lúc thi.',
     mockStartBtn: 'Bắt đầu thi thử (Start Random Mock Exam)',
     mockPoolInfo: 'Ngân hàng đề: {pool} câu chuẩn VGU (bốc ngẫu nhiên câu hỏi & xáo trộn đáp án mỗi lượt)',
+    mockScope_physics: 'Phạm vi cuối kỳ: Lecture 3, 4, 5+ (Đã bỏ Lec 1–2 đã thi giữa kỳ)',
+    mockScope_linalg: 'Phạm vi cuối kỳ: Lecture 3, 6+ (Đã bỏ Lec 1–2 đã thi giữa kỳ)',
     mockTimeLeft: 'Còn lại',
     mockUntimed: 'Không giới hạn giờ',
     mockQuestionGrid: 'Bảng điều hướng câu hỏi',
@@ -510,7 +515,7 @@ export const I18N = {
     noFormulasDesc: 'Dùng nút "Nhập / Sao lưu JSON" để thêm công thức từ NotebookLM.',
     paramsControls: 'Thông số & Điều khiển',
     chapterPractice: 'Luyện tập theo chương',
-    examPracticeBtn: 'Luyện đề thi (A1–A4)',
+    examPracticeBtn: 'Luyện đề thi (A1–A5)',
     reviewWrongBtn: 'Ôn lại câu đã làm sai',
     // Quiz
     noWrongTitle: 'Không có câu làm sai nào cần ôn!',
@@ -547,11 +552,12 @@ export const I18N = {
     practiceAgain: 'Làm lại',
     reviewWrongCount: 'Ôn câu làm sai ({n})',
     // EEN Exam Bar
-    eenAllSec: 'Tất cả (A1–A4)',
+    eenAllSec: 'Tất cả (A1–A5)',
     eenA1: 'A1: Từ vựng',
     eenA2: 'A2: Đọc hiểu',
     eenA3: 'A3: Datasheet',
     eenA4: 'A4: Giao tiếp KT',
+    eenA5: 'A5: AI & Kiểm chứng',
     eenScopeSession: 'Chỉ Session hiện tại',
     eenScopeFull: 'Đề thi thử VGU (Toàn bộ Session)',
     eenTimerLabel: 'Thi thử 90 phút',
@@ -1628,17 +1634,71 @@ export class DataManager {
   /**
    * Retrieve the Mock Exam bank for a subject.
    * - Calculus 1: 22-question official ECE 2024 & 2025 pool (`mockExamPool`).
-   * - Other 3 subjects: merged `mockExamPool` + all chapter questions (deduplicated).
+   * - Other 3 subjects: merged `mockExamPool` + eligible chapter questions (deduplicated).
+   * - Hard-excludes Midterm chapters (Lec 1–2) for Physics 1 and Linear Algebra Final Exam scope.
    */
   getMockExamPool(subjectId) {
     const subject = this.getSubject(subjectId);
     if (!subject) return [];
+
+    const MOCK_EXAM_EXCLUDED_CHAPTERS = {
+      physics: ['phy-lec-1', 'phy-lec-2'],
+      linalg: ['la-lec-1', 'la-lec-2'],
+    };
+
+    const excludedChapterIds = new Set(MOCK_EXAM_EXCLUDED_CHAPTERS[subjectId] || []);
+    const excludedQuestionIds = new Set();
+
+    if (excludedChapterIds.size > 0) {
+      for (const ch of subject.chapters || []) {
+        if (excludedChapterIds.has(ch.id)) {
+          for (const q of this.getChapterQuestions(ch)) {
+            if (q?.id) excludedQuestionIds.add(q.id);
+          }
+        }
+      }
+    }
+
+    const isExcludedFromMock = (q, chapterId) => {
+      if (excludedChapterIds.size === 0) return false;
+      if (chapterId && excludedChapterIds.has(chapterId)) return true;
+      if (q?.chapterId && excludedChapterIds.has(q.chapterId)) return true;
+      if (q?.id && excludedQuestionIds.has(q.id)) return true;
+
+      const qid = String(q?.id || '').toLowerCase();
+      if (subjectId === 'physics') {
+        if (
+          qid.startsWith('phy-1-') ||
+          qid.startsWith('phy-lec-1') ||
+          qid.startsWith('phy-2-') ||
+          qid.startsWith('phy-2p') ||
+          qid.startsWith('phy-lec-2')
+        ) {
+          return true;
+        }
+      } else if (subjectId === 'linalg') {
+        if (
+          qid.startsWith('la-1-') ||
+          qid.startsWith('la-1p') ||
+          qid.startsWith('la-lec-1') ||
+          qid.startsWith('la-2-') ||
+          qid.startsWith('la-lec-2')
+        ) {
+          return true;
+        }
+      }
+
+      const src = String(q?.source || '');
+      if (/\blecture\s*[12](?:p\d+)?\b/i.test(src)) return true;
+      return false;
+    };
 
     const pool = [];
     const seen = new Set();
 
     const addEntry = (q, chapterId, chapterObj) => {
       if (!q || !q.id || q.type === 'essay' || seen.has(q.id)) return;
+      if (isExcludedFromMock(q, chapterId)) return;
       seen.add(q.id);
       pool.push({
         subjectId,
@@ -1650,13 +1710,14 @@ export class DataManager {
 
     if (Array.isArray(subject.mockExamPool)) {
       for (const q of subject.mockExamPool) {
-        addEntry(q, 'mock-exam', null);
+        addEntry(q, q.chapterId || 'mock-exam', null);
       }
     }
 
     // For non-Calculus subjects (or if mockExamPool is small), also merge chapter questions
     if (subjectId !== 'calculus' || pool.length < 11) {
       for (const ch of subject.chapters || []) {
+        if (excludedChapterIds.has(ch.id)) continue;
         for (const q of this.getChapterQuestions(ch)) {
           addEntry(q, ch.id, ch);
         }

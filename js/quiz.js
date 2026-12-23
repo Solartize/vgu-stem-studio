@@ -5,7 +5,7 @@
  *  1. fisherYatesShuffle — unbiased Fisher-Yates shuffling + MCQ option remapping
  *  2. RandomPracticeEngine — Random Exercises (Current Chapter / All Chapters Mixed),
  *     integrated Review Mistakes mode with live badge, English for Engineering
- *     4-section (A1–A4) filter, Step-by-Step Hints, and KaTeX auto-rendering
+ *     5-section (A1–A5) filter, Step-by-Step Hints, and KaTeX auto-rendering
  *  3. MockExamEngine — Timed VGU Mock Exam (Lobby, Active Room, Auto-Grading & Review)
  */
 
@@ -65,7 +65,7 @@ function shuffleQuestionOptions(question) {
 
 /* ============================================================================
    TAB 3: RANDOM EXERCISES ENGINE
-   (Fisher-Yates + Summer 2026 Calculus Pool + Review Mistakes + EEN A1–A4)
+   (Fisher-Yates + Summer 2026 Calculus Pool + Review Mistakes + EEN A1–A5)
    ============================================================================ */
 
 export class RandomPracticeEngine {
@@ -82,7 +82,7 @@ export class RandomPracticeEngine {
     this.chapterId = null;
     this.mode = 'practice'; // 'practice' | 'wrong' | 'saved' | 'unanswered'
     this.setSize = '10'; // '5' | '10' | '15' | 'all'
-    this.eenSectionFilter = 'ALL'; // 'ALL' | 'A1' | 'A2' | 'A3' | 'A4'
+    this.eenSectionFilter = 'ALL'; // 'ALL' | 'A1' | 'A2' | 'A3' | 'A4' | 'A5'
 
     this.queue = [];
     this.currentIndex = 0;
@@ -416,7 +416,7 @@ export class RandomPracticeEngine {
   }
 
   /**
-   * Re-render all controls, EEN A1–A4 filter, and current question in new language
+   * Re-render all controls, EEN A1–A5 filter, and current question in new language
    * without resetting currentIndex, score, selected option, numeric draft, or revealed hints.
    */
   refreshLanguage() {
@@ -460,7 +460,7 @@ export class RandomPracticeEngine {
         this.getActiveScope()
       );
 
-      // Apply EEN 4-section filter (A1–A4) when active
+      // Apply EEN 5-section filter (A1–A5) when active
       if (this.subjectId === 'english_eng' && this.eenSectionFilter !== 'ALL') {
         rawPool = rawPool.filter((entry) => entry.question?.section === this.eenSectionFilter);
       }
@@ -623,6 +623,7 @@ export class RandomPracticeEngine {
       { id: 'A2', label: t('eenA2') },
       { id: 'A3', label: t('eenA3') },
       { id: 'A4', label: t('eenA4') },
+      { id: 'A5', label: t('eenA5') },
     ];
 
     this.eenBarEl.innerHTML = `
@@ -1251,7 +1252,7 @@ export class MockExamEngine {
 
   getExamConfig(subjectId) {
     if (subjectId === 'calculus') return { count: 11, minutes: 120 };
-    if (subjectId === 'english_eng') return { count: 12, minutes: 90 };
+    if (subjectId === 'english_eng') return { count: 15, minutes: 90 };
     return { count: 12, minutes: 120 };
   }
 
@@ -1292,7 +1293,9 @@ export class MockExamEngine {
   startNewExam() {
     this.stopTimer();
     const cfg = this.getExamConfig(this.subjectId);
-    const pool = this.dataManager.getMockExamPool(this.subjectId);
+    const pool = this.dataManager
+      .getMockExamPool(this.subjectId)
+      .filter((e) => e.question && (e.question.type === 'mcq' || e.question.type === 'numeric'));
     if (!pool.length) return;
 
     let selected = [];
@@ -1319,16 +1322,20 @@ export class MockExamEngine {
         selected = fisherYatesShuffle(pool).slice(0, cfg.count);
       }
     } else if (this.subjectId === 'english_eng') {
-      // Balanced across A1, A2, A3, A4
-      const buckets = { A1: [], A2: [], A3: [], A4: [] };
+      // Balanced across all 5 sections: A1, A2, A3, A4, A5 (mcq/numeric only, no essay)
+      const sectionOrder = ['A1', 'A2', 'A3', 'A4', 'A5'];
+      const buckets = { A1: [], A2: [], A3: [], A4: [], A5: [] };
       for (const entry of pool) {
         const sec = entry.question.section;
         if (buckets[sec]) buckets[sec].push(entry);
       }
-      const perSec = Math.floor(cfg.count / 4); // 3 each for 12 questions
+      const basePerSec = Math.floor(cfg.count / sectionOrder.length);
+      let remainder = cfg.count % sectionOrder.length;
       const usedIds = new Set();
-      for (const sec of ['A1', 'A2', 'A3', 'A4']) {
-        const picks = fisherYatesShuffle(buckets[sec]).slice(0, perSec);
+      for (const sec of sectionOrder) {
+        const quota = basePerSec + (remainder > 0 ? 1 : 0);
+        if (remainder > 0) remainder -= 1;
+        const picks = fisherYatesShuffle(buckets[sec]).slice(0, quota);
         for (const p of picks) {
           selected.push(p);
           usedIds.add(p.question.id);
@@ -1462,11 +1469,19 @@ export class MockExamEngine {
     const cfg = this.getExamConfig(this.subjectId);
     const pool = this.dataManager.getMockExamPool(this.subjectId);
     const actualCount = Math.min(cfg.count, pool.length);
+    const scopeKey = `mockScope_${this.subjectId}`;
+    const scopeText =
+      this.subjectId === 'physics' || this.subjectId === 'linalg' ? t(scopeKey) : '';
 
     this.rootEl.innerHTML = `
       <div class="mock-lobby-card">
         <span class="pill">${t('mockLobbyBadge')}</span>
         <h3 class="mock-lobby-title">${subject ? loc(subject, 'name') : ''} <span class="mono-stat">(${subject?.code || ''})</span></h3>
+        ${
+          scopeText
+            ? `<div class="mock-scope-badge" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent); font-size:0.82rem; font-weight:500;">${scopeText}</div>`
+            : ''
+        }
         <p class="muted-label">${t('mockPoolInfo', { pool: pool.length })}</p>
 
         <div class="mock-stats-grid">
