@@ -4567,6 +4567,751 @@
           "explanation_vi": "Vì $F_x = -dU/dx$: với $x < 0$, $dU/dx > 0 \\Rightarrow F_x < 0$ (đẩy sang trái xa thêm); với $x > 0$, $dU/dx < 0 \\Rightarrow F_x > 0$ (đẩy sang phải xa thêm). Mọi độ lệch nhỏ đều đẩy vật ra xa $x = 0$, nên đây là vị trí cân bằng không bền."
         }
       ]
+    },
+    {
+      "id": "phy-lec-6",
+      "title": "Lecture 6: Energy Conservation (Isolated & Non-Isolated Systems)",
+      "title_vi": "Bài 6: Bảo toàn Năng lượng (Hệ Cô lập & Không cô lập)",
+      "summary": "Non-isolated and isolated system models for energy, conservation of mechanical energy, kinetic friction and internal energy, and mechanical/electrical power.",
+      "summary_vi": "Mô hình hệ không cô lập và hệ cô lập về năng lượng, bảo toàn cơ năng, ma sát trượt và nội năng, cùng công suất tức thời và trung bình.",
+      "formulas": [
+        {
+          "title": "Non-Isolated System (Conservation of Energy)",
+          "title_vi": "Hệ Không cô lập — Định luật Bảo toàn Năng lượng Tổng quát",
+          "latex": "\\Delta E_{\\text{system}} = \\sum T \\implies \\Delta K + \\Delta U + \\Delta E_{\\text{int}} = W + Q + T_{\\text{MW}} + T_{\\text{MT}} + T_{\\text{ET}} + T_{\\text{ER}}",
+          "explanation": "The change in total energy stored in a non-isolated system equals the net energy transferred across its boundary via work ($W$), heat ($Q$), mechanical waves ($T_{\\text{MW}}$), matter transfer ($T_{\\text{MT}}$), electrical transmission ($T_{\\text{ET}}$), and electromagnetic radiation ($T_{\\text{ER}}$).",
+          "explanation_vi": "Độ biến thiên tổng năng lượng của hệ không cô lập bằng tổng năng lượng truyền qua biên hệ dưới dạng công ($W$), nhiệt ($Q$), sóng cơ ($T_{\\text{MW}}$), truyền chất ($T_{\\text{MT}}$), truyền tải điện ($T_{\\text{ET}}$) và bức xạ điện từ ($T_{\\text{ER}}$).",
+          "tags": [
+            "Non-Isolated System",
+            "Energy Transfer"
+          ]
+        },
+        {
+          "title": "Isolated System — Conservation of Mechanical Energy",
+          "title_vi": "Hệ Cô lập (Không ma sát) — Bảo toàn Cơ năng",
+          "latex": "\\Delta E_{\\text{mech}} = \\Delta K + \\Delta U = 0 \\implies K_i + U_i = K_f + U_f",
+          "explanation": "When no energy crosses the system boundary ($\\sum T = 0$) and no nonconservative forces act within the system, total mechanical energy $E_{\\text{mech}} = K + U$ remains constant.",
+          "explanation_vi": "Khi không có năng lượng truyền qua biên hệ ($\\sum T = 0$) và không có lực không bảo toàn (ma sát) tác dụng bên trong, tổng cơ năng $E_{\\text{mech}} = K + U$ được bảo toàn.",
+          "tags": [
+            "Isolated System",
+            "Mechanical Energy"
+          ]
+        },
+        {
+          "title": "Isolated System with Kinetic Friction",
+          "title_vi": "Hệ Cô lập có Ma sát trượt (Biến thiên Nội năng)",
+          "latex": "\\Delta K + \\Delta U + \\Delta E_{\\text{int}} = 0, \\qquad \\Delta E_{\\text{int}} = f_k d = \\mu_k n d",
+          "explanation": "If kinetic friction acts inside an isolated system (including the rough surface), mechanical energy decreases by $f_k d$ while internal thermal energy increases by $\\Delta E_{\\text{int}} = f_k d$.",
+          "explanation_vi": "Khi có ma sát trượt bên trong hệ cô lập (gồm cả vật và mặt tiếp xúc), cơ năng giảm đi đúng bằng phần nội năng tăng thêm $\\Delta E_{\\text{int}} = f_k d = \\mu_k n d$.",
+          "tags": [
+            "Kinetic Friction",
+            "Internal Energy"
+          ]
+        },
+        {
+          "title": "Non-Isolated System with Friction & External Work",
+          "title_vi": "Hệ Không cô lập có Ma sát & Ngoại lực sinh công",
+          "latex": "\\Delta K + \\Delta U + \\Delta E_{\\text{int}} = W_{\\text{other}} \\quad (\\text{horizontal: } \\Delta K + f_k d = W)",
+          "explanation": "External work $W_{\\text{other}}$ performed on a system with kinetic friction goes into changing kinetic energy, potential energy, and internal thermal energy ($f_k d$).",
+          "explanation_vi": "Công của ngoại lực $W_{\\text{other}}$ tác dụng lên hệ có ma sát chuyển hóa thành độ biến thiên động năng, thế năng và nội năng sinh ra do ma sát ($f_k d$).",
+          "tags": [
+            "Work-Energy",
+            "Nonconservative Forces"
+          ]
+        },
+        {
+          "title": "Instantaneous & Average Power",
+          "title_vi": "Công suất Tức thời & Công suất Trung bình",
+          "latex": "P = \\frac{dE}{dt} = \\vec{F} \\cdot \\vec{v}, \\qquad P_{\\text{avg}} = \\frac{W}{\\Delta t}",
+          "explanation": "Power is the time rate of energy transfer. For a force $\\vec{F}$ acting on a particle moving at velocity $\\vec{v}$, instantaneous mechanical power is $P = \\vec{F}\\cdot\\vec{v} = Fv\\cos\\theta$.",
+          "explanation_vi": "Công suất là tốc độ truyền năng lượng theo thời gian. Với lực $\\vec{F}$ tác dụng lên vật chuyển động với vận tốc $\\vec{v}$, công suất cơ học tức thời là $P = \\vec{F}\\cdot\\vec{v} = Fv\\cos\\theta$.",
+          "tags": [
+            "Power",
+            "Rate of Energy"
+          ]
+        },
+        {
+          "title": "Power & Electrical Energy Unit Conversions",
+          "title_vi": "Quy đổi Đơn vị Công suất & Điện năng",
+          "latex": "1\\text{ W} = 1\\text{ J/s}, \\qquad 1\\text{ hp} = 746\\text{ W}, \\qquad 1\\text{ kWh} = 3.60 \\times 10^6\\text{ J}",
+          "explanation": "The SI unit of power is the watt ($\\text{W}$), while horsepower ($\\text{hp}$) is common for motors. Note that the kilowatt-hour ($\\text{kWh}$) is a unit of energy, not power.",
+          "explanation_vi": "Đơn vị SI của công suất là watt ($\\text{W}$), còn mã lực ($\\text{hp}$) thường dùng cho động cơ. Lưu ý kilowatt-giờ ($\\text{kWh}$) là đơn vị của năng lượng, không phải công suất.",
+          "tags": [
+            "Units",
+            "kWh",
+            "Horsepower"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "phy-6-p8-q1",
+          "source": "Lecture 6 - Quick Quiz 8.1 (p. 8)",
+          "type": "mcq",
+          "prompt": "Consider a block sliding over a rough horizontal surface with friction (ignoring any sound). Classify the system as isolated or non-isolated if the chosen system is: (i) the block alone, (ii) the surface alone, and (iii) the block and the surface together.",
+          "prompt_vi": "Xét một khối hộp trượt trên mặt phẳng ngang nhám có ma sát (bỏ qua âm thanh). Hãy phân loại hệ là cô lập (isolated) hay không cô lập (non-isolated) khi chọn hệ là: (i) chỉ riêng khối hộp, (ii) chỉ riêng mặt sàn, và (iii) cả khối hộp và mặt sàn.",
+          "options": [
+            "(i) non-isolated, (ii) non-isolated, (iii) isolated",
+            "(i) isolated, (ii) isolated, (iii) non-isolated",
+            "(i) non-isolated, (ii) isolated, (iii) isolated",
+            "(i) isolated, (ii) non-isolated, (iii) non-isolated"
+          ],
+          "options_vi": [
+            "(i) không cô lập, (ii) không cô lập, (iii) cô lập",
+            "(i) cô lập, (ii) cô lập, (iii) không cô lập",
+            "(i) không cô lập, (ii) cô lập, (iii) cô lập",
+            "(i) cô lập, (ii) không cô lập, (iii) không cô lập"
+          ],
+          "answer": 0,
+          "hints": [
+            "Ask whether any force or energy transfer crosses the boundary of the chosen system.",
+            "Friction acts between the block and the surface: it is an external interaction for each object alone, but an internal interaction when both are included in the system."
+          ],
+          "hints_vi": [
+            "Xét xem có lực hoặc dòng năng lượng nào đi qua biên của hệ được chọn hay không.",
+            "Lực ma sát xuất hiện giữa khối hộp và mặt sàn: là ngoại lực với từng vật riêng lẻ, nhưng là nội lực khi gộp cả hai vào cùng một hệ."
+          ],
+          "explanation": "(i) For the block alone, friction from the surface acts across the boundary, so it is non-isolated. (ii) For the surface alone, friction from the block acts across the boundary and warms it, so it is non-isolated. (iii) For the block + surface system, no energy crosses the system boundary (ignoring sound), so it is isolated.",
+          "explanation_vi": "(i) Chọn riêng khối hộp: ma sát từ mặt sàn truyền năng lượng qua biên nên là hệ không cô lập. (ii) Chọn riêng mặt sàn: tương tác từ khối hộp làm nóng mặt sàn nên là hệ không cô lập. (iii) Chọn cả khối hộp và mặt sàn: không có năng lượng truyền qua biên (bỏ qua âm thanh) nên là hệ cô lập."
+        },
+        {
+          "id": "phy-6-p13-q1",
+          "source": "Lecture 6 - Quick Quiz 8.2 (p. 13)",
+          "type": "mcq",
+          "prompt": "A rock of mass $m$ is dropped from rest to the ground from a height $h$. A second rock of mass $2m$ is dropped from rest from the same height $h$ (neglect air resistance). When the second rock strikes the ground, how does its kinetic energy compare to that of the first rock?",
+          "prompt_vi": "Một hòn đá khối lượng $m$ được thả rơi tự do từ độ cao $h$ xuống đất. Hòn đá thứ hai khối lượng $2m$ cũng được thả rơi tự do từ cùng độ cao $h$ (bỏ qua sức cản không khí). Khi chạm đất, động năng của hòn đá thứ hai so với hòn đá thứ nhất như thế nào?",
+          "options": [
+            "Twice that of the first rock",
+            "Four times that of the first rock",
+            "The same as that of the first rock",
+            "Half as much as that of the first rock"
+          ],
+          "options_vi": [
+            "Gấp đôi động năng của hòn đá thứ nhất",
+            "Gấp bốn lần động năng của hòn đá thứ nhất",
+            "Bằng động năng của hòn đá thứ nhất",
+            "Bằng một nửa động năng của hòn đá thứ nhất"
+          ],
+          "answer": 0,
+          "hints": [
+            "Apply conservation of mechanical energy to the rock–Earth isolated system: $K_f = U_i = mgh$.",
+            "Compare $K_{f,2} = (2m)gh$ with $K_{f,1} = mgh$."
+          ],
+          "hints_vi": [
+            "Áp dụng bảo toàn cơ năng cho hệ cô lập hòn đá–Trái Đất: $K_f = U_i = mgh$.",
+            "So sánh $K_{f,2} = (2m)gh$ với $K_{f,1} = mgh$."
+          ],
+          "explanation": "By conservation of mechanical energy, all initial gravitational potential energy converts into kinetic energy: $K_f = mgh$. Although both rocks reach the ground with the same speed $v = \\sqrt{2gh}$, the second rock has mass $2m$, so its kinetic energy is $K_{f,2} = (2m)gh = 2K_{f,1}$ (twice that of the first rock).",
+          "explanation_vi": "Theo bảo toàn cơ năng, toàn bộ thế năng ban đầu chuyển thành động năng: $K_f = mgh$. Dù hai hòn đá chạm đất với cùng tốc độ $v = \\sqrt{2gh}$, hòn đá thứ hai nặng $2m$ nên có động năng $K_{f,2} = 2mgh = 2K_{f,1}$ (gấp đôi hòn đá thứ nhất)."
+        },
+        {
+          "id": "phy-6-p13-q2",
+          "source": "Lecture 6 - Quick Quiz 8.3 (p. 13, Figure 8.3)",
+          "type": "mcq",
+          "image": "./assets/physics/fig-phy-6-p13.png",
+          "prompt": "Three identical balls are thrown from the top of a building, all with the same initial speed $v_i$ (Figure 8.3): ball 1 is thrown horizontally, ball 2 at an angle above the horizontal, and ball 3 at an angle below the horizontal. Neglecting air resistance, how do their speeds $v_1, v_2, v_3$ compare at the instant each hits the ground?",
+          "prompt_vi": "Ba quả bóng giống hệt nhau được ném từ đỉnh một tòa nhà với cùng tốc độ ban đầu $v_i$ (Hình 8.3): bóng 1 ném ngang, bóng 2 ném xiên lên, và bóng 3 ném xiên xuống. Bỏ qua sức cản không khí, hãy so sánh tốc độ $v_1, v_2, v_3$ của chúng ngay lúc chạm đất.",
+          "options": [
+            "$v_1 = v_2 = v_3$",
+            "$v_3 > v_1 > v_2$",
+            "$v_2 > v_1 > v_3$",
+            "$v_1 > v_2 = v_3$"
+          ],
+          "options_vi": [
+            "$v_1 = v_2 = v_3$",
+            "$v_3 > v_1 > v_2$",
+            "$v_2 > v_1 > v_3$",
+            "$v_1 > v_2 = v_3$"
+          ],
+          "answer": 0,
+          "hints": [
+            "Gravity is a conservative force, so mechanical energy depends only on speed and height, not on launch direction.",
+            "Write $\\frac{1}{2}mv_i^2 + mgh = \\frac{1}{2}mv_f^2$ and solve for $v_f$."
+          ],
+          "hints_vi": [
+            "Trọng lực là lực bảo toàn nên cơ năng chỉ phụ thuộc vào tốc độ và độ cao, không phụ thuộc góc ném.",
+            "Viết $\\frac{1}{2}mv_i^2 + mgh = \\frac{1}{2}mv_f^2$ rồi suy ra $v_f$."
+          ],
+          "explanation": "All three balls start with identical kinetic energy $\\frac{1}{2}mv_i^2$ and identical gravitational potential energy $mgh$. By conservation of mechanical energy, each hits the ground with the same final speed $v_f = \\sqrt{v_i^2 + 2gh}$, regardless of launch angle: $v_1 = v_2 = v_3$.",
+          "explanation_vi": "Cả ba quả bóng đều có cùng động năng ban đầu $\\frac{1}{2}mv_i^2$ và cùng thế năng $mgh$. Theo bảo toàn cơ năng, khi chạm đất chúng đều có cùng tốc độ $v_f = \\sqrt{v_i^2 + 2gh}$ bất kể hướng ném, nên $v_1 = v_2 = v_3$."
+        },
+        {
+          "id": "phy-6-p19-q1",
+          "source": "Lecture 6 - Example 8.3: Actor & Sandbag (p. 19–22, Figure 8.5)",
+          "type": "numeric",
+          "image": "./assets/physics/fig-phy-6-p19.png",
+          "prompt": "An actor of mass $m_{\\text{actor}} = 65.0\\text{ kg}$ swings from rest on a $R = 3.00\\text{ m}$ cable connected over frictionless pulleys to a $m_{\\text{bag}} = 130\\text{ kg}$ sandbag resting on the floor (Figure 8.5). Neglecting air resistance, what is the maximum starting angle $\\theta$ (in degrees) before the sandbag lifts off the floor at the bottom of the swing?",
+          "prompt_vi": "Một diễn viên khối lượng $m_{\\text{actor}} = 65.0\\text{ kg}$ đu người từ trạng thái nghỉ trên sợi dây dài $R = 3.00\\text{ m}$ vắt qua ròng rọc không ma sát nối với bao cát nặng $m_{\\text{bag}} = 130\\text{ kg}$ đặt trên sàn (Hình 8.5). Bỏ qua sức cản không khí, tính góc lệch ban đầu cực đại $\\theta$ (đơn vị độ) để bao cát không bị nhấc khỏi sàn khi diễn viên đi qua điểm thấp nhất.",
+          "answer": 60.0,
+          "tolerance": 0.5,
+          "unit": "°",
+          "hints": [
+            "Use conservation of energy for the swinging actor: $\\frac{1}{2}m_{\\text{actor}}v_f^2 = m_{\\text{actor}}gR(1 - \\cos\\theta)$.",
+            "At the lowest point, $T - m_{\\text{actor}}g = m_{\\text{actor}}v_f^2/R$, which gives $T = m_{\\text{actor}}g(3 - 2\\cos\\theta)$.",
+            "The sandbag is on the verge of lifting off when $T = m_{\\text{bag}}g$."
+          ],
+          "hints_vi": [
+            "Áp dụng bảo toàn cơ năng cho diễn viên: $\\frac{1}{2}m_{\\text{actor}}v_f^2 = m_{\\text{actor}}gR(1 - \\cos\\theta)$.",
+            "Tại điểm thấp nhất, $T - m_{\\text{actor}}g = m_{\\text{actor}}v_f^2/R \\Rightarrow T = m_{\\text{actor}}g(3 - 2\\cos\\theta)$.",
+            "Bao cát bắt đầu nhấc khỏi sàn khi $T = m_{\\text{bag}}g$."
+          ],
+          "explanation": "By energy conservation from release to the bottom of the arc, $v_f^2 = 2gR(1 - \\cos\\theta)$. At the bottom, Newton's second law gives $T = m_{\\text{actor}}g + m_{\\text{actor}}\\frac{v_f^2}{R} = m_{\\text{actor}}g(3 - 2\\cos\\theta)$. Setting $T = m_{\\text{bag}}g$ yields $3 - 2\\cos\\theta = \\frac{130}{65.0} = 2 \\implies \\cos\\theta = 0.500 \\implies \\theta = 60.0^\\circ$ (independent of $R$).",
+          "explanation_vi": "Theo bảo toàn cơ năng, tại điểm thấp nhất $v_f^2 = 2gR(1 - \\cos\\theta)$. Định luật II Newton cho lực căng dây $T = m_{\\text{actor}}g + m_{\\text{actor}}\\frac{v_f^2}{R} = m_{\\text{actor}}g(3 - 2\\cos\\theta)$. Điều kiện bao cát sắp nhấc lên là $T = m_{\\text{bag}}g \\Rightarrow 3 - 2\\cos\\theta = \\frac{130}{65.0} = 2 \\Rightarrow \\cos\\theta = 0.500 \\Rightarrow \\theta = 60.0^\\circ$."
+        },
+        {
+          "id": "phy-6-p23-q1",
+          "source": "Lecture 6 - Example 8.4: Spring-Loaded Popgun (p. 23–27)",
+          "type": "numeric",
+          "prompt": "A vertical spring-loaded popgun fires a projectile of mass $m = 35\\text{ g}$. The spring is compressed to $y_A = -0.12\\text{ m}$ below the relaxed position ($y_B = 0$) and released from rest. Neglecting resistive forces, the projectile rises to a maximum height $y_C = 20\\text{ m}$ above $y_B$. Using $g = 9.80\\text{ m/s}^2$, calculate the spring constant $k$ (in $\\text{N/m}$).",
+          "prompt_vi": "Một khẩu súng lò xo bắn thẳng đứng một viên đạn khối lượng $m = 35\\text{ g}$. Lò xo bị nén xuống vị trí $y_A = -0.12\\text{ m}$ dưới vị trí tự nhiên ($y_B = 0$) rồi thả không vận tốc đầu. Bỏ qua mọi lực cản, viên đạn bay lên đạt độ cao cực đại $y_C = 20\\text{ m}$ phía trên $y_B$. Lấy $g = 9.80\\text{ m/s}^2$, tính độ cứng lò xo $k$ (đơn vị $\\text{N/m}$).",
+          "answer": 958,
+          "tolerance": 5,
+          "unit": "N/m",
+          "hints": [
+            "Apply conservation of mechanical energy between point A (compressed, $v_A = 0$) and point C (highest point, $v_C = 0$): $mgy_A + \\frac{1}{2}ky_A^2 = mgy_C$.",
+            "Solve for $k = \\frac{2mg(y_C - y_A)}{y_A^2}$, remembering to convert $m = 35\\text{ g} = 0.035\\text{ kg}$."
+          ],
+          "hints_vi": [
+            "Áp dụng bảo toàn cơ năng giữa điểm A (lò xo nén, $v_A = 0$) và điểm C (đỉnh cao nhất, $v_C = 0$): $mgy_A + \\frac{1}{2}ky_A^2 = mgy_C$.",
+            "Suy ra $k = \\frac{2mg(y_C - y_A)}{y_A^2}$ và nhớ đổi $m = 35\\text{ g} = 0.035\\text{ kg}$."
+          ],
+          "explanation": "From $K_A + U_{gA} + U_{sA} = K_C + U_{gC} + U_{sC}$ with $K_A = K_C = 0$ and $U_{sC} = 0$: $\\frac{1}{2}ky_A^2 = mg(y_C - y_A)$. Thus $k = \\frac{2(0.035)(9.80)(20 - (-0.12))}{(-0.12)^2} = \\frac{13.802}{0.0144} = 958.5\\text{ N/m} \\approx 958\\text{ N/m}$.",
+          "explanation_vi": "Từ bảo toàn cơ năng giữa A và C ($K_A = K_C = 0$, $U_{sC} = 0$): $\\frac{1}{2}ky_A^2 = mg(y_C - y_A) \\Rightarrow k = \\frac{2(0.035)(9.80)(20.12)}{0.12^2} = 958.5\\text{ N/m} \\approx 958\\text{ N/m}$."
+        },
+        {
+          "id": "phy-6-p31-q1",
+          "source": "Lecture 6 - Example 8.5: Block Pulled on a Rough Surface (p. 31–35, Figure 8.8)",
+          "type": "numeric",
+          "image": "./assets/physics/fig-phy-6-p31.png",
+          "prompt": "A $6.0\\text{-kg}$ block initially at rest is pulled $3.0\\text{ m}$ to the right along a rough horizontal surface ($\\mu_k = 0.15$) by a constant force of magnitude $F = 12\\text{ N}$ applied at an upward angle $\\theta$ above the horizontal (Figure 8.8b). At what optimal angle $\\theta$ (in degrees) should the force be applied to achieve the largest possible final speed?",
+          "prompt_vi": "Một khối gỗ $6.0\\text{ kg}$ đứng yên ban đầu được kéo đi $3.0\\text{ m}$ sang phải trên mặt sàn ngang nhám ($\\mu_k = 0.15$) bởi lực không đổi $F = 12\\text{ N}$ hợp góc $\\theta$ hướng lên so với phương ngang (Hình 8.8b). Cần kéo ở góc tối ưu $\\theta$ bằng bao nhiêu độ để vật đạt tốc độ cuối lớn nhất?",
+          "answer": 8.53,
+          "tolerance": 0.15,
+          "unit": "°",
+          "hints": [
+            "Write $K_f = W - f_k d = (F\\cos\\theta)d - \\mu_k(mg - F\\sin\\theta)d$.",
+            "Differentiate $K_f$ with respect to $\\theta$ and set $\\frac{dK_f}{d\\theta} = 0$ to obtain $\\tan\\theta = \\mu_k$."
+          ],
+          "hints_vi": [
+            "Viết $K_f = W - f_k d = (F\\cos\\theta)d - \\mu_k(mg - F\\sin\\theta)d$.",
+            "Lấy đạo hàm $K_f$ theo $\\theta$ và cho $\\frac{dK_f}{d\\theta} = 0$ để thu được $\\tan\\theta = \\mu_k$."
+          ],
+          "explanation": "From $\\Delta K + \\Delta E_{\\text{int}} = W$ with normal force $n = mg - F\\sin\\theta$: $K_f = F d\\cos\\theta - \\mu_k(mg - F\\sin\\theta)d$. Setting $\\frac{dK_f}{d\\theta} = -Fd\\sin\\theta + \\mu_k Fd\\cos\\theta = 0$ gives $\\tan\\theta = \\mu_k = 0.15 \\implies \\theta = \\arctan(0.15) = 8.53^\\circ \\approx 8.5^\\circ$.",
+          "explanation_vi": "Từ $\\Delta K + f_k d = W$ với phản lực $n = mg - F\\sin\\theta$: $K_f = Fd\\cos\\theta - \\mu_k(mg - F\\sin\\theta)d$. Cho $\\frac{dK_f}{d\\theta} = 0 \\Rightarrow -\\sin\\theta + \\mu_k\\cos\\theta = 0 \\Rightarrow \\tan\\theta = \\mu_k = 0.15 \\Rightarrow \\theta = \\arctan(0.15) = 8.53^\\circ \\approx 8.5^\\circ$."
+        },
+        {
+          "id": "phy-6-p39-q1",
+          "source": "Lecture 6 - Example 8.7: Crate Sliding Down a Ramp (p. 39–41, Figure 8.10)",
+          "type": "numeric",
+          "image": "./assets/physics/fig-phy-6-p39.png",
+          "prompt": "A $3.00\\text{-kg}$ crate starts from rest at the top of a ramp of length $d = 1.00\\text{ m}$ inclined at $30.0^\\circ$ to the horizontal (Figure 8.10) and experiences a constant friction force of $f_k = 5.00\\text{ N}$. Using energy methods and $g = 9.80\\text{ m/s}^2$, determine the speed of the crate at the bottom of the ramp (in $\\text{m/s}$).",
+          "prompt_vi": "Một thùng hàng $3.00\\text{ kg}$ trượt không vận tốc đầu từ đỉnh dốc dài $d = 1.00\\text{ m}$ nghiêng góc $30.0^\\circ$ so với phương ngang (Hình 8.10) dưới tác dụng của lực ma sát không đổi $f_k = 5.00\\text{ N}$. Dùng phương pháp năng lượng với $g = 9.80\\text{ m/s}^2$, tính tốc độ của thùng tại chân dốc (đơn vị $\\text{m/s}$).",
+          "answer": 2.54,
+          "tolerance": 0.05,
+          "unit": "m/s",
+          "hints": [
+            "Model the crate–ramp–Earth as an isolated system with friction: $\\Delta K + \\Delta U + f_k d = 0$.",
+            "The initial height is $y_i = d\\sin 30.0^\\circ = 0.500\\text{ m}$, so $\\frac{1}{2}mv_f^2 = mgy_i - f_k d$."
+          ],
+          "hints_vi": [
+            "Xem thùng–dốc–Trái Đất là hệ cô lập có ma sát: $\\Delta K + \\Delta U + f_k d = 0$.",
+            "Độ cao ban đầu là $y_i = d\\sin 30.0^\\circ = 0.500\\text{ m}$, suy ra $\\frac{1}{2}mv_f^2 = mgy_i - f_k d$."
+          ],
+          "explanation": "From $\\Delta K + \\Delta U + f_k d = 0$: $\\frac{1}{2}mv_f^2 = mgy_i - f_k d = (3.00)(9.80)(0.500) - (5.00)(1.00) = 14.70 - 5.00 = 9.70\\text{ J}$. Therefore $v_f = \\sqrt{\\frac{2(9.70)}{3.00}} = 2.54\\text{ m/s}$. (On the subsequent horizontal floor with the same $5.00\\text{ N}$ friction, it slides an additional $1.94\\text{ m}$.)",
+          "explanation_vi": "Từ $\\Delta K + \\Delta U + f_k d = 0$: $\\frac{1}{2}mv_f^2 = mgy_i - f_k d = (3.00)(9.80)(0.500) - (5.00)(1.00) = 9.70\\text{ J} \\Rightarrow v_f = \\sqrt{\\frac{2\\times 9.70}{3.00}} = 2.54\\text{ m/s}$. (Sau đó trên sàn ngang có ma sát $5.00\\text{ N}$, thùng trượt thêm $1.94\\text{ m}$ rồi dừng.)"
+        },
+        {
+          "id": "phy-6-p56-q1",
+          "source": "Lecture 6 - Example 8.10: Power Delivered by an Elevator Motor (p. 56–57)",
+          "type": "numeric",
+          "prompt": "An elevator car of mass $1600\\text{ kg}$ carries passengers with combined mass $200\\text{ kg}$. A constant friction force of $f = 4000\\text{ N}$ retards its upward motion. Using $g = 9.80\\text{ m/s}^2$, how much power must the motor deliver to lift the elevator and passengers at a constant speed of $v = 3.00\\text{ m/s}$ (in $\\text{kW}$)?",
+          "prompt_vi": "Một cabin thang máy nặng $1600\\text{ kg}$ chở hành khách có tổng khối lượng $200\\text{ kg}$. Lực ma sát không đổi $f = 4000\\text{ N}$ cản trở chuyển động đi lên. Lấy $g = 9.80\\text{ m/s}^2$, tính công suất động cơ cần cung cấp để kéo thang máy đi lên đều với tốc độ $v = 3.00\\text{ m/s}$ (đơn vị $\\text{kW}$).",
+          "answer": 64.9,
+          "tolerance": 0.5,
+          "unit": "kW",
+          "hints": [
+            "At constant speed, the net force is zero, so the upward cable tension is $T = Mg + f$ where $M = 1600 + 200 = 1800\\text{ kg}$.",
+            "Calculate instantaneous power $P = Tv$ and convert watts to kilowatts."
+          ],
+          "hints_vi": [
+            "Chuyển động đều nên hợp lực bằng $0$: lực căng cáp $T = Mg + f$ với $M = 1600 + 200 = 1800\\text{ kg}$.",
+            "Tính công suất tức thời $P = Tv$ rồi đổi từ $\\text{W}$ sang $\\text{kW}$."
+          ],
+          "explanation": "Total mass is $M = 1800\\text{ kg}$. At constant velocity, $T = Mg + f = (1800)(9.80) + 4000 = 17{,}640 + 4000 = 21{,}640\\text{ N}$. The required power is $P = Tv = (21{,}640\\text{ N})(3.00\\text{ m/s}) = 64{,}920\\text{ W} = 64.9\\text{ kW}$.",
+          "explanation_vi": "Tổng khối lượng $M = 1800\\text{ kg}$. Vì đi lên đều nên $T = Mg + f = (1800)(9.80) + 4000 = 21{,}640\\text{ N}$. Công suất cần thiết là $P = Tv = 21{,}640 \\times 3.00 = 64{,}920\\text{ W} = 64.9\\text{ kW}$."
+        },
+        {
+          "id": "phy-6-p61-q1",
+          "source": "Lecture 6 - Homework 1 (p. 61, Figure P8.3)",
+          "type": "numeric",
+          "image": "./assets/physics/fig-phy-6-p61.png",
+          "prompt": "A block of mass $m = 5.00\\text{ kg}$ is released from rest at point A ($h_A = 5.00\\text{ m}$) and slides along the frictionless track shown in Figure P8.3 past point B ($h_B = 3.20\\text{ m}$) to point C ($h_C = 2.00\\text{ m}$). Using $g = 9.80\\text{ m/s}^2$, determine the block's speed at point C (in $\\text{m/s}$).",
+          "prompt_vi": "Một khối vật khối lượng $m = 5.00\\text{ kg}$ được thả không vận tốc đầu từ điểm A ($h_A = 5.00\\text{ m}$) và trượt trên máng không ma sát như Hình P8.3 qua điểm B ($h_B = 3.20\\text{ m}$) đến điểm C ($h_C = 2.00\\text{ m}$). Lấy $g = 9.80\\text{ m/s}^2$, tính tốc độ của vật tại điểm C (đơn vị $\\text{m/s}$).",
+          "answer": 7.67,
+          "tolerance": 0.08,
+          "unit": "m/s",
+          "hints": [
+            "The track is frictionless, so mechanical energy is conserved: $mgh_A = \\frac{1}{2}mv_C^2 + mgh_C$.",
+            "Solve for $v_C = \\sqrt{2g(h_A - h_C)}$."
+          ],
+          "hints_vi": [
+            "Máng trượt không ma sát nên cơ năng bảo toàn: $mgh_A = \\frac{1}{2}mv_C^2 + mgh_C$.",
+            "Suy ra $v_C = \\sqrt{2g(h_A - h_C)}$."
+          ],
+          "explanation": "By conservation of mechanical energy: $v_C = \\sqrt{2g(h_A - h_C)} = \\sqrt{2(9.80)(5.00 - 2.00)} = \\sqrt{58.8} = 7.67\\text{ m/s}$. (Also, $v_B = \\sqrt{2(9.80)(5.00 - 3.20)} = 5.94\\text{ m/s}$, and the net work done by gravity from A to C is $W_g = mg(h_A - h_C) = (5.00)(9.80)(3.00) = 147\\text{ J}$.)",
+          "explanation_vi": "Theo bảo toàn cơ năng: $v_C = \\sqrt{2g(h_A - h_C)} = \\sqrt{2(9.80)(5.00 - 2.00)} = 7.67\\text{ m/s}$. (Tương tự, $v_B = \\sqrt{2(9.80)(1.80)} = 5.94\\text{ m/s}$ và công của trọng lực từ A đến C là $W_g = mg(h_A - h_C) = 147\\text{ J}$.)"
+        },
+        {
+          "id": "phy-6-p62-q2",
+          "source": "Lecture 6 - Homework 2 (p. 62, Figure P8.7)",
+          "type": "numeric",
+          "image": "./assets/physics/fig-phy-6-p62.png",
+          "prompt": "Two objects of masses $m_1 = 5.00\\text{ kg}$ and $m_2 = 3.00\\text{ kg}$ are connected by a light string over a light, frictionless pulley (Figure P8.7). Object $m_1$ is released from rest at height $h = 4.00\\text{ m}$ above the table while $m_2$ starts on the table. Using $g = 9.80\\text{ m/s}^2$, determine the speed of $m_2$ just as $m_1$ hits the table (in $\\text{m/s}$).",
+          "prompt_vi": "Hai vật có khối lượng $m_1 = 5.00\\text{ kg}$ và $m_2 = 3.00\\text{ kg}$ được nối bằng dây nhẹ vắt qua ròng rọc nhẹ không ma sát (Hình P8.7). Vật $m_1$ được thả không vận tốc đầu ở độ cao $h = 4.00\\text{ m}$ so với mặt bàn còn $m_2$ nằm trên mặt bàn. Lấy $g = 9.80\\text{ m/s}^2$, tính tốc độ của $m_2$ ngay lúc $m_1$ chạm bàn (đơn vị $\\text{m/s}$).",
+          "answer": 4.43,
+          "tolerance": 0.05,
+          "unit": "m/s",
+          "hints": [
+            "Use the isolated system model: $m_1 gh = m_2 gh + \\frac{1}{2}(m_1 + m_2)v^2$.",
+            "Solve for $v = \\sqrt{\\frac{2(m_1 - m_2)gh}{m_1 + m_2}}$."
+          ],
+          "hints_vi": [
+            "Áp dụng mô hình hệ cô lập: $m_1 gh = m_2 gh + \\frac{1}{2}(m_1 + m_2)v^2$.",
+            "Suy ra $v = \\sqrt{\\frac{2(m_1 - m_2)gh}{m_1 + m_2}}$."
+          ],
+          "explanation": "Conserving mechanical energy for the two-mass–Earth system: $(m_1 - m_2)gh = \\frac{1}{2}(m_1 + m_2)v^2 \\implies v = \\sqrt{\\frac{2(5.00 - 3.00)(9.80)(4.00)}{5.00 + 3.00}} = \\sqrt{19.6} = 4.43\\text{ m/s}$. (After $m_1$ hits the table, $m_2$ continues upward in free fall by $\\Delta y = \\frac{v^2}{2g} = 1.00\\text{ m}$, reaching a maximum height of $4.00 + 1.00 = 5.00\\text{ m}$.)",
+          "explanation_vi": "Theo bảo toàn cơ năng cho hệ cô lập: $(m_1 - m_2)gh = \\frac{1}{2}(m_1 + m_2)v^2 \\Rightarrow v = \\sqrt{\\frac{2(2.00)(9.80)(4.00)}{8.00}} = 4.43\\text{ m/s}$. (Sau khi $m_1$ chạm bàn, $m_2$ tiếp tục bay lên thêm $\\frac{v^2}{2g} = 1.00\\text{ m}$, đạt độ cao cực đại $5.00\\text{ m}$.)"
+        },
+        {
+          "id": "phy-6-p63-q3",
+          "source": "Lecture 6 - Homework 3 (p. 63, Figure P8.15)",
+          "type": "numeric",
+          "image": "./assets/physics/fig-phy-6-p63.png",
+          "prompt": "A block of mass $m = 2.00\\text{ kg}$ is attached to a horizontal spring of force constant $k = 500\\text{ N/m}$ (Figure P8.15). The block is pulled to $x_i = 5.00\\text{ cm}$ to the right of equilibrium and released from rest. If the coefficient of kinetic friction between the block and surface is $\\mu_k = 0.350$ (use $g = 9.80\\text{ m/s}^2$), find the speed of the block as it passes through equilibrium $x = 0$ (in $\\text{m/s}$).",
+          "prompt_vi": "Một vật khối lượng $m = 2.00\\text{ kg}$ gắn vào lò xo nằm ngang có độ cứng $k = 500\\text{ N/m}$ (Hình P8.15). Kéo vật đến vị trí $x_i = 5.00\\text{ cm}$ bên phải vị trí cân bằng rồi thả không vận tốc đầu. Biết hệ số ma sát trượt giữa vật và sàn là $\\mu_k = 0.350$ (lấy $g = 9.80\\text{ m/s}^2$), tính tốc độ của vật khi đi qua vị trí cân bằng $x = 0$ (đơn vị $\\text{m/s}$).",
+          "answer": 0.531,
+          "tolerance": 0.01,
+          "unit": "m/s",
+          "hints": [
+            "Use $\\Delta K + \\Delta U_s + f_k d = 0$ with $d = x_i = 0.0500\\text{ m}$ and $f_k = \\mu_k mg$.",
+            "Compute $\\frac{1}{2}mv^2 = \\frac{1}{2}kx_i^2 - \\mu_k mg x_i$."
+          ],
+          "hints_vi": [
+            "Dùng $\\Delta K + \\Delta U_s + f_k d = 0$ với $d = x_i = 0.0500\\text{ m}$ và $f_k = \\mu_k mg$.",
+            "Tính $\\frac{1}{2}mv^2 = \\frac{1}{2}kx_i^2 - \\mu_k mg x_i$."
+          ],
+          "explanation": "Initial spring energy is $U_{si} = \\frac{1}{2}(500)(0.0500)^2 = 0.625\\text{ J}$. Energy lost to friction is $f_k x_i = (0.350)(2.00)(9.80)(0.0500) = 0.343\\text{ J}$. Thus $K_f = 0.625 - 0.343 = 0.282\\text{ J} \\implies v = \\sqrt{\\frac{2(0.282)}{2.00}} = 0.531\\text{ m/s}$. (Without friction, $v = \\sqrt{kx_i^2/m} = 0.791\\text{ m/s}$.)",
+          "explanation_vi": "Thế năng đàn hồi ban đầu là $U_{si} = \\frac{1}{2}(500)(0.0500)^2 = 0.625\\text{ J}$. Công ma sát tiêu hao là $f_k x_i = (0.350)(2.00)(9.80)(0.0500) = 0.343\\text{ J}$. Động năng tại $x=0$ là $0.282\\text{ J} \\Rightarrow v = \\sqrt{\\frac{2(0.282)}{2.00}} = 0.531\\text{ m/s}$. (Nếu không có ma sát, $v = 0.791\\text{ m/s}$.)"
+        },
+        {
+          "id": "phy-6-p64-q4",
+          "source": "Lecture 6 - Homework 4 (p. 64, Figure P8.20)",
+          "type": "numeric",
+          "image": "./assets/physics/fig-phy-6-p64.png",
+          "prompt": "A green bead of mass $m = 25\\text{ g}$ slides from rest along a straight wire of length $d = 0.600\\text{ m}$ from point A to point B, where point A is $h = 0.200\\text{ m}$ higher than point B (Figure P8.20). A constant friction force of $f_k = 0.0250\\text{ N}$ acts on the bead. Using $g = 9.80\\text{ m/s}^2$, calculate the speed of the green bead at point B (in $\\text{m/s}$).",
+          "prompt_vi": "Một hạt xanh khối lượng $m = 25\\text{ g}$ trượt không vận tốc đầu dọc theo sợi dây thẳng dài $d = 0.600\\text{ m}$ từ điểm A đến điểm B, biết A cao hơn B một đoạn $h = 0.200\\text{ m}$ (Hình P8.20). Một lực ma sát không đổi $f_k = 0.0250\\text{ N}$ tác dụng lên hạt. Lấy $g = 9.80\\text{ m/s}^2$, tính tốc độ của hạt xanh tại điểm B (đơn vị $\\text{m/s}$).",
+          "answer": 1.65,
+          "tolerance": 0.03,
+          "unit": "m/s",
+          "hints": [
+            "Apply $\\frac{1}{2}mv_B^2 = mgh - f_k d$ with $m = 0.025\\text{ kg}$.",
+            "Compute $mgh = 0.0490\\text{ J}$ and $f_k d = 0.0150\\text{ J}$."
+          ],
+          "hints_vi": [
+            "Áp dụng $\\frac{1}{2}mv_B^2 = mgh - f_k d$ với $m = 0.025\\text{ kg}$.",
+            "Tính $mgh = 0.0490\\text{ J}$ và $f_k d = 0.0150\\text{ J}$."
+          ],
+          "explanation": "From $\\Delta K + \\Delta U + f_k d = 0$: $\\frac{1}{2}mv_B^2 = (0.025)(9.80)(0.200) - (0.0250)(0.600) = 0.0490 - 0.0150 = 0.0340\\text{ J} \\implies v_B = \\sqrt{\\frac{2(0.0340)}{0.025}} = 1.65\\text{ m/s}$. (Compared to a red bead on the longer curved wire under the same constant friction force, the green bead loses less energy $f_k d$ and therefore arrives at B first and at a higher speed.)",
+          "explanation_vi": "Từ $\\Delta K + \\Delta U + f_k d = 0$: $\\frac{1}{2}mv_B^2 = (0.025)(9.80)(0.200) - (0.0250)(0.600) = 0.0340\\text{ J} \\Rightarrow v_B = \\sqrt{\\frac{2(0.0340)}{0.025}} = 1.65\\text{ m/s}$. (So với hạt đỏ trượt trên dây cong dài hơn cùng lực ma sát, hạt xanh hao hụt ít năng lượng hơn nên đến B sớm hơn và nhanh hơn.)"
+        },
+        {
+          "id": "phy-6-p65-q5",
+          "source": "Lecture 6 - Homework 5 (p. 65, Figure P8.22)",
+          "type": "numeric",
+          "image": "./assets/physics/fig-phy-6-p65a.png",
+          "prompt": "A block of mass $m_1 = 3.00\\text{ kg}$ on a rough horizontal table ($\\mu_k = 0.400$) is connected over a frictionless pulley to a hanging ball of mass $m_2 = 5.00\\text{ kg}$ (Figure P8.22). Released from rest, what is the speed of the ball after it has fallen a distance $h = 1.50\\text{ m}$ (use $g = 9.80\\text{ m/s}^2$, in $\\text{m/s}$)?",
+          "prompt_vi": "Một khối hộp $m_1 = 3.00\\text{ kg}$ đặt trên mặt bàn ngang nhám ($\\mu_k = 0.400$) được nối qua ròng rọc không ma sát với quả cầu treo $m_2 = 5.00\\text{ kg}$ (Hình P8.22). Thả hệ không vận tốc đầu, tính tốc độ của quả cầu sau khi nó rơi xuống đoạn $h = 1.50\\text{ m}$ (lấy $g = 9.80\\text{ m/s}^2$, đơn vị $\\text{m/s}$).",
+          "answer": 3.74,
+          "tolerance": 0.05,
+          "unit": "m/s",
+          "hints": [
+            "Apply $\\Delta K + \\Delta U + f_k h = 0$: $\\frac{1}{2}(m_1 + m_2)v^2 - m_2 gh + \\mu_k m_1 gh = 0$.",
+            "Solve for $v = \\sqrt{\\frac{2gh(m_2 - \\mu_k m_1)}{m_1 + m_2}}$."
+          ],
+          "hints_vi": [
+            "Áp dụng $\\Delta K + \\Delta U + f_k h = 0$: $\\frac{1}{2}(m_1 + m_2)v^2 - m_2 gh + \\mu_k m_1 gh = 0$.",
+            "Suy ra $v = \\sqrt{\\frac{2gh(m_2 - \\mu_k m_1)}{m_1 + m_2}}$."
+          ],
+          "explanation": "From energy conservation with friction: $\\frac{1}{2}(m_1 + m_2)v^2 = (m_2 - \\mu_k m_1)gh \\implies v = \\sqrt{\\frac{2(9.80)(1.50)[5.00 - (0.400)(3.00)]}{3.00 + 5.00}} = \\sqrt{\\frac{29.4 \\times 3.80}{8.00}} = \\sqrt{13.965} = 3.74\\text{ m/s}$.",
+          "explanation_vi": "Từ bảo toàn năng lượng có ma sát: $v = \\sqrt{\\frac{2gh(m_2 - \\mu_k m_1)}{m_1 + m_2}} = \\sqrt{\\frac{2(9.80)(1.50)(5.00 - 1.20)}{8.00}} = \\sqrt{13.965} = 3.74\\text{ m/s}$."
+        },
+        {
+          "id": "phy-6-p65-q6",
+          "source": "Lecture 6 - Homework 6 (p. 65, Figure P8.23)",
+          "type": "numeric",
+          "image": "./assets/physics/fig-phy-6-p65b.png",
+          "prompt": "A $5.00\\text{-kg}$ block is launched up an inclined plane ($\\theta = 30.0^\\circ$) with an initial speed of $v_i = 8.00\\text{ m/s}$ (Figure P8.23) and comes to rest after traveling $d = 3.00\\text{ m}$ along the incline. Using $g = 9.80\\text{ m/s}^2$, determine the coefficient of kinetic friction $\\mu_k$ between the block and the plane.",
+          "prompt_vi": "Một khối vật $5.00\\text{ kg}$ được đẩy trượt lên mặt phẳng nghiêng góc $\\theta = 30.0^\\circ$ với tốc độ ban đầu $v_i = 8.00\\text{ m/s}$ (Hình P8.23) và dừng lại sau khi đi được quãng đường $d = 3.00\\text{ m}$ dọc theo mặt phẳng nghiêng. Lấy $g = 9.80\\text{ m/s}^2$, xác định hệ số ma sát trượt $\\mu_k$ giữa vật và mặt phẳng nghiêng.",
+          "answer": 0.679,
+          "tolerance": 0.01,
+          "unit": "",
+          "hints": [
+            "Find $\\Delta K = -\\frac{1}{2}mv_i^2 = -160\\text{ J}$ and $\\Delta U = mgd\\sin 30.0^\\circ = 73.5\\text{ J}$.",
+            "From $\\Delta K + \\Delta U + f_k d = 0$, compute $f_k = 28.8\\text{ N}$, then divide by $n = mg\\cos 30.0^\\circ$."
+          ],
+          "hints_vi": [
+            "Tính $\\Delta K = -\\frac{1}{2}mv_i^2 = -160\\text{ J}$ và $\\Delta U = mgd\\sin 30.0^\\circ = 73.5\\text{ J}$.",
+            "Từ $\\Delta K + \\Delta U + f_k d = 0$, suy ra $f_k = 28.8\\text{ N}$ rồi chia cho phản lực $n = mg\\cos 30.0^\\circ$."
+          ],
+          "explanation": "(a) $\\Delta K = 0 - \\frac{1}{2}(5.00)(8.00)^2 = -160\\text{ J}$. (b) $\\Delta U = (5.00)(9.80)(3.00\\sin 30.0^\\circ) = 73.5\\text{ J}$. (c) Since $\\Delta K + \\Delta U + f_k d = 0$, $f_k = \\frac{160 - 73.5}{3.00} = 28.8\\text{ N}$. (d) With $n = mg\\cos 30.0^\\circ = 42.44\\text{ N}$, $\\mu_k = \\frac{f_k}{n} = \\frac{28.83}{42.44} = 0.679$.",
+          "explanation_vi": "(a) $\\Delta K = -\\frac{1}{2}(5.00)(8.00)^2 = -160\\text{ J}$. (b) $\\Delta U = (5.00)(9.80)(1.50) = 73.5\\text{ J}$. (c) Từ $\\Delta K + \\Delta U + f_k d = 0 \\Rightarrow f_k = \\frac{86.5}{3.00} = 28.8\\text{ N}$. (d) Phản lực $n = mg\\cos 30.0^\\circ = 42.44\\text{ N} \\Rightarrow \\mu_k = \\frac{28.83}{42.44} = 0.679$."
+        },
+        {
+          "id": "phy-6-p66-q7",
+          "source": "Lecture 6 - Homework 7 (p. 66)",
+          "type": "numeric",
+          "prompt": "The electric motor of a model train of total mass $m = 875\\text{ g}$ accelerates the train from rest to $v_f = 0.620\\text{ m/s}$ in $\\Delta t = 21.0\\text{ ms}$. Find the minimum average power delivered to the train by electrical transmission from the metal rails during the acceleration (in $\\text{W}$).",
+          "prompt_vi": "Động cơ điện của một đoàn tàu mô hình có tổng khối lượng $m = 875\\text{ g}$ tăng tốc tàu từ trạng thái nghỉ lên $v_f = 0.620\\text{ m/s}$ trong thời gian $\\Delta t = 21.0\\text{ ms}$. Tính công suất trung bình tối thiểu truyền từ đường ray kim loại vào tàu bằng đường tải điện trong quá trình tăng tốc (đơn vị $\\text{W}$).",
+          "answer": 8.01,
+          "tolerance": 0.1,
+          "unit": "W",
+          "hints": [
+            "Convert $m = 0.875\\text{ kg}$ and $\\Delta t = 0.0210\\text{ s}$.",
+            "Minimum electrical energy transferred equals the kinetic energy gain $\\Delta K = \\frac{1}{2}mv_f^2$; divide by $\\Delta t$."
+          ],
+          "hints_vi": [
+            "Đổi $m = 0.875\\text{ kg}$ và $\\Delta t = 0.0210\\text{ s}$.",
+            "Điện năng tối thiểu cần truyền đúng bằng độ tăng động năng $\\Delta K = \\frac{1}{2}mv_f^2$; chia cho $\\Delta t$."
+          ],
+          "explanation": "Ignoring friction, air resistance, and electrical/thermal losses in the motor, $P_{\\min} = \\frac{\\Delta K}{\\Delta t} = \\frac{\\frac{1}{2}(0.875)(0.620)^2}{0.0210} = \\frac{0.1682\\text{ J}}{0.0210\\text{ s}} = 8.01\\text{ W}$. It is the minimum power because real losses (friction, heat in windings, sound) require additional electrical input.",
+          "explanation_vi": "Bỏ qua ma sát, lực cản và hao phí nhiệt/điện trong động cơ: $P_{\\min} = \\frac{\\Delta K}{\\Delta t} = \\frac{\\frac{1}{2}(0.875)(0.620)^2}{0.0210} = 8.01\\text{ W}$. Đây là công suất tối thiểu vì trong thực tế cần thêm năng lượng bù cho ma sát và tỏa nhiệt."
+        },
+        {
+          "id": "phy-6-p66-q8",
+          "source": "Lecture 6 - Homework 8 (p. 66)",
+          "type": "numeric",
+          "prompt": "A $650\\text{-kg}$ elevator starts from rest and moves upward for $\\Delta t = 3.00\\text{ s}$ with constant acceleration until it reaches its cruising speed of $v_f = 1.75\\text{ m/s}$. Using $g = 9.80\\text{ m/s}^2$, calculate the average power delivered by the elevator motor during this $3.00\\text{-s}$ acceleration interval (in $\\text{kW}$).",
+          "prompt_vi": "Một thang máy nặng $650\\text{ kg}$ khởi hành từ trạng thái nghỉ, đi lên nhanh dần đều trong $\\Delta t = 3.00\\text{ s}$ cho đến khi đạt tốc độ hành trình $v_f = 1.75\\text{ m/s}$. Lấy $g = 9.80\\text{ m/s}^2$, tính công suất trung bình của động cơ thang máy trong khoảng thời gian tăng tốc $3.00\\text{ s}$ đó (đơn vị $\\text{kW}$).",
+          "answer": 5.91,
+          "tolerance": 0.08,
+          "unit": "kW",
+          "hints": [
+            "During constant acceleration from rest, the distance climbed is $h = \\frac{1}{2}v_f \\Delta t = 2.625\\text{ m}$.",
+            "Total work by the motor equals $\\Delta K + \\Delta U = \\frac{1}{2}mv_f^2 + mgh$; divide by $\\Delta t = 3.00\\text{ s}$ and convert to $\\text{kW}$."
+          ],
+          "hints_vi": [
+            "Trong giai đoạn nhanh dần đều từ nghỉ, quãng đường đi lên là $h = \\frac{1}{2}v_f \\Delta t = 2.625\\text{ m}$.",
+            "Tổng công của động cơ bằng $\\Delta K + \\Delta U = \\frac{1}{2}mv_f^2 + mgh$; chia cho $\\Delta t = 3.00\\text{ s}$ và đổi sang $\\text{kW}$."
+          ],
+          "explanation": "The elevator climbs $h = \\frac{1}{2}(1.75)(3.00) = 2.625\\text{ m}$. Total mechanical energy supplied is $W = \\frac{1}{2}(650)(1.75)^2 + (650)(9.80)(2.625) = 995.3 + 16{,}721 = 17{,}717\\text{ J}$. Thus $P_{\\text{avg}} = \\frac{17{,}717}{3.00} = 5.91\\times 10^3\\text{ W} = 5.91\\text{ kW}$ ($7.92\\text{ hp}$). At constant cruising speed, the motor power is $P_{\\text{cruise}} = mgv_f = (650)(9.80)(1.75) = 11.1\\text{ kW}$ ($14.9\\text{ hp}$), nearly twice the average acceleration power because the average speed during acceleration is only $v_f/2$.",
+          "explanation_vi": "Quãng đường đi lên $h = \\frac{1}{2}(1.75)(3.00) = 2.625\\text{ m}$. Tổng công động cơ thực hiện: $W = \\frac{1}{2}(650)(1.75)^2 + (650)(9.80)(2.625) = 17{,}717\\text{ J} \\Rightarrow P_{\\text{avg}} = \\frac{17{,}717}{3.00} = 5.91\\text{ kW}$ ($7.92\\text{ hp}$). Khi chạy đều ở tốc độ hành trình, công suất là $P_{\\text{cruise}} = mgv_f = 11.1\\text{ kW}$ ($14.9\\text{ hp}$), gần gấp đôi công suất trung bình lúc tăng tốc."
+        }
+      ]
+    },
+    {
+      "id": "phy-lec-rot",
+      "title": "Final Review: Rotational Motion, Torque & Rotational Energy",
+      "title_vi": "Ôn tập cuối kỳ: Chuyển động Quay, Momen lực & Năng lượng quay",
+      "summary": "Rotational kinematics with constant angular acceleration, linear-angular coupling, torque and Newton's 2nd law for rotation, rotational kinetic energy/work/power, and standard moments of inertia.",
+      "summary_vi": "Động học chuyển động quay biến đổi đều, liên hệ giữa đại lượng góc và tịnh tiến, momen lực và định luật II Newton cho chuyển động quay, động năng/công/công suất quay và bảng momen quán tính cơ bản.",
+      "formulas": [
+        {
+          "title": "Rotational Kinematics (Constant Angular Acceleration)",
+          "title_vi": "Động học Chuyển động Quay Biến đổi đều & Quy đổi rpm",
+          "latex": "\\omega = \\frac{d\\theta}{dt}, \\quad \\alpha = \\frac{d\\omega}{dt}, \\quad \\omega_f = \\omega_i + \\alpha t, \\quad \\Delta\\theta = \\omega_i t + \\frac{1}{2}\\alpha t^2, \\quad \\omega_f^2 = \\omega_i^2 + 2\\alpha\\Delta\\theta, \\quad \\omega = \\frac{2\\pi n}{60}",
+          "explanation": "Analogous to 1D constant-acceleration kinematics, replacing $(x, v, a)$ with $(\\theta, \\omega, \\alpha)$. Always convert rotational speed $n$ in $\\text{rpm}$ to $\\omega$ in $\\text{rad/s}$ via $\\omega = \\frac{2\\pi n}{60}$.",
+          "explanation_vi": "Hoàn toàn tương tự động học thẳng biến đổi đều khi thay $(x, v, a)$ bằng $(\\theta, \\omega, \\alpha)$. Luôn đổi tốc độ quay $n\\text{ (rpm)}$ sang $\\omega\\text{ (rad/s)}$ bằng $\\omega = \\frac{2\\pi n}{60}$.",
+          "tags": [
+            "Rotational Kinematics",
+            "Angular Velocity",
+            "rpm"
+          ]
+        },
+        {
+          "title": "Linear–Angular Kinematic Relationships",
+          "title_vi": "Liên hệ Đại lượng Góc & Đại lượng Tịnh tiến",
+          "latex": "s = r\\theta, \\qquad v = r\\omega, \\qquad a_t = r\\alpha, \\qquad a_c = \\frac{v^2}{r} = r\\omega^2",
+          "explanation": "For a point at distance $r$ from the rotation axis (with $\\theta$ in radians), arc length, tangential speed, tangential acceleration, and centripetal acceleration scale with $r$. Total linear acceleration magnitude is $a = \\sqrt{a_t^2 + a_c^2}$.",
+          "explanation_vi": "Với một điểm cách trục quay khoảng $r$ ($\\theta$ tính bằng radian), độ dài cung, tốc độ tiếp tuyến, gia tốc tiếp tuyến và gia tốc hướng tâm liên hệ trực tiếp qua $r$. Gia tốc toàn phần có độ lớn $a = \\sqrt{a_t^2 + a_c^2}$.",
+          "tags": [
+            "Tangential Acceleration",
+            "Centripetal Acceleration"
+          ]
+        },
+        {
+          "title": "Torque & Newton's Second Law for Rotation",
+          "title_vi": "Momen lực (Torque) & Định luật II Newton cho Chuyển động Quay",
+          "latex": "\\tau = rF\\sin\\theta, \\qquad \\sum\\tau = I\\alpha \\quad (\\text{or } J\\alpha)",
+          "explanation": "Torque measures the twisting effectiveness of a force $\\vec{F}$ applied at position $\\vec{r}$ (positive for counterclockwise rotation). Net torque equals moment of inertia $I$ (denoted $J$ in Lecture 5P2) times angular acceleration $\\alpha$.",
+          "explanation_vi": "Momen lực $\\tau = rF\\sin\\theta$ đặc trưng cho tác dụng làm quay của lực $\\vec{F}$ đặt tại vị trí $\\vec{r}$ (dương khi quay ngược chiều kim đồng hồ). Tổng momen lực bằng momen quán tính $I$ (hoặc $J$) nhân gia tốc góc $\\alpha$.",
+          "tags": [
+            "Torque",
+            "Newton's 2nd Law"
+          ]
+        },
+        {
+          "title": "Rotational Kinetic Energy, Work & Power",
+          "title_vi": "Động năng quay, Công & Công suất quay",
+          "latex": "K_{\\text{rot}} = \\frac{1}{2}I\\omega^2, \\qquad W = \\int \\tau\\,d\\theta = \\tau\\Delta\\theta = \\Delta K_{\\text{rot}}, \\qquad P = \\tau\\omega",
+          "explanation": "A rigid body rotating at angular speed $\\omega$ stores rotational kinetic energy $\\frac{1}{2}I\\omega^2$. For a rolling object without slipping ($v_{\\text{cm}} = R\\omega$), total kinetic energy is $K = \\frac{1}{2}Mv_{\\text{cm}}^2 + \\frac{1}{2}I_{\\text{cm}}\\omega^2$.",
+          "explanation_vi": "Vật rắn quay với tốc độ góc $\\omega$ có động năng quay $\\frac{1}{2}I\\omega^2$. Với vật lăn không trượt ($v_{\\text{cm}} = R\\omega$), tổng động năng gồm cả tịnh tiến và quay: $K = \\frac{1}{2}Mv_{\\text{cm}}^2 + \\frac{1}{2}I_{\\text{cm}}\\omega^2$.",
+          "tags": [
+            "Rotational Energy",
+            "Rotational Power"
+          ]
+        },
+        {
+          "title": "Standard Moments of Inertia (Rigid Bodies)",
+          "title_vi": "Bảng Momen quán tính $I$ của Các Vật rắn Cơ bản",
+          "latex": "I_{\\text{hoop}} = MR^2, \\quad I_{\\text{disk/cyl}} = \\frac{1}{2}MR^2, \\quad I_{\\text{sphere}} = \\frac{2}{5}MR^2, \\quad I_{\\text{rod, cm}} = \\frac{1}{12}ML^2, \\quad I_{\\text{rod, end}} = \\frac{1}{3}ML^2",
+          "explanation": "Objects with mass concentrated farther from the rotation axis have larger $I$ and resist angular acceleration more strongly. Parallel-axis theorem: $I = I_{\\text{cm}} + MD^2$.",
+          "explanation_vi": "Vật có khối lượng phân bố càng xa trục quay thì momen quán tính $I$ càng lớn và càng khó thay đổi tốc độ quay. Định lý trục song song (Steiner–Huygens): $I = I_{\\text{cm}} + MD^2$.",
+          "tags": [
+            "Moment of Inertia",
+            "Rigid Bodies"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "phy-rot-q1",
+          "source": "Final Exam Supplement — Rotational Motion",
+          "type": "mcq",
+          "prompt": "A rigid disk rotates about a fixed central axis with non-zero constant angular acceleration $\\alpha > 0$. Consider point A at radius $r$ and point B at radius $2r$ on the disk. Which statement is TRUE at any instant?",
+          "prompt_vi": "Một đĩa cứng quay quanh trục cố định đi qua tâm với gia tốc góc không đổi $\\alpha > 0$. Xét điểm A ở bán kính $r$ và điểm B ở bán kính $2r$ trên đĩa. Phát biểu nào ĐÚNG tại mọi thời điểm?",
+          "options": [
+            "Both points have the same $\\omega$ and $\\alpha$, while point B has twice the tangential speed $v$, twice the tangential acceleration $a_t$, and twice the centripetal acceleration $a_c$",
+            "Point B has twice the angular velocity $\\omega$ and twice the angular acceleration $\\alpha$ of point A",
+            "Both points have the same tangential speed $v$ and the same centripetal acceleration $a_c$",
+            "Point B has four times the centripetal acceleration $a_c$ of point A"
+          ],
+          "options_vi": [
+            "Cả hai điểm có cùng $\\omega$ và $\\alpha$, còn điểm B có tốc độ tiếp tuyến $v$, gia tốc tiếp tuyến $a_t$ và gia tốc hướng tâm $a_c$ đều gấp đôi điểm A",
+            "Điểm B có tốc độ góc $\\omega$ và gia tốc góc $\\alpha$ gấp đôi điểm A",
+            "Cả hai điểm có cùng tốc độ tiếp tuyến $v$ và cùng gia tốc hướng tâm $a_c$",
+            "Điểm B có gia tốc hướng tâm $a_c$ gấp bốn lần điểm A"
+          ],
+          "answer": 0,
+          "hints": [
+            "All points on a rigid body share the same angular quantities $\\omega$ and $\\alpha$.",
+            "Use $v = r\\omega$, $a_t = r\\alpha$, and $a_c = r\\omega^2$ to compare $r$ vs $2r$."
+          ],
+          "hints_vi": [
+            "Mọi điểm trên cùng một vật rắn quay đều có chung $\\omega$ và $\\alpha$.",
+            "Dùng $v = r\\omega$, $a_t = r\\alpha$ và $a_c = r\\omega^2$ để so sánh $r$ và $2r$."
+          ],
+          "explanation": "Every point on a rigid rotating body has identical $\\omega$ and $\\alpha$. Since $v = r\\omega$, $a_t = r\\alpha$, and $a_c = r\\omega^2$ are all directly proportional to $r$, doubling the radius from $r$ to $2r$ doubles $v$, $a_t$, and $a_c$ (not quadrupling $a_c$, because $\\omega$ is the same).",
+          "explanation_vi": "Mọi điểm trên đĩa cứng có cùng $\\omega$ và $\\alpha$. Vì $v = r\\omega$, $a_t = r\\alpha$ và $a_c = r\\omega^2$ đều tỉ lệ bậc nhất với $r$, khi bán kính tăng gấp đôi từ $r$ lên $2r$ thì $v, a_t, a_c$ đều tăng gấp đôi."
+        },
+        {
+          "id": "phy-rot-q2",
+          "source": "Final Exam Supplement — Rotational Motion",
+          "type": "mcq",
+          "prompt": "A force of fixed magnitude $F$ is applied to a uniform door of width $L$ hinged at one edge. Under which condition is the torque magnitude $\\tau = rF\\sin\\theta$ about the hinge axis ZERO, and under which condition is it MAXIMUM?",
+          "prompt_vi": "Một lực có độ lớn không đổi $F$ tác dụng lên cánh cửa rộng $L$ gắn bản lề ở một cạnh. Trong điều kiện nào độ lớn momen lực $\\tau = rF\\sin\\theta$ quanh trục bản lề bằng KHÔNG, và khi nào đạt CỰC ĐẠI?",
+          "options": [
+            "Zero when the line of action passes through the hinge ($\\theta = 0^\\circ$ or $180^\\circ$, or $r = 0$); maximum when applied at the outer edge ($r = L$) perpendicular to the door ($\\theta = 90^\\circ$)",
+            "Zero when $\\theta = 90^\\circ$; maximum when the force pushes radially toward the hinge ($\\theta = 180^\\circ$)",
+            "Zero only when $F = 0$; maximum at $\\theta = 45^\\circ$ at the midpoint of the door",
+            "Zero when applied at the outer edge; maximum when applied right next to the hinge"
+          ],
+          "options_vi": [
+            "Bằng không khi giá của lực đi qua bản lề ($\\theta = 0^\\circ$ hoặc $180^\\circ$, hoặc $r = 0$); cực đại khi đặt ở mép ngoài ($r = L$) và vuông góc với cánh cửa ($\\theta = 90^\\circ$)",
+            "Bằng không khi $\\theta = 90^\\circ$; cực đại khi đẩy hướng tâm về phía bản lề ($\\theta = 180^\\circ$)",
+            "Chỉ bằng không khi $F = 0$; cực đại tại $\\theta = 45^\\circ$ ở chính giữa cánh cửa",
+            "Bằng không khi đặt ở mép ngoài; cực đại khi đặt sát bản lề"
+          ],
+          "answer": 0,
+          "hints": [
+            "Examine each factor in $\\tau = rF\\sin\\theta$: $r$ is the distance from the pivot and $\\sin\\theta$ peaks at $\\theta = 90^\\circ$.",
+            "If a force pushes straight along the line connecting the point of application to the hinge, its lever arm $r\\sin\\theta$ is zero."
+          ],
+          "hints_vi": [
+            "Xét từng thừa số trong $\\tau = rF\\sin\\theta$: $r$ là khoảng cách tới trục quay và $\\sin\\theta$ đạt cực đại tại $\\theta = 90^\\circ$.",
+            "Nếu giá của lực đi qua bản lề thì cánh tay đòn $r\\sin\\theta = 0$."
+          ],
+          "explanation": "Since $\\tau = rF\\sin\\theta$, torque vanishes whenever the lever arm $r\\sin\\theta = 0$ (i.e., $r = 0$ or $\\theta = 0^\\circ, 180^\\circ$) and is maximized when both $r = L$ and $\\sin\\theta = 1$ ($\\theta = 90^\\circ$), giving $\\tau_{\\max} = LF$.",
+          "explanation_vi": "Vì $\\tau = rF\\sin\\theta$, momen lực triệt tiêu khi cánh tay đòn $r\\sin\\theta = 0$ ($r = 0$ hoặc $\\theta = 0^\\circ, 180^\\circ$) và đạt cực đại $\\tau_{\\max} = LF$ khi đặt ở mép ngoài ($r = L$) và vuông góc với cánh cửa ($\\theta = 90^\\circ$)."
+        },
+        {
+          "id": "phy-rot-q3",
+          "source": "Final Exam Supplement — Rotational Motion",
+          "type": "mcq",
+          "prompt": "A solid sphere ($I = \\frac{2}{5}MR^2$), a solid cylinder ($I = \\frac{1}{2}MR^2$), and a thin hoop ($I = MR^2$), all having the same mass $M$ and radius $R$, are released from rest at the top of an incline and roll without slipping. In what order do they reach the bottom?",
+          "prompt_vi": "Một quả cầu đặc ($I = \\frac{2}{5}MR^2$), một trụ đặc ($I = \\frac{1}{2}MR^2$) và một vành tròn mỏng ($I = MR^2$) có cùng khối lượng $M$ và bán kính $R$ được thả lăn không trượt từ trạng thái nghỉ từ đỉnh một mặt phẳng nghiêng. Chúng tới chân dốc theo thứ tự nào?",
+          "options": [
+            "Solid sphere first, then solid cylinder, then thin hoop last",
+            "Thin hoop first, then solid cylinder, then solid sphere last",
+            "All three reach the bottom at the exact same time because they have the same mass $M$",
+            "Solid cylinder first, then solid sphere, then thin hoop last"
+          ],
+          "options_vi": [
+            "Quả cầu đặc tới trước nhất, tiếp theo là trụ đặc, cuối cùng là vành tròn mỏng",
+            "Vành tròn mỏng tới trước nhất, tiếp theo là trụ đặc, cuối cùng là quả cầu đặc",
+            "Cả ba tới chân dốc cùng lúc vì có cùng khối lượng $M$",
+            "Trụ đặc tới trước nhất, tiếp theo là quả cầu đặc, cuối cùng là vành tròn mỏng"
+          ],
+          "answer": 0,
+          "hints": [
+            "Write $Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}I(v/R)^2 = \\frac{1}{2}(1 + c)Mv^2$, where $c = I/(MR^2)$.",
+            "Smaller $c$ yields larger $v = \\sqrt{\\frac{2gh}{1 + c}}$."
+          ],
+          "hints_vi": [
+            "Viết $Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}I(v/R)^2 = \\frac{1}{2}(1 + c)Mv^2$ với $c = I/(MR^2)$.",
+            "Hệ số $c$ càng nhỏ thì tốc độ tịnh tiến $v = \\sqrt{\\frac{2gh}{1 + c}}$ càng lớn."
+          ],
+          "explanation": "From energy conservation, $v = \\sqrt{\\frac{2gh}{1 + c}}$ where $c = I/(MR^2)$. Comparing $c_{\\text{sphere}} = 0.40 < c_{\\text{cyl}} = 0.50 < c_{\\text{hoop}} = 1.00$, the solid sphere converts the largest fraction of $Mgh$ into translational kinetic energy and wins the race, followed by the solid cylinder, and finally the hoop.",
+          "explanation_vi": "Theo bảo toàn cơ năng, $v = \\sqrt{\\frac{2gh}{1 + c}}$ với $c = I/(MR^2)$. Vì $c_{\\text{cầu}} = 0.40 < c_{\\text{trụ}} = 0.50 < c_{\\text{vành}} = 1.00$, quả cầu đặc chuyển hóa phần lớn thế năng thành động năng tịnh tiến nên tới đích đầu tiên, tiếp đến trụ đặc và sau cùng là vành tròn mỏng."
+        },
+        {
+          "id": "phy-rot-q4",
+          "source": "Final Exam Supplement — Rotational Motion",
+          "type": "mcq",
+          "prompt": "A flywheel with constant moment of inertia $I$ initially rotates at angular speed $\\omega_0$ with rotational kinetic energy $K_0$. If a constant net torque does work to double its angular speed to $2\\omega_0$, how much work $W$ must be done on the flywheel?",
+          "prompt_vi": "Một bánh đà có momen quán tính không đổi $I$ đang quay với tốc độ góc $\\omega_0$ và có động năng quay $K_0$. Nếu một momen lực không đổi thực hiện công làm tăng tốc độ góc lên gấp đôi thành $2\\omega_0$, thì công $W$ cần thực hiện bằng bao nhiêu?",
+          "options": [
+            "$3K_0$",
+            "$2K_0$",
+            "$4K_0$",
+            "$K_0$"
+          ],
+          "options_vi": [
+            "$3K_0$",
+            "$2K_0$",
+            "$4K_0$",
+            "$K_0$"
+          ],
+          "answer": 0,
+          "hints": [
+            "Use the rotational work–kinetic energy theorem: $W = \\Delta K_{\\text{rot}} = K_f - K_i$.",
+            "Since $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$, doubling $\\omega$ makes $K_f = 4K_0$."
+          ],
+          "hints_vi": [
+            "Dùng định lý biến thiên động năng quay: $W = \\Delta K_{\\text{rot}} = K_f - K_i$.",
+            "Vì $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$, khi $\\omega$ tăng gấp đôi thì $K_f = 4K_0$."
+          ],
+          "explanation": "At $2\\omega_0$, the final rotational kinetic energy is $K_f = \\frac{1}{2}I(2\\omega_0)^2 = 4\\left(\\frac{1}{2}I\\omega_0^2\\right) = 4K_0$. By the work–energy theorem, the work required is $W = K_f - K_0 = 4K_0 - K_0 = 3K_0$.",
+          "explanation_vi": "Tại $2\\omega_0$, động năng quay cuối là $K_f = \\frac{1}{2}I(2\\omega_0)^2 = 4K_0$. Theo định lý động năng, công cần thực hiện là $W = K_f - K_0 = 4K_0 - K_0 = 3K_0$."
+        },
+        {
+          "id": "phy-rot-q5",
+          "source": "Final Exam Supplement — Rotational Motion",
+          "type": "numeric",
+          "prompt": "A motor flywheel accelerates uniformly from $n_i = 300\\text{ rpm}$ to $n_f = 900\\text{ rpm}$ in $t = 4.00\\text{ s}$. Calculate the total number of revolutions the flywheel makes during this $4.00\\text{-s}$ interval (in $\\text{rev}$).",
+          "prompt_vi": "Một bánh đà động cơ tăng tốc quay đều từ $n_i = 300\\text{ rpm}$ lên $n_f = 900\\text{ rpm}$ trong thời gian $t = 4.00\\text{ s}$. Tính tổng số vòng mà bánh đà quay được trong $4.00\\text{ s}$ đó (đơn vị $\\text{rev}$).",
+          "answer": 40.0,
+          "tolerance": 0.5,
+          "unit": "rev",
+          "hints": [
+            "Convert $\\omega_i = \\frac{2\\pi(300)}{60} = 10\\pi\\text{ rad/s}$ and $\\omega_f = \\frac{2\\pi(900)}{60} = 30\\pi\\text{ rad/s}$.",
+            "For constant angular acceleration, $\\Delta\\theta = \\frac{\\omega_i + \\omega_f}{2}t$, then divide by $2\\pi$ to get revolutions."
+          ],
+          "hints_vi": [
+            "Đổi $\\omega_i = \\frac{2\\pi(300)}{60} = 10\\pi\\text{ rad/s}$ và $\\omega_f = \\frac{2\\pi(900)}{60} = 30\\pi\\text{ rad/s}$.",
+            "Vì quay nhanh dần đều: $\\Delta\\theta = \\frac{\\omega_i + \\omega_f}{2}t$, rồi chia cho $2\\pi$ để ra số vòng."
+          ],
+          "explanation": "Converting to $\\text{rad/s}$: $\\omega_i = 10\\pi\\text{ rad/s}$, $\\omega_f = 30\\pi\\text{ rad/s}$ (so $\\alpha = \\frac{20\\pi}{4.00} = 5\\pi\\text{ rad/s}^2$). The angular displacement is $\\Delta\\theta = \\frac{\\omega_i + \\omega_f}{2}t = (20\\pi)(4.00) = 80\\pi\\text{ rad}$, which equals $\\frac{80\\pi}{2\\pi} = 40.0\\text{ rev}$.",
+          "explanation_vi": "Đổi đơn vị: $\\omega_i = 10\\pi\\text{ rad/s}$, $\\omega_f = 30\\pi\\text{ rad/s}$ (gia tốc góc $\\alpha = 5\\pi\\text{ rad/s}^2$). Góc quay được là $\\Delta\\theta = \\frac{10\\pi + 30\\pi}{2}(4.00) = 80\\pi\\text{ rad} = \\frac{80\\pi}{2\\pi} = 40.0\\text{ rev}$."
+        },
+        {
+          "id": "phy-rot-q6",
+          "source": "Final Exam Supplement — Rotational Motion",
+          "type": "numeric",
+          "prompt": "A technician applies a force of magnitude $F = 45.0\\text{ N}$ at the end of a wrench of length $r = 0.320\\text{ m}$ at an angle of $\\theta = 60.0^\\circ$ to the wrench handle. Calculate the magnitude of the torque exerted about the bolt (in $\\text{N}\\cdot\\text{m}$).",
+          "prompt_vi": "Một kỹ thuật viên tác dụng lực có độ lớn $F = 45.0\\text{ N}$ vào đầu một chiếc cờ-lê dài $r = 0.320\\text{ m}$ theo góc $\\theta = 60.0^\\circ$ so với thân cờ-lê. Tính độ lớn momen lực (torque) tác dụng lên bu-lông (đơn vị $\\text{N}\\cdot\\text{m}$).",
+          "answer": 12.5,
+          "tolerance": 0.15,
+          "unit": "N·m",
+          "hints": [
+            "Use the definition of torque magnitude: $\\tau = rF\\sin\\theta$.",
+            "Evaluate $(0.320)(45.0)\\sin 60.0^\\circ$."
+          ],
+          "hints_vi": [
+            "Áp dụng công thức độ lớn momen lực: $\\tau = rF\\sin\\theta$.",
+            "Tính $(0.320)(45.0)\\sin 60.0^\\circ$."
+          ],
+          "explanation": "Applying $\\tau = rF\\sin\\theta$: $\\tau = (0.320\\text{ m})(45.0\\text{ N})\\sin 60.0^\\circ = 14.4 \\times 0.8660 = 12.47\\text{ N}\\cdot\\text{m} \\approx 12.5\\text{ N}\\cdot\\text{m}$.",
+          "explanation_vi": "Áp dụng $\\tau = rF\\sin\\theta = (0.320)(45.0)\\sin 60.0^\\circ = 12.47\\text{ N}\\cdot\\text{m} \\approx 12.5\\text{ N}\\cdot\\text{m}$."
+        },
+        {
+          "id": "phy-rot-q7",
+          "source": "Final Exam Supplement — Rotational Motion",
+          "type": "numeric",
+          "prompt": "A uniform solid cylinder of mass $M = 4.00\\text{ kg}$ and radius $R = 0.250\\text{ m}$ ($I = \\frac{1}{2}MR^2$) is free to rotate about its central frictionless axle. A constant tangential force $F = 12.0\\text{ N}$ is applied to its outer rim. Calculate the resulting angular acceleration $\\alpha$ (in $\\text{rad/s}^2$).",
+          "prompt_vi": "Một hình trụ đặc đồng chất có khối lượng $M = 4.00\\text{ kg}$ và bán kính $R = 0.250\\text{ m}$ ($I = \\frac{1}{2}MR^2$) quay tự do quanh trục cố định không ma sát đi qua tâm. Một lực tiếp tuyến không đổi $F = 12.0\\text{ N}$ tác dụng vào vành ngoài của trụ. Tính gia tốc góc $\\alpha$ (đơn vị $\\text{rad/s}^2$).",
+          "answer": 24.0,
+          "tolerance": 0.3,
+          "unit": "rad/s²",
+          "hints": [
+            "Compute the moment of inertia $I = \\frac{1}{2}MR^2 = 0.125\\text{ kg}\\cdot\\text{m}^2$ and the torque $\\tau = RF$.",
+            "Apply Newton's second law for rotation: $\\alpha = \\tau / I$."
+          ],
+          "hints_vi": [
+            "Tính momen quán tính $I = \\frac{1}{2}MR^2 = 0.125\\text{ kg}\\cdot\\text{m}^2$ và momen lực $\\tau = RF$.",
+            "Áp dụng định luật II Newton cho chuyển động quay: $\\alpha = \\tau / I$."
+          ],
+          "explanation": "The moment of inertia is $I = \\frac{1}{2}(4.00)(0.250)^2 = 0.125\\text{ kg}\\cdot\\text{m}^2$, and the tangential force produces torque $\\tau = RF = (0.250)(12.0) = 3.00\\text{ N}\\cdot\\text{m}$. From $\\sum\\tau = I\\alpha$, $\\alpha = \\frac{3.00}{0.125} = 24.0\\text{ rad/s}^2$.",
+          "explanation_vi": "Momen quán tính của trụ đặc là $I = \\frac{1}{2}(4.00)(0.250)^2 = 0.125\\text{ kg}\\cdot\\text{m}^2$; momen lực tiếp tuyến $\\tau = RF = (0.250)(12.0) = 3.00\\text{ N}\\cdot\\text{m}$. Suy ra $\\alpha = \\frac{\\tau}{I} = \\frac{3.00}{0.125} = 24.0\\text{ rad/s}^2$."
+        },
+        {
+          "id": "phy-rot-q8",
+          "source": "Final Exam Supplement — Rotational Motion",
+          "type": "numeric",
+          "prompt": "A uniform solid disk flywheel of mass $M = 8.00\\text{ kg}$ and radius $R = 0.500\\text{ m}$ ($I = \\frac{1}{2}MR^2$) rotates at $n = 600\\text{ rpm}$. Calculate its rotational kinetic energy $K_{\\text{rot}}$ (in $\\text{J}$).",
+          "prompt_vi": "Một bánh đà dạng đĩa đặc đồng chất có khối lượng $M = 8.00\\text{ kg}$ và bán kính $R = 0.500\\text{ m}$ ($I = \\frac{1}{2}MR^2$) quay với tốc độ $n = 600\\text{ rpm}$. Tính động năng quay $K_{\\text{rot}}$ của bánh đà (đơn vị $\\text{J}$).",
+          "answer": 1974,
+          "tolerance": 15,
+          "unit": "J",
+          "hints": [
+            "Compute $I = \\frac{1}{2}MR^2 = 1.00\\text{ kg}\\cdot\\text{m}^2$ and convert $600\\text{ rpm}$ to $\\omega = \\frac{2\\pi(600)}{60} = 20\\pi\\text{ rad/s}$.",
+            "Substitute into $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$."
+          ],
+          "hints_vi": [
+            "Tính $I = \\frac{1}{2}MR^2 = 1.00\\text{ kg}\\cdot\\text{m}^2$ và đổi $600\\text{ rpm}$ sang $\\omega = \\frac{2\\pi(600)}{60} = 20\\pi\\text{ rad/s}$.",
+            "Thay vào công thức $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$."
+          ],
+          "explanation": "First, $I = \\frac{1}{2}(8.00)(0.500)^2 = 1.00\\text{ kg}\\cdot\\text{m}^2$ and $\\omega = \\frac{2\\pi(600)}{60} = 20\\pi \\approx 62.83\\text{ rad/s}$. Therefore $K_{\\text{rot}} = \\frac{1}{2}(1.00)(20\\pi)^2 = 200\\pi^2 \\approx 1974\\text{ J}$.",
+          "explanation_vi": "Ta có $I = \\frac{1}{2}(8.00)(0.500)^2 = 1.00\\text{ kg}\\cdot\\text{m}^2$ và $\\omega = \\frac{2\\pi(600)}{60} = 20\\pi \\approx 62.83\\text{ rad/s}$. Vậy động năng quay là $K_{\\text{rot}} = \\frac{1}{2}(1.00)(20\\pi)^2 = 200\\pi^2 \\approx 1974\\text{ J}$."
+        },
+        {
+          "id": "phy-rot-q9",
+          "source": "Final Exam Supplement — Rotational Motion",
+          "type": "essay",
+          "prompt": "A block of mass $m = 2.00\\text{ kg}$ hangs from a light cord wrapped around a uniform solid-disk pulley of mass $M = 4.00\\text{ kg}$ and radius $R = 0.200\\text{ m}$ ($I = \\frac{1}{2}MR^2$) mounted on frictionless bearings. The system is released from rest and the cord does not slip on the pulley. Using conservation of mechanical energy ($g = 9.80\\text{ m/s}^2$), derive the block's speed $v$ after it falls $h = 1.50\\text{ m}$ and the pulley's angular speed $\\omega$ at that instant.",
+          "prompt_vi": "Một vật khối lượng $m = 2.00\\text{ kg}$ được treo vào sợi dây nhẹ quấn quanh một ròng rọc dạng đĩa đặc đồng chất khối lượng $M = 4.00\\text{ kg}$, bán kính $R = 0.200\\text{ m}$ ($I = \\frac{1}{2}MR^2$) quay không ma sát quanh trục cố định. Thả hệ không vận tốc đầu và dây không trượt trên ròng rọc. Dùng bảo toàn cơ năng ($g = 9.80\\text{ m/s}^2$), thiết lập công thức và tính tốc độ $v$ của vật sau khi rơi xuống $h = 1.50\\text{ m}$ cùng tốc độ góc $\\omega$ của ròng rọc.",
+          "answerText": "$v = \\sqrt{\\frac{2mgh}{m + M/2}} = 3.83\\text{ m/s}$; $\\omega = \\frac{v}{R} = 19.2\\text{ rad/s}$.",
+          "answerText_vi": "$v = \\sqrt{\\frac{2mgh}{m + M/2}} = 3.83\\text{ m/s}$; $\\omega = \\frac{v}{R} = 19.2\\text{ rad/s}$.",
+          "hints": [
+            "Set the loss of gravitational potential energy equal to the sum of translational kinetic energy of the block and rotational kinetic energy of the pulley: $mgh = \\frac{1}{2}mv^2 + \\frac{1}{2}I\\omega^2$.",
+            "Use the no-slip constraint $\\omega = v/R$ and $I = \\frac{1}{2}MR^2$ so that $\\frac{1}{2}I\\omega^2 = \\frac{1}{4}Mv^2$."
+          ],
+          "hints_vi": [
+            "Cho độ giảm thế năng hấp dẫn bằng tổng động năng tịnh tiến của vật và động năng quay của ròng rọc: $mgh = \\frac{1}{2}mv^2 + \\frac{1}{2}I\\omega^2$.",
+            "Thay điều kiện dây không trượt $\\omega = v/R$ và $I = \\frac{1}{2}MR^2$ để thu được $\\frac{1}{2}I\\omega^2 = \\frac{1}{4}Mv^2$."
+          ],
+          "explanation": "By conservation of mechanical energy for the block–pulley–Earth isolated system: $mgh = \\frac{1}{2}mv^2 + \\frac{1}{2}I\\omega^2$. Substituting $I = \\frac{1}{2}MR^2$ and $\\omega = v/R$: $mgh = \\frac{1}{2}\\left(m + \\frac{M}{2}\\right)v^2 \\implies v = \\sqrt{\\frac{2mgh}{m + M/2}} = \\sqrt{\\frac{2(2.00)(9.80)(1.50)}{2.00 + 2.00}} = \\sqrt{14.7} = 3.83\\text{ m/s}$. The pulley's angular speed is $\\omega = \\frac{v}{R} = \\frac{3.834}{0.200} = 19.2\\text{ rad/s}$.",
+          "explanation_vi": "Áp dụng bảo toàn cơ năng cho hệ cô lập vật–ròng rọc–Trái Đất: $mgh = \\frac{1}{2}mv^2 + \\frac{1}{2}I\\omega^2$. Thay $I = \\frac{1}{2}MR^2$ và $\\omega = v/R$: $mgh = \\frac{1}{2}\\left(m + \\frac{M}{2}\\right)v^2 \\Rightarrow v = \\sqrt{\\frac{2(2.00)(9.80)(1.50)}{2.00 + 2.00}} = \\sqrt{14.7} = 3.83\\text{ m/s}$. Tốc độ góc của ròng rọc là $\\omega = \\frac{v}{R} = \\frac{3.834}{0.200} = 19.2\\text{ rad/s}$."
+        },
+        {
+          "id": "phy-rot-q10",
+          "source": "Final Exam Supplement — Rotational Motion",
+          "type": "essay",
+          "prompt": "A uniform solid sphere of mass $M$ and radius $R$ ($I_{\\text{cm}} = \\frac{2}{5}MR^2$) starts from rest at vertical height $h = 2.10\\text{ m}$ and rolls without slipping down an inclined ramp. Using conservation of mechanical energy ($K_{\\text{trans}} + K_{\\text{rot}}$) with $g = 9.80\\text{ m/s}^2$: (a) derive the center-of-mass speed $v_{\\text{cm}}$ at the bottom and explain why it is independent of $M$ and $R$, and (b) determine what fraction of the sphere's total kinetic energy is rotational.",
+          "prompt_vi": "Một quả cầu đặc đồng chất khối lượng $M$, bán kính $R$ ($I_{\\text{cm}} = \\frac{2}{5}MR^2$) bắt đầu lăn không trượt từ trạng thái nghỉ ở độ cao thẳng đứng $h = 2.10\\text{ m}$ xuống một mặt phẳng nghiêng. Dùng bảo toàn cơ năng ($K_{\\text{trans}} + K_{\\text{rot}}$) với $g = 9.80\\text{ m/s}^2$: (a) thiết lập công thức và tính tốc độ khối tâm $v_{\\text{cm}}$ ở chân dốc, giải thích vì sao kết quả không phụ thuộc vào $M$ và $R$; (b) tính tỉ lệ phần trăm động năng quay trong tổng động năng của quả cầu.",
+          "answerText": "(a) $v_{\\text{cm}} = \\sqrt{\\frac{10}{7}gh} = 5.42\\text{ m/s}$ ($M$ and $R^2$ cancel out); (b) $\\frac{K_{\\text{rot}}}{K_{\\text{tot}}} = \\frac{2}{7} \\approx 28.6\\%$.",
+          "answerText_vi": "(a) $v_{\\text{cm}} = \\sqrt{\\frac{10}{7}gh} = 5.42\\text{ m/s}$ ($M$ và $R^2$ tự triệt tiêu); (b) $\\frac{K_{\\text{rot}}}{K_{\\text{tot}}} = \\frac{2}{7} \\approx 28.6\\%$.",
+          "hints": [
+            "Static friction prevents slipping without dissipating energy, so $Mgh = \\frac{1}{2}Mv_{\\text{cm}}^2 + \\frac{1}{2}I_{\\text{cm}}\\omega^2$ with $\\omega = v_{\\text{cm}}/R$.",
+            "Combine the two kinetic energy terms into $\\frac{7}{10}Mv_{\\text{cm}}^2$."
+          ],
+          "hints_vi": [
+            "Ma sát nghỉ giữ cho vật lăn không trượt và không sinh công tiêu hao nên cơ năng bảo toàn: $Mgh = \\frac{1}{2}Mv_{\\text{cm}}^2 + \\frac{1}{2}I_{\\text{cm}}\\omega^2$ với $\\omega = v_{\\text{cm}}/R$.",
+            "Gộp hai số hạng động năng thành $\\frac{7}{10}Mv_{\\text{cm}}^2$."
+          ],
+          "explanation": "(a) For rolling without slipping ($\\omega = v_{\\text{cm}}/R$), $Mgh = \\frac{1}{2}Mv_{\\text{cm}}^2 + \\frac{1}{2}\\left(\\frac{2}{5}MR^2\\right)\\frac{v_{\\text{cm}}^2}{R^2} = \\left(\\frac{1}{2} + \\frac{1}{5}\\right)Mv_{\\text{cm}}^2 = \\frac{7}{10}Mv_{\\text{cm}}^2$. Both $M$ and $R^2$ cancel, leaving $v_{\\text{cm}} = \\sqrt{\\frac{10}{7}gh} = \\sqrt{\\frac{10}{7}(9.80)(2.10)} = \\sqrt{29.4} = 5.42\\text{ m/s}$. (b) The rotational fraction is $\\frac{K_{\\text{rot}}}{K_{\\text{tot}}} = \\frac{\\frac{1}{5}Mv_{\\text{cm}}^2}{\\frac{7}{10}Mv_{\\text{cm}}^2} = \\frac{2}{7} \\approx 28.6\\%$.",
+          "explanation_vi": "(a) Do lăn không trượt ($\\omega = v_{\\text{cm}}/R$): $Mgh = \\frac{1}{2}Mv_{\\text{cm}}^2 + \\frac{1}{2}\\left(\\frac{2}{5}MR^2\\right)\\frac{v_{\\text{cm}}^2}{R^2} = \\frac{7}{10}Mv_{\\text{cm}}^2$. Cả $M$ và $R^2$ đều triệt tiêu nên $v_{\\text{cm}} = \\sqrt{\\frac{10}{7}gh} = \\sqrt{\\frac{10}{7}(9.80)(2.10)} = 5.42\\text{ m/s}$. (b) Tỉ lệ động năng quay: $\\frac{K_{\\text{rot}}}{K_{\\text{tot}}} = \\frac{1/5}{7/10} = \\frac{2}{7} \\approx 28.6\\%$."
+        }
+      ]
     }
   ],
   "mockExamPool": [
@@ -6570,6 +7315,568 @@
       ],
       "explanation": "Since $F_x = -dU/dx$: for $x < 0$, $dU/dx > 0 \\implies F_x < 0$ (pushes further left); for $x > 0$, $dU/dx < 0 \\implies F_x > 0$ (pushes further right). Because any tiny displacement accelerates the particle away from $x = 0$, this local maximum of $U(x)$ is an unstable equilibrium.",
       "explanation_vi": "Vì $F_x = -dU/dx$: với $x < 0$, $dU/dx > 0 \\Rightarrow F_x < 0$ (đẩy sang trái xa thêm); với $x > 0$, $dU/dx < 0 \\Rightarrow F_x > 0$ (đẩy sang phải xa thêm). Mọi độ lệch nhỏ đều đẩy vật ra xa $x = 0$, nên đây là vị trí cân bằng không bền."
+    },
+    {
+      "id": "phy-6-p8-q1",
+      "source": "Lecture 6 - Quick Quiz 8.1 (p. 8)",
+      "type": "mcq",
+      "prompt": "Consider a block sliding over a rough horizontal surface with friction (ignoring any sound). Classify the system as isolated or non-isolated if the chosen system is: (i) the block alone, (ii) the surface alone, and (iii) the block and the surface together.",
+      "prompt_vi": "Xét một khối hộp trượt trên mặt phẳng ngang nhám có ma sát (bỏ qua âm thanh). Hãy phân loại hệ là cô lập (isolated) hay không cô lập (non-isolated) khi chọn hệ là: (i) chỉ riêng khối hộp, (ii) chỉ riêng mặt sàn, và (iii) cả khối hộp và mặt sàn.",
+      "options": [
+        "(i) non-isolated, (ii) non-isolated, (iii) isolated",
+        "(i) isolated, (ii) isolated, (iii) non-isolated",
+        "(i) non-isolated, (ii) isolated, (iii) isolated",
+        "(i) isolated, (ii) non-isolated, (iii) non-isolated"
+      ],
+      "options_vi": [
+        "(i) không cô lập, (ii) không cô lập, (iii) cô lập",
+        "(i) cô lập, (ii) cô lập, (iii) không cô lập",
+        "(i) không cô lập, (ii) cô lập, (iii) cô lập",
+        "(i) cô lập, (ii) không cô lập, (iii) không cô lập"
+      ],
+      "answer": 0,
+      "hints": [
+        "Ask whether any force or energy transfer crosses the boundary of the chosen system.",
+        "Friction acts between the block and the surface: it is an external interaction for each object alone, but an internal interaction when both are included in the system."
+      ],
+      "hints_vi": [
+        "Xét xem có lực hoặc dòng năng lượng nào đi qua biên của hệ được chọn hay không.",
+        "Lực ma sát xuất hiện giữa khối hộp và mặt sàn: là ngoại lực với từng vật riêng lẻ, nhưng là nội lực khi gộp cả hai vào cùng một hệ."
+      ],
+      "explanation": "(i) For the block alone, friction from the surface acts across the boundary, so it is non-isolated. (ii) For the surface alone, friction from the block acts across the boundary and warms it, so it is non-isolated. (iii) For the block + surface system, no energy crosses the system boundary (ignoring sound), so it is isolated.",
+      "explanation_vi": "(i) Chọn riêng khối hộp: ma sát từ mặt sàn truyền năng lượng qua biên nên là hệ không cô lập. (ii) Chọn riêng mặt sàn: tương tác từ khối hộp làm nóng mặt sàn nên là hệ không cô lập. (iii) Chọn cả khối hộp và mặt sàn: không có năng lượng truyền qua biên (bỏ qua âm thanh) nên là hệ cô lập."
+    },
+    {
+      "id": "phy-6-p13-q1",
+      "source": "Lecture 6 - Quick Quiz 8.2 (p. 13)",
+      "type": "mcq",
+      "prompt": "A rock of mass $m$ is dropped from rest to the ground from a height $h$. A second rock of mass $2m$ is dropped from rest from the same height $h$ (neglect air resistance). When the second rock strikes the ground, how does its kinetic energy compare to that of the first rock?",
+      "prompt_vi": "Một hòn đá khối lượng $m$ được thả rơi tự do từ độ cao $h$ xuống đất. Hòn đá thứ hai khối lượng $2m$ cũng được thả rơi tự do từ cùng độ cao $h$ (bỏ qua sức cản không khí). Khi chạm đất, động năng của hòn đá thứ hai so với hòn đá thứ nhất như thế nào?",
+      "options": [
+        "Twice that of the first rock",
+        "Four times that of the first rock",
+        "The same as that of the first rock",
+        "Half as much as that of the first rock"
+      ],
+      "options_vi": [
+        "Gấp đôi động năng của hòn đá thứ nhất",
+        "Gấp bốn lần động năng của hòn đá thứ nhất",
+        "Bằng động năng của hòn đá thứ nhất",
+        "Bằng một nửa động năng của hòn đá thứ nhất"
+      ],
+      "answer": 0,
+      "hints": [
+        "Apply conservation of mechanical energy to the rock–Earth isolated system: $K_f = U_i = mgh$.",
+        "Compare $K_{f,2} = (2m)gh$ with $K_{f,1} = mgh$."
+      ],
+      "hints_vi": [
+        "Áp dụng bảo toàn cơ năng cho hệ cô lập hòn đá–Trái Đất: $K_f = U_i = mgh$.",
+        "So sánh $K_{f,2} = (2m)gh$ với $K_{f,1} = mgh$."
+      ],
+      "explanation": "By conservation of mechanical energy, all initial gravitational potential energy converts into kinetic energy: $K_f = mgh$. Although both rocks reach the ground with the same speed $v = \\sqrt{2gh}$, the second rock has mass $2m$, so its kinetic energy is $K_{f,2} = (2m)gh = 2K_{f,1}$ (twice that of the first rock).",
+      "explanation_vi": "Theo bảo toàn cơ năng, toàn bộ thế năng ban đầu chuyển thành động năng: $K_f = mgh$. Dù hai hòn đá chạm đất với cùng tốc độ $v = \\sqrt{2gh}$, hòn đá thứ hai nặng $2m$ nên có động năng $K_{f,2} = 2mgh = 2K_{f,1}$ (gấp đôi hòn đá thứ nhất)."
+    },
+    {
+      "id": "phy-6-p13-q2",
+      "source": "Lecture 6 - Quick Quiz 8.3 (p. 13, Figure 8.3)",
+      "type": "mcq",
+      "image": "./assets/physics/fig-phy-6-p13.png",
+      "prompt": "Three identical balls are thrown from the top of a building, all with the same initial speed $v_i$ (Figure 8.3): ball 1 is thrown horizontally, ball 2 at an angle above the horizontal, and ball 3 at an angle below the horizontal. Neglecting air resistance, how do their speeds $v_1, v_2, v_3$ compare at the instant each hits the ground?",
+      "prompt_vi": "Ba quả bóng giống hệt nhau được ném từ đỉnh một tòa nhà với cùng tốc độ ban đầu $v_i$ (Hình 8.3): bóng 1 ném ngang, bóng 2 ném xiên lên, và bóng 3 ném xiên xuống. Bỏ qua sức cản không khí, hãy so sánh tốc độ $v_1, v_2, v_3$ của chúng ngay lúc chạm đất.",
+      "options": [
+        "$v_1 = v_2 = v_3$",
+        "$v_3 > v_1 > v_2$",
+        "$v_2 > v_1 > v_3$",
+        "$v_1 > v_2 = v_3$"
+      ],
+      "options_vi": [
+        "$v_1 = v_2 = v_3$",
+        "$v_3 > v_1 > v_2$",
+        "$v_2 > v_1 > v_3$",
+        "$v_1 > v_2 = v_3$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Gravity is a conservative force, so mechanical energy depends only on speed and height, not on launch direction.",
+        "Write $\\frac{1}{2}mv_i^2 + mgh = \\frac{1}{2}mv_f^2$ and solve for $v_f$."
+      ],
+      "hints_vi": [
+        "Trọng lực là lực bảo toàn nên cơ năng chỉ phụ thuộc vào tốc độ và độ cao, không phụ thuộc góc ném.",
+        "Viết $\\frac{1}{2}mv_i^2 + mgh = \\frac{1}{2}mv_f^2$ rồi suy ra $v_f$."
+      ],
+      "explanation": "All three balls start with identical kinetic energy $\\frac{1}{2}mv_i^2$ and identical gravitational potential energy $mgh$. By conservation of mechanical energy, each hits the ground with the same final speed $v_f = \\sqrt{v_i^2 + 2gh}$, regardless of launch angle: $v_1 = v_2 = v_3$.",
+      "explanation_vi": "Cả ba quả bóng đều có cùng động năng ban đầu $\\frac{1}{2}mv_i^2$ và cùng thế năng $mgh$. Theo bảo toàn cơ năng, khi chạm đất chúng đều có cùng tốc độ $v_f = \\sqrt{v_i^2 + 2gh}$ bất kể hướng ném, nên $v_1 = v_2 = v_3$."
+    },
+    {
+      "id": "phy-6-p19-q1",
+      "source": "Lecture 6 - Example 8.3: Actor & Sandbag (p. 19–22, Figure 8.5)",
+      "type": "numeric",
+      "image": "./assets/physics/fig-phy-6-p19.png",
+      "prompt": "An actor of mass $m_{\\text{actor}} = 65.0\\text{ kg}$ swings from rest on a $R = 3.00\\text{ m}$ cable connected over frictionless pulleys to a $m_{\\text{bag}} = 130\\text{ kg}$ sandbag resting on the floor (Figure 8.5). Neglecting air resistance, what is the maximum starting angle $\\theta$ (in degrees) before the sandbag lifts off the floor at the bottom of the swing?",
+      "prompt_vi": "Một diễn viên khối lượng $m_{\\text{actor}} = 65.0\\text{ kg}$ đu người từ trạng thái nghỉ trên sợi dây dài $R = 3.00\\text{ m}$ vắt qua ròng rọc không ma sát nối với bao cát nặng $m_{\\text{bag}} = 130\\text{ kg}$ đặt trên sàn (Hình 8.5). Bỏ qua sức cản không khí, tính góc lệch ban đầu cực đại $\\theta$ (đơn vị độ) để bao cát không bị nhấc khỏi sàn khi diễn viên đi qua điểm thấp nhất.",
+      "answer": 60.0,
+      "tolerance": 0.5,
+      "unit": "°",
+      "hints": [
+        "Use conservation of energy for the swinging actor: $\\frac{1}{2}m_{\\text{actor}}v_f^2 = m_{\\text{actor}}gR(1 - \\cos\\theta)$.",
+        "At the lowest point, $T - m_{\\text{actor}}g = m_{\\text{actor}}v_f^2/R$, which gives $T = m_{\\text{actor}}g(3 - 2\\cos\\theta)$.",
+        "The sandbag is on the verge of lifting off when $T = m_{\\text{bag}}g$."
+      ],
+      "hints_vi": [
+        "Áp dụng bảo toàn cơ năng cho diễn viên: $\\frac{1}{2}m_{\\text{actor}}v_f^2 = m_{\\text{actor}}gR(1 - \\cos\\theta)$.",
+        "Tại điểm thấp nhất, $T - m_{\\text{actor}}g = m_{\\text{actor}}v_f^2/R \\Rightarrow T = m_{\\text{actor}}g(3 - 2\\cos\\theta)$.",
+        "Bao cát bắt đầu nhấc khỏi sàn khi $T = m_{\\text{bag}}g$."
+      ],
+      "explanation": "By energy conservation from release to the bottom of the arc, $v_f^2 = 2gR(1 - \\cos\\theta)$. At the bottom, Newton's second law gives $T = m_{\\text{actor}}g + m_{\\text{actor}}\\frac{v_f^2}{R} = m_{\\text{actor}}g(3 - 2\\cos\\theta)$. Setting $T = m_{\\text{bag}}g$ yields $3 - 2\\cos\\theta = \\frac{130}{65.0} = 2 \\implies \\cos\\theta = 0.500 \\implies \\theta = 60.0^\\circ$ (independent of $R$).",
+      "explanation_vi": "Theo bảo toàn cơ năng, tại điểm thấp nhất $v_f^2 = 2gR(1 - \\cos\\theta)$. Định luật II Newton cho lực căng dây $T = m_{\\text{actor}}g + m_{\\text{actor}}\\frac{v_f^2}{R} = m_{\\text{actor}}g(3 - 2\\cos\\theta)$. Điều kiện bao cát sắp nhấc lên là $T = m_{\\text{bag}}g \\Rightarrow 3 - 2\\cos\\theta = \\frac{130}{65.0} = 2 \\Rightarrow \\cos\\theta = 0.500 \\Rightarrow \\theta = 60.0^\\circ$."
+    },
+    {
+      "id": "phy-6-p23-q1",
+      "source": "Lecture 6 - Example 8.4: Spring-Loaded Popgun (p. 23–27)",
+      "type": "numeric",
+      "prompt": "A vertical spring-loaded popgun fires a projectile of mass $m = 35\\text{ g}$. The spring is compressed to $y_A = -0.12\\text{ m}$ below the relaxed position ($y_B = 0$) and released from rest. Neglecting resistive forces, the projectile rises to a maximum height $y_C = 20\\text{ m}$ above $y_B$. Using $g = 9.80\\text{ m/s}^2$, calculate the spring constant $k$ (in $\\text{N/m}$).",
+      "prompt_vi": "Một khẩu súng lò xo bắn thẳng đứng một viên đạn khối lượng $m = 35\\text{ g}$. Lò xo bị nén xuống vị trí $y_A = -0.12\\text{ m}$ dưới vị trí tự nhiên ($y_B = 0$) rồi thả không vận tốc đầu. Bỏ qua mọi lực cản, viên đạn bay lên đạt độ cao cực đại $y_C = 20\\text{ m}$ phía trên $y_B$. Lấy $g = 9.80\\text{ m/s}^2$, tính độ cứng lò xo $k$ (đơn vị $\\text{N/m}$).",
+      "answer": 958,
+      "tolerance": 5,
+      "unit": "N/m",
+      "hints": [
+        "Apply conservation of mechanical energy between point A (compressed, $v_A = 0$) and point C (highest point, $v_C = 0$): $mgy_A + \\frac{1}{2}ky_A^2 = mgy_C$.",
+        "Solve for $k = \\frac{2mg(y_C - y_A)}{y_A^2}$, remembering to convert $m = 35\\text{ g} = 0.035\\text{ kg}$."
+      ],
+      "hints_vi": [
+        "Áp dụng bảo toàn cơ năng giữa điểm A (lò xo nén, $v_A = 0$) và điểm C (đỉnh cao nhất, $v_C = 0$): $mgy_A + \\frac{1}{2}ky_A^2 = mgy_C$.",
+        "Suy ra $k = \\frac{2mg(y_C - y_A)}{y_A^2}$ và nhớ đổi $m = 35\\text{ g} = 0.035\\text{ kg}$."
+      ],
+      "explanation": "From $K_A + U_{gA} + U_{sA} = K_C + U_{gC} + U_{sC}$ with $K_A = K_C = 0$ and $U_{sC} = 0$: $\\frac{1}{2}ky_A^2 = mg(y_C - y_A)$. Thus $k = \\frac{2(0.035)(9.80)(20 - (-0.12))}{(-0.12)^2} = \\frac{13.802}{0.0144} = 958.5\\text{ N/m} \\approx 958\\text{ N/m}$.",
+      "explanation_vi": "Từ bảo toàn cơ năng giữa A và C ($K_A = K_C = 0$, $U_{sC} = 0$): $\\frac{1}{2}ky_A^2 = mg(y_C - y_A) \\Rightarrow k = \\frac{2(0.035)(9.80)(20.12)}{0.12^2} = 958.5\\text{ N/m} \\approx 958\\text{ N/m}$."
+    },
+    {
+      "id": "phy-6-p31-q1",
+      "source": "Lecture 6 - Example 8.5: Block Pulled on a Rough Surface (p. 31–35, Figure 8.8)",
+      "type": "numeric",
+      "image": "./assets/physics/fig-phy-6-p31.png",
+      "prompt": "A $6.0\\text{-kg}$ block initially at rest is pulled $3.0\\text{ m}$ to the right along a rough horizontal surface ($\\mu_k = 0.15$) by a constant force of magnitude $F = 12\\text{ N}$ applied at an upward angle $\\theta$ above the horizontal (Figure 8.8b). At what optimal angle $\\theta$ (in degrees) should the force be applied to achieve the largest possible final speed?",
+      "prompt_vi": "Một khối gỗ $6.0\\text{ kg}$ đứng yên ban đầu được kéo đi $3.0\\text{ m}$ sang phải trên mặt sàn ngang nhám ($\\mu_k = 0.15$) bởi lực không đổi $F = 12\\text{ N}$ hợp góc $\\theta$ hướng lên so với phương ngang (Hình 8.8b). Cần kéo ở góc tối ưu $\\theta$ bằng bao nhiêu độ để vật đạt tốc độ cuối lớn nhất?",
+      "answer": 8.53,
+      "tolerance": 0.15,
+      "unit": "°",
+      "hints": [
+        "Write $K_f = W - f_k d = (F\\cos\\theta)d - \\mu_k(mg - F\\sin\\theta)d$.",
+        "Differentiate $K_f$ with respect to $\\theta$ and set $\\frac{dK_f}{d\\theta} = 0$ to obtain $\\tan\\theta = \\mu_k$."
+      ],
+      "hints_vi": [
+        "Viết $K_f = W - f_k d = (F\\cos\\theta)d - \\mu_k(mg - F\\sin\\theta)d$.",
+        "Lấy đạo hàm $K_f$ theo $\\theta$ và cho $\\frac{dK_f}{d\\theta} = 0$ để thu được $\\tan\\theta = \\mu_k$."
+      ],
+      "explanation": "From $\\Delta K + \\Delta E_{\\text{int}} = W$ with normal force $n = mg - F\\sin\\theta$: $K_f = F d\\cos\\theta - \\mu_k(mg - F\\sin\\theta)d$. Setting $\\frac{dK_f}{d\\theta} = -Fd\\sin\\theta + \\mu_k Fd\\cos\\theta = 0$ gives $\\tan\\theta = \\mu_k = 0.15 \\implies \\theta = \\arctan(0.15) = 8.53^\\circ \\approx 8.5^\\circ$.",
+      "explanation_vi": "Từ $\\Delta K + f_k d = W$ với phản lực $n = mg - F\\sin\\theta$: $K_f = Fd\\cos\\theta - \\mu_k(mg - F\\sin\\theta)d$. Cho $\\frac{dK_f}{d\\theta} = 0 \\Rightarrow -\\sin\\theta + \\mu_k\\cos\\theta = 0 \\Rightarrow \\tan\\theta = \\mu_k = 0.15 \\Rightarrow \\theta = \\arctan(0.15) = 8.53^\\circ \\approx 8.5^\\circ$."
+    },
+    {
+      "id": "phy-6-p39-q1",
+      "source": "Lecture 6 - Example 8.7: Crate Sliding Down a Ramp (p. 39–41, Figure 8.10)",
+      "type": "numeric",
+      "image": "./assets/physics/fig-phy-6-p39.png",
+      "prompt": "A $3.00\\text{-kg}$ crate starts from rest at the top of a ramp of length $d = 1.00\\text{ m}$ inclined at $30.0^\\circ$ to the horizontal (Figure 8.10) and experiences a constant friction force of $f_k = 5.00\\text{ N}$. Using energy methods and $g = 9.80\\text{ m/s}^2$, determine the speed of the crate at the bottom of the ramp (in $\\text{m/s}$).",
+      "prompt_vi": "Một thùng hàng $3.00\\text{ kg}$ trượt không vận tốc đầu từ đỉnh dốc dài $d = 1.00\\text{ m}$ nghiêng góc $30.0^\\circ$ so với phương ngang (Hình 8.10) dưới tác dụng của lực ma sát không đổi $f_k = 5.00\\text{ N}$. Dùng phương pháp năng lượng với $g = 9.80\\text{ m/s}^2$, tính tốc độ của thùng tại chân dốc (đơn vị $\\text{m/s}$).",
+      "answer": 2.54,
+      "tolerance": 0.05,
+      "unit": "m/s",
+      "hints": [
+        "Model the crate–ramp–Earth as an isolated system with friction: $\\Delta K + \\Delta U + f_k d = 0$.",
+        "The initial height is $y_i = d\\sin 30.0^\\circ = 0.500\\text{ m}$, so $\\frac{1}{2}mv_f^2 = mgy_i - f_k d$."
+      ],
+      "hints_vi": [
+        "Xem thùng–dốc–Trái Đất là hệ cô lập có ma sát: $\\Delta K + \\Delta U + f_k d = 0$.",
+        "Độ cao ban đầu là $y_i = d\\sin 30.0^\\circ = 0.500\\text{ m}$, suy ra $\\frac{1}{2}mv_f^2 = mgy_i - f_k d$."
+      ],
+      "explanation": "From $\\Delta K + \\Delta U + f_k d = 0$: $\\frac{1}{2}mv_f^2 = mgy_i - f_k d = (3.00)(9.80)(0.500) - (5.00)(1.00) = 14.70 - 5.00 = 9.70\\text{ J}$. Therefore $v_f = \\sqrt{\\frac{2(9.70)}{3.00}} = 2.54\\text{ m/s}$. (On the subsequent horizontal floor with the same $5.00\\text{ N}$ friction, it slides an additional $1.94\\text{ m}$.)",
+      "explanation_vi": "Từ $\\Delta K + \\Delta U + f_k d = 0$: $\\frac{1}{2}mv_f^2 = mgy_i - f_k d = (3.00)(9.80)(0.500) - (5.00)(1.00) = 9.70\\text{ J} \\Rightarrow v_f = \\sqrt{\\frac{2\\times 9.70}{3.00}} = 2.54\\text{ m/s}$. (Sau đó trên sàn ngang có ma sát $5.00\\text{ N}$, thùng trượt thêm $1.94\\text{ m}$ rồi dừng.)"
+    },
+    {
+      "id": "phy-6-p56-q1",
+      "source": "Lecture 6 - Example 8.10: Power Delivered by an Elevator Motor (p. 56–57)",
+      "type": "numeric",
+      "prompt": "An elevator car of mass $1600\\text{ kg}$ carries passengers with combined mass $200\\text{ kg}$. A constant friction force of $f = 4000\\text{ N}$ retards its upward motion. Using $g = 9.80\\text{ m/s}^2$, how much power must the motor deliver to lift the elevator and passengers at a constant speed of $v = 3.00\\text{ m/s}$ (in $\\text{kW}$)?",
+      "prompt_vi": "Một cabin thang máy nặng $1600\\text{ kg}$ chở hành khách có tổng khối lượng $200\\text{ kg}$. Lực ma sát không đổi $f = 4000\\text{ N}$ cản trở chuyển động đi lên. Lấy $g = 9.80\\text{ m/s}^2$, tính công suất động cơ cần cung cấp để kéo thang máy đi lên đều với tốc độ $v = 3.00\\text{ m/s}$ (đơn vị $\\text{kW}$).",
+      "answer": 64.9,
+      "tolerance": 0.5,
+      "unit": "kW",
+      "hints": [
+        "At constant speed, the net force is zero, so the upward cable tension is $T = Mg + f$ where $M = 1600 + 200 = 1800\\text{ kg}$.",
+        "Calculate instantaneous power $P = Tv$ and convert watts to kilowatts."
+      ],
+      "hints_vi": [
+        "Chuyển động đều nên hợp lực bằng $0$: lực căng cáp $T = Mg + f$ với $M = 1600 + 200 = 1800\\text{ kg}$.",
+        "Tính công suất tức thời $P = Tv$ rồi đổi từ $\\text{W}$ sang $\\text{kW}$."
+      ],
+      "explanation": "Total mass is $M = 1800\\text{ kg}$. At constant velocity, $T = Mg + f = (1800)(9.80) + 4000 = 17{,}640 + 4000 = 21{,}640\\text{ N}$. The required power is $P = Tv = (21{,}640\\text{ N})(3.00\\text{ m/s}) = 64{,}920\\text{ W} = 64.9\\text{ kW}$.",
+      "explanation_vi": "Tổng khối lượng $M = 1800\\text{ kg}$. Vì đi lên đều nên $T = Mg + f = (1800)(9.80) + 4000 = 21{,}640\\text{ N}$. Công suất cần thiết là $P = Tv = 21{,}640 \\times 3.00 = 64{,}920\\text{ W} = 64.9\\text{ kW}$."
+    },
+    {
+      "id": "phy-6-p61-q1",
+      "source": "Lecture 6 - Homework 1 (p. 61, Figure P8.3)",
+      "type": "numeric",
+      "image": "./assets/physics/fig-phy-6-p61.png",
+      "prompt": "A block of mass $m = 5.00\\text{ kg}$ is released from rest at point A ($h_A = 5.00\\text{ m}$) and slides along the frictionless track shown in Figure P8.3 past point B ($h_B = 3.20\\text{ m}$) to point C ($h_C = 2.00\\text{ m}$). Using $g = 9.80\\text{ m/s}^2$, determine the block's speed at point C (in $\\text{m/s}$).",
+      "prompt_vi": "Một khối vật khối lượng $m = 5.00\\text{ kg}$ được thả không vận tốc đầu từ điểm A ($h_A = 5.00\\text{ m}$) và trượt trên máng không ma sát như Hình P8.3 qua điểm B ($h_B = 3.20\\text{ m}$) đến điểm C ($h_C = 2.00\\text{ m}$). Lấy $g = 9.80\\text{ m/s}^2$, tính tốc độ của vật tại điểm C (đơn vị $\\text{m/s}$).",
+      "answer": 7.67,
+      "tolerance": 0.08,
+      "unit": "m/s",
+      "hints": [
+        "The track is frictionless, so mechanical energy is conserved: $mgh_A = \\frac{1}{2}mv_C^2 + mgh_C$.",
+        "Solve for $v_C = \\sqrt{2g(h_A - h_C)}$."
+      ],
+      "hints_vi": [
+        "Máng trượt không ma sát nên cơ năng bảo toàn: $mgh_A = \\frac{1}{2}mv_C^2 + mgh_C$.",
+        "Suy ra $v_C = \\sqrt{2g(h_A - h_C)}$."
+      ],
+      "explanation": "By conservation of mechanical energy: $v_C = \\sqrt{2g(h_A - h_C)} = \\sqrt{2(9.80)(5.00 - 2.00)} = \\sqrt{58.8} = 7.67\\text{ m/s}$. (Also, $v_B = \\sqrt{2(9.80)(5.00 - 3.20)} = 5.94\\text{ m/s}$, and the net work done by gravity from A to C is $W_g = mg(h_A - h_C) = (5.00)(9.80)(3.00) = 147\\text{ J}$.)",
+      "explanation_vi": "Theo bảo toàn cơ năng: $v_C = \\sqrt{2g(h_A - h_C)} = \\sqrt{2(9.80)(5.00 - 2.00)} = 7.67\\text{ m/s}$. (Tương tự, $v_B = \\sqrt{2(9.80)(1.80)} = 5.94\\text{ m/s}$ và công của trọng lực từ A đến C là $W_g = mg(h_A - h_C) = 147\\text{ J}$.)"
+    },
+    {
+      "id": "phy-6-p62-q2",
+      "source": "Lecture 6 - Homework 2 (p. 62, Figure P8.7)",
+      "type": "numeric",
+      "image": "./assets/physics/fig-phy-6-p62.png",
+      "prompt": "Two objects of masses $m_1 = 5.00\\text{ kg}$ and $m_2 = 3.00\\text{ kg}$ are connected by a light string over a light, frictionless pulley (Figure P8.7). Object $m_1$ is released from rest at height $h = 4.00\\text{ m}$ above the table while $m_2$ starts on the table. Using $g = 9.80\\text{ m/s}^2$, determine the speed of $m_2$ just as $m_1$ hits the table (in $\\text{m/s}$).",
+      "prompt_vi": "Hai vật có khối lượng $m_1 = 5.00\\text{ kg}$ và $m_2 = 3.00\\text{ kg}$ được nối bằng dây nhẹ vắt qua ròng rọc nhẹ không ma sát (Hình P8.7). Vật $m_1$ được thả không vận tốc đầu ở độ cao $h = 4.00\\text{ m}$ so với mặt bàn còn $m_2$ nằm trên mặt bàn. Lấy $g = 9.80\\text{ m/s}^2$, tính tốc độ của $m_2$ ngay lúc $m_1$ chạm bàn (đơn vị $\\text{m/s}$).",
+      "answer": 4.43,
+      "tolerance": 0.05,
+      "unit": "m/s",
+      "hints": [
+        "Use the isolated system model: $m_1 gh = m_2 gh + \\frac{1}{2}(m_1 + m_2)v^2$.",
+        "Solve for $v = \\sqrt{\\frac{2(m_1 - m_2)gh}{m_1 + m_2}}$."
+      ],
+      "hints_vi": [
+        "Áp dụng mô hình hệ cô lập: $m_1 gh = m_2 gh + \\frac{1}{2}(m_1 + m_2)v^2$.",
+        "Suy ra $v = \\sqrt{\\frac{2(m_1 - m_2)gh}{m_1 + m_2}}$."
+      ],
+      "explanation": "Conserving mechanical energy for the two-mass–Earth system: $(m_1 - m_2)gh = \\frac{1}{2}(m_1 + m_2)v^2 \\implies v = \\sqrt{\\frac{2(5.00 - 3.00)(9.80)(4.00)}{5.00 + 3.00}} = \\sqrt{19.6} = 4.43\\text{ m/s}$. (After $m_1$ hits the table, $m_2$ continues upward in free fall by $\\Delta y = \\frac{v^2}{2g} = 1.00\\text{ m}$, reaching a maximum height of $4.00 + 1.00 = 5.00\\text{ m}$.)",
+      "explanation_vi": "Theo bảo toàn cơ năng cho hệ cô lập: $(m_1 - m_2)gh = \\frac{1}{2}(m_1 + m_2)v^2 \\Rightarrow v = \\sqrt{\\frac{2(2.00)(9.80)(4.00)}{8.00}} = 4.43\\text{ m/s}$. (Sau khi $m_1$ chạm bàn, $m_2$ tiếp tục bay lên thêm $\\frac{v^2}{2g} = 1.00\\text{ m}$, đạt độ cao cực đại $5.00\\text{ m}$.)"
+    },
+    {
+      "id": "phy-6-p63-q3",
+      "source": "Lecture 6 - Homework 3 (p. 63, Figure P8.15)",
+      "type": "numeric",
+      "image": "./assets/physics/fig-phy-6-p63.png",
+      "prompt": "A block of mass $m = 2.00\\text{ kg}$ is attached to a horizontal spring of force constant $k = 500\\text{ N/m}$ (Figure P8.15). The block is pulled to $x_i = 5.00\\text{ cm}$ to the right of equilibrium and released from rest. If the coefficient of kinetic friction between the block and surface is $\\mu_k = 0.350$ (use $g = 9.80\\text{ m/s}^2$), find the speed of the block as it passes through equilibrium $x = 0$ (in $\\text{m/s}$).",
+      "prompt_vi": "Một vật khối lượng $m = 2.00\\text{ kg}$ gắn vào lò xo nằm ngang có độ cứng $k = 500\\text{ N/m}$ (Hình P8.15). Kéo vật đến vị trí $x_i = 5.00\\text{ cm}$ bên phải vị trí cân bằng rồi thả không vận tốc đầu. Biết hệ số ma sát trượt giữa vật và sàn là $\\mu_k = 0.350$ (lấy $g = 9.80\\text{ m/s}^2$), tính tốc độ của vật khi đi qua vị trí cân bằng $x = 0$ (đơn vị $\\text{m/s}$).",
+      "answer": 0.531,
+      "tolerance": 0.01,
+      "unit": "m/s",
+      "hints": [
+        "Use $\\Delta K + \\Delta U_s + f_k d = 0$ with $d = x_i = 0.0500\\text{ m}$ and $f_k = \\mu_k mg$.",
+        "Compute $\\frac{1}{2}mv^2 = \\frac{1}{2}kx_i^2 - \\mu_k mg x_i$."
+      ],
+      "hints_vi": [
+        "Dùng $\\Delta K + \\Delta U_s + f_k d = 0$ với $d = x_i = 0.0500\\text{ m}$ và $f_k = \\mu_k mg$.",
+        "Tính $\\frac{1}{2}mv^2 = \\frac{1}{2}kx_i^2 - \\mu_k mg x_i$."
+      ],
+      "explanation": "Initial spring energy is $U_{si} = \\frac{1}{2}(500)(0.0500)^2 = 0.625\\text{ J}$. Energy lost to friction is $f_k x_i = (0.350)(2.00)(9.80)(0.0500) = 0.343\\text{ J}$. Thus $K_f = 0.625 - 0.343 = 0.282\\text{ J} \\implies v = \\sqrt{\\frac{2(0.282)}{2.00}} = 0.531\\text{ m/s}$. (Without friction, $v = \\sqrt{kx_i^2/m} = 0.791\\text{ m/s}$.)",
+      "explanation_vi": "Thế năng đàn hồi ban đầu là $U_{si} = \\frac{1}{2}(500)(0.0500)^2 = 0.625\\text{ J}$. Công ma sát tiêu hao là $f_k x_i = (0.350)(2.00)(9.80)(0.0500) = 0.343\\text{ J}$. Động năng tại $x=0$ là $0.282\\text{ J} \\Rightarrow v = \\sqrt{\\frac{2(0.282)}{2.00}} = 0.531\\text{ m/s}$. (Nếu không có ma sát, $v = 0.791\\text{ m/s}$.)"
+    },
+    {
+      "id": "phy-6-p64-q4",
+      "source": "Lecture 6 - Homework 4 (p. 64, Figure P8.20)",
+      "type": "numeric",
+      "image": "./assets/physics/fig-phy-6-p64.png",
+      "prompt": "A green bead of mass $m = 25\\text{ g}$ slides from rest along a straight wire of length $d = 0.600\\text{ m}$ from point A to point B, where point A is $h = 0.200\\text{ m}$ higher than point B (Figure P8.20). A constant friction force of $f_k = 0.0250\\text{ N}$ acts on the bead. Using $g = 9.80\\text{ m/s}^2$, calculate the speed of the green bead at point B (in $\\text{m/s}$).",
+      "prompt_vi": "Một hạt xanh khối lượng $m = 25\\text{ g}$ trượt không vận tốc đầu dọc theo sợi dây thẳng dài $d = 0.600\\text{ m}$ từ điểm A đến điểm B, biết A cao hơn B một đoạn $h = 0.200\\text{ m}$ (Hình P8.20). Một lực ma sát không đổi $f_k = 0.0250\\text{ N}$ tác dụng lên hạt. Lấy $g = 9.80\\text{ m/s}^2$, tính tốc độ của hạt xanh tại điểm B (đơn vị $\\text{m/s}$).",
+      "answer": 1.65,
+      "tolerance": 0.03,
+      "unit": "m/s",
+      "hints": [
+        "Apply $\\frac{1}{2}mv_B^2 = mgh - f_k d$ with $m = 0.025\\text{ kg}$.",
+        "Compute $mgh = 0.0490\\text{ J}$ and $f_k d = 0.0150\\text{ J}$."
+      ],
+      "hints_vi": [
+        "Áp dụng $\\frac{1}{2}mv_B^2 = mgh - f_k d$ với $m = 0.025\\text{ kg}$.",
+        "Tính $mgh = 0.0490\\text{ J}$ và $f_k d = 0.0150\\text{ J}$."
+      ],
+      "explanation": "From $\\Delta K + \\Delta U + f_k d = 0$: $\\frac{1}{2}mv_B^2 = (0.025)(9.80)(0.200) - (0.0250)(0.600) = 0.0490 - 0.0150 = 0.0340\\text{ J} \\implies v_B = \\sqrt{\\frac{2(0.0340)}{0.025}} = 1.65\\text{ m/s}$. (Compared to a red bead on the longer curved wire under the same constant friction force, the green bead loses less energy $f_k d$ and therefore arrives at B first and at a higher speed.)",
+      "explanation_vi": "Từ $\\Delta K + \\Delta U + f_k d = 0$: $\\frac{1}{2}mv_B^2 = (0.025)(9.80)(0.200) - (0.0250)(0.600) = 0.0340\\text{ J} \\Rightarrow v_B = \\sqrt{\\frac{2(0.0340)}{0.025}} = 1.65\\text{ m/s}$. (So với hạt đỏ trượt trên dây cong dài hơn cùng lực ma sát, hạt xanh hao hụt ít năng lượng hơn nên đến B sớm hơn và nhanh hơn.)"
+    },
+    {
+      "id": "phy-6-p65-q5",
+      "source": "Lecture 6 - Homework 5 (p. 65, Figure P8.22)",
+      "type": "numeric",
+      "image": "./assets/physics/fig-phy-6-p65a.png",
+      "prompt": "A block of mass $m_1 = 3.00\\text{ kg}$ on a rough horizontal table ($\\mu_k = 0.400$) is connected over a frictionless pulley to a hanging ball of mass $m_2 = 5.00\\text{ kg}$ (Figure P8.22). Released from rest, what is the speed of the ball after it has fallen a distance $h = 1.50\\text{ m}$ (use $g = 9.80\\text{ m/s}^2$, in $\\text{m/s}$)?",
+      "prompt_vi": "Một khối hộp $m_1 = 3.00\\text{ kg}$ đặt trên mặt bàn ngang nhám ($\\mu_k = 0.400$) được nối qua ròng rọc không ma sát với quả cầu treo $m_2 = 5.00\\text{ kg}$ (Hình P8.22). Thả hệ không vận tốc đầu, tính tốc độ của quả cầu sau khi nó rơi xuống đoạn $h = 1.50\\text{ m}$ (lấy $g = 9.80\\text{ m/s}^2$, đơn vị $\\text{m/s}$).",
+      "answer": 3.74,
+      "tolerance": 0.05,
+      "unit": "m/s",
+      "hints": [
+        "Apply $\\Delta K + \\Delta U + f_k h = 0$: $\\frac{1}{2}(m_1 + m_2)v^2 - m_2 gh + \\mu_k m_1 gh = 0$.",
+        "Solve for $v = \\sqrt{\\frac{2gh(m_2 - \\mu_k m_1)}{m_1 + m_2}}$."
+      ],
+      "hints_vi": [
+        "Áp dụng $\\Delta K + \\Delta U + f_k h = 0$: $\\frac{1}{2}(m_1 + m_2)v^2 - m_2 gh + \\mu_k m_1 gh = 0$.",
+        "Suy ra $v = \\sqrt{\\frac{2gh(m_2 - \\mu_k m_1)}{m_1 + m_2}}$."
+      ],
+      "explanation": "From energy conservation with friction: $\\frac{1}{2}(m_1 + m_2)v^2 = (m_2 - \\mu_k m_1)gh \\implies v = \\sqrt{\\frac{2(9.80)(1.50)[5.00 - (0.400)(3.00)]}{3.00 + 5.00}} = \\sqrt{\\frac{29.4 \\times 3.80}{8.00}} = \\sqrt{13.965} = 3.74\\text{ m/s}$.",
+      "explanation_vi": "Từ bảo toàn năng lượng có ma sát: $v = \\sqrt{\\frac{2gh(m_2 - \\mu_k m_1)}{m_1 + m_2}} = \\sqrt{\\frac{2(9.80)(1.50)(5.00 - 1.20)}{8.00}} = \\sqrt{13.965} = 3.74\\text{ m/s}$."
+    },
+    {
+      "id": "phy-6-p65-q6",
+      "source": "Lecture 6 - Homework 6 (p. 65, Figure P8.23)",
+      "type": "numeric",
+      "image": "./assets/physics/fig-phy-6-p65b.png",
+      "prompt": "A $5.00\\text{-kg}$ block is launched up an inclined plane ($\\theta = 30.0^\\circ$) with an initial speed of $v_i = 8.00\\text{ m/s}$ (Figure P8.23) and comes to rest after traveling $d = 3.00\\text{ m}$ along the incline. Using $g = 9.80\\text{ m/s}^2$, determine the coefficient of kinetic friction $\\mu_k$ between the block and the plane.",
+      "prompt_vi": "Một khối vật $5.00\\text{ kg}$ được đẩy trượt lên mặt phẳng nghiêng góc $\\theta = 30.0^\\circ$ với tốc độ ban đầu $v_i = 8.00\\text{ m/s}$ (Hình P8.23) và dừng lại sau khi đi được quãng đường $d = 3.00\\text{ m}$ dọc theo mặt phẳng nghiêng. Lấy $g = 9.80\\text{ m/s}^2$, xác định hệ số ma sát trượt $\\mu_k$ giữa vật và mặt phẳng nghiêng.",
+      "answer": 0.679,
+      "tolerance": 0.01,
+      "unit": "",
+      "hints": [
+        "Find $\\Delta K = -\\frac{1}{2}mv_i^2 = -160\\text{ J}$ and $\\Delta U = mgd\\sin 30.0^\\circ = 73.5\\text{ J}$.",
+        "From $\\Delta K + \\Delta U + f_k d = 0$, compute $f_k = 28.8\\text{ N}$, then divide by $n = mg\\cos 30.0^\\circ$."
+      ],
+      "hints_vi": [
+        "Tính $\\Delta K = -\\frac{1}{2}mv_i^2 = -160\\text{ J}$ và $\\Delta U = mgd\\sin 30.0^\\circ = 73.5\\text{ J}$.",
+        "Từ $\\Delta K + \\Delta U + f_k d = 0$, suy ra $f_k = 28.8\\text{ N}$ rồi chia cho phản lực $n = mg\\cos 30.0^\\circ$."
+      ],
+      "explanation": "(a) $\\Delta K = 0 - \\frac{1}{2}(5.00)(8.00)^2 = -160\\text{ J}$. (b) $\\Delta U = (5.00)(9.80)(3.00\\sin 30.0^\\circ) = 73.5\\text{ J}$. (c) Since $\\Delta K + \\Delta U + f_k d = 0$, $f_k = \\frac{160 - 73.5}{3.00} = 28.8\\text{ N}$. (d) With $n = mg\\cos 30.0^\\circ = 42.44\\text{ N}$, $\\mu_k = \\frac{f_k}{n} = \\frac{28.83}{42.44} = 0.679$.",
+      "explanation_vi": "(a) $\\Delta K = -\\frac{1}{2}(5.00)(8.00)^2 = -160\\text{ J}$. (b) $\\Delta U = (5.00)(9.80)(1.50) = 73.5\\text{ J}$. (c) Từ $\\Delta K + \\Delta U + f_k d = 0 \\Rightarrow f_k = \\frac{86.5}{3.00} = 28.8\\text{ N}$. (d) Phản lực $n = mg\\cos 30.0^\\circ = 42.44\\text{ N} \\Rightarrow \\mu_k = \\frac{28.83}{42.44} = 0.679$."
+    },
+    {
+      "id": "phy-6-p66-q7",
+      "source": "Lecture 6 - Homework 7 (p. 66)",
+      "type": "numeric",
+      "prompt": "The electric motor of a model train of total mass $m = 875\\text{ g}$ accelerates the train from rest to $v_f = 0.620\\text{ m/s}$ in $\\Delta t = 21.0\\text{ ms}$. Find the minimum average power delivered to the train by electrical transmission from the metal rails during the acceleration (in $\\text{W}$).",
+      "prompt_vi": "Động cơ điện của một đoàn tàu mô hình có tổng khối lượng $m = 875\\text{ g}$ tăng tốc tàu từ trạng thái nghỉ lên $v_f = 0.620\\text{ m/s}$ trong thời gian $\\Delta t = 21.0\\text{ ms}$. Tính công suất trung bình tối thiểu truyền từ đường ray kim loại vào tàu bằng đường tải điện trong quá trình tăng tốc (đơn vị $\\text{W}$).",
+      "answer": 8.01,
+      "tolerance": 0.1,
+      "unit": "W",
+      "hints": [
+        "Convert $m = 0.875\\text{ kg}$ and $\\Delta t = 0.0210\\text{ s}$.",
+        "Minimum electrical energy transferred equals the kinetic energy gain $\\Delta K = \\frac{1}{2}mv_f^2$; divide by $\\Delta t$."
+      ],
+      "hints_vi": [
+        "Đổi $m = 0.875\\text{ kg}$ và $\\Delta t = 0.0210\\text{ s}$.",
+        "Điện năng tối thiểu cần truyền đúng bằng độ tăng động năng $\\Delta K = \\frac{1}{2}mv_f^2$; chia cho $\\Delta t$."
+      ],
+      "explanation": "Ignoring friction, air resistance, and electrical/thermal losses in the motor, $P_{\\min} = \\frac{\\Delta K}{\\Delta t} = \\frac{\\frac{1}{2}(0.875)(0.620)^2}{0.0210} = \\frac{0.1682\\text{ J}}{0.0210\\text{ s}} = 8.01\\text{ W}$. It is the minimum power because real losses (friction, heat in windings, sound) require additional electrical input.",
+      "explanation_vi": "Bỏ qua ma sát, lực cản và hao phí nhiệt/điện trong động cơ: $P_{\\min} = \\frac{\\Delta K}{\\Delta t} = \\frac{\\frac{1}{2}(0.875)(0.620)^2}{0.0210} = 8.01\\text{ W}$. Đây là công suất tối thiểu vì trong thực tế cần thêm năng lượng bù cho ma sát và tỏa nhiệt."
+    },
+    {
+      "id": "phy-6-p66-q8",
+      "source": "Lecture 6 - Homework 8 (p. 66)",
+      "type": "numeric",
+      "prompt": "A $650\\text{-kg}$ elevator starts from rest and moves upward for $\\Delta t = 3.00\\text{ s}$ with constant acceleration until it reaches its cruising speed of $v_f = 1.75\\text{ m/s}$. Using $g = 9.80\\text{ m/s}^2$, calculate the average power delivered by the elevator motor during this $3.00\\text{-s}$ acceleration interval (in $\\text{kW}$).",
+      "prompt_vi": "Một thang máy nặng $650\\text{ kg}$ khởi hành từ trạng thái nghỉ, đi lên nhanh dần đều trong $\\Delta t = 3.00\\text{ s}$ cho đến khi đạt tốc độ hành trình $v_f = 1.75\\text{ m/s}$. Lấy $g = 9.80\\text{ m/s}^2$, tính công suất trung bình của động cơ thang máy trong khoảng thời gian tăng tốc $3.00\\text{ s}$ đó (đơn vị $\\text{kW}$).",
+      "answer": 5.91,
+      "tolerance": 0.08,
+      "unit": "kW",
+      "hints": [
+        "During constant acceleration from rest, the distance climbed is $h = \\frac{1}{2}v_f \\Delta t = 2.625\\text{ m}$.",
+        "Total work by the motor equals $\\Delta K + \\Delta U = \\frac{1}{2}mv_f^2 + mgh$; divide by $\\Delta t = 3.00\\text{ s}$ and convert to $\\text{kW}$."
+      ],
+      "hints_vi": [
+        "Trong giai đoạn nhanh dần đều từ nghỉ, quãng đường đi lên là $h = \\frac{1}{2}v_f \\Delta t = 2.625\\text{ m}$.",
+        "Tổng công của động cơ bằng $\\Delta K + \\Delta U = \\frac{1}{2}mv_f^2 + mgh$; chia cho $\\Delta t = 3.00\\text{ s}$ và đổi sang $\\text{kW}$."
+      ],
+      "explanation": "The elevator climbs $h = \\frac{1}{2}(1.75)(3.00) = 2.625\\text{ m}$. Total mechanical energy supplied is $W = \\frac{1}{2}(650)(1.75)^2 + (650)(9.80)(2.625) = 995.3 + 16{,}721 = 17{,}717\\text{ J}$. Thus $P_{\\text{avg}} = \\frac{17{,}717}{3.00} = 5.91\\times 10^3\\text{ W} = 5.91\\text{ kW}$ ($7.92\\text{ hp}$). At constant cruising speed, the motor power is $P_{\\text{cruise}} = mgv_f = (650)(9.80)(1.75) = 11.1\\text{ kW}$ ($14.9\\text{ hp}$), nearly twice the average acceleration power because the average speed during acceleration is only $v_f/2$.",
+      "explanation_vi": "Quãng đường đi lên $h = \\frac{1}{2}(1.75)(3.00) = 2.625\\text{ m}$. Tổng công động cơ thực hiện: $W = \\frac{1}{2}(650)(1.75)^2 + (650)(9.80)(2.625) = 17{,}717\\text{ J} \\Rightarrow P_{\\text{avg}} = \\frac{17{,}717}{3.00} = 5.91\\text{ kW}$ ($7.92\\text{ hp}$). Khi chạy đều ở tốc độ hành trình, công suất là $P_{\\text{cruise}} = mgv_f = 11.1\\text{ kW}$ ($14.9\\text{ hp}$), gần gấp đôi công suất trung bình lúc tăng tốc."
+    },
+    {
+      "id": "phy-rot-q1",
+      "source": "Final Exam Supplement — Rotational Motion",
+      "type": "mcq",
+      "prompt": "A rigid disk rotates about a fixed central axis with non-zero constant angular acceleration $\\alpha > 0$. Consider point A at radius $r$ and point B at radius $2r$ on the disk. Which statement is TRUE at any instant?",
+      "prompt_vi": "Một đĩa cứng quay quanh trục cố định đi qua tâm với gia tốc góc không đổi $\\alpha > 0$. Xét điểm A ở bán kính $r$ và điểm B ở bán kính $2r$ trên đĩa. Phát biểu nào ĐÚNG tại mọi thời điểm?",
+      "options": [
+        "Both points have the same $\\omega$ and $\\alpha$, while point B has twice the tangential speed $v$, twice the tangential acceleration $a_t$, and twice the centripetal acceleration $a_c$",
+        "Point B has twice the angular velocity $\\omega$ and twice the angular acceleration $\\alpha$ of point A",
+        "Both points have the same tangential speed $v$ and the same centripetal acceleration $a_c$",
+        "Point B has four times the centripetal acceleration $a_c$ of point A"
+      ],
+      "options_vi": [
+        "Cả hai điểm có cùng $\\omega$ và $\\alpha$, còn điểm B có tốc độ tiếp tuyến $v$, gia tốc tiếp tuyến $a_t$ và gia tốc hướng tâm $a_c$ đều gấp đôi điểm A",
+        "Điểm B có tốc độ góc $\\omega$ và gia tốc góc $\\alpha$ gấp đôi điểm A",
+        "Cả hai điểm có cùng tốc độ tiếp tuyến $v$ và cùng gia tốc hướng tâm $a_c$",
+        "Điểm B có gia tốc hướng tâm $a_c$ gấp bốn lần điểm A"
+      ],
+      "answer": 0,
+      "hints": [
+        "All points on a rigid body share the same angular quantities $\\omega$ and $\\alpha$.",
+        "Use $v = r\\omega$, $a_t = r\\alpha$, and $a_c = r\\omega^2$ to compare $r$ vs $2r$."
+      ],
+      "hints_vi": [
+        "Mọi điểm trên cùng một vật rắn quay đều có chung $\\omega$ và $\\alpha$.",
+        "Dùng $v = r\\omega$, $a_t = r\\alpha$ và $a_c = r\\omega^2$ để so sánh $r$ và $2r$."
+      ],
+      "explanation": "Every point on a rigid rotating body has identical $\\omega$ and $\\alpha$. Since $v = r\\omega$, $a_t = r\\alpha$, and $a_c = r\\omega^2$ are all directly proportional to $r$, doubling the radius from $r$ to $2r$ doubles $v$, $a_t$, and $a_c$ (not quadrupling $a_c$, because $\\omega$ is the same).",
+      "explanation_vi": "Mọi điểm trên đĩa cứng có cùng $\\omega$ và $\\alpha$. Vì $v = r\\omega$, $a_t = r\\alpha$ và $a_c = r\\omega^2$ đều tỉ lệ bậc nhất với $r$, khi bán kính tăng gấp đôi từ $r$ lên $2r$ thì $v, a_t, a_c$ đều tăng gấp đôi."
+    },
+    {
+      "id": "phy-rot-q2",
+      "source": "Final Exam Supplement — Rotational Motion",
+      "type": "mcq",
+      "prompt": "A force of fixed magnitude $F$ is applied to a uniform door of width $L$ hinged at one edge. Under which condition is the torque magnitude $\\tau = rF\\sin\\theta$ about the hinge axis ZERO, and under which condition is it MAXIMUM?",
+      "prompt_vi": "Một lực có độ lớn không đổi $F$ tác dụng lên cánh cửa rộng $L$ gắn bản lề ở một cạnh. Trong điều kiện nào độ lớn momen lực $\\tau = rF\\sin\\theta$ quanh trục bản lề bằng KHÔNG, và khi nào đạt CỰC ĐẠI?",
+      "options": [
+        "Zero when the line of action passes through the hinge ($\\theta = 0^\\circ$ or $180^\\circ$, or $r = 0$); maximum when applied at the outer edge ($r = L$) perpendicular to the door ($\\theta = 90^\\circ$)",
+        "Zero when $\\theta = 90^\\circ$; maximum when the force pushes radially toward the hinge ($\\theta = 180^\\circ$)",
+        "Zero only when $F = 0$; maximum at $\\theta = 45^\\circ$ at the midpoint of the door",
+        "Zero when applied at the outer edge; maximum when applied right next to the hinge"
+      ],
+      "options_vi": [
+        "Bằng không khi giá của lực đi qua bản lề ($\\theta = 0^\\circ$ hoặc $180^\\circ$, hoặc $r = 0$); cực đại khi đặt ở mép ngoài ($r = L$) và vuông góc với cánh cửa ($\\theta = 90^\\circ$)",
+        "Bằng không khi $\\theta = 90^\\circ$; cực đại khi đẩy hướng tâm về phía bản lề ($\\theta = 180^\\circ$)",
+        "Chỉ bằng không khi $F = 0$; cực đại tại $\\theta = 45^\\circ$ ở chính giữa cánh cửa",
+        "Bằng không khi đặt ở mép ngoài; cực đại khi đặt sát bản lề"
+      ],
+      "answer": 0,
+      "hints": [
+        "Examine each factor in $\\tau = rF\\sin\\theta$: $r$ is the distance from the pivot and $\\sin\\theta$ peaks at $\\theta = 90^\\circ$.",
+        "If a force pushes straight along the line connecting the point of application to the hinge, its lever arm $r\\sin\\theta$ is zero."
+      ],
+      "hints_vi": [
+        "Xét từng thừa số trong $\\tau = rF\\sin\\theta$: $r$ là khoảng cách tới trục quay và $\\sin\\theta$ đạt cực đại tại $\\theta = 90^\\circ$.",
+        "Nếu giá của lực đi qua bản lề thì cánh tay đòn $r\\sin\\theta = 0$."
+      ],
+      "explanation": "Since $\\tau = rF\\sin\\theta$, torque vanishes whenever the lever arm $r\\sin\\theta = 0$ (i.e., $r = 0$ or $\\theta = 0^\\circ, 180^\\circ$) and is maximized when both $r = L$ and $\\sin\\theta = 1$ ($\\theta = 90^\\circ$), giving $\\tau_{\\max} = LF$.",
+      "explanation_vi": "Vì $\\tau = rF\\sin\\theta$, momen lực triệt tiêu khi cánh tay đòn $r\\sin\\theta = 0$ ($r = 0$ hoặc $\\theta = 0^\\circ, 180^\\circ$) và đạt cực đại $\\tau_{\\max} = LF$ khi đặt ở mép ngoài ($r = L$) và vuông góc với cánh cửa ($\\theta = 90^\\circ$)."
+    },
+    {
+      "id": "phy-rot-q3",
+      "source": "Final Exam Supplement — Rotational Motion",
+      "type": "mcq",
+      "prompt": "A solid sphere ($I = \\frac{2}{5}MR^2$), a solid cylinder ($I = \\frac{1}{2}MR^2$), and a thin hoop ($I = MR^2$), all having the same mass $M$ and radius $R$, are released from rest at the top of an incline and roll without slipping. In what order do they reach the bottom?",
+      "prompt_vi": "Một quả cầu đặc ($I = \\frac{2}{5}MR^2$), một trụ đặc ($I = \\frac{1}{2}MR^2$) và một vành tròn mỏng ($I = MR^2$) có cùng khối lượng $M$ và bán kính $R$ được thả lăn không trượt từ trạng thái nghỉ từ đỉnh một mặt phẳng nghiêng. Chúng tới chân dốc theo thứ tự nào?",
+      "options": [
+        "Solid sphere first, then solid cylinder, then thin hoop last",
+        "Thin hoop first, then solid cylinder, then solid sphere last",
+        "All three reach the bottom at the exact same time because they have the same mass $M$",
+        "Solid cylinder first, then solid sphere, then thin hoop last"
+      ],
+      "options_vi": [
+        "Quả cầu đặc tới trước nhất, tiếp theo là trụ đặc, cuối cùng là vành tròn mỏng",
+        "Vành tròn mỏng tới trước nhất, tiếp theo là trụ đặc, cuối cùng là quả cầu đặc",
+        "Cả ba tới chân dốc cùng lúc vì có cùng khối lượng $M$",
+        "Trụ đặc tới trước nhất, tiếp theo là quả cầu đặc, cuối cùng là vành tròn mỏng"
+      ],
+      "answer": 0,
+      "hints": [
+        "Write $Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}I(v/R)^2 = \\frac{1}{2}(1 + c)Mv^2$, where $c = I/(MR^2)$.",
+        "Smaller $c$ yields larger $v = \\sqrt{\\frac{2gh}{1 + c}}$."
+      ],
+      "hints_vi": [
+        "Viết $Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}I(v/R)^2 = \\frac{1}{2}(1 + c)Mv^2$ với $c = I/(MR^2)$.",
+        "Hệ số $c$ càng nhỏ thì tốc độ tịnh tiến $v = \\sqrt{\\frac{2gh}{1 + c}}$ càng lớn."
+      ],
+      "explanation": "From energy conservation, $v = \\sqrt{\\frac{2gh}{1 + c}}$ where $c = I/(MR^2)$. Comparing $c_{\\text{sphere}} = 0.40 < c_{\\text{cyl}} = 0.50 < c_{\\text{hoop}} = 1.00$, the solid sphere converts the largest fraction of $Mgh$ into translational kinetic energy and wins the race, followed by the solid cylinder, and finally the hoop.",
+      "explanation_vi": "Theo bảo toàn cơ năng, $v = \\sqrt{\\frac{2gh}{1 + c}}$ với $c = I/(MR^2)$. Vì $c_{\\text{cầu}} = 0.40 < c_{\\text{trụ}} = 0.50 < c_{\\text{vành}} = 1.00$, quả cầu đặc chuyển hóa phần lớn thế năng thành động năng tịnh tiến nên tới đích đầu tiên, tiếp đến trụ đặc và sau cùng là vành tròn mỏng."
+    },
+    {
+      "id": "phy-rot-q4",
+      "source": "Final Exam Supplement — Rotational Motion",
+      "type": "mcq",
+      "prompt": "A flywheel with constant moment of inertia $I$ initially rotates at angular speed $\\omega_0$ with rotational kinetic energy $K_0$. If a constant net torque does work to double its angular speed to $2\\omega_0$, how much work $W$ must be done on the flywheel?",
+      "prompt_vi": "Một bánh đà có momen quán tính không đổi $I$ đang quay với tốc độ góc $\\omega_0$ và có động năng quay $K_0$. Nếu một momen lực không đổi thực hiện công làm tăng tốc độ góc lên gấp đôi thành $2\\omega_0$, thì công $W$ cần thực hiện bằng bao nhiêu?",
+      "options": [
+        "$3K_0$",
+        "$2K_0$",
+        "$4K_0$",
+        "$K_0$"
+      ],
+      "options_vi": [
+        "$3K_0$",
+        "$2K_0$",
+        "$4K_0$",
+        "$K_0$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Use the rotational work–kinetic energy theorem: $W = \\Delta K_{\\text{rot}} = K_f - K_i$.",
+        "Since $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$, doubling $\\omega$ makes $K_f = 4K_0$."
+      ],
+      "hints_vi": [
+        "Dùng định lý biến thiên động năng quay: $W = \\Delta K_{\\text{rot}} = K_f - K_i$.",
+        "Vì $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$, khi $\\omega$ tăng gấp đôi thì $K_f = 4K_0$."
+      ],
+      "explanation": "At $2\\omega_0$, the final rotational kinetic energy is $K_f = \\frac{1}{2}I(2\\omega_0)^2 = 4\\left(\\frac{1}{2}I\\omega_0^2\\right) = 4K_0$. By the work–energy theorem, the work required is $W = K_f - K_0 = 4K_0 - K_0 = 3K_0$.",
+      "explanation_vi": "Tại $2\\omega_0$, động năng quay cuối là $K_f = \\frac{1}{2}I(2\\omega_0)^2 = 4K_0$. Theo định lý động năng, công cần thực hiện là $W = K_f - K_0 = 4K_0 - K_0 = 3K_0$."
+    },
+    {
+      "id": "phy-rot-q5",
+      "source": "Final Exam Supplement — Rotational Motion",
+      "type": "numeric",
+      "prompt": "A motor flywheel accelerates uniformly from $n_i = 300\\text{ rpm}$ to $n_f = 900\\text{ rpm}$ in $t = 4.00\\text{ s}$. Calculate the total number of revolutions the flywheel makes during this $4.00\\text{-s}$ interval (in $\\text{rev}$).",
+      "prompt_vi": "Một bánh đà động cơ tăng tốc quay đều từ $n_i = 300\\text{ rpm}$ lên $n_f = 900\\text{ rpm}$ trong thời gian $t = 4.00\\text{ s}$. Tính tổng số vòng mà bánh đà quay được trong $4.00\\text{ s}$ đó (đơn vị $\\text{rev}$).",
+      "answer": 40.0,
+      "tolerance": 0.5,
+      "unit": "rev",
+      "hints": [
+        "Convert $\\omega_i = \\frac{2\\pi(300)}{60} = 10\\pi\\text{ rad/s}$ and $\\omega_f = \\frac{2\\pi(900)}{60} = 30\\pi\\text{ rad/s}$.",
+        "For constant angular acceleration, $\\Delta\\theta = \\frac{\\omega_i + \\omega_f}{2}t$, then divide by $2\\pi$ to get revolutions."
+      ],
+      "hints_vi": [
+        "Đổi $\\omega_i = \\frac{2\\pi(300)}{60} = 10\\pi\\text{ rad/s}$ và $\\omega_f = \\frac{2\\pi(900)}{60} = 30\\pi\\text{ rad/s}$.",
+        "Vì quay nhanh dần đều: $\\Delta\\theta = \\frac{\\omega_i + \\omega_f}{2}t$, rồi chia cho $2\\pi$ để ra số vòng."
+      ],
+      "explanation": "Converting to $\\text{rad/s}$: $\\omega_i = 10\\pi\\text{ rad/s}$, $\\omega_f = 30\\pi\\text{ rad/s}$ (so $\\alpha = \\frac{20\\pi}{4.00} = 5\\pi\\text{ rad/s}^2$). The angular displacement is $\\Delta\\theta = \\frac{\\omega_i + \\omega_f}{2}t = (20\\pi)(4.00) = 80\\pi\\text{ rad}$, which equals $\\frac{80\\pi}{2\\pi} = 40.0\\text{ rev}$.",
+      "explanation_vi": "Đổi đơn vị: $\\omega_i = 10\\pi\\text{ rad/s}$, $\\omega_f = 30\\pi\\text{ rad/s}$ (gia tốc góc $\\alpha = 5\\pi\\text{ rad/s}^2$). Góc quay được là $\\Delta\\theta = \\frac{10\\pi + 30\\pi}{2}(4.00) = 80\\pi\\text{ rad} = \\frac{80\\pi}{2\\pi} = 40.0\\text{ rev}$."
+    },
+    {
+      "id": "phy-rot-q6",
+      "source": "Final Exam Supplement — Rotational Motion",
+      "type": "numeric",
+      "prompt": "A technician applies a force of magnitude $F = 45.0\\text{ N}$ at the end of a wrench of length $r = 0.320\\text{ m}$ at an angle of $\\theta = 60.0^\\circ$ to the wrench handle. Calculate the magnitude of the torque exerted about the bolt (in $\\text{N}\\cdot\\text{m}$).",
+      "prompt_vi": "Một kỹ thuật viên tác dụng lực có độ lớn $F = 45.0\\text{ N}$ vào đầu một chiếc cờ-lê dài $r = 0.320\\text{ m}$ theo góc $\\theta = 60.0^\\circ$ so với thân cờ-lê. Tính độ lớn momen lực (torque) tác dụng lên bu-lông (đơn vị $\\text{N}\\cdot\\text{m}$).",
+      "answer": 12.5,
+      "tolerance": 0.15,
+      "unit": "N·m",
+      "hints": [
+        "Use the definition of torque magnitude: $\\tau = rF\\sin\\theta$.",
+        "Evaluate $(0.320)(45.0)\\sin 60.0^\\circ$."
+      ],
+      "hints_vi": [
+        "Áp dụng công thức độ lớn momen lực: $\\tau = rF\\sin\\theta$.",
+        "Tính $(0.320)(45.0)\\sin 60.0^\\circ$."
+      ],
+      "explanation": "Applying $\\tau = rF\\sin\\theta$: $\\tau = (0.320\\text{ m})(45.0\\text{ N})\\sin 60.0^\\circ = 14.4 \\times 0.8660 = 12.47\\text{ N}\\cdot\\text{m} \\approx 12.5\\text{ N}\\cdot\\text{m}$.",
+      "explanation_vi": "Áp dụng $\\tau = rF\\sin\\theta = (0.320)(45.0)\\sin 60.0^\\circ = 12.47\\text{ N}\\cdot\\text{m} \\approx 12.5\\text{ N}\\cdot\\text{m}$."
+    },
+    {
+      "id": "phy-rot-q7",
+      "source": "Final Exam Supplement — Rotational Motion",
+      "type": "numeric",
+      "prompt": "A uniform solid cylinder of mass $M = 4.00\\text{ kg}$ and radius $R = 0.250\\text{ m}$ ($I = \\frac{1}{2}MR^2$) is free to rotate about its central frictionless axle. A constant tangential force $F = 12.0\\text{ N}$ is applied to its outer rim. Calculate the resulting angular acceleration $\\alpha$ (in $\\text{rad/s}^2$).",
+      "prompt_vi": "Một hình trụ đặc đồng chất có khối lượng $M = 4.00\\text{ kg}$ và bán kính $R = 0.250\\text{ m}$ ($I = \\frac{1}{2}MR^2$) quay tự do quanh trục cố định không ma sát đi qua tâm. Một lực tiếp tuyến không đổi $F = 12.0\\text{ N}$ tác dụng vào vành ngoài của trụ. Tính gia tốc góc $\\alpha$ (đơn vị $\\text{rad/s}^2$).",
+      "answer": 24.0,
+      "tolerance": 0.3,
+      "unit": "rad/s²",
+      "hints": [
+        "Compute the moment of inertia $I = \\frac{1}{2}MR^2 = 0.125\\text{ kg}\\cdot\\text{m}^2$ and the torque $\\tau = RF$.",
+        "Apply Newton's second law for rotation: $\\alpha = \\tau / I$."
+      ],
+      "hints_vi": [
+        "Tính momen quán tính $I = \\frac{1}{2}MR^2 = 0.125\\text{ kg}\\cdot\\text{m}^2$ và momen lực $\\tau = RF$.",
+        "Áp dụng định luật II Newton cho chuyển động quay: $\\alpha = \\tau / I$."
+      ],
+      "explanation": "The moment of inertia is $I = \\frac{1}{2}(4.00)(0.250)^2 = 0.125\\text{ kg}\\cdot\\text{m}^2$, and the tangential force produces torque $\\tau = RF = (0.250)(12.0) = 3.00\\text{ N}\\cdot\\text{m}$. From $\\sum\\tau = I\\alpha$, $\\alpha = \\frac{3.00}{0.125} = 24.0\\text{ rad/s}^2$.",
+      "explanation_vi": "Momen quán tính của trụ đặc là $I = \\frac{1}{2}(4.00)(0.250)^2 = 0.125\\text{ kg}\\cdot\\text{m}^2$; momen lực tiếp tuyến $\\tau = RF = (0.250)(12.0) = 3.00\\text{ N}\\cdot\\text{m}$. Suy ra $\\alpha = \\frac{\\tau}{I} = \\frac{3.00}{0.125} = 24.0\\text{ rad/s}^2$."
+    },
+    {
+      "id": "phy-rot-q8",
+      "source": "Final Exam Supplement — Rotational Motion",
+      "type": "numeric",
+      "prompt": "A uniform solid disk flywheel of mass $M = 8.00\\text{ kg}$ and radius $R = 0.500\\text{ m}$ ($I = \\frac{1}{2}MR^2$) rotates at $n = 600\\text{ rpm}$. Calculate its rotational kinetic energy $K_{\\text{rot}}$ (in $\\text{J}$).",
+      "prompt_vi": "Một bánh đà dạng đĩa đặc đồng chất có khối lượng $M = 8.00\\text{ kg}$ và bán kính $R = 0.500\\text{ m}$ ($I = \\frac{1}{2}MR^2$) quay với tốc độ $n = 600\\text{ rpm}$. Tính động năng quay $K_{\\text{rot}}$ của bánh đà (đơn vị $\\text{J}$).",
+      "answer": 1974,
+      "tolerance": 15,
+      "unit": "J",
+      "hints": [
+        "Compute $I = \\frac{1}{2}MR^2 = 1.00\\text{ kg}\\cdot\\text{m}^2$ and convert $600\\text{ rpm}$ to $\\omega = \\frac{2\\pi(600)}{60} = 20\\pi\\text{ rad/s}$.",
+        "Substitute into $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$."
+      ],
+      "hints_vi": [
+        "Tính $I = \\frac{1}{2}MR^2 = 1.00\\text{ kg}\\cdot\\text{m}^2$ và đổi $600\\text{ rpm}$ sang $\\omega = \\frac{2\\pi(600)}{60} = 20\\pi\\text{ rad/s}$.",
+        "Thay vào công thức $K_{\\text{rot}} = \\frac{1}{2}I\\omega^2$."
+      ],
+      "explanation": "First, $I = \\frac{1}{2}(8.00)(0.500)^2 = 1.00\\text{ kg}\\cdot\\text{m}^2$ and $\\omega = \\frac{2\\pi(600)}{60} = 20\\pi \\approx 62.83\\text{ rad/s}$. Therefore $K_{\\text{rot}} = \\frac{1}{2}(1.00)(20\\pi)^2 = 200\\pi^2 \\approx 1974\\text{ J}$.",
+      "explanation_vi": "Ta có $I = \\frac{1}{2}(8.00)(0.500)^2 = 1.00\\text{ kg}\\cdot\\text{m}^2$ và $\\omega = \\frac{2\\pi(600)}{60} = 20\\pi \\approx 62.83\\text{ rad/s}$. Vậy động năng quay là $K_{\\text{rot}} = \\frac{1}{2}(1.00)(20\\pi)^2 = 200\\pi^2 \\approx 1974\\text{ J}$."
     }
   ]
 }

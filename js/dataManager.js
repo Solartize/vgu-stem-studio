@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 24;
+const CURRICULUM_VERSION = 25;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
@@ -165,7 +165,7 @@ export const I18N = {
     mockTimerToggleHint: 'Auto-submits when time expires. Hints & explanations stay hidden during the exam.',
     mockStartBtn: 'Start Random Mock Exam',
     mockPoolInfo: 'Exam Bank: {pool} verified questions (randomized questions & shuffled options each attempt)',
-    mockScope_physics: 'Final Exam Scope: Lecture 3, 4, 5+ (Excludes Midterm Lec 1–2)',
+    mockScope_physics: 'Final Exam Scope: Lecture 3, 4, 5, 6 (Energy Conservation) & Rotational Motion (Excludes Midterm Lec 1–2)',
     mockScope_linalg: 'Final Exam Scope: Det (≤4×4), Lec 3 (P1–P3), Lec 4 (Inner Product, Orthogonality & Gram-Schmidt), Lec 6P1 (Real Eigenvalues, Diagonalization & Orthogonal Diag.)',
     mockTimeLeft: 'Time Left',
     mockUntimed: 'Untimed Mode',
@@ -518,7 +518,7 @@ export const I18N = {
     mockTimerToggleHint: 'Tự động nộp bài khi hết giờ. Toàn bộ gợi ý & lời giải được ẩn trong lúc thi.',
     mockStartBtn: 'Bắt đầu thi thử (Start Random Mock Exam)',
     mockPoolInfo: 'Ngân hàng đề: {pool} câu chuẩn VGU (bốc ngẫu nhiên câu hỏi & xáo trộn đáp án mỗi lượt)',
-    mockScope_physics: 'Phạm vi cuối kỳ: Lecture 3, 4, 5+ (Đã bỏ Lec 1–2 đã thi giữa kỳ)',
+    mockScope_physics: 'Phạm vi cuối kỳ: Lecture 3, 4, 5, 6 (Bảo toàn Năng lượng) & Chuyển động Quay (Đã bỏ Lec 1–2 đã thi giữa kỳ)',
     mockScope_linalg: 'Phạm vi cuối kỳ: Định thức (≤4×4), Lec 3 (P1–P3), Lec 4 (Tích trong, Trực giao & Gram-Schmidt), Lec 6P1 (Trị riêng thực, Chéo hóa & Chéo hóa trực giao)',
     mockTimeLeft: 'Còn lại',
     mockUntimed: 'Không giới hạn giờ',
