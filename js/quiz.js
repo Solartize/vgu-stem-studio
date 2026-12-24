@@ -1768,6 +1768,7 @@ export class MockExamEngine {
 
   getExamConfig(subjectId) {
     if (subjectId === 'calculus') return { count: 11, minutes: 120 };
+    if (subjectId === 'linalg') return { count: 16, minutes: 120 };
     if (subjectId === 'english_eng') return { count: 15, minutes: 90 };
     return { count: 12, minutes: 120 };
   }
@@ -1837,6 +1838,61 @@ export class MockExamEngine {
       } else {
         selected = fisherYatesShuffle(pool).slice(0, cfg.count);
       }
+    } else if (this.subjectId === 'linalg') {
+      // VGU Linear Algebra Final Exam blueprint (16 questions):
+      // 7 questions (Lec 3 + Det <= 4x4), 4 questions (Lec 4), 5 questions (Lec 6P1)
+      const lec2Det = [];
+      const lec3 = [];
+      const lec4 = [];
+      const lec6 = [];
+
+      for (const entry of pool) {
+        const cid = entry.chapterId || entry.question?.chapterId || '';
+        const qid = String(entry.question?.id || '').toLowerCase();
+        if (cid === 'la-lec-2' || qid.startsWith('la-2-')) {
+          lec2Det.push(entry);
+        } else if (cid === 'la-lec-3' || qid.startsWith('la-3')) {
+          lec3.push(entry);
+        } else if (cid === 'la-lec-4' || qid.startsWith('la-4-')) {
+          lec4.push(entry);
+        } else if (cid === 'la-lec-6' || qid.startsWith('la-6-')) {
+          lec6.push(entry);
+        }
+      }
+
+      const usedIds = new Set();
+      const pickFrom = (arr, quota) => {
+        const picks = fisherYatesShuffle(arr.filter((e) => !usedIds.has(e.question.id))).slice(
+          0,
+          quota
+        );
+        for (const p of picks) {
+          selected.push(p);
+          usedIds.add(p.question.id);
+        }
+        return picks.length;
+      };
+
+      // Group 1 (7): prioritize 2 Det (<=4x4) + 5 Lec 3 (or fill up to 7 across both)
+      const detPicked = pickFrom(lec2Det, 2);
+      const lec3Picked = pickFrom(lec3, 7 - detPicked);
+      if (detPicked + lec3Picked < 7) {
+        pickFrom([...lec2Det, ...lec3], 7 - detPicked - lec3Picked);
+      }
+
+      // Group 2 (4): Lec 4
+      pickFrom(lec4, 4);
+
+      // Group 3 (5): Lec 6P1
+      pickFrom(lec6, 5);
+
+      // Backfill if any bucket was short
+      if (selected.length < cfg.count) {
+        const rest = fisherYatesShuffle(pool.filter((e) => !usedIds.has(e.question.id)));
+        selected.push(...rest.slice(0, cfg.count - selected.length));
+      }
+
+      selected = fisherYatesShuffle(selected);
     } else if (this.subjectId === 'english_eng') {
       // Balanced across all 5 sections: A1, A2, A3, A4, A5 (mcq/numeric only, no essay)
       const sectionOrder = ['A1', 'A2', 'A3', 'A4', 'A5'];

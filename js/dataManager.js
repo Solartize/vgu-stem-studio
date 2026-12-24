@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 23;
+const CURRICULUM_VERSION = 24;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
@@ -166,7 +166,7 @@ export const I18N = {
     mockStartBtn: 'Start Random Mock Exam',
     mockPoolInfo: 'Exam Bank: {pool} verified questions (randomized questions & shuffled options each attempt)',
     mockScope_physics: 'Final Exam Scope: Lecture 3, 4, 5+ (Excludes Midterm Lec 1–2)',
-    mockScope_linalg: 'Final Exam Scope: Lecture 3, 6+ (Excludes Midterm Lec 1–2)',
+    mockScope_linalg: 'Final Exam Scope: Det (≤4×4), Lec 3 (P1–P3), Lec 4 (Inner Product, Orthogonality & Gram-Schmidt), Lec 6P1 (Real Eigenvalues, Diagonalization & Orthogonal Diag.)',
     mockTimeLeft: 'Time Left',
     mockUntimed: 'Untimed Mode',
     mockQuestionGrid: 'Question Navigator',
@@ -519,7 +519,7 @@ export const I18N = {
     mockStartBtn: 'Bắt đầu thi thử (Start Random Mock Exam)',
     mockPoolInfo: 'Ngân hàng đề: {pool} câu chuẩn VGU (bốc ngẫu nhiên câu hỏi & xáo trộn đáp án mỗi lượt)',
     mockScope_physics: 'Phạm vi cuối kỳ: Lecture 3, 4, 5+ (Đã bỏ Lec 1–2 đã thi giữa kỳ)',
-    mockScope_linalg: 'Phạm vi cuối kỳ: Lecture 3, 6+ (Đã bỏ Lec 1–2 đã thi giữa kỳ)',
+    mockScope_linalg: 'Phạm vi cuối kỳ: Định thức (≤4×4), Lec 3 (P1–P3), Lec 4 (Tích trong, Trực giao & Gram-Schmidt), Lec 6P1 (Trị riêng thực, Chéo hóa & Chéo hóa trực giao)',
     mockTimeLeft: 'Còn lại',
     mockUntimed: 'Không giới hạn giờ',
     mockQuestionGrid: 'Bảng điều hướng câu hỏi',
@@ -1733,7 +1733,7 @@ export class DataManager {
 
     const MOCK_EXAM_EXCLUDED_CHAPTERS = {
       physics: ['phy-lec-1', 'phy-lec-2'],
-      linalg: ['la-lec-1', 'la-lec-2'],
+      linalg: ['la-lec-1'],
     };
 
     const excludedChapterIds = new Set(MOCK_EXAM_EXCLUDED_CHAPTERS[subjectId] || []);
@@ -1749,6 +1749,13 @@ export class DataManager {
       }
     }
 
+    const isEligibleLinalgLec2Det = (q) => {
+      const text = `${q?.prompt || ''} ${q?.source || ''}`.toLowerCase();
+      if (/5\s*(?:\\times|×|x)\s*5/i.test(text)) return false;
+      if (/cramer|\badj\b|adjoint|area of the triangle|collinear/i.test(text)) return false;
+      return true;
+    };
+
     const isExcludedFromMock = (q, chapterId) => {
       if (excludedChapterIds.size === 0) return false;
       if (chapterId && excludedChapterIds.has(chapterId)) return true;
@@ -1756,13 +1763,16 @@ export class DataManager {
       if (q?.id && excludedQuestionIds.has(q.id)) return true;
 
       const qid = String(q?.id || '').toLowerCase();
+      const src = String(q?.source || '');
+
       if (subjectId === 'physics') {
         if (
           qid.startsWith('phy-1-') ||
           qid.startsWith('phy-lec-1') ||
           qid.startsWith('phy-2-') ||
           qid.startsWith('phy-2p') ||
-          qid.startsWith('phy-lec-2')
+          qid.startsWith('phy-lec-2') ||
+          /\blecture\s*[12](?:p\d+)?\b/i.test(src)
         ) {
           return true;
         }
@@ -1771,15 +1781,29 @@ export class DataManager {
           qid.startsWith('la-1-') ||
           qid.startsWith('la-1p') ||
           qid.startsWith('la-lec-1') ||
+          /\blecture\s*1(?:p\d+)?\b/i.test(src)
+        ) {
+          return true;
+        }
+        const isLec2 =
+          chapterId === 'la-lec-2' ||
+          q?.chapterId === 'la-lec-2' ||
           qid.startsWith('la-2-') ||
-          qid.startsWith('la-lec-2')
+          qid.startsWith('la-lec-2') ||
+          /\blecture\s*2(?:p\d+)?\b/i.test(src);
+        if (isLec2 && !isEligibleLinalgLec2Det(q)) {
+          return true;
+        }
+        const fullText = `${q?.prompt || ''} ${q?.source || ''}`.toLowerCase();
+        if (
+          /qr[-\s]?decomposition|least squares|fourier series|differential equation|rlc circuit|complex eigenvalue/i.test(
+            fullText
+          )
         ) {
           return true;
         }
       }
 
-      const src = String(q?.source || '');
-      if (/\blecture\s*[12](?:p\d+)?\b/i.test(src)) return true;
       return false;
     };
 
