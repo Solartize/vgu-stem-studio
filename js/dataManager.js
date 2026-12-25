@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 25;
+const CURRICULUM_VERSION = 26;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
@@ -159,7 +159,7 @@ export const I18N = {
     mockSubjectLabel: 'Subject',
     mockCountLabel: 'Exam Length',
     mockDurationLabel: 'Time Limit',
-    mockMinutes: '{m} minutes',
+    mockMinutes: '{m} min',
     mockQuestionsCount: '{n} questions',
     mockTimerToggleLabel: 'Enable Countdown Timer',
     mockTimerToggleHint: 'Auto-submits when time expires. Hints & explanations stay hidden during the exam.',
@@ -238,6 +238,11 @@ export const I18N = {
     numericLabel: 'Numeric Answer',
     essayLabel: 'Essay / Self-Check',
     essayScratchpadPlaceholder: 'Optional: draft your steps or key notes here...',
+    edBadge: 'Energy Bar Chart Studio',
+    edSystemLabel: 'System:',
+    edInteractiveHint: 'Adjust the 4 energy bars for each stage (Ug can be negative below y = 0). Total updates automatically — then reveal the solution to compare.',
+    edResetBtn: '↺ Reset Bars',
+    edReferenceDiagram: 'Reference Energy Bar Chart',
     showSolutionBtn: 'Show Detailed Solution',
     selfCheckPrompt: 'How did you do?',
     btnSelfCorrect: '✓ I got it right',
@@ -591,6 +596,11 @@ export const I18N = {
     numericLabel: 'Điền đáp án số',
     essayLabel: 'Tự luận (Tự chấm)',
     essayScratchpadPlaceholder: 'Nháp nhanh (không bắt buộc): ghi các bước làm hoặc ý chính tại đây...',
+    edBadge: 'Luyện vẽ Biểu đồ Năng lượng',
+    edSystemLabel: 'Hệ khảo sát:',
+    edInteractiveHint: 'Kéo thanh trượt để vẽ 4 cột năng lượng cho từng giai đoạn (Ug có thể âm khi dưới mốc y = 0). Cột Tổng tự tính, sau đó bấm Xem đáp án để đối chiếu.',
+    edResetBtn: '↺ Đặt lại cột',
+    edReferenceDiagram: 'Biểu đồ Năng lượng chuẩn (Đáp án)',
     showSolutionBtn: 'Xem lời giải chi tiết',
     selfCheckPrompt: 'Bạn tự đánh giá bài làm thế nào?',
     btnSelfCorrect: '✓ Tôi làm đúng',

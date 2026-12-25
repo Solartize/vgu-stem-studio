@@ -3122,3 +3122,202 @@ input[type="range"]::-webkit-slider-thumb {
     padding: 6px 6px;
   }
 }
+
+/* ==========================================================================
+   ENERGY DIAGRAM (ENERGY BAR CHARTS) INTERACTIVE STUDIO
+   ========================================================================== */
+.ed-studio,
+.ed-reference-box {
+  margin: 12px 0 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.ed-reference-box {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.ed-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ed-ref-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #38bdf8;
+}
+
+.ed-system-pill {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: var(--text-primary, #e2e8f0);
+}
+
+.ed-hint-text {
+  font-size: 0.8rem;
+  color: var(--text-muted, #94a3b8);
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+
+.ed-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.ed-stage-card {
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ed-stage-card.is-ref {
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.ed-stage-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary, #f1f5f9);
+  line-height: 1.35;
+}
+
+.ed-chart {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 6px 6px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.ed-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ed-bar-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #cbd5e1;
+  min-height: 14px;
+}
+
+.ed-bar-pos-track {
+  width: 100%;
+  max-width: 28px;
+  height: 92px;
+  background: rgba(148, 163, 184, 0.1);
+  border-radius: 6px 6px 0 0;
+  border-bottom: 2px solid rgba(226, 232, 240, 0.55);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.ed-bar-neg-track {
+  width: 100%;
+  max-width: 28px;
+  height: 26px;
+  margin-top: -4px;
+  background: rgba(148, 163, 184, 0.08);
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.ed-bar-fill {
+  width: 100%;
+  height: 0%;
+  transition: height 0.18s ease;
+  border-radius: 4px 4px 0 0;
+}
+
+.ed-bar-fill.is-neg {
+  border-radius: 0 0 4px 4px;
+  filter: brightness(0.95);
+}
+
+.ed-bar-fill.bar-k { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+.ed-bar-fill.bar-ug { background: linear-gradient(180deg, #a78bfa, #7c3aed); }
+.ed-bar-fill.bar-us { background: linear-gradient(180deg, #34d399, #059669); }
+.ed-bar-fill.bar-eint { background: linear-gradient(180deg, #fb923c, #ea580c); }
+.ed-bar-fill.bar-tot { background: linear-gradient(180deg, #facc15, #ca8a04); }
+
+.ed-bar-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.ed-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ed-slider-row {
+  display: grid;
+  grid-template-columns: 34px 1fr 40px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+}
+
+.ed-slider-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+
+.ed-color-k { color: #38bdf8; }
+.ed-color-ug { color: #a78bfa; }
+.ed-color-us { color: #34d399; }
+.ed-color-eint { color: #fb923c; }
+
+.ed-slider-input {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.ed-slider-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-align: right;
+  color: #cbd5e1;
+}
+
+.ed-stage-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .ed-stages-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ed-bar-pos-track {
+    height: 76px;
+  }
+}

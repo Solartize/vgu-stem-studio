@@ -105,6 +105,7 @@ export class RandomPracticeEngine {
     this.selectedOption = null;
     this.numericDraft = '';
     this.essayDraft = '';
+    this.energyDrafts = {};
     this.solutionRevealed = false;
     this.revealedHints = 0;
     this.submitted = false;
@@ -598,6 +599,7 @@ export class RandomPracticeEngine {
     this.selectedOption = null;
     this.numericDraft = '';
     this.essayDraft = '';
+    this.energyDrafts = {};
     this.solutionRevealed = false;
     this.revealedHints = 0;
     this.submitted = false;
@@ -1227,11 +1229,12 @@ export class RandomPracticeEngine {
         `
         : isEssay
         ? `
+          ${q.energyDiagram ? this.renderEnergyDiagramStudio(q, { isReference: false, disabled: this.submitted }) : ''}
           <div class="essay-input-wrap">
             <textarea
               id="rnd-essay-input"
               class="essay-scratchpad"
-              rows="4"
+              rows="${q.energyDiagram ? '2' : '4'}"
               placeholder="${this.escapeHtml(t('essayScratchpadPlaceholder'))}"
               ${this.submitted ? 'disabled' : ''}
             >${this.escapeHtml(this.essayDraft)}</textarea>
@@ -1287,10 +1290,15 @@ export class RandomPracticeEngine {
             `
             : '';
 
+        const refDiagramHtml = q.energyDiagram
+          ? this.renderEnergyDiagramStudio(q, { isReference: true, disabled: true })
+          : '';
+
         feedbackHtml = `
           <div class="${boxClass}">
             ${headerHtml}
             ${answerBoxHtml}
+            ${refDiagramHtml}
             <div class="essay-explanation-body">${explanationText}</div>
           </div>
           ${selfCheckHtml}
@@ -1489,6 +1497,10 @@ export class RandomPracticeEngine {
         });
       });
     } else if (q.type === 'essay') {
+      if (q.energyDiagram) {
+        this.bindEnergyDiagramEvents(q);
+      }
+
       const textarea = document.getElementById('rnd-essay-input');
       if (textarea) {
         textarea.addEventListener('input', (e) => {
@@ -1730,6 +1742,196 @@ export class RandomPracticeEngine {
     if (backSetBtn) backSetBtn.addEventListener('click', () => this.setMode('practice'));
   }
 
+  getEnergyDraft(q) {
+    const stages = q?.energyDiagram?.stages || [];
+    if (!this.energyDrafts[q.id] || this.energyDrafts[q.id].length !== stages.length) {
+      this.energyDrafts[q.id] = stages.map(() => ({ K: 0, Ug: 0, Us: 0, Eint: 0 }));
+    }
+    return this.energyDrafts[q.id];
+  }
+
+  renderEnergyBarsHtml(bars, { allowNegativeUg = false, stageIdx = 0, prefix = 'usr' } = {}) {
+    const maxPos = 120;
+    const maxNeg = allowNegativeUg ? 30 : 0;
+    const keys = [
+      { key: 'K', label: 'K', cls: 'bar-k' },
+      { key: 'Ug', label: 'U<sub>g</sub>', cls: 'bar-ug' },
+      { key: 'Us', label: 'U<sub>s</sub>', cls: 'bar-us' },
+      { key: 'Eint', label: 'E<sub>int</sub>', cls: 'bar-eint' },
+      { key: 'Total', label: 'E<sub>tot</sub>', cls: 'bar-tot' },
+    ];
+    const totalVal =
+      typeof bars.Total === 'number'
+        ? bars.Total
+        : (Number(bars.K) || 0) + (Number(bars.Ug) || 0) + (Number(bars.Us) || 0) + (Number(bars.Eint) || 0);
+
+    return `
+      <div class="ed-chart ${allowNegativeUg ? 'has-neg' : ''}">
+        ${keys
+          .map(({ key, label, cls }) => {
+            const val = key === 'Total' ? totalVal : Number(bars[key]) || 0;
+            const posPct = val > 0 ? Math.min(100, (val / maxPos) * 100) : 0;
+            const negPct = val < 0 && maxNeg > 0 ? Math.min(100, (Math.abs(val) / maxNeg) * 100) : 0;
+            return `
+              <div class="ed-bar-col" data-ed-col="${prefix}-${stageIdx}-${key}">
+                <span class="ed-bar-val">${val}%</span>
+                <div class="ed-bar-pos-track">
+                  <div class="ed-bar-fill ${cls}" style="height:${posPct.toFixed(1)}%"></div>
+                </div>
+                ${
+                  allowNegativeUg
+                    ? `<div class="ed-bar-neg-track">
+                         <div class="ed-bar-fill ${cls} is-neg" style="height:${negPct.toFixed(1)}%"></div>
+                       </div>`
+                    : ''
+                }
+                <span class="ed-bar-label">${label}</span>
+              </div>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  renderEnergyDiagramStudio(q, { isReference = false, disabled = false } = {}) {
+    const ed = q.energyDiagram;
+    if (!ed || !Array.isArray(ed.stages) || !ed.stages.length) return '';
+
+    const systemText = loc(ed, 'system') || ed.system || '';
+    const allowNegativeUg = ed.stages.some((st) => (st.bars?.Ug ?? 0) < 0);
+    const draft = isReference ? null : this.getEnergyDraft(q);
+
+    const stagesHtml = ed.stages
+      .map((st, idx) => {
+        const stLabel = loc(st, 'label') || st.label || '';
+        const stNote = loc(st, 'note') || st.note || '';
+        const bars = isReference ? st.bars : draft[idx];
+        const slidersHtml = isReference
+          ? `<p class="ed-stage-note">${this.escapeHtml(stNote)}</p>`
+          : `
+            <div class="ed-sliders">
+              ${[
+                { key: 'K', label: 'K', min: 0, max: 120 },
+                { key: 'Ug', label: 'Ug', min: allowNegativeUg ? -30 : 0, max: 120 },
+                { key: 'Us', label: 'Us', min: 0, max: 120 },
+                { key: 'Eint', label: 'Eint', min: 0, max: 120 },
+              ]
+                .map(
+                  (s) => `
+                  <label class="ed-slider-row">
+                    <span class="ed-slider-name ed-color-${s.key.toLowerCase()}">${s.label}</span>
+                    <input
+                      type="range"
+                      class="ed-slider-input"
+                      data-ed-stage="${idx}"
+                      data-ed-key="${s.key}"
+                      min="${s.min}"
+                      max="${s.max}"
+                      step="5"
+                      value="${bars[s.key] ?? 0}"
+                      ${disabled ? 'disabled' : ''}
+                    />
+                    <span class="ed-slider-num" data-ed-num="${idx}-${s.key}">${bars[s.key] ?? 0}%</span>
+                  </label>
+                `
+                )
+                .join('')}
+            </div>
+          `;
+
+        return `
+          <div class="ed-stage-card ${isReference ? 'is-ref' : ''}">
+            <div class="ed-stage-title">${this.escapeHtml(stLabel)}</div>
+            ${this.renderEnergyBarsHtml(bars, {
+              allowNegativeUg,
+              stageIdx: idx,
+              prefix: isReference ? 'ref' : 'usr',
+            })}
+            ${slidersHtml}
+          </div>
+        `;
+      })
+      .join('');
+
+    if (isReference) {
+      return `
+        <div class="ed-reference-box">
+          <div class="ed-header-row">
+            <span class="ed-ref-title">📊 ${t('edReferenceDiagram')}</span>
+            <span class="ed-system-pill">${t('edSystemLabel')} ${this.escapeHtml(systemText)}</span>
+          </div>
+          <div class="ed-stages-grid">${stagesHtml}</div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="ed-studio" data-ed-qid="${this.escapeHtml(q.id)}">
+        <div class="ed-header-row">
+          <span class="pill">📊 ${t('edBadge')}</span>
+          <span class="ed-system-pill">${t('edSystemLabel')} ${this.escapeHtml(systemText)}</span>
+          ${
+            !disabled
+              ? `<button id="ed-btn-reset" type="button" class="btn btn-ghost btn-sm">${t('edResetBtn')}</button>`
+              : ''
+          }
+        </div>
+        <p class="ed-hint-text">${t('edInteractiveHint')}</p>
+        <div class="ed-stages-grid">${stagesHtml}</div>
+      </div>
+    `;
+  }
+
+  bindEnergyDiagramEvents(q) {
+    const ed = q.energyDiagram;
+    if (!ed) return;
+    const draft = this.getEnergyDraft(q);
+    const allowNegativeUg = ed.stages.some((st) => (st.bars?.Ug ?? 0) < 0);
+    const maxPos = 120;
+    const maxNeg = allowNegativeUg ? 30 : 0;
+
+    const updateBarVisual = (stageIdx, key, val) => {
+      const col = this.rootEl.querySelector(`[data-ed-col="usr-${stageIdx}-${key}"]`);
+      if (!col) return;
+      const valEl = col.querySelector('.ed-bar-val');
+      if (valEl) valEl.textContent = `${val}%`;
+      const posFill = col.querySelector('.ed-bar-pos-track .ed-bar-fill');
+      if (posFill) {
+        posFill.style.height = `${val > 0 ? Math.min(100, (val / maxPos) * 100).toFixed(1) : 0}%`;
+      }
+      const negFill = col.querySelector('.ed-bar-neg-track .ed-bar-fill');
+      if (negFill && maxNeg > 0) {
+        negFill.style.height = `${val < 0 ? Math.min(100, (Math.abs(val) / maxNeg) * 100).toFixed(1) : 0}%`;
+      }
+    };
+
+    this.rootEl.querySelectorAll('.ed-slider-input').forEach((slider) => {
+      slider.addEventListener('input', (e) => {
+        const stIdx = parseInt(e.target.dataset.edStage, 10);
+        const key = e.target.dataset.edKey;
+        const val = parseInt(e.target.value, 10) || 0;
+        if (!draft[stIdx]) return;
+        draft[stIdx][key] = val;
+
+        const numEl = this.rootEl.querySelector(`[data-ed-num="${stIdx}-${key}"]`);
+        if (numEl) numEl.textContent = `${val}%`;
+
+        updateBarVisual(stIdx, key, val);
+        const tot = (draft[stIdx].K || 0) + (draft[stIdx].Ug || 0) + (draft[stIdx].Us || 0) + (draft[stIdx].Eint || 0);
+        updateBarVisual(stIdx, 'Total', tot);
+      });
+    });
+
+    const resetBtn = document.getElementById('ed-btn-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        this.energyDrafts[q.id] = ed.stages.map(() => ({ K: 0, Ug: 0, Us: 0, Eint: 0 }));
+        this.render();
+      });
+    }
+  }
+
   escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -1759,8 +1961,8 @@ export class MockExamEngine {
     this.answers = {}; // { [idx]: number (mcq) | string (numeric) }
     this.flagged = new Set();
 
-    this.durationSeconds = 120 * 60;
-    this.secondsLeft = 120 * 60;
+    this.durationSeconds = 90 * 60;
+    this.secondsLeft = 90 * 60;
     this.elapsedSeconds = 0;
     this.timerInterval = null;
     this.lastResult = null;
@@ -1768,9 +1970,9 @@ export class MockExamEngine {
 
   getExamConfig(subjectId) {
     if (subjectId === 'calculus') return { count: 11, minutes: 120 };
-    if (subjectId === 'linalg') return { count: 16, minutes: 120 };
+    if (subjectId === 'linalg') return { count: 16, minutes: 90 };
     if (subjectId === 'english_eng') return { count: 15, minutes: 90 };
-    return { count: 12, minutes: 120 };
+    return { count: 15, minutes: 90 };
   }
 
   setSubject(subjectId) {
@@ -1917,6 +2119,53 @@ export class MockExamEngine {
         const rest = fisherYatesShuffle(pool.filter((e) => !usedIds.has(e.question.id)));
         selected.push(...rest.slice(0, cfg.count - selected.length));
       }
+    } else if (this.subjectId === 'physics') {
+      // VGU Physics 1 Final Exam blueprint (15 questions, 90 min):
+      // Balanced across Lecture 3–4 (4), Lecture 5 (4), Lecture 6 (4), and Rotational Motion (3)
+      // (Excludes Midterm Lec 1–2 and essay questions)
+      const lec34 = [];
+      const lec5 = [];
+      const lec6 = [];
+      const lecRot = [];
+
+      for (const entry of pool) {
+        const cid = entry.chapterId || entry.question?.chapterId || '';
+        const qid = String(entry.question?.id || '').toLowerCase();
+        const src = String(entry.question?.source || '').toLowerCase();
+        if (cid === 'phy-lec-rot' || qid.startsWith('phy-rot-') || src.includes('rotational')) {
+          lecRot.push(entry);
+        } else if (cid === 'phy-lec-6' || qid.startsWith('phy-6-') || /\blecture\s*6\b/.test(src)) {
+          lec6.push(entry);
+        } else if (cid === 'phy-lec-5' || qid.startsWith('phy-5') || /\blecture\s*5/.test(src)) {
+          lec5.push(entry);
+        } else {
+          lec34.push(entry);
+        }
+      }
+
+      const usedIds = new Set();
+      const pickFrom = (arr, quota) => {
+        const picks = fisherYatesShuffle(arr.filter((e) => !usedIds.has(e.question.id))).slice(
+          0,
+          quota
+        );
+        for (const p of picks) {
+          selected.push(p);
+          usedIds.add(p.question.id);
+        }
+      };
+
+      pickFrom(lec34, 4);
+      pickFrom(lec5, 4);
+      pickFrom(lec6, 4);
+      pickFrom(lecRot, 3);
+
+      if (selected.length < cfg.count) {
+        const rest = fisherYatesShuffle(pool.filter((e) => !usedIds.has(e.question.id)));
+        selected.push(...rest.slice(0, cfg.count - selected.length));
+      }
+
+      selected = fisherYatesShuffle(selected);
     } else {
       selected = fisherYatesShuffle(pool).slice(0, cfg.count);
     }

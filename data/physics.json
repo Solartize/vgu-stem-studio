@@ -4565,6 +4565,134 @@
           ],
           "explanation": "Since $F_x = -dU/dx$: for $x < 0$, $dU/dx > 0 \\implies F_x < 0$ (pushes further left); for $x > 0$, $dU/dx < 0 \\implies F_x > 0$ (pushes further right). Because any tiny displacement accelerates the particle away from $x = 0$, this local maximum of $U(x)$ is an unstable equilibrium.",
           "explanation_vi": "Vì $F_x = -dU/dx$: với $x < 0$, $dU/dx > 0 \\Rightarrow F_x < 0$ (đẩy sang trái xa thêm); với $x > 0$, $dU/dx < 0 \\Rightarrow F_x > 0$ (đẩy sang phải xa thêm). Mọi độ lệch nhỏ đều đẩy vật ra xa $x = 0$, nên đây là vị trí cân bằng không bền."
+        },
+        {
+          "id": "phy-ed-1",
+          "source": "Final Exam — Energy Diagram Practice",
+          "type": "essay",
+          "prompt": "Draw the 5-bar Energy Diagram ($K$, $U_g$, $U_s$, $E_{\\text{int}}$, $E_{\\text{total}}$) for a ball dropped from rest from height $h$ above the ground ($y = 0$ at ground level, negligible air resistance) across 3 stages: (1) released at height $h$, (2) halfway down at $h/2$, and (3) just before hitting the ground.",
+          "prompt_vi": "Vẽ biểu đồ cột năng lượng 5 cột ($K$, $U_g$, $U_s$, $E_{\\text{int}}$, $E_{\\text{total}}$) cho quả bóng thả rơi tự do từ độ cao $h$ (mốc $y = 0$ tại mặt đất, bỏ qua sức cản không khí) qua 3 giai đoạn: (1) lúc thả ở đỉnh $h$, (2) giữa đường ở $h/2$, và (3) ngay sát mặt đất.",
+          "answerText": "Isolated ball–Earth system ($E_{\\text{total}} = 100\\%$ constant; $U_s = E_{\\text{int}} = 0$): Stage 1 $(K=0, U_g=100)$; Stage 2 $(K=50, U_g=50)$; Stage 3 $(K=100, U_g=0)$.",
+          "answerText_vi": "Hệ cô lập Bóng–Trái Đất ($E_{\\text{total}} = 100\\%$ không đổi; $U_s = E_{\\text{int}} = 0$): GĐ 1 $(K=0, U_g=100)$; GĐ 2 $(K=50, U_g=50)$; GĐ 3 $(K=100, U_g=0)$.",
+          "hints": [
+            "Because air resistance is neglected, the ball–Earth system is isolated with no nonconservative forces: $E_{\\text{total}} = K + U_g = \\text{const}$.",
+            "At $y = h/2$, gravitational potential energy drops to half its initial value, so $K$ and $U_g$ are equal ($50\\%$ each)."
+          ],
+          "hints_vi": [
+            "Bỏ qua sức cản không khí nên hệ Bóng–Trái Đất là hệ cô lập không ma sát: $E_{\\text{total}} = K + U_g = \\text{hằng số}$.",
+            "Tại $y = h/2$, thế năng giảm còn một nửa nên $K$ và $U_g$ bằng nhau (mỗi cột $50\\%$)."
+          ],
+          "explanation": "With no air resistance, the ball–Earth system is isolated and conservative ($U_s = 0$, $E_{\\text{int}} = 0$). Gravitational potential energy $U_g = mgy$ converts smoothly into kinetic energy $K = \\frac{1}{2}mv^2$ while $E_{\\text{total}} = K + U_g$ remains constant at $100\\%$ across all three stages.",
+          "explanation_vi": "Không có lực cản nên hệ Bóng–Trái Đất cô lập và bảo toàn cơ năng ($U_s = 0$, $E_{\\text{int}} = 0$). Thế năng hấp dẫn $U_g = mgy$ chuyển hóa hoàn toàn sang động năng $K = \\frac{1}{2}mv^2$, giữ cột $E_{\\text{total}}$ không đổi ở mức $100\\%$ qua cả 3 giai đoạn.",
+          "energyDiagram": {
+            "system": "Ball + Earth (Isolated, Frictionless)",
+            "system_vi": "Quả bóng + Trái Đất (Hệ cô lập, không ma sát)",
+            "stages": [
+              {
+                "label": "Stage 1: Released at height h",
+                "label_vi": "Giai đoạn 1: Đỉnh độ cao h (v = 0)",
+                "bars": {
+                  "K": 0,
+                  "Ug": 100,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "At rest at maximum height: 100% gravitational potential energy.",
+                "note_vi": "Đứng yên ở độ cao cực đại: 100% là thế năng hấp dẫn."
+              },
+              {
+                "label": "Stage 2: Halfway down (y = h/2)",
+                "label_vi": "Giai đoạn 2: Giữa đường (y = h/2)",
+                "bars": {
+                  "K": 50,
+                  "Ug": 50,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "Half of Ug has converted into kinetic energy K; total remains 100%.",
+                "note_vi": "Một nửa thế năng đã chuyển thành động năng K; tổng năng lượng vẫn là 100%."
+              },
+              {
+                "label": "Stage 3: Just before ground (y = 0)",
+                "label_vi": "Giai đoạn 3: Sát mặt đất (y = 0)",
+                "bars": {
+                  "K": 100,
+                  "Ug": 0,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "All mechanical energy is now kinetic energy K.",
+                "note_vi": "Toàn bộ cơ năng đã chuyển thành động năng K."
+              }
+            ]
+          }
+        },
+        {
+          "id": "phy-ed-2",
+          "source": "Final Exam — Energy Diagram Practice",
+          "type": "essay",
+          "prompt": "A block starts from rest at peak A (height $h_A$) and slides along a frictionless curved track down to the lowest trough B ($y = 0$) and back up to a lower hill C (height $h_C = 0.6\\,h_A$). Construct the Energy Bar Chart for the block–Earth system across stages A, B, and C.",
+          "prompt_vi": "Một vật bắt đầu trượt không vận tốc đầu từ đỉnh A (độ cao $h_A$) trên máng cong không ma sát xuống đáy B ($y = 0$) rồi leo lên đỉnh dốc thấp hơn C (độ cao $h_C = 0.6\\,h_A$). Hãy vẽ biểu đồ cột năng lượng cho hệ Vật–Trái Đất qua 3 vị trí A, B và C.",
+          "answerText": "Isolated frictionless system ($E_{\\text{total}} = 100\\%$): A $(K=0, U_g=100)$; B $(K=100, U_g=0)$; C $(K=40, U_g=60)$.",
+          "answerText_vi": "Hệ cô lập không ma sát ($E_{\\text{total}} = 100\\%$): A $(K=0, U_g=100)$; B $(K=100, U_g=0)$; C $(K=40, U_g=60)$.",
+          "hints": [
+            "The normal force from the curved track is always perpendicular to the displacement, so it does zero work.",
+            "At hill C ($h_C = 0.6\\,h_A$), $U_g$ is $60\\%$ of the initial value, leaving $40\\%$ as kinetic energy $K$."
+          ],
+          "hints_vi": [
+            "Phản lực từ máng cong luôn vuông góc với phương dịch chuyển nên không sinh công.",
+            "Tại đỉnh C ($h_C = 0.6\\,h_A$), thế năng bằng $60\\%$ ban đầu, phần còn lại $40\\%$ là động năng $K$."
+          ],
+          "explanation": "Because the track is frictionless and the normal force does no work, mechanical energy is conserved ($E_{\\text{total}} = 100\\%$, $U_s = E_{\\text{int}} = 0$). Energy trades back and forth between $U_g$ and $K$: at B all energy is kinetic ($K = 100\\%$), and at C ($h_C = 0.6\\,h_A$) the split is $U_g = 60\\%$, $K = 40\\%$.",
+          "explanation_vi": "Do máng không ma sát và phản lực không sinh công, cơ năng được bảo toàn ($E_{\\text{total}} = 100\\%$, $U_s = E_{\\text{int}} = 0$). Năng lượng chuyển đổi qua lại giữa $U_g$ và $K$: tại đáy B toàn bộ là động năng ($K = 100\\%$), lên đến C ($h_C = 0.6\\,h_A$) thì $U_g = 60\\%$ và $K = 40\\%$.",
+          "energyDiagram": {
+            "system": "Block + Earth (Isolated, Frictionless Track)",
+            "system_vi": "Vật + Trái Đất (Hệ cô lập, máng không ma sát)",
+            "stages": [
+              {
+                "label": "Stage 1: Peak A (v = 0, y = h_A)",
+                "label_vi": "Giai đoạn 1: Đỉnh A (v = 0, y = h_A)",
+                "bars": {
+                  "K": 0,
+                  "Ug": 100,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "Released from rest at highest point A: pure gravitational potential energy.",
+                "note_vi": "Thả từ trạng thái nghỉ tại đỉnh cao nhất A: hoàn toàn là thế năng hấp dẫn."
+              },
+              {
+                "label": "Stage 2: Trough B (y = 0)",
+                "label_vi": "Giai đoạn 2: Đáy máng B (y = 0)",
+                "bars": {
+                  "K": 100,
+                  "Ug": 0,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "At lowest point B, speed is maximum and all mechanical energy is kinetic.",
+                "note_vi": "Tại điểm thấp nhất B, tốc độ cực đại và toàn bộ cơ năng là động năng."
+              },
+              {
+                "label": "Stage 3: Lower Hill C (y = 0.6 h_A)",
+                "label_vi": "Giai đoạn 3: Đỉnh thấp C (y = 0.6 h_A)",
+                "bars": {
+                  "K": 40,
+                  "Ug": 60,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "60% recovers as Ug while the block still moves with 40% kinetic energy.",
+                "note_vi": "60% chuyển lại thành thế năng Ug, vật vẫn tiếp tục trượt với 40% động năng."
+              }
+            ]
+          }
         }
       ]
     },
@@ -4640,6 +4768,18 @@
             "Units",
             "kWh",
             "Horsepower"
+          ]
+        },
+        {
+          "title": "Energy Bar Chart Rules (5-Bar Energy Diagram)",
+          "title_vi": "Quy tắc vẽ Biểu đồ Cột Năng lượng (Energy Bar Chart)",
+          "latex": "E_{\\text{total}} = K + U_g + U_s + E_{\\text{int}} \\quad \\begin{cases} \\text{Isolated: } E_{\\text{total}} = \\text{const} \\\\ \\text{Non-isolated: } \\Delta E_{\\text{total}} = W_{\\text{ext}} \\end{cases}",
+          "explanation": "Draw 5 vertical bars ($K$, $U_g$, $U_s$, $E_{\\text{int}}$, $E_{\\text{total}}$) for each stage. In an isolated system, $E_{\\text{total}}$ stays constant across all stages while energy transforms internally. In a non-isolated system, $E_{\\text{total}}$ rises or drops by the external work $W_{\\text{ext}}$. Note that $U_g$ can be negative when the object lies below the $y = 0$ reference level.",
+          "explanation_vi": "Vẽ 5 cột năng lượng ($K$, $U_g$, $U_s$, $E_{\\text{int}}$, $E_{\\text{total}}$) cho từng giai đoạn. Với hệ cô lập, cột $E_{\\text{total}}$ giữ nguyên không đổi qua mọi giai đoạn (năng lượng chỉ chuyển hóa nội bộ). Với hệ không cô lập, $E_{\\text{total}}$ tăng hoặc giảm theo ngoại công $W_{\\text{ext}}$. Lưu ý $U_g$ có thể âm (vẽ xuống dưới trục $0$) khi vật ở dưới mốc thế năng $y = 0$.",
+          "tags": [
+            "Energy Diagram",
+            "Bar Chart",
+            "Conservation"
           ]
         }
       ],
@@ -5005,6 +5145,275 @@
           ],
           "explanation": "The elevator climbs $h = \\frac{1}{2}(1.75)(3.00) = 2.625\\text{ m}$. Total mechanical energy supplied is $W = \\frac{1}{2}(650)(1.75)^2 + (650)(9.80)(2.625) = 995.3 + 16{,}721 = 17{,}717\\text{ J}$. Thus $P_{\\text{avg}} = \\frac{17{,}717}{3.00} = 5.91\\times 10^3\\text{ W} = 5.91\\text{ kW}$ ($7.92\\text{ hp}$). At constant cruising speed, the motor power is $P_{\\text{cruise}} = mgv_f = (650)(9.80)(1.75) = 11.1\\text{ kW}$ ($14.9\\text{ hp}$), nearly twice the average acceleration power because the average speed during acceleration is only $v_f/2$.",
           "explanation_vi": "Quãng đường đi lên $h = \\frac{1}{2}(1.75)(3.00) = 2.625\\text{ m}$. Tổng công động cơ thực hiện: $W = \\frac{1}{2}(650)(1.75)^2 + (650)(9.80)(2.625) = 17{,}717\\text{ J} \\Rightarrow P_{\\text{avg}} = \\frac{17{,}717}{3.00} = 5.91\\text{ kW}$ ($7.92\\text{ hp}$). Khi chạy đều ở tốc độ hành trình, công suất là $P_{\\text{cruise}} = mgv_f = 11.1\\text{ kW}$ ($14.9\\text{ hp}$), gần gấp đôi công suất trung bình lúc tăng tốc."
+        },
+        {
+          "id": "phy-ed-3",
+          "source": "Final Exam — Energy Diagram Practice",
+          "type": "essay",
+          "prompt": "Construct the 4-stage Energy Bar Chart for the vertical **Spring-Loaded Popgun** (Lecture 6, p. 24; $y_B = 0$ at the relaxed spring position, neglecting friction): (1) before loading at B, (2) after an external hand pushes the spring down to $y_A < 0$ (non-isolated during loading), (3) passing upward through relaxed point B ($y_B = 0$, isolated), and (4) reaching maximum height C ($y_C$, isolated).",
+          "prompt_vi": "Vẽ biểu đồ cột năng lượng 4 giai đoạn cho khẩu **Súng lò xo thẳng đứng — Spring-Loaded Popgun** (Bài 6, trang 24; mốc $y_B = 0$ tại vị trí lò xo không biến dạng, bỏ qua ma sát): (1) trước khi nạp ở B, (2) sau khi tay đẩy nén lò xo xuống $y_A < 0$ (hệ không cô lập khi nạp), (3) đạn bay qua vị trí cân bằng B ($y_B = 0$, hệ cô lập), và (4) đạt độ cao cực đại C ($y_C$, hệ cô lập).",
+          "answerText": "Stage 1 (Unloaded): all $0$; Stage 2 (Loaded by $W_{\\text{ext}} > 0$): $U_g = -10\\% < 0, U_s = 110\\%, E_{\\text{total}} = 100\\%$; Stage 3 (At B): $K = 100\\%, E_{\\text{total}} = 100\\%$; Stage 4 (At C): $U_g = 100\\%, E_{\\text{total}} = 100\\%$.",
+          "answerText_vi": "GĐ 1 (Chưa nạp): tất cả $= 0$; GĐ 2 (Đã nén bởi ngoại công $W_{\\text{ext}} > 0$): $U_g = -10\\% < 0, U_s = 110\\%, E_{\\text{total}} = 100\\%$; GĐ 3 (Qua B): $K = 100\\%, E_{\\text{total}} = 100\\%$; GĐ 4 (Đỉnh C): $U_g = 100\\%, E_{\\text{total}} = 100\\%$.",
+          "hints": [
+            "During loading (Stage 1 $\\to$ Stage 2), the system is NON-isolated: external work $W_{\\text{ext}}$ raises $E_{\\text{total}}$ from $0$ to $100\\%$.",
+            "At $y_A < 0$ (below the $y_B = 0$ reference), $U_g$ is NEGATIVE, so $U_s$ must exceed $E_{\\text{total}}$ such that $U_s + U_g = E_{\\text{total}}$."
+          ],
+          "hints_vi": [
+            "Trong lúc nạp đạn (GĐ 1 $\\to$ GĐ 2), hệ KHÔNG cô lập: ngoại công $W_{\\text{ext}}$ đẩy $E_{\\text{total}}$ từ $0$ lên $100\\%$.",
+            "Tại $y_A < 0$ (dưới mốc $y_B = 0$), thế năng hấp dẫn $U_g$ mang giá trị ÂM nên $U_s$ lớn hơn $E_{\\text{total}}$ sao cho $U_s + U_g = E_{\\text{total}}$."
+          ],
+          "explanation": "Before loading (Stage 1), all bars are zero. Pushing the spring down to $y_A < 0$ transfers external work into the popgun–projectile–Earth system (non-isolated), raising $E_{\\text{total}}$ to $100\\%$ with $U_g < 0$ (e.g., $-10\\%$) and $U_s = +110\\%$. Once fired, the system is isolated ($E_{\\text{total}} = 100\\%$ constant): at B ($y_B = 0$), all energy is kinetic ($K = 100\\%$); at maximum height C, all energy is gravitational potential ($U_g = 100\\%$).",
+          "explanation_vi": "Trước khi nạp (GĐ 1), mọi cột đều bằng $0$. Khi tay nén lò xo xuống $y_A < 0$, ngoại công truyền vào hệ (không cô lập) làm $E_{\\text{total}}$ tăng lên $100\\%$, trong đó $U_g < 0$ (ví dụ $-10\\%$) và $U_s = +110\\%$. Sau khi bắn, hệ trở thành cô lập ($E_{\\text{total}} = 100\\%$ không đổi): khi qua B ($y_B = 0$) toàn bộ là động năng $K = 100\\%$; tại đỉnh C toàn bộ là thế năng hấp dẫn $U_g = 100\\%$.",
+          "energyDiagram": {
+            "system": "Popgun + Projectile + Earth (Non-isolated during loading → Isolated after firing)",
+            "system_vi": "Súng lò xo + Đạn + Trái Đất (Không cô lập lúc nạp → Cô lập sau khi bắn)",
+            "stages": [
+              {
+                "label": "Stage 1: Before loading (at B)",
+                "label_vi": "Giai đoạn 1: Trước khi nén (tại B)",
+                "bars": {
+                  "K": 0,
+                  "Ug": 0,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 0
+                },
+                "note": "Unloaded at y = 0 with relaxed spring: zero energy in the system.",
+                "note_vi": "Chưa nạp đạn tại mốc y = 0, lò xo không biến dạng: tổng năng lượng bằng 0."
+              },
+              {
+                "label": "Stage 2: Loaded & compressed (y_A < 0)",
+                "label_vi": "Giai đoạn 2: Đã nén xuống y_A < 0 (W_ext > 0)",
+                "bars": {
+                  "K": 0,
+                  "Ug": -10,
+                  "Us": 110,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "Non-isolated loading adds W_ext: Ug < 0 below B, Us > Total, and Us + Ug = 100%.",
+                "note_vi": "Ngoại công nạp năng lượng vào hệ: Ug < 0 (dưới mốc B), Us = 110%, tổng = 100%."
+              },
+              {
+                "label": "Stage 3: Passing relaxed point B (y_B = 0)",
+                "label_vi": "Giai đoạn 3: Đi qua vị trí cân bằng B (y_B = 0)",
+                "bars": {
+                  "K": 100,
+                  "Ug": 0,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "Isolated system: all stored energy has become kinetic energy K.",
+                "note_vi": "Hệ cô lập: toàn bộ năng lượng chuyển thành động năng K."
+              },
+              {
+                "label": "Stage 4: Maximum height C (v = 0)",
+                "label_vi": "Giai đoạn 4: Đạt độ cao cực đại C (v = 0)",
+                "bars": {
+                  "K": 0,
+                  "Ug": 100,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "Isolated system: all energy is now gravitational potential energy Ug.",
+                "note_vi": "Hệ cô lập: toàn bộ năng lượng chuyển thành thế năng hấp dẫn Ug."
+              }
+            ]
+          }
+        },
+        {
+          "id": "phy-ed-4",
+          "source": "Final Exam — Energy Diagram Practice",
+          "type": "essay",
+          "prompt": "Consider the **Connected Blocks with Spring & Friction** system (Lecture 6, p. 47–50, Fig. 8.12–8.13): block $m_1$ sits on a rough horizontal table attached to an unstretched spring and connected over a frictionless pulley to hanging block $m_2$. Draw the Energy Bar Chart for the isolated system (two blocks + spring + surface + Earth) across 3 stages: (1) just after release from rest, (2) halfway down while moving, and (3) momentarily at rest at the lowest point ($y = 0$).",
+          "prompt_vi": "Xét hệ **Hai vật nối qua ròng rọc có lò xo & ma sát** (Bài 6, trang 47–50, Hình 8.12–8.13): vật $m_1$ nằm trên bàn ngang nhám nối với lò xo chưa giãn và nối qua ròng rọc nhẹ với vật treo $m_2$. Vẽ biểu đồ cột năng lượng cho hệ cô lập (2 vật + lò xo + mặt bàn + Trái Đất) qua 3 giai đoạn: (1) lúc vừa thả tay, (2) đang chuyển động đi xuống giữa chừng, và (3) dừng tạm thời ở vị trí thấp nhất ($y = 0$).",
+          "answerText": "Isolated system ($E_{\\text{total}} = 100\\%$ constant): Stage 1 $(U_g = 100)$; Stage 2 $(K = 15, U_g = 50, U_s = 20, E_{\\text{int}} = 15)$ — all 4 bars non-zero; Stage 3 $(K = 0, U_g = 0, U_s = 70, E_{\\text{int}} = 30)$.",
+          "answerText_vi": "Hệ cô lập ($E_{\\text{total}} = 100\\%$ không đổi): GĐ 1 $(U_g = 100)$; GĐ 2 $(K = 15, U_g = 50, U_s = 20, E_{\\text{int}} = 15)$ — cả 4 dạng năng lượng đều khác 0; GĐ 3 $(K = 0, U_g = 0, U_s = 70, E_{\\text{int}} = 30)$.",
+          "hints": [
+            "Because the rough table surface is included in the system, the system is isolated: $K + U_g + U_s + E_{\\text{int}} = E_{\\text{total}} = 100\\%$.",
+            "In Stage 2, all four energy bars ($K, U_g, U_s, E_{\\text{int}}$) are positive; in Stage 3, $K = 0$ and $U_g = 0$, while both $U_s$ and $E_{\\text{int}}$ reach their maximum values."
+          ],
+          "hints_vi": [
+            "Vì mặt bàn nhám nằm trong hệ nên hệ cô lập: $K + U_g + U_s + E_{\\text{int}} = E_{\\text{total}} = 100\\%$.",
+            "Ở GĐ 2, cả 4 cột năng lượng đều dương; ở GĐ 3, $K = 0$ và $U_g = 0$, còn $U_s$ và $E_{\\text{int}}$ đều tăng đạt cực đại."
+          ],
+          "explanation": "In Stage 1 (just released), nothing is moving, the spring is unstretched, and no sliding has occurred, so $U_g = 100\\%$. In Stage 2 (midpoint, $U_g = 50\\%$), the system simultaneously holds all four energy forms ($K > 0$, $U_g = 50\\%$, $U_s > 0$, $E_{\\text{int}} > 0$). In Stage 3 (lowest point, momentarily at rest), $U_g = 0$ and $K = 0$: the original gravitational energy has split entirely into elastic potential energy $U_s$ and internal thermal energy $E_{\\text{int}} = f_k h$.",
+          "explanation_vi": "GĐ 1 (vừa thả): hệ chưa chuyển động, lò xo chưa giãn, chưa có nhiệt ma sát nên $U_g = 100\\%$. GĐ 2 (giữa chừng, $U_g = 50\\%$): hệ đồng thời có đủ cả 4 dạng năng lượng ($K, U_g, U_s, E_{\\text{int}}$). GĐ 3 (dừng tạm thời tại đáy $y = 0$): $K = 0, U_g = 0$, toàn bộ thế năng ban đầu đã chuyển thành thế năng đàn hồi $U_s$ và nội năng ma sát $E_{\\text{int}} = f_k h$.",
+          "energyDiagram": {
+            "system": "Two Blocks + Spring + Rough Surface + Earth (Isolated)",
+            "system_vi": "Hai vật + Lò xo + Mặt bàn nhám + Trái Đất (Hệ cô lập)",
+            "stages": [
+              {
+                "label": "Stage 1: Just released from rest",
+                "label_vi": "Giai đoạn 1: Lúc vừa thả tay (v = 0)",
+                "bars": {
+                  "K": 0,
+                  "Ug": 100,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "Only gravitational potential energy exists (Fig. 8.13a).",
+                "note_vi": "Hệ chỉ có thế năng hấp dẫn Ug = 100% (Hình 8.13a)."
+              },
+              {
+                "label": "Stage 2: Halfway down (moving)",
+                "label_vi": "Giai đoạn 2: Đang đi xuống (Ug = 50%)",
+                "bars": {
+                  "K": 15,
+                  "Ug": 50,
+                  "Us": 20,
+                  "Eint": 15,
+                  "Total": 100
+                },
+                "note": "All four energy forms are present simultaneously (Fig. 8.13b).",
+                "note_vi": "Đồng thời xuất hiện đủ 4 dạng năng lượng: K, Ug, Us, Eint (Hình 8.13b)."
+              },
+              {
+                "label": "Stage 3: Momentarily at rest (y = 0)",
+                "label_vi": "Giai đoạn 3: Dừng tạm thời ở đáy (y = 0)",
+                "bars": {
+                  "K": 0,
+                  "Ug": 0,
+                  "Us": 70,
+                  "Eint": 30,
+                  "Total": 100
+                },
+                "note": "K = 0 and Ug = 0; energy is stored in stretched spring Us and thermal Eint (Fig. 8.13c).",
+                "note_vi": "K = 0 và Ug = 0; năng lượng nằm ở lò xo giãn cực đại Us và nội năng Eint (Hình 8.13c)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "phy-ed-5",
+          "source": "Final Exam — Energy Diagram Practice",
+          "type": "essay",
+          "prompt": "A crate starts from rest at the top of a rough inclined ramp, slides to the bottom with kinetic friction, and then glides across a rough horizontal floor until it comes to a complete stop (cf. Lecture 6, Example 8.7). Draw the Energy Bar Chart for the isolated crate–surface–Earth system across 3 stages: (1) top of ramp ($v = 0$), (2) bottom of ramp (sliding), and (3) stopped on the horizontal floor.",
+          "prompt_vi": "Một thùng hàng trượt không vận tốc đầu từ đỉnh dốc nhám xuống chân dốc có ma sát trượt, rồi tiếp tục trượt trên sàn ngang nhám cho đến khi dừng hẳn (xem Bài 6, Ví dụ 8.7). Vẽ biểu đồ cột năng lượng cho hệ cô lập Thùng–Mặt dốc/sàn–Trái Đất qua 3 giai đoạn: (1) đỉnh dốc ($v = 0$), (2) chân dốc đang trượt, và (3) dừng hẳn trên sàn ngang.",
+          "answerText": "Isolated system with friction ($E_{\\text{total}} = 100\\%$, $U_s = 0$): Stage 1 $(U_g = 100)$; Stage 2 $(K = 65, U_g = 0, E_{\\text{int}} = 35)$; Stage 3 $(K = 0, U_g = 0, E_{\\text{int}} = 100)$.",
+          "answerText_vi": "Hệ cô lập có ma sát ($E_{\\text{total}} = 100\\%$, $U_s = 0$): GĐ 1 $(U_g = 100)$; GĐ 2 $(K = 65, U_g = 0, E_{\\text{int}} = 35)$; GĐ 3 $(K = 0, U_g = 0, E_{\\text{int}} = 100)$.",
+          "hints": [
+            "Include the ramp and floor in the system so it is isolated ($E_{\\text{total}} = 100\\%$ constant).",
+            "At the bottom of the ramp, $U_g = 0$ and the initial energy is split between $K$ and thermal $E_{\\text{int}}$; once stopped on the floor, $100\\%$ has become $E_{\\text{int}}$."
+          ],
+          "hints_vi": [
+            "Gộp cả mặt dốc và sàn vào hệ để hệ cô lập ($E_{\\text{total}} = 100\\%$ không đổi).",
+            "Tại chân dốc, $U_g = 0$, năng lượng chia thành $K$ và nhiệt ma sát $E_{\\text{int}}$; khi dừng hẳn trên sàn, $100\\%$ đã chuyển thành $E_{\\text{int}}$."
+          ],
+          "explanation": "In Example 8.7 ($mgh = 14.7\\text{ J}$, $f_k d_{\\text{ramp}} = 5.0\\text{ J} \\approx 35\\%$), the crate reaches the bottom with $U_g = 0$, $K \\approx 65\\%$, and $E_{\\text{int}} \\approx 35\\%$. Sliding to a halt on the horizontal floor converts all remaining kinetic energy into internal thermal energy, leaving $E_{\\text{int}} = 100\\%$ while $E_{\\text{total}}$ stays unchanged.",
+          "explanation_vi": "Theo Ví dụ 8.7 ($mgh = 14.7\\text{ J}$, $f_k d_{\\text{dốc}} = 5.0\\text{ J} \\approx 35\\%$), tại chân dốc $U_g = 0$, động năng còn khoảng $65\\%$ và nội năng ma sát chiếm $35\\%$. Khi trượt đến lúc dừng hẳn trên sàn ngang, toàn bộ động năng chuyển nốt thành nội năng ($E_{\\text{int}} = 100\\%$), trong khi $E_{\\text{total}}$ vẫn giữ nguyên $100\\%$.",
+          "energyDiagram": {
+            "system": "Crate + Ramp & Floor + Earth (Isolated, with Friction)",
+            "system_vi": "Thùng hàng + Dốc & Sàn + Trái Đất (Hệ cô lập, có ma sát)",
+            "stages": [
+              {
+                "label": "Stage 1: Top of ramp (v = 0)",
+                "label_vi": "Giai đoạn 1: Đỉnh dốc (v = 0)",
+                "bars": {
+                  "K": 0,
+                  "Ug": 100,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "Crate at rest at top: 100% gravitational potential energy.",
+                "note_vi": "Thùng đứng yên ở đỉnh dốc: 100% là thế năng hấp dẫn."
+              },
+              {
+                "label": "Stage 2: Bottom of ramp (sliding)",
+                "label_vi": "Giai đoạn 2: Chân dốc (đang trượt)",
+                "bars": {
+                  "K": 65,
+                  "Ug": 0,
+                  "Us": 0,
+                  "Eint": 35,
+                  "Total": 100
+                },
+                "note": "Ug = 0; ~35% converted to thermal Eint by ramp friction, ~65% is kinetic energy K.",
+                "note_vi": "Ug = 0; khoảng 35% hóa nhiệt Eint do ma sát trên dốc, còn lại ~65% là động năng K."
+              },
+              {
+                "label": "Stage 3: Stopped on horizontal floor",
+                "label_vi": "Giai đoạn 3: Dừng hẳn trên sàn ngang",
+                "bars": {
+                  "K": 0,
+                  "Ug": 0,
+                  "Us": 0,
+                  "Eint": 100,
+                  "Total": 100
+                },
+                "note": "All mechanical energy has dissipated into internal thermal energy Eint = 100%.",
+                "note_vi": "Toàn bộ cơ năng đã chuyển hóa thành nội năng nhiệt Eint = 100%."
+              }
+            ]
+          }
+        },
+        {
+          "id": "phy-ed-6",
+          "source": "Final Exam — Energy Diagram Practice",
+          "type": "essay",
+          "prompt": "A block slides horizontally along a rough surface and collides with an uncompressed spring (cf. Lecture 6, Example 8.8). Draw the Energy Bar Chart for the isolated block–spring–surface system across 3 stages: (1) just as the block contacts the spring with initial speed $v_A$, (2) halfway to maximum compression while still moving, and (3) momentarily at rest at maximum compression $x_C$.",
+          "prompt_vi": "Một khối vật trượt ngang trên mặt sàn nhám và va chạm vào một lò xo chưa biến dạng (xem Bài 6, Ví dụ 8.8). Vẽ biểu đồ cột năng lượng cho hệ cô lập Vật–Lò xo–Mặt sàn qua 3 giai đoạn: (1) ngay lúc bắt đầu chạm lò xo với tốc độ $v_A$, (2) đang nén lò xo được một nửa, và (3) dừng tạm thời tại độ nén cực đại $x_C$.",
+          "answerText": "Isolated horizontal system ($U_g = 0$, $E_{\\text{total}} = 100\\%$): Stage 1 $(K = 100)$; Stage 2 $(K = 45, U_s = 30, E_{\\text{int}} = 25)$; Stage 3 $(K = 0, U_s = 50, E_{\\text{int}} = 50)$.",
+          "answerText_vi": "Hệ cô lập nằm ngang ($U_g = 0$, $E_{\\text{total}} = 100\\%$): GĐ 1 $(K = 100)$; GĐ 2 $(K = 45, U_s = 30, E_{\\text{int}} = 25)$; GĐ 3 $(K = 0, U_s = 50, E_{\\text{int}} = 50)$.",
+          "hints": [
+            "Because the motion is purely horizontal, $U_g = 0$ throughout all three stages.",
+            "As the spring compresses, $K$ decreases while both elastic energy $U_s = \\frac{1}{2}kx^2$ and thermal energy $E_{\\text{int}} = f_k x$ increase until $K = 0$ at $x_C$."
+          ],
+          "hints_vi": [
+            "Chuyển động hoàn toàn nằm ngang nên $U_g = 0$ ở cả 3 giai đoạn.",
+            "Khi lò xo bị nén, $K$ giảm dần trong khi cả $U_s = \\frac{1}{2}kx^2$ và $E_{\\text{int}} = f_k x$ cùng tăng cho đến khi $K = 0$ tại $x_C$."
+          ],
+          "explanation": "On a horizontal rough surface ($U_g = 0$), the block starts with $K = 100\\%$ at contact. As it compresses the spring, $K$ drops while $U_s$ grows quadratically ($\\propto x^2$) and $E_{\\text{int}}$ grows linearly ($\\propto x$). At maximum compression ($v = 0$), all initial kinetic energy has been partitioned between stored spring energy $U_s$ and friction heat $E_{\\text{int}}$ ($U_s + E_{\\text{int}} = 100\\%$).",
+          "explanation_vi": "Trên sàn ngang nhám ($U_g = 0$), lúc mới chạm lò xo toàn bộ năng lượng là động năng $K = 100\\%$. Khi lò xo bị nén dần, $K$ giảm còn $U_s$ (tỉ lệ $x^2$) và $E_{\\text{int}}$ (tỉ lệ $x$) cùng tăng. Tại độ nén cực đại ($v = 0$), toàn bộ động năng ban đầu đã chuyển thành thế năng đàn hồi $U_s$ và nhiệt ma sát $E_{\\text{int}}$ sao cho $U_s + E_{\\text{int}} = 100\\%$.",
+          "energyDiagram": {
+            "system": "Block + Spring + Rough Surface (Isolated, Horizontal)",
+            "system_vi": "Vật + Lò xo + Mặt sàn nhám (Hệ cô lập, nằm ngang)",
+            "stages": [
+              {
+                "label": "Stage 1: Contact with spring (v = v_A)",
+                "label_vi": "Giai đoạn 1: Bắt đầu chạm lò xo (v = v_A)",
+                "bars": {
+                  "K": 100,
+                  "Ug": 0,
+                  "Us": 0,
+                  "Eint": 0,
+                  "Total": 100
+                },
+                "note": "Horizontal motion (Ug = 0): 100% kinetic energy at instant of contact.",
+                "note_vi": "Chuyển động ngang (Ug = 0): 100% là động năng ngay lúc chạm lò xo."
+              },
+              {
+                "label": "Stage 2: Halfway compressed (moving)",
+                "label_vi": "Giai đoạn 2: Đang nén một nửa (đang chạy)",
+                "bars": {
+                  "K": 45,
+                  "Ug": 0,
+                  "Us": 30,
+                  "Eint": 25,
+                  "Total": 100
+                },
+                "note": "Kinetic energy is being converted into both spring energy Us and friction heat Eint.",
+                "note_vi": "Động năng đang chuyển hóa đồng thời sang thế năng lò xo Us và nhiệt ma sát Eint."
+              },
+              {
+                "label": "Stage 3: Maximum compression x_C (v = 0)",
+                "label_vi": "Giai đoạn 3: Nén cực đại x_C (v = 0)",
+                "bars": {
+                  "K": 0,
+                  "Ug": 0,
+                  "Us": 50,
+                  "Eint": 50,
+                  "Total": 100
+                },
+                "note": "Block momentarily stops (K = 0); energy splits between compressed spring Us and Eint.",
+                "note_vi": "Vật dừng tạm thời (K = 0); năng lượng chia giữa lò xo nén cực đại Us và nhiệt Eint."
+              }
+            ]
+          }
         }
       ]
     },
