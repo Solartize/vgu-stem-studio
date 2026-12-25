@@ -553,6 +553,12 @@ class StemStudioApp {
   }
 
   selectChapter(chapterId) {
+    if (
+      this.state.chapterId !== chapterId &&
+      this.dataManager.isMockExamChapter(this.state.chapterId)
+    ) {
+      this.mockExam.stopTimer();
+    }
     this.state.chapterId = chapterId;
     this.eenState.flashcardIndex = 0;
     this.eenState.flashcardFlipped = false;

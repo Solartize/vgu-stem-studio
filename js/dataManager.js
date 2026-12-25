@@ -718,11 +718,12 @@ export class DataManager {
   constructor() {
     this.defaults = {};
     this.curriculum = {};
-    this.customCurriculumAdditions = this.loadCustomAdditions();
+    this.customCurriculumAdditions = {};
     this._needsLocalProgressCleanup = false;
     this.progress = this.loadProgress();
     this.cloudConfig = this.loadCloudConfig();
     this._autoPushTimer = null;
+    this._syncLock = null;
     this._lastSyncSuccessAt = 0;
     this._onCloudSyncUpdate = null;
   }
@@ -764,10 +765,6 @@ export class DataManager {
 
     // Static curriculum ALWAYS starts fresh from repo data/*.json
     this.curriculum = structuredClone(this.defaults);
-
-    // Overlay any user-imported chapters/questions stored in customCurriculumAdditions
-    this.customCurriculumAdditions = this.loadCustomAdditions();
-    this.applyCustomAdditions();
 
     // Ensure all stored wrongAnswers, savedQuestions, and skippedQuestions have accurate subjectId & chapterId now that curriculum is loaded
     const beforeWrong = JSON.stringify(this.progress.wrongAnswers);
@@ -2136,6 +2133,12 @@ export class DataManager {
         this.progress.quizStats.correctQuestions.filter((id) => !qIdSet.has(id));
     }
 
+    if (Array.isArray(this.progress.completedChapters)) {
+      this.progress.completedChapters = this.progress.completedChapters.filter(
+        (id) => id !== chapter.id
+      );
+    }
+
     this.saveProgress();
     return qIdSet.size;
   }
@@ -2152,7 +2155,19 @@ export class DataManager {
 
   normalizeBackendUrl(rawUrl) {
     if (typeof rawUrl !== 'string') return '';
-    return rawUrl.trim().replace(/\/+$/, '');
+    const trimmed = rawUrl.trim().replace(/\/+$/, '');
+    if (!trimmed) return '';
+    try {
+      const parsed = new URL(trimmed);
+      const isHttps = parsed.protocol === 'https:';
+      const isLocalHttp =
+        parsed.protocol === 'http:' &&
+        (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1');
+      if (!isHttps && !isLocalHttp) return '';
+      return trimmed;
+    } catch {
+      return '';
+    }
   }
 
   loadCloudConfig() {
@@ -2333,16 +2348,16 @@ export class DataManager {
       }
     }
 
+    const correctSet = new Set(correctQuestions);
     const wrongAnswers = this.normalizeWrongList([
       ...(cleanLocal.wrongAnswers || []),
       ...(cleanRemote.wrongAnswers || []),
-    ]);
+    ]).filter((item) => !correctSet.has(item.questionId));
     const savedQuestions = this.normalizeSavedList([
       ...(cleanLocal.savedQuestions || []),
       ...(cleanRemote.savedQuestions || []),
     ]);
 
-    const correctSet = new Set(correctQuestions);
     const skippedQuestions = this.normalizeSkippedList([
       ...(cleanLocal.skippedQuestions || []),
       ...(cleanRemote.skippedQuestions || []),
@@ -2423,11 +2438,27 @@ export class DataManager {
     return new Error(`Cloud Sync Error (HTTP ${status})`);
   }
 
+  async _runWithSyncLock(task) {
+    const prev = this._syncLock || Promise.resolve();
+    let release;
+    const next = new Promise((resolve) => {
+      release = resolve;
+    });
+    this._syncLock = prev.then(() => next, () => next);
+    await prev.catch(() => {});
+    try {
+      return await task();
+    } finally {
+      release();
+    }
+  }
+
   /**
    * Push STRICTLY the 7 whitelisted progress keys to Google Cloud Run (studio-backend).
    * POST <backendUrl>/api/sync/stem
    */
   async pushToCloud() {
+    return this._runWithSyncLock(async () => {
     const baseUrl = this.normalizeBackendUrl(this.cloudConfig.backendUrl);
     const pin = this.cloudConfig.pin.trim();
     if (!baseUrl) throw new Error(t('cloudErrNoUrl'));
@@ -2476,6 +2507,7 @@ export class DataManager {
     this._onCloudSyncUpdate?.();
 
     return { lastSynced: syncedTime };
+    });
   }
 
   /**
@@ -2484,6 +2516,7 @@ export class DataManager {
    * Static curriculum from ./data/*.json is NEVER overwritten.
    */
   async pullFromCloud({ merge = true } = {}) {
+    return this._runWithSyncLock(async () => {
     const baseUrl = this.normalizeBackendUrl(this.cloudConfig.backendUrl);
     const pin = this.cloudConfig.pin.trim();
     if (!baseUrl) throw new Error(t('cloudErrNoUrl'));
@@ -2569,5 +2602,6 @@ export class DataManager {
     this._onCloudSyncUpdate?.();
 
     return { lastSynced: syncedTime, hasChanges };
+    });
   }
 }

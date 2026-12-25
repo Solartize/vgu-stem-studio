@@ -189,6 +189,7 @@ export class RandomPracticeEngine {
       classicView: this.classicView,
       unsolvedOnly: this.unsolvedOnly,
       allSolvedEmpty: this.allSolvedEmpty,
+      energyDrafts: structuredClone(this.energyDrafts),
     });
   }
 
@@ -246,6 +247,7 @@ export class RandomPracticeEngine {
     if (cached.classicView) this.classicView = cached.classicView;
     if (typeof cached.unsolvedOnly === 'boolean') this.unsolvedOnly = cached.unsolvedOnly;
     this.allSolvedEmpty = Boolean(cached.allSolvedEmpty);
+    this.energyDrafts = cached.energyDrafts ? structuredClone(cached.energyDrafts) : {};
     return true;
   }
 
@@ -1599,6 +1601,18 @@ export class RandomPracticeEngine {
     if (this.onProgressChanged) this.onProgressChanged();
     if (this.onToast) this.onToast(t('toastQuestionSkipped'));
 
+    if (
+      this.mode === 'practice' &&
+      this.practiceStyle === 'classic' &&
+      this.currentIndex + 1 >= this.queue.length
+    ) {
+      this.classicView = 'list';
+      this.resetQuestionState();
+      this.saveCurrentSession();
+      this.render();
+      return;
+    }
+
     this.currentIndex += 1;
     this.resetQuestionState();
     this.resetQuestionTimer();
@@ -2420,6 +2434,12 @@ export class MockExamEngine {
 
           <div class="quiz-prompt">${promptText}</div>
 
+          ${
+            q.image
+              ? `<div class="quiz-figure-wrap"><img class="quiz-figure-img" src="${this.escapeHtml(q.image)}" alt="${this.escapeHtml(q.source || 'Exercise figure')}" loading="lazy" /></div>`
+              : ''
+          }
+
           ${answerHtml}
 
           <div class="quiz-actions-row">
@@ -2602,6 +2622,11 @@ export class MockExamEngine {
                   </button>
                 </div>
                 <div class="quiz-prompt">${promptText}</div>
+                ${
+                  q.image
+                    ? `<div class="quiz-figure-wrap"><img class="quiz-figure-img" src="${this.escapeHtml(q.image)}" alt="${this.escapeHtml(q.source || 'Exercise figure')}" loading="lazy" /></div>`
+                    : ''
+                }
                 <div class="review-answers">
                   <div><strong>${t('mockYourAnswer')}</strong> <span class="${isRight ? 'text-success' : 'text-danger'}">${yourAnsText}</span></div>
                   ${!isRight ? `<div><strong>${t('mockCorrectAnswer')}</strong> <span class="text-success">${correctAnsText}</span></div>` : ''}
