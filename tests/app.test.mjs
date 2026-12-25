@@ -446,3 +446,239 @@ describe('Item 9: Core regression tests', () => {
     assert.deepEqual([...out].sort((a, b) => a - b), [1, 2, 3, 4, 5]);
   });
 });
+
+describe('Phase B: Keyboard shortcuts & Formula Quick-Ref Drawer helpers', () => {
+  test('isEditableTarget detects form controls and contenteditable elements', () => {
+    assert.equal(dmModule.isEditableTarget({ tagName: 'INPUT' }), true);
+    assert.equal(dmModule.isEditableTarget({ tagName: 'textarea' }), true);
+    assert.equal(dmModule.isEditableTarget({ tagName: 'SELECT' }), true);
+    assert.equal(dmModule.isEditableTarget({ tagName: 'DIV', isContentEditable: true }), true);
+    assert.equal(dmModule.isEditableTarget({ tagName: 'BUTTON' }), false);
+    assert.equal(dmModule.isEditableTarget(null), false);
+  });
+
+  test('filterQuickRefItems searches STEM formulas and EEN vocabulary across fields', () => {
+    const formulas = [
+      {
+        title: 'Work-Energy Theorem',
+        title_vi: 'Định lý Công - Động năng',
+        latex: 'W_{net} = \\Delta K',
+        explanation: 'Net work equals change in kinetic energy',
+        tags: ['mechanics', 'energy'],
+      },
+      {
+        title: 'Eigenvalue Equation',
+        latex: 'A\\mathbf{v} = \\lambda\\mathbf{v}',
+        explanation: 'Characteristic equation',
+        tags: ['linalg'],
+      },
+    ];
+    assert.equal(dmModule.filterQuickRefItems(formulas, '').length, 2);
+    assert.equal(dmModule.filterQuickRefItems(formulas, 'động năng', 'vi').length, 1);
+    assert.equal(dmModule.filterQuickRefItems(formulas, '\\lambda').length, 1);
+    assert.equal(dmModule.filterQuickRefItems(formulas, 'mechanics').length, 1);
+
+    const vocab = [
+      {
+        term: 'provided that',
+        pos: 'conjunction',
+        definition: 'on the condition that',
+        conditionKeywords: ['if', 'only if'],
+      },
+    ];
+    assert.equal(dmModule.filterQuickRefItems(vocab, 'only if').length, 1);
+    assert.equal(dmModule.filterQuickRefItems(vocab, 'nonexistent').length, 0);
+  });
+
+  test('MockExamEngine shortcut helpers select option, flag, navigate, and invoke onExamStarted', () => {
+    const dm = new DataManager();
+    dm.curriculum = makeFixtureCurriculum();
+    let examStartedCalled = false;
+    const engine = new quizModule.MockExamEngine({
+      rootEl: null,
+      dataManager: dm,
+      onExamStarted: () => {
+        examStartedCalled = true;
+      },
+    });
+    engine.renderActiveExam = () => {};
+    engine.questions = [
+      { subjectId: 'physics', chapterId: 'phy-lec-1', question: { id: 'q1', type: 'mcq', options: ['A', 'B', 'C'], answer: 1 } },
+      { subjectId: 'physics', chapterId: 'phy-lec-1', question: { id: 'q2', type: 'mcq', options: ['X', 'Y'], answer: 0 } },
+    ];
+    engine.phase = 'active';
+    engine.currentIndex = 0;
+
+    assert.equal(engine.isExamActive(), true);
+    assert.equal(engine.selectMcqOption(2), true);
+    assert.equal(engine.answers[0], 2);
+    assert.equal(engine.selectMcqOption(5), false);
+    assert.equal(engine.toggleFlagCurrent(), true);
+    assert.equal(engine.flagged.has(0), true);
+    assert.equal(engine.navigateExam(1), true);
+    assert.equal(engine.currentIndex, 1);
+    assert.equal(engine.navigateExam(1), false);
+    assert.equal(examStartedCalled, false);
+  });
+
+  test('RandomPracticeEngine.isQuestionActive respects classic list view vs active question', () => {
+    const dm = new DataManager();
+    dm.curriculum = makeFixtureCurriculum();
+    const engine = new quizModule.RandomPracticeEngine({
+      controlsEl: null,
+      eenBarEl: null,
+      stageEl: null,
+      progressMetaEl: null,
+      dataManager: dm,
+    });
+    engine.queue = [{ subjectId: 'physics', chapterId: 'phy-lec-1', question: { id: 'q1', type: 'mcq', options: ['A', 'B'], answer: 0 } }];
+    engine.currentIndex = 0;
+    engine.mode = 'practice';
+    engine.practiceStyle = 'classic';
+    engine.classicView = 'list';
+    assert.equal(engine.isQuestionActive(), false);
+
+    engine.classicView = 'question';
+    assert.equal(engine.isQuestionActive(), true);
+  });
+});
+
+describe('Phase A: Mock Exam History, Chapter Weakness Radar, Auto-Save & Surgical DOM', () => {
+  test('recordMockExamAttempt stores history and mergeProgress deduplicates by id', () => {
+    const dm = new DataManager();
+    dm.curriculum = makeFixtureCurriculum();
+
+    const a1 = dm.recordMockExamAttempt({
+      subjectId: 'physics',
+      score10: 7.5,
+      score100: 75,
+      correct: 15,
+      total: 20,
+      elapsedSeconds: 1800,
+    });
+    assert.ok(a1 && a1.id);
+    assert.equal(dm.isMockExamCompleted('physics'), true);
+    assert.equal(dm.getMockExamHistory('physics').length, 1);
+
+    const remote = {
+      completedChapters: [],
+      wrongAnswers: [],
+      savedQuestions: [],
+      skippedQuestions: [],
+      masteredFormulas: [],
+      flashcardProgress: {},
+      quizStats: {
+        correctQuestions: [],
+        completedProcessTasks: [],
+        completedMockExams: ['physics'],
+        mockExamHistory: [
+          a1,
+          {
+            id: 'mock-remote-2',
+            subjectId: 'physics',
+            score10: 8.5,
+            score100: 85,
+            correct: 17,
+            total: 20,
+            elapsedSeconds: 1500,
+            takenAt: '2026-12-26T00:00:00.000Z',
+          },
+        ],
+      },
+    };
+    const { merged, hasChanges } = dm.mergeProgress(dm.progress, remote);
+    assert.equal(hasChanges, true);
+    assert.equal(merged.quizStats.mockExamHistory.length, 2);
+    assert.equal(merged.quizStats.mockExamHistory[0].id, 'mock-remote-2');
+  });
+
+  test('getChapterWeaknessStats ranks chapters with most wrong answers first', () => {
+    const dm = new DataManager();
+    dm.curriculum = {
+      physics: {
+        id: 'physics',
+        code: 'ECE-PHY101',
+        name: 'Physics 1',
+        chapters: [
+          {
+            id: 'phy-lec-1',
+            title: 'Lecture 1',
+            questions: [
+              { id: 'phy-1-q1', type: 'mcq', options: ['a', 'b'], answer: 0 },
+              { id: 'phy-1-q2', type: 'mcq', options: ['a', 'b'], answer: 0 },
+            ],
+          },
+          {
+            id: 'phy-lec-2',
+            title: 'Lecture 2',
+            questions: [
+              { id: 'phy-2-q1', type: 'mcq', options: ['a', 'b'], answer: 0 },
+              { id: 'phy-2-q2', type: 'mcq', options: ['a', 'b'], answer: 0 },
+            ],
+          },
+        ],
+        mockExamPool: [],
+      },
+    };
+    dm.progress.quizStats.correctQuestions = ['phy-1-q1', 'phy-1-q2'];
+    dm.progress.wrongAnswers = [
+      { questionId: 'phy-2-q1', subjectId: 'physics', chapterId: 'phy-lec-2' },
+      { questionId: 'phy-2-q2', subjectId: 'physics', chapterId: 'phy-lec-2' },
+    ];
+
+    const stats = dm.getChapterWeaknessStats('physics');
+    assert.equal(stats[0].chapterId, 'phy-lec-2');
+    assert.equal(stats[0].wrong, 2);
+    assert.equal(stats[1].chapterId, 'phy-lec-1');
+    assert.equal(stats[1].wrong, 0);
+  });
+
+  test('MockExamEngine auto-saves draft to sessionStorage, resumes cleanly, and uses surgical DOM updates', () => {
+    const dm = new DataManager();
+    dm.curriculum = makeFixtureCurriculum();
+    let fullRenders = 0;
+    const engine = new quizModule.MockExamEngine({
+      rootEl: null,
+      dataManager: dm,
+    });
+    engine.renderActiveExam = () => {
+      fullRenders += 1;
+    };
+    engine.questions = [
+      { subjectId: 'physics', chapterId: 'phy-lec-1', question: { id: 'q1', type: 'mcq', options: ['A', 'B', 'C'], answer: 1 } },
+      { subjectId: 'physics', chapterId: 'phy-lec-1', question: { id: 'q2', type: 'mcq', options: ['X', 'Y'], answer: 0 } },
+    ];
+    engine.subjectId = 'physics';
+    engine.phase = 'active';
+    engine.currentIndex = 0;
+    engine.secondsLeft = 3210;
+
+    // Selecting option & toggling flag should NOT trigger full renderActiveExam
+    assert.equal(engine.selectMcqOption(1), true);
+    assert.equal(engine.toggleFlagCurrent(), true);
+    assert.equal(fullRenders, 0);
+
+    // Draft should be persisted in sessionStorage
+    const draft = engine.loadExamDraft('physics');
+    assert.ok(draft);
+    assert.equal(draft.answers[0], 1);
+    assert.deepEqual(draft.flagged, [0]);
+    assert.equal(draft.secondsLeft, 3210);
+
+    // Resuming into a fresh engine restores state
+    const engine2 = new quizModule.MockExamEngine({
+      rootEl: null,
+      dataManager: dm,
+    });
+    engine2.render = () => {};
+    engine2.startExamTimerLoop = () => {};
+    assert.equal(engine2.resumeExamFromDraft(draft), true);
+    assert.equal(engine2.phase, 'active');
+    assert.equal(engine2.answers[0], 1);
+    assert.equal(engine2.flagged.has(0), true);
+    assert.equal(engine2.secondsLeft, 3210);
+
+    engine2.clearExamDraft();
+    assert.equal(engine2.loadExamDraft('physics'), null);
+  });
+});

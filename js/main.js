@@ -7,7 +7,18 @@
  * Random Exercises, Mock Exam, and Cloud Sync / JSON modal.
  */
 
-import { DataManager, renderMath, t, loc, getLang, setLang, escapeHtml, sanitizeHtml } from './dataManager.js';
+import {
+  DataManager,
+  renderMath,
+  t,
+  loc,
+  getLang,
+  setLang,
+  escapeHtml,
+  sanitizeHtml,
+  isEditableTarget,
+  filterQuickRefItems,
+} from './dataManager.js';
 import { RandomPracticeEngine, MockExamEngine } from './quiz.js';
 
 const STATE_KEY = 'vgu_stem_studio_nav_state_v1';
@@ -86,6 +97,28 @@ class StemStudioApp {
 
     this.toastContainer = document.getElementById('toast-container');
 
+    // Formula / Glossary Quick-Ref Drawer & Keyboard Shortcuts Popover
+    this.formulaDrawer = document.getElementById('formula-drawer');
+    this.formulaDrawerBackdrop = document.getElementById('formula-drawer-backdrop');
+    this.formulaDrawerTitle = document.getElementById('formula-drawer-title');
+    this.formulaDrawerSearch = document.getElementById('formula-drawer-search');
+    this.formulaDrawerBody = document.getElementById('formula-drawer-body');
+    this.btnOpenFormulaDrawer = document.getElementById('btn-open-formula-drawer');
+    this.btnFormulaDrawerLabel = document.getElementById('btn-formula-drawer-label');
+    this.btnCloseFormulaDrawer = document.getElementById('btn-close-formula-drawer');
+
+    this.shortcutsPopover = document.getElementById('shortcuts-popover');
+    this.shortcutsPopoverBody = document.getElementById('shortcuts-popover-body');
+    this.btnShortcutsHelp = document.getElementById('btn-shortcuts-help');
+    this.btnCloseShortcuts = document.getElementById('btn-close-shortcuts');
+
+    this.drawerState = {
+      open: false,
+      scope: 'chapter', // 'chapter' | 'all'
+      query: '',
+    };
+    this.shortcutsOpen = false;
+
     // Sub-modules
     this.randomPractice = new RandomPracticeEngine({
       controlsEl: document.getElementById('random-controls-bar'),
@@ -103,6 +136,23 @@ class StemStudioApp {
       dataManager: this.dataManager,
       onProgressChanged: () => this.refreshProgressUI(),
       onToast: (msg) => this.showToast(msg),
+      onExamStarted: () => this.closeFormulaDrawer(),
+      onJumpToChapter: ({ subjectId, chapterId, preferWrongMode }) => {
+        this.state.subjectId = subjectId;
+        this.state.chapterId = chapterId;
+        this.state.activeTab = 'random-practice';
+        this.saveNavState();
+        this.updateModeTabLabels();
+        this.renderChapterList();
+        this.renderActiveChapter({ preserveQuizState: true });
+        if (preferWrongMode) {
+          this.randomPractice.enterWrongReviewMode(subjectId, chapterId, chapterId);
+        } else {
+          this.randomPractice.mode = 'practice';
+          this.randomPractice.setContext(subjectId, chapterId, { reshuffle: false });
+        }
+        this.refreshProgressUI();
+      },
     });
   }
 
@@ -235,6 +285,9 @@ class StemStudioApp {
     }
     this.applyChapterNavState();
     this.updateCloudStatusDisplay();
+    this.updateDrawerChromeI18n();
+    if (this.shortcutsOpen) this.renderShortcutsPopover();
+    if (this.drawerState.open) this.renderFormulaDrawerBody();
   }
 
   bindEvents() {
@@ -405,12 +458,42 @@ class StemStudioApp {
       if (e.target === this.jsonModal) this.closeJsonModal();
     });
 
-    // Keyboard escape closes modal
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !this.jsonModal.hidden) {
-        this.closeJsonModal();
-      }
+    // Formula / Glossary Quick-Ref Drawer events
+    if (this.btnOpenFormulaDrawer) {
+      this.btnOpenFormulaDrawer.addEventListener('click', () => this.toggleFormulaDrawer());
+    }
+    if (this.btnCloseFormulaDrawer) {
+      this.btnCloseFormulaDrawer.addEventListener('click', () => this.closeFormulaDrawer());
+    }
+    if (this.formulaDrawerBackdrop) {
+      this.formulaDrawerBackdrop.addEventListener('click', () => this.closeFormulaDrawer());
+    }
+    if (this.formulaDrawerSearch) {
+      this.formulaDrawerSearch.addEventListener('input', (e) => {
+        this.drawerState.query = e.target.value;
+        this.renderFormulaDrawerBody();
+      });
+    }
+    document.querySelectorAll('[data-drawer-scope]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextScope = btn.dataset.drawerScope === 'all' ? 'all' : 'chapter';
+        if (this.drawerState.scope === nextScope) return;
+        this.drawerState.scope = nextScope;
+        this.syncDrawerScopeButtons();
+        this.renderFormulaDrawerBody();
+      });
     });
+
+    // Keyboard Shortcuts Help Popover events
+    if (this.btnShortcutsHelp) {
+      this.btnShortcutsHelp.addEventListener('click', () => this.toggleShortcutsPopover());
+    }
+    if (this.btnCloseShortcuts) {
+      this.btnCloseShortcuts.addEventListener('click', () => this.closeShortcutsPopover());
+    }
+
+    // Global Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => this.handleGlobalKeydown(e));
   }
 
   closeMobileSidebar() {
@@ -550,6 +633,7 @@ class StemStudioApp {
     this.stemFormulaView.hidden = isEen;
     this.eenGlossaryView.hidden = !isEen;
     this.eenProcessView.hidden = !isEen;
+    this.updateDrawerChromeI18n();
   }
 
   selectChapter(chapterId) {
@@ -793,6 +877,9 @@ class StemStudioApp {
     // when changing chapters, restore from sessionCache or initialize without forced reshuffle
     if (!preserveQuizState) {
       this.randomPractice.setContext(subject.id, this.state.chapterId, { reshuffle: false });
+    }
+    if (this.drawerState.open) {
+      this.renderFormulaDrawerBody();
     }
   }
 
@@ -1850,6 +1937,426 @@ class StemStudioApp {
     setTimeout(() => {
       el.remove();
     }, 3000);
+  }
+
+  /* ==================== FORMULA / GLOSSARY QUICK-REF DRAWER ==================== */
+
+  updateDrawerChromeI18n() {
+    const isEen = this.state.subjectId === 'english_eng';
+    if (this.btnFormulaDrawerLabel) {
+      this.btnFormulaDrawerLabel.textContent = isEen
+        ? t('drawerBtnGlossary')
+        : t('drawerBtnFormulas');
+    }
+    if (this.formulaDrawerTitle) {
+      this.formulaDrawerTitle.textContent = isEen
+        ? t('drawerTitleGlossary')
+        : t('drawerTitleFormulas');
+    }
+    if (this.formulaDrawerSearch) {
+      this.formulaDrawerSearch.placeholder = isEen
+        ? t('drawerSearchGlossary')
+        : t('drawerSearchFormulas');
+    }
+  }
+
+  syncDrawerScopeButtons() {
+    document.querySelectorAll('[data-drawer-scope]').forEach((btn) => {
+      const active = btn.dataset.drawerScope === this.drawerState.scope;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  isDrawerBlockedByMockExam() {
+    return (
+      this.dataManager.isMockExamChapter(this.state.chapterId) &&
+      this.mockExam.isExamActive()
+    );
+  }
+
+  openFormulaDrawer() {
+    if (this.isDrawerBlockedByMockExam()) {
+      this.showToast(t('drawerBlockedMock'));
+      return;
+    }
+    this.drawerState.open = true;
+    this.updateDrawerChromeI18n();
+    this.syncDrawerScopeButtons();
+    if (this.formulaDrawer) {
+      this.formulaDrawer.classList.add('open');
+      this.formulaDrawer.setAttribute('aria-hidden', 'false');
+    }
+    if (this.formulaDrawerBackdrop) {
+      this.formulaDrawerBackdrop.hidden = false;
+    }
+    this.renderFormulaDrawerBody();
+  }
+
+  closeFormulaDrawer() {
+    if (!this.drawerState.open) return;
+    this.drawerState.open = false;
+    if (this.formulaDrawer) {
+      this.formulaDrawer.classList.remove('open');
+      this.formulaDrawer.setAttribute('aria-hidden', 'true');
+    }
+    if (this.formulaDrawerBackdrop) {
+      this.formulaDrawerBackdrop.hidden = true;
+    }
+  }
+
+  toggleFormulaDrawer() {
+    if (this.drawerState.open) this.closeFormulaDrawer();
+    else this.openFormulaDrawer();
+  }
+
+  resolveDrawerChapterId() {
+    // When practicing a question (e.g. in Summary, Review Mistakes, Saved), focus on that question's chapter
+    if (this.state.activeTab === 'random-practice') {
+      const activeItem = this.randomPractice.getCurrentItem();
+      if (activeItem?.chapterId && !this.dataManager.isVirtualChapter(activeItem.chapterId)) {
+        return activeItem.chapterId;
+      }
+    }
+    if (!this.dataManager.isVirtualChapter(this.state.chapterId)) {
+      return this.state.chapterId;
+    }
+    return null;
+  }
+
+  renderFormulaDrawerBody() {
+    if (!this.formulaDrawerBody) return;
+    const subject = this.dataManager.getSubject(this.state.subjectId);
+    if (!subject) return;
+
+    const isEen = subject.id === 'english_eng';
+    const targetChapterId = this.resolveDrawerChapterId();
+    const useAll = this.drawerState.scope === 'all' || !targetChapterId;
+
+    let rawItems = [];
+    if (isEen) {
+      const chapters = useAll
+        ? subject.chapters || []
+        : [this.dataManager.getChapter(subject.id, targetChapterId)].filter(Boolean);
+      for (const ch of chapters) {
+        for (const item of ch.vocabulary || []) {
+          rawItems.push({ ...item, _sourceChapterObj: ch });
+        }
+      }
+    } else if (useAll) {
+      rawItems = this.dataManager.getAllSubjectFormulas(subject.id);
+    } else {
+      const ch = this.dataManager.getChapter(subject.id, targetChapterId);
+      rawItems = (ch?.formulas || []).map((f) => ({ ...f, _sourceChapterObj: ch }));
+    }
+
+    const filtered = filterQuickRefItems(rawItems, this.drawerState.query, getLang());
+    if (filtered.length === 0) {
+      this.formulaDrawerBody.innerHTML = `
+        <div class="empty-state" style="padding:28px 14px;">
+          <p class="muted-label" style="margin:0;">${escapeHtml(t('drawerEmpty'))}</p>
+        </div>
+      `;
+      return;
+    }
+
+    if (isEen) {
+      this.formulaDrawerBody.innerHTML = filtered
+        .map((item) => {
+          const sourceBadge =
+            useAll && item._sourceChapterObj
+              ? `<span class="drawer-item-source" title="${escapeHtml(loc(item._sourceChapterObj, 'title'))}">${escapeHtml(loc(item._sourceChapterObj, 'title'))}</span>`
+              : `<span class="pos-badge">${escapeHtml(item.pos || 'term')}</span>`;
+          return `
+            <article class="drawer-item-card">
+              <div class="drawer-item-top">
+                <h4 class="drawer-item-title">${sanitizeHtml(item.term)}</h4>
+                ${sourceBadge}
+              </div>
+              <p class="drawer-item-desc">${sanitizeHtml(loc(item, 'definition'))}</p>
+            </article>
+          `;
+        })
+        .join('');
+    } else {
+      this.formulaDrawerBody.innerHTML = filtered
+        .map((f) => {
+          const sourceBadge =
+            useAll && f._sourceChapterObj
+              ? `<span class="drawer-item-source" title="${escapeHtml(loc(f._sourceChapterObj, 'title'))}">${escapeHtml(loc(f._sourceChapterObj, 'title'))}</span>`
+              : '';
+          const tagsHtml = (f.tags || [])
+            .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+            .join('');
+          return `
+            <article class="drawer-item-card">
+              <div class="drawer-item-top">
+                <h4 class="drawer-item-title">${escapeHtml(loc(f, 'title'))}</h4>
+                ${sourceBadge}
+              </div>
+              <div class="drawer-math-box">$$${escapeHtml(f.latex)}$$</div>
+              ${
+                loc(f, 'explanation')
+                  ? `<p class="drawer-item-desc">${escapeHtml(loc(f, 'explanation'))}</p>`
+                  : ''
+              }
+              ${tagsHtml ? `<div class="drawer-item-tags">${tagsHtml}</div>` : ''}
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    renderMath(this.formulaDrawerBody);
+  }
+
+  /* ==================== KEYBOARD SHORTCUTS POPOVER & HANDLER ==================== */
+
+  toggleShortcutsPopover() {
+    this.shortcutsOpen = !this.shortcutsOpen;
+    if (this.shortcutsPopover) {
+      this.shortcutsPopover.hidden = !this.shortcutsOpen;
+    }
+    if (this.shortcutsOpen) {
+      this.renderShortcutsPopover();
+    }
+  }
+
+  closeShortcutsPopover() {
+    if (!this.shortcutsOpen) return;
+    this.shortcutsOpen = false;
+    if (this.shortcutsPopover) {
+      this.shortcutsPopover.hidden = true;
+    }
+  }
+
+  renderShortcutsPopover() {
+    if (!this.shortcutsPopoverBody) return;
+    const renderRows = (rows) =>
+      rows
+        .map(
+          ([keys, label]) => `
+            <div class="shortcut-row">
+              <span>${escapeHtml(label)}</span>
+              <span class="shortcut-keys">${keys.map((k) => `<kbd class="kbd-hint">${escapeHtml(k)}</kbd>`).join('')}</span>
+            </div>
+          `
+        )
+        .join('');
+
+    this.shortcutsPopoverBody.innerHTML = `
+      <div>
+        <h5 class="shortcuts-group-title">${escapeHtml(t('scGroupPractice'))}</h5>
+        <div class="shortcuts-list">
+          ${renderRows([
+            [['1–4', 'A–D'], t('scSelectOption')],
+            [['Enter'], t('scCheckOrNext')],
+            [['H'], t('scRevealHint')],
+            [['S'], t('scBookmark')],
+            [['K'], t('scSkip')],
+            [['←', '→'], t('scClassicNav')],
+          ])}
+        </div>
+      </div>
+      <div>
+        <h5 class="shortcuts-group-title">${escapeHtml(t('scGroupMock'))}</h5>
+        <div class="shortcuts-list">
+          ${renderRows([
+            [['1–4', 'A–D'], t('scSelectOption')],
+            [['←', '→'], t('scMockNav')],
+            [['G'], t('scMockFlag')],
+          ])}
+        </div>
+      </div>
+      <div>
+        <h5 class="shortcuts-group-title">${escapeHtml(t('scGroupFlashcards'))}</h5>
+        <div class="shortcuts-list">
+          ${renderRows([
+            [['Space'], t('scFlipCard')],
+            [['←', '→'], t('scCardNav')],
+            [['1', '2'], t('scCardStatus')],
+          ])}
+        </div>
+      </div>
+      <div>
+        <h5 class="shortcuts-group-title">${escapeHtml(t('scGroupGlobal'))}</h5>
+        <div class="shortcuts-list">
+          ${renderRows([
+            [['F'], t('scToggleDrawer')],
+            [['?'], t('scToggleHelp')],
+            [['Esc'], t('scCloseOverlay')],
+          ])}
+        </div>
+      </div>
+    `;
+  }
+
+  handleEenFlashcardShortcut(e) {
+    const isSummary = this.dataManager.isSummaryChapter(this.state.chapterId);
+    const chapter = isSummary
+      ? null
+      : this.dataManager.getChapter(this.state.subjectId, this.state.chapterId);
+    const items = this.getFilteredEenVocab(chapter, { isSummary });
+    if (items.length === 0) return false;
+
+    if (e.key === ' ' || e.code === 'Space') {
+      e.preventDefault();
+      this.eenState.flashcardFlipped = !this.eenState.flashcardFlipped;
+      const scene = document.getElementById('een-flashcard-scene');
+      if (scene) scene.classList.toggle('flipped', this.eenState.flashcardFlipped);
+      return true;
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      this.eenState.flashcardIndex = (this.eenState.flashcardIndex - 1 + items.length) % items.length;
+      this.eenState.flashcardFlipped = false;
+      this.renderEenVocabBody(chapter, { isSummary });
+      return true;
+    }
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      this.eenState.flashcardIndex = (this.eenState.flashcardIndex + 1) % items.length;
+      this.eenState.flashcardFlipped = false;
+      this.renderEenVocabBody(chapter, { isSummary });
+      return true;
+    }
+    if (e.key === '1' || e.key === '2') {
+      const idx = this.eenState.flashcardIndex < items.length ? this.eenState.flashcardIndex : 0;
+      const card = items[idx];
+      if (!card) return false;
+      const target = e.key === '1' ? 'mastered' : 'review';
+      const nextStatus = card.status === target ? 'unmarked' : target;
+      this.dataManager.setVocabStatus(card.id, nextStatus);
+      this.refreshProgressUI();
+      this.renderEenVocabBody(chapter, { isSummary });
+      return true;
+    }
+    return false;
+  }
+
+  handleGlobalKeydown(e) {
+    // 1. Escape always closes top-most overlay in priority order
+    if (e.key === 'Escape') {
+      if (this.jsonModal && !this.jsonModal.hidden) {
+        this.closeJsonModal();
+        return;
+      }
+      if (this.shortcutsOpen) {
+        this.closeShortcutsPopover();
+        return;
+      }
+      if (this.drawerState.open) {
+        this.closeFormulaDrawer();
+        return;
+      }
+      if (this.sidebar && this.sidebar.classList.contains('open')) {
+        this.closeMobileSidebar();
+      }
+      return;
+    }
+
+    // Ignore when modifier keys (Ctrl/Cmd/Alt) are held, modal is open, or user is typing in a field
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (this.jsonModal && !this.jsonModal.hidden) return;
+    if (isEditableTarget(e.target)) return;
+
+    const keyLower = typeof e.key === 'string' ? e.key.toLowerCase() : '';
+
+    // 2. Global '?' help toggle & 'F' Formula/Glossary Drawer toggle
+    if (e.key === '?') {
+      e.preventDefault();
+      this.toggleShortcutsPopover();
+      return;
+    }
+
+    if (keyLower === 'f') {
+      e.preventDefault();
+      this.toggleFormulaDrawer();
+      return;
+    }
+
+    // Do not fire background quiz shortcuts while the Formula Drawer is open
+    if (this.drawerState.open) return;
+
+    const mapMcqKeyToIndex = (k) => {
+      if (k === '1' || k === 'a') return 0;
+      if (k === '2' || k === 'b') return 1;
+      if (k === '3' || k === 'c') return 2;
+      if (k === '4' || k === 'd') return 3;
+      return -1;
+    };
+
+    // 3. Active Mock Exam Room
+    if (
+      this.dataManager.isMockExamChapter(this.state.chapterId) &&
+      this.mockExam.isExamActive()
+    ) {
+      const optIdx = mapMcqKeyToIndex(keyLower);
+      if (optIdx >= 0) {
+        if (this.mockExam.selectMcqOption(optIdx)) e.preventDefault();
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        if (this.mockExam.navigateExam(-1)) e.preventDefault();
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        if (this.mockExam.navigateExam(1)) e.preventDefault();
+        return;
+      }
+      if (keyLower === 'g' || keyLower === 'm') {
+        if (this.mockExam.toggleFlagCurrent()) e.preventDefault();
+        return;
+      }
+      return;
+    }
+
+    // 4. Random Exercises & Review modes
+    if (
+      !this.dataManager.isMockExamChapter(this.state.chapterId) &&
+      this.state.activeTab === 'random-practice' &&
+      this.randomPractice.isQuestionActive()
+    ) {
+      const optIdx = mapMcqKeyToIndex(keyLower);
+      if (optIdx >= 0) {
+        if (this.randomPractice.selectMcqOption(optIdx)) e.preventDefault();
+        return;
+      }
+      if (e.key === 'Enter') {
+        if (this.randomPractice.triggerPrimaryAction()) e.preventDefault();
+        return;
+      }
+      if (keyLower === 'h') {
+        if (this.randomPractice.revealNextHint()) e.preventDefault();
+        return;
+      }
+      if (keyLower === 's') {
+        if (this.randomPractice.toggleCurrentBookmark()) e.preventDefault();
+        return;
+      }
+      if (keyLower === 'k') {
+        if (this.randomPractice.skipCurrentQuestion()) e.preventDefault();
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        if (this.randomPractice.navigateClassic(-1)) e.preventDefault();
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        if (this.randomPractice.navigateClassic(1)) e.preventDefault();
+        return;
+      }
+      return;
+    }
+
+    // 5. EEN Flashcards
+    if (
+      this.state.subjectId === 'english_eng' &&
+      this.state.activeTab === 'formulas' &&
+      this.eenState.viewMode === 'flashcards'
+    ) {
+      this.handleEenFlashcardShortcut(e);
+    }
   }
 }
 

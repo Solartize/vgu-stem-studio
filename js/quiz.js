@@ -292,7 +292,7 @@ export class RandomPracticeEngine {
     this.generateNewSet();
   }
 
-  enterWrongReviewMode(subjectId = null, chapterId = null) {
+  enterWrongReviewMode(subjectId = null, chapterId = null, reviewChapterFilter = 'all') {
     if (this.subjectId && this.chapterId) {
       this.saveCurrentSession();
       this.stopQuestionTimer();
@@ -304,7 +304,7 @@ export class RandomPracticeEngine {
       this.chapterId = chapterId;
     }
     this.mode = 'wrong';
-    this.reviewChapterFilter = 'all';
+    this.reviewChapterFilter = reviewChapterFilter || 'all';
     if (this.tryRestoreCachedSession()) {
       this.render();
       if (this.timerEnabled && !this.submitted && !this.questionTimerInterval) {
@@ -1494,9 +1494,7 @@ export class RandomPracticeEngine {
       this.stageEl.querySelectorAll('[data-rnd-opt]').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (this.submitted) return;
-          this.selectedOption = parseInt(btn.dataset.rndOpt, 10);
-          this.saveCurrentSession();
-          this.render();
+          this.selectMcqOption(parseInt(btn.dataset.rndOpt, 10));
         });
       });
     } else if (q.type === 'essay') {
@@ -1950,18 +1948,150 @@ export class RandomPracticeEngine {
       });
     }
   }
+
+  /* ==================== KEYBOARD SHORTCUT HELPERS ==================== */
+
+  isQuestionActive() {
+    if (!Array.isArray(this.queue) || this.queue.length === 0) return false;
+    if (this.currentIndex < 0 || this.currentIndex >= this.queue.length) return false;
+    if (this.mode === 'practice' && this.practiceStyle === 'classic' && this.classicView === 'list') {
+      return false;
+    }
+    return true;
+  }
+
+  getCurrentItem() {
+    return this.isQuestionActive() ? this.queue[this.currentIndex] : null;
+  }
+
+  selectMcqOption(idx) {
+    const item = this.getCurrentItem();
+    if (!item || this.submitted) return false;
+    const q = item.question;
+    if (!q || q.type !== 'mcq' || !Array.isArray(q.options)) return false;
+    if (idx < 0 || idx >= q.options.length) return false;
+    this.selectedOption = idx;
+    this.saveCurrentSession();
+    // Surgical DOM update — avoids full innerHTML rebuild & KaTeX re-render
+    if (this.stageEl) {
+      this.stageEl.querySelectorAll('[data-rnd-opt]').forEach((btn) => {
+        const optIdx = parseInt(btn.dataset.rndOpt, 10);
+        btn.classList.toggle('selected', optIdx === idx);
+      });
+    }
+    return true;
+  }
+
+  triggerPrimaryAction() {
+    const item = this.getCurrentItem();
+    if (!item || !item.question) return false;
+    const q = item.question;
+
+    if (this.submitted) {
+      if (
+        this.mode === 'practice' &&
+        this.practiceStyle === 'classic' &&
+        this.currentIndex + 1 >= this.queue.length
+      ) {
+        this.stopQuestionTimer();
+        this.classicView = 'list';
+        this.resetQuestionState();
+        this.saveCurrentSession();
+        this.render();
+        return true;
+      }
+      this.currentIndex += 1;
+      this.resetQuestionState();
+      this.resetQuestionTimer();
+      this.saveCurrentSession();
+      this.render();
+      if (this.timerEnabled && this.currentIndex < this.queue.length) {
+        this.startQuestionTimer();
+      }
+      return true;
+    }
+
+    if (q.type === 'essay') {
+      if (!this.solutionRevealed) {
+        this.stopQuestionTimer();
+        this.solutionRevealed = true;
+        this.saveCurrentSession();
+        this.render();
+        return true;
+      }
+      return false;
+    }
+
+    this.submitAnswer(item);
+    return true;
+  }
+
+  revealNextHint() {
+    const item = this.getCurrentItem();
+    if (!item || !item.question) return false;
+    const hints = loc(item.question, 'hints') || [];
+    if (this.revealedHints >= hints.length) return false;
+    this.revealedHints += 1;
+    this.saveCurrentSession();
+    this.render();
+    return true;
+  }
+
+  toggleCurrentBookmark() {
+    const item = this.getCurrentItem();
+    if (!item || !item.question) return false;
+    const subjId = item.subjectId || this.subjectId;
+    const chapId = item.chapterId || this.chapterId;
+    const saved = this.dataManager.toggleSavedQuestion(subjId, chapId, item.question.id);
+    if (this.onProgressChanged) this.onProgressChanged();
+    if (this.onToast) {
+      this.onToast(saved ? t('toastQuestionSaved') : t('toastQuestionUnsaved'));
+    }
+    this.render();
+    return true;
+  }
+
+  skipCurrentQuestion() {
+    const item = this.getCurrentItem();
+    if (!item || this.submitted) return false;
+    this.skipQuestion(item);
+    return true;
+  }
+
+  navigateClassic(delta) {
+    if (
+      !this.isQuestionActive() ||
+      this.mode !== 'practice' ||
+      this.practiceStyle !== 'classic'
+    ) {
+      return false;
+    }
+    const nextIdx = this.currentIndex + delta;
+    if (nextIdx < 0 || nextIdx >= this.queue.length) return false;
+    this.currentIndex = nextIdx;
+    this.resetQuestionState();
+    this.resetQuestionTimer();
+    this.saveCurrentSession();
+    this.render();
+    if (this.timerEnabled) this.startQuestionTimer();
+    return true;
+  }
 }
 
 /* ============================================================================
    TAB 4: MOCK EXAM ENGINE (ALL 4 SUBJECTS — LOBBY / EXAM ROOM / RESULT)
    ============================================================================ */
 
+const MOCK_DRAFT_STORAGE_KEY = 'vgu_stem_studio_active_mock_v1';
+
 export class MockExamEngine {
-  constructor({ rootEl, dataManager, onProgressChanged, onToast }) {
+  constructor({ rootEl, dataManager, onProgressChanged, onToast, onExamStarted, onJumpToChapter }) {
     this.rootEl = rootEl;
     this.dataManager = dataManager;
     this.onProgressChanged = onProgressChanged;
     this.onToast = onToast;
+    this.onExamStarted = onExamStarted;
+    this.onJumpToChapter = onJumpToChapter;
 
     this.subjectId = 'physics';
     this.phase = 'lobby'; // 'lobby' | 'active' | 'result'
@@ -2018,6 +2148,119 @@ export class MockExamEngine {
       return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+
+  formatShortDate(isoStr) {
+    if (!isoStr) return '';
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return '';
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    return `${dd}/${mm}`;
+  }
+
+  saveExamDraft() {
+    if (this.phase !== 'active' || !Array.isArray(this.questions) || this.questions.length === 0) {
+      return;
+    }
+    try {
+      const payload = {
+        subjectId: this.subjectId,
+        questions: this.questions,
+        currentIndex: this.currentIndex,
+        answers: this.answers,
+        flagged: Array.from(this.flagged),
+        timerEnabled: this.timerEnabled,
+        durationSeconds: this.durationSeconds,
+        secondsLeft: this.secondsLeft,
+        elapsedSeconds: this.elapsedSeconds,
+        savedAt: new Date().toISOString(),
+      };
+      sessionStorage.setItem(MOCK_DRAFT_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+
+  loadExamDraft(subjectId = this.subjectId) {
+    try {
+      const raw = sessionStorage.getItem(MOCK_DRAFT_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (
+        !parsed ||
+        typeof parsed !== 'object' ||
+        parsed.subjectId !== subjectId ||
+        !Array.isArray(parsed.questions) ||
+        parsed.questions.length === 0
+      ) {
+        return null;
+      }
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  clearExamDraft() {
+    try {
+      sessionStorage.removeItem(MOCK_DRAFT_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  startExamTimerLoop() {
+    this.stopTimer();
+    if (this.timerEnabled) {
+      this.timerInterval = setInterval(() => {
+        this.elapsedSeconds += 1;
+        if (this.secondsLeft > 0) {
+          this.secondsLeft -= 1;
+          const el = document.getElementById('mock-timer-clock');
+          if (el) {
+            el.textContent = this.formatClock(this.secondsLeft);
+            el.classList.toggle('timer-danger', this.secondsLeft <= 300);
+          }
+          if (this.elapsedSeconds % 5 === 0) {
+            this.saveExamDraft();
+          }
+        } else {
+          this.submitExam(true);
+        }
+      }, 1000);
+    } else {
+      this.timerInterval = setInterval(() => {
+        this.elapsedSeconds += 1;
+        if (this.elapsedSeconds % 5 === 0) {
+          this.saveExamDraft();
+        }
+      }, 1000);
+    }
+  }
+
+  resumeExamFromDraft(draft) {
+    if (!draft || !Array.isArray(draft.questions) || draft.questions.length === 0) return false;
+    this.stopTimer();
+    this.subjectId = draft.subjectId;
+    this.questions = draft.questions;
+    this.currentIndex = Math.min(
+      Math.max(0, Number(draft.currentIndex) || 0),
+      this.questions.length - 1
+    );
+    this.answers = draft.answers && typeof draft.answers === 'object' ? { ...draft.answers } : {};
+    this.flagged = new Set(Array.isArray(draft.flagged) ? draft.flagged : []);
+    this.timerEnabled = typeof draft.timerEnabled === 'boolean' ? draft.timerEnabled : true;
+    this.durationSeconds = Number(draft.durationSeconds) || 90 * 60;
+    const rawLeft = Number(draft.secondsLeft);
+    this.secondsLeft = Number.isFinite(rawLeft) ? Math.max(0, rawLeft) : this.durationSeconds;
+    this.elapsedSeconds = Math.max(0, Number(draft.elapsedSeconds) || 0);
+    this.phase = 'active';
+    if (this.onExamStarted) this.onExamStarted();
+    this.saveExamDraft();
+    this.startExamTimerLoop();
+    this.render();
+    return true;
   }
 
   startNewExam() {
@@ -2193,26 +2436,9 @@ export class MockExamEngine {
     this.secondsLeft = this.durationSeconds;
     this.elapsedSeconds = 0;
     this.phase = 'active';
-
-    if (this.timerEnabled) {
-      this.timerInterval = setInterval(() => {
-        this.elapsedSeconds += 1;
-        if (this.secondsLeft > 0) {
-          this.secondsLeft -= 1;
-          const el = document.getElementById('mock-timer-clock');
-          if (el) {
-            el.textContent = this.formatClock(this.secondsLeft);
-            el.classList.toggle('timer-danger', this.secondsLeft <= 300);
-          }
-        } else {
-          this.submitExam(true);
-        }
-      }, 1000);
-    } else {
-      this.timerInterval = setInterval(() => {
-        this.elapsedSeconds += 1;
-      }, 1000);
-    }
+    if (this.onExamStarted) this.onExamStarted();
+    this.saveExamDraft();
+    this.startExamTimerLoop();
 
     this.render();
   }
@@ -2266,15 +2492,26 @@ export class MockExamEngine {
 
       return { entry, userAns, isRight };
     });
-    this.dataManager.saveProgress();
-
-    // Mark Mock Exam as completed for this subject (counts toward Subject Mastery %)
-    this.dataManager.markMockExamCompleted(this.subjectId);
-    if (this.onProgressChanged) this.onProgressChanged();
 
     const total = this.questions.length || 1;
     const score100 = Math.round((correct / total) * 1000) / 10;
     const score10 = Math.round((correct / total) * 100) / 10;
+
+    // Record attempt history + completion in one batched save
+    this.dataManager.recordMockExamAttempt(
+      {
+        subjectId: this.subjectId,
+        score10,
+        score100,
+        correct,
+        total,
+        elapsedSeconds: this.elapsedSeconds,
+      },
+      { skipSave: true }
+    );
+    this.dataManager.saveProgress();
+    this.clearExamDraft();
+    if (this.onProgressChanged) this.onProgressChanged();
 
     this.lastResult = {
       correct,
@@ -2308,7 +2545,123 @@ export class MockExamEngine {
     const scopeText =
       this.subjectId === 'physics' || this.subjectId === 'linalg' ? t(scopeKey) : '';
 
+    // 1. Check unfinished sessionStorage draft for this subject
+    const draft = this.loadExamDraft(this.subjectId);
+    let resumeBannerHtml = '';
+    if (draft) {
+      const answeredCount = Object.values(draft.answers || {}).filter(
+        (v) => v !== undefined && v !== null && (typeof v !== 'string' || v.trim().length > 0)
+      ).length;
+      const metaText = draft.timerEnabled
+        ? t('mockResumeMeta', {
+            cur: (Number(draft.currentIndex) || 0) + 1,
+            total: draft.questions.length,
+            answered: answeredCount,
+            time: this.formatClock(Number(draft.secondsLeft) || 0),
+          })
+        : t('mockResumeMetaUntimed', {
+            cur: (Number(draft.currentIndex) || 0) + 1,
+            total: draft.questions.length,
+            answered: answeredCount,
+          });
+      resumeBannerHtml = `
+        <div class="mock-resume-banner">
+          <div class="mock-resume-info">
+            <strong>⚠ ${escapeHtml(t('mockResumeTitle'))}</strong>
+            <span class="muted-label">${escapeHtml(metaText)}</span>
+          </div>
+          <div class="mock-resume-actions">
+            <button id="mock-btn-resume" type="button" class="btn btn-primary">${t('mockResumeBtn')}</button>
+            <button id="mock-btn-discard" type="button" class="btn btn-ghost">${t('mockDiscardBtn')}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. Mock Exam History (latest 5 attempts for this subject)
+    const allHistory = this.dataManager.getMockExamHistory(this.subjectId, 0);
+    const recentHistory = allHistory.slice(0, 5);
+    const bestScore10 =
+      allHistory.length > 0
+        ? Math.max(...allHistory.map((h) => Number(h.score10) || 0))
+        : null;
+    let trendHtml = '';
+    if (allHistory.length >= 2) {
+      const delta = Math.round((allHistory[0].score10 - allHistory[1].score10) * 10) / 10;
+      if (delta > 0) {
+        trendHtml = `<span class="mock-trend up">↑ +${delta.toFixed(1)}</span>`;
+      } else if (delta < 0) {
+        trendHtml = `<span class="mock-trend down">↓ ${delta.toFixed(1)}</span>`;
+      }
+    }
+
+    const historyRowsHtml =
+      recentHistory.length === 0
+        ? `<p class="muted-label" style="margin:4px 0 0;">${escapeHtml(t('mockHistoryEmpty'))}</p>`
+        : `
+          <div class="mock-history-list">
+            ${recentHistory
+              .map((h) => {
+                const passed = h.score10 >= 5.0;
+                return `
+                  <div class="mock-history-row">
+                    <span class="mono-stat">${escapeHtml(this.formatShortDate(h.takenAt))}</span>
+                    <strong class="${passed ? 'text-success' : 'text-danger'}">${h.score10.toFixed(1)}/10</strong>
+                    <span class="muted-label">${h.correct}/${h.total}</span>
+                    <span class="mono-stat muted-label">${this.formatClock(h.elapsedSeconds)}</span>
+                    <span class="mock-history-pill ${passed ? 'pass' : 'fail'}">${passed ? '✓' : '✕'}</span>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+    // 3. Chapter Weakness Radar
+    const weaknessList = this.dataManager.getChapterWeaknessStats(this.subjectId);
+    const hasAnyActivity = weaknessList.some((w) => w.wrong > 0 || w.skipped > 0 || w.solved > 0);
+    const hasAnyWrong = weaknessList.some((w) => w.wrong > 0);
+    const topWeak = weaknessList.slice(0, 4);
+
+    const weaknessRowsHtml = !hasAnyActivity
+      ? `<p class="muted-label" style="margin:4px 0 0;">${escapeHtml(t('mockWeaknessEmpty'))}</p>`
+      : `
+        ${
+          !hasAnyWrong
+            ? `<p class="muted-label" style="margin:0 0 8px; color:var(--success);">✓ ${escapeHtml(t('mockWeaknessAllGood'))}</p>`
+            : ''
+        }
+        <div class="mock-weakness-list">
+          ${topWeak
+            .map((w) => {
+              const title = loc(w.chapterObj, 'title');
+              return `
+                <div class="mock-weakness-row ${w.wrong > 0 ? 'has-wrong' : ''}">
+                  <div class="mock-weakness-info">
+                    <span class="mock-weakness-title" title="${escapeHtml(title)}">${escapeHtml(title)}</span>
+                    <div class="mock-weakness-chips">
+                      ${w.wrong > 0 ? `<span class="weak-chip danger">${escapeHtml(t('mockWeaknessWrong', { n: w.wrong }))}</span>` : ''}
+                      ${w.skipped > 0 ? `<span class="weak-chip warning">${escapeHtml(t('mockWeaknessSkipped', { n: w.skipped }))}</span>` : ''}
+                      <span class="weak-chip neutral">${escapeHtml(t('mockWeaknessSolved', { s: w.solved, t: w.total }))}</span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-weak-jump"
+                    data-weak-chapter="${escapeHtml(w.chapterId)}"
+                    data-weak-wrong="${w.wrong > 0 ? '1' : '0'}"
+                  >
+                    ${escapeHtml(t('mockWeaknessAction'))}
+                  </button>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+
     this.rootEl.innerHTML = `
+      ${resumeBannerHtml}
       <div class="mock-lobby-card">
         <span class="pill">${t('mockLobbyBadge')}</span>
         <h3 class="mock-lobby-title">${subject ? loc(subject, 'name') : ''} <span class="mono-stat">(${subject?.code || ''})</span></h3>
@@ -2349,7 +2702,50 @@ export class MockExamEngine {
           ▶ ${t('mockStartBtn')}
         </button>
       </div>
+
+      <div class="mock-insights-grid">
+        <section class="mock-insight-card">
+          <div class="mock-insight-header">
+            <h4>📈 ${escapeHtml(t('mockHistoryTitle'))}</h4>
+            <div class="mock-insight-badges">
+              ${
+                bestScore10 !== null
+                  ? `<span class="pill" style="font-size:0.7rem;">${escapeHtml(t('mockHistoryBest', { score: bestScore10.toFixed(1) }))}</span>`
+                  : ''
+              }
+              ${trendHtml}
+            </div>
+          </div>
+          ${historyRowsHtml}
+        </section>
+
+        <section class="mock-insight-card">
+          <div class="mock-insight-header">
+            <h4>🎯 ${escapeHtml(t('mockWeaknessTitle'))}</h4>
+            ${
+              allHistory.length > 0
+                ? `<span class="muted-label" style="font-size:0.76rem;">${escapeHtml(t('mockHistoryCount', { n: allHistory.length }))}</span>`
+                : ''
+            }
+          </div>
+          ${weaknessRowsHtml}
+        </section>
+      </div>
     `;
+
+    const resumeBtn = document.getElementById('mock-btn-resume');
+    if (resumeBtn && draft) {
+      resumeBtn.addEventListener('click', () => this.resumeExamFromDraft(draft));
+    }
+
+    const discardBtn = document.getElementById('mock-btn-discard');
+    if (discardBtn) {
+      discardBtn.addEventListener('click', () => {
+        this.clearExamDraft();
+        if (this.onToast) this.onToast(t('mockDraftDiscarded'));
+        this.renderLobby();
+      });
+    }
 
     document.getElementById('mock-timer-toggle').addEventListener('change', (e) => {
       this.timerEnabled = e.target.checked;
@@ -2357,6 +2753,20 @@ export class MockExamEngine {
 
     document.getElementById('mock-btn-start').addEventListener('click', () => {
       this.startNewExam();
+    });
+
+    this.rootEl.querySelectorAll('[data-weak-chapter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chapterId = btn.dataset.weakChapter;
+        const preferWrongMode = btn.dataset.weakWrong === '1';
+        if (this.onJumpToChapter && chapterId) {
+          this.onJumpToChapter({
+            subjectId: this.subjectId,
+            chapterId,
+            preferWrongMode,
+          });
+        }
+      });
     });
   }
 
@@ -2482,9 +2892,7 @@ export class MockExamEngine {
     if (q.type === 'mcq') {
       this.rootEl.querySelectorAll('[data-mock-opt]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          this.answers[this.currentIndex] = parseInt(btn.dataset.mockOpt, 10);
-          this.renderActiveExam();
-          renderMath(this.rootEl);
+          this.selectMcqOption(parseInt(btn.dataset.mockOpt, 10));
         });
       });
     } else {
@@ -2494,36 +2902,27 @@ export class MockExamEngine {
           this.answers[this.currentIndex] = e.target.value;
           const navBtn = this.rootEl.querySelector(`[data-mock-jump="${this.currentIndex}"]`);
           if (navBtn) navBtn.classList.toggle('answered', this.isAnswered(this.currentIndex));
+          this.saveExamDraft();
         });
       }
     }
 
     document.getElementById('mock-btn-flag').addEventListener('click', () => {
-      if (this.flagged.has(this.currentIndex)) this.flagged.delete(this.currentIndex);
-      else this.flagged.add(this.currentIndex);
-      this.renderActiveExam();
-      renderMath(this.rootEl);
+      this.toggleFlagCurrent();
     });
 
     document.getElementById('mock-btn-prev').addEventListener('click', () => {
-      if (this.currentIndex > 0) {
-        this.currentIndex -= 1;
-        this.renderActiveExam();
-        renderMath(this.rootEl);
-      }
+      this.navigateExam(-1);
     });
 
     document.getElementById('mock-btn-next').addEventListener('click', () => {
-      if (this.currentIndex < total - 1) {
-        this.currentIndex += 1;
-        this.renderActiveExam();
-        renderMath(this.rootEl);
-      }
+      this.navigateExam(1);
     });
 
     this.rootEl.querySelectorAll('[data-mock-jump]').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.currentIndex = parseInt(btn.dataset.mockJump, 10);
+        this.saveExamDraft();
         this.renderActiveExam();
         renderMath(this.rootEl);
       });
@@ -2677,5 +3076,70 @@ export class MockExamEngine {
         }
       });
     });
+  }
+
+  /* ==================== KEYBOARD SHORTCUT & SURGICAL DOM HELPERS ==================== */
+
+  isExamActive() {
+    return this.phase === 'active' && Array.isArray(this.questions) && this.questions.length > 0;
+  }
+
+  syncActiveOptionDom() {
+    if (!this.rootEl) return;
+    const selected = this.answers[this.currentIndex];
+    this.rootEl.querySelectorAll('[data-mock-opt]').forEach((btn) => {
+      const optIdx = parseInt(btn.dataset.mockOpt, 10);
+      btn.classList.toggle('selected', optIdx === selected);
+    });
+    const navBtn = this.rootEl.querySelector(`[data-mock-jump="${this.currentIndex}"]`);
+    if (navBtn) {
+      navBtn.classList.toggle('answered', this.isAnswered(this.currentIndex));
+    }
+  }
+
+  syncActiveFlagDom() {
+    if (!this.rootEl) return;
+    const isFlagged = this.flagged.has(this.currentIndex);
+    const flagBtn = document.getElementById('mock-btn-flag');
+    if (flagBtn) {
+      flagBtn.classList.toggle('flagged-active', isFlagged);
+      flagBtn.textContent = isFlagged ? t('mockUnflagBtn') : t('mockFlagBtn');
+    }
+    const navBtn = this.rootEl.querySelector(`[data-mock-jump="${this.currentIndex}"]`);
+    if (navBtn) {
+      navBtn.classList.toggle('flagged', isFlagged);
+    }
+  }
+
+  selectMcqOption(idx) {
+    if (!this.isExamActive()) return false;
+    const entry = this.questions[this.currentIndex];
+    const q = entry?.question;
+    if (!q || q.type !== 'mcq' || !Array.isArray(q.options)) return false;
+    if (idx < 0 || idx >= q.options.length) return false;
+    this.answers[this.currentIndex] = idx;
+    this.saveExamDraft();
+    this.syncActiveOptionDom();
+    return true;
+  }
+
+  navigateExam(delta) {
+    if (!this.isExamActive()) return false;
+    const nextIdx = this.currentIndex + delta;
+    if (nextIdx < 0 || nextIdx >= this.questions.length) return false;
+    this.currentIndex = nextIdx;
+    this.saveExamDraft();
+    this.renderActiveExam();
+    renderMath(this.rootEl);
+    return true;
+  }
+
+  toggleFlagCurrent() {
+    if (!this.isExamActive()) return false;
+    if (this.flagged.has(this.currentIndex)) this.flagged.delete(this.currentIndex);
+    else this.flagged.add(this.currentIndex);
+    this.saveExamDraft();
+    this.syncActiveFlagDom();
+    return true;
   }
 }

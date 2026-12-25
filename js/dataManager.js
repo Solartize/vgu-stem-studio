@@ -355,6 +355,54 @@ export const I18N = {
     cloudErrNetwork: 'Network error or timeout. Please check your connection and Backend URL.',
     cloudErrTimeout: 'Cloud sync timed out (15s). Please try again.',
     cloudErrBadJson: 'Cloud response is not valid VGU STEM Studio progress JSON.',
+    // Formula / Glossary Quick-Ref Drawer & Keyboard Shortcuts
+    drawerBtnFormulas: 'Formulas',
+    drawerBtnGlossary: 'Glossary',
+    drawerTitleFormulas: '∑ Formula Quick-Ref',
+    drawerTitleGlossary: 'Aa Glossary Quick-Ref',
+    drawerSearchFormulas: 'Search formula, symbol, or tag...',
+    drawerSearchGlossary: 'Search term, definition, or keyword...',
+    drawerScopeChapter: 'Current Chapter',
+    drawerScopeAll: 'All Chapters',
+    drawerEmpty: 'No matching items found.',
+    drawerBlockedMock: 'Formula Quick-Ref is locked during an active Mock Exam.',
+    shortcutsTitle: 'Keyboard Shortcuts',
+    scGroupPractice: 'Random Exercises & Review',
+    scGroupMock: 'Mock Exam Room',
+    scGroupFlashcards: 'EEN Flashcards',
+    scGroupGlobal: 'Global',
+    scSelectOption: 'Select option A–D',
+    scCheckOrNext: 'Check answer / Next question',
+    scRevealHint: 'Reveal next hint step',
+    scBookmark: 'Save / unsave question',
+    scSkip: 'Skip question',
+    scClassicNav: 'Previous / Next (Classic mode)',
+    scMockNav: 'Previous / Next question',
+    scMockFlag: 'Flag / unflag for review',
+    scFlipCard: 'Flip flashcard',
+    scCardNav: 'Previous / Next card',
+    scCardStatus: 'Mark Mastered / Needs Review',
+    scToggleDrawer: 'Toggle Formula / Glossary Drawer',
+    scToggleHelp: 'Show / hide shortcuts',
+    scCloseOverlay: 'Close modal, drawer, or popover',
+    // Phase A: Mock Exam Resume, History & Chapter Weakness Map
+    mockResumeTitle: 'Unfinished Mock Exam Found',
+    mockResumeMeta: 'Question {cur}/{total} · {answered} answered · {time} left',
+    mockResumeMetaUntimed: 'Question {cur}/{total} · {answered} answered · Untimed',
+    mockResumeBtn: '▶ Resume Exam',
+    mockDiscardBtn: 'Discard Draft',
+    mockDraftDiscarded: 'Unfinished Mock Exam draft discarded.',
+    mockHistoryTitle: 'Mock Exam History',
+    mockHistoryEmpty: 'No attempts yet. Take a Mock Exam to track your score trend.',
+    mockHistoryBest: 'Best: {score}/10',
+    mockHistoryCount: '{n} attempt(s)',
+    mockWeaknessTitle: 'Chapter Weakness Radar',
+    mockWeaknessEmpty: 'Practice a few chapters or take a Mock Exam to see your weakest areas.',
+    mockWeaknessAllGood: 'No active wrong answers in any chapter — great shape!',
+    mockWeaknessWrong: '{n} wrong',
+    mockWeaknessSkipped: '{n} skipped',
+    mockWeaknessSolved: '{s}/{t} solved',
+    mockWeaknessAction: 'Practice →',
   },
   vi: {
     brandSubtitle: 'Cổng Học Tập Kỹ Thuật ECE',
@@ -640,6 +688,54 @@ export const I18N = {
     cloudErrNetwork: 'Lỗi kết nối mạng hoặc hết thời gian chờ. Vui lòng kiểm tra Internet và URL Backend.',
     cloudErrTimeout: 'Hết thời gian chờ đồng bộ Cloud (15 giây). Vui lòng thử lại.',
     cloudErrBadJson: 'Dữ liệu trả về từ Cloud không đúng định dạng tiến độ VGU STEM Studio.',
+    // Formula / Glossary Quick-Ref Drawer & Keyboard Shortcuts
+    drawerBtnFormulas: 'Công thức',
+    drawerBtnGlossary: 'Từ vựng',
+    drawerTitleFormulas: '∑ Tra nhanh Công thức',
+    drawerTitleGlossary: 'Aa Tra nhanh Từ vựng',
+    drawerSearchFormulas: 'Tìm công thức, ký hiệu, hoặc tag...',
+    drawerSearchGlossary: 'Tìm thuật ngữ, định nghĩa, từ khóa...',
+    drawerScopeChapter: 'Chương hiện tại',
+    drawerScopeAll: 'Cả môn học',
+    drawerEmpty: 'Không tìm thấy mục nào phù hợp.',
+    drawerBlockedMock: 'Tra nhanh công thức bị khóa trong lúc đang làm bài Thi thử.',
+    shortcutsTitle: 'Phím tắt bàn phím',
+    scGroupPractice: 'Bài tập Ngẫu nhiên & Ôn tập',
+    scGroupMock: 'Phòng thi thử (Mock Exam)',
+    scGroupFlashcards: 'Flashcards (EEN)',
+    scGroupGlobal: 'Toàn hệ thống',
+    scSelectOption: 'Chọn đáp án A–D',
+    scCheckOrNext: 'Kiểm tra đáp án / Câu tiếp',
+    scRevealHint: 'Mở thêm 1 bước gợi ý',
+    scBookmark: 'Lưu / bỏ lưu câu hỏi',
+    scSkip: 'Bỏ qua câu hiện tại',
+    scClassicNav: 'Câu trước / sau (Chế độ cổ điển)',
+    scMockNav: 'Câu trước / câu sau',
+    scMockFlag: 'Gắn / bỏ cờ xem lại',
+    scFlipCard: 'Lật thẻ từ vựng',
+    scCardNav: 'Thẻ trước / thẻ sau',
+    scCardStatus: 'Đánh dấu Đã thuộc / Cần ôn',
+    scToggleDrawer: 'Bật / tắt ngăn kéo Công thức',
+    scToggleHelp: 'Hiện / ẩn bảng phím tắt',
+    scCloseOverlay: 'Đóng hộp thoại / ngăn kéo',
+    // Phase A: Mock Exam Resume, History & Chapter Weakness Map
+    mockResumeTitle: 'Có bài Thi thử đang làm dở',
+    mockResumeMeta: 'Câu {cur}/{total} · Đã trả lời {answered} · Còn {time}',
+    mockResumeMetaUntimed: 'Câu {cur}/{total} · Đã trả lời {answered} · Không giới hạn giờ',
+    mockResumeBtn: '▶ Tiếp tục làm bài',
+    mockDiscardBtn: 'Xóa bản nháp',
+    mockDraftDiscarded: 'Đã xóa bản nháp bài thi thử.',
+    mockHistoryTitle: 'Lịch sử thi thử',
+    mockHistoryEmpty: 'Chưa có lượt thi nào. Hãy thi thử 1 đề để theo dõi tiến độ điểm.',
+    mockHistoryBest: 'Cao nhất: {score}/10',
+    mockHistoryCount: '{n} lượt thi',
+    mockWeaknessTitle: 'Điểm yếu theo chương',
+    mockWeaknessEmpty: 'Hãy làm thêm bài tập hoặc thi thử để hệ thống soi chương yếu nhất.',
+    mockWeaknessAllGood: 'Hiện không còn câu sai nào ở các chương — phong độ rất tốt!',
+    mockWeaknessWrong: 'Sai {n}',
+    mockWeaknessSkipped: 'Bỏ qua {n}',
+    mockWeaknessSolved: 'Đúng {s}/{t}',
+    mockWeaknessAction: 'Ôn ngay →',
   },
 };
 
@@ -672,6 +768,45 @@ export function escapeHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+export function isEditableTarget(target) {
+  if (!target || typeof target !== 'object') return false;
+  const tag = typeof target.tagName === 'string' ? target.tagName.toUpperCase() : '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (target.isContentEditable) return true;
+  if (typeof target.closest === 'function' && target.closest('[contenteditable="true"]')) {
+    return true;
+  }
+  return false;
+}
+
+export function filterQuickRefItems(items, query, lang = currentLang) {
+  const list = Array.isArray(items) ? items : [];
+  const q = String(query ?? '').trim().toLowerCase();
+  if (!q) return list;
+
+  return list.filter((item) => {
+    if (!item || typeof item !== 'object') return false;
+    const parts = [
+      item.title,
+      item.title_vi,
+      loc(item, 'title', lang),
+      item.explanation,
+      item.explanation_vi,
+      loc(item, 'explanation', lang),
+      item.latex,
+      ...(Array.isArray(item.tags) ? item.tags : []),
+      item.term,
+      item.pos,
+      item.definition,
+      item.definition_vi,
+      loc(item, 'definition', lang),
+      item.example,
+      ...(Array.isArray(item.conditionKeywords) ? item.conditionKeywords : []),
+    ];
+    return parts.filter(Boolean).join(' ').toLowerCase().includes(q);
+  });
 }
 
 export function sanitizeHtml(str) {
@@ -1105,6 +1240,10 @@ export class DataManager {
       ? rawQuizStatsObj.completedMockExams
       : [];
 
+    const rawMockExamHistory = Array.isArray(rawQuizStatsObj.mockExamHistory)
+      ? rawQuizStatsObj.mockExamHistory
+      : [];
+
     const candidates = {
       completedChapters: rawCompleted.filter(
         (id) => typeof id === 'string' && id.trim() && !this.isVirtualChapter(id)
@@ -1121,6 +1260,7 @@ export class DataManager {
         completedMockExams: rawCompletedMockExams.filter(
           (id) => typeof id === 'string' && ALL_SUBJECT_KEYS.includes(id.trim())
         ),
+        mockExamHistory: this.normalizeMockExamHistory(rawMockExamHistory),
       },
     };
 
@@ -1515,13 +1655,14 @@ export class DataManager {
     return (this.progress.quizStats?.completedMockExams || []).includes(subjectId);
   }
 
-  markMockExamCompleted(subjectId) {
+  markMockExamCompleted(subjectId, { skipSave = false } = {}) {
     if (!ALL_SUBJECT_KEYS.includes(subjectId)) return;
     if (!this.progress.quizStats || typeof this.progress.quizStats !== 'object') {
       this.progress.quizStats = {
         correctQuestions: [],
         completedProcessTasks: [],
         completedMockExams: [],
+        mockExamHistory: [],
       };
     }
     if (!Array.isArray(this.progress.quizStats.completedMockExams)) {
@@ -1529,8 +1670,135 @@ export class DataManager {
     }
     if (!this.progress.quizStats.completedMockExams.includes(subjectId)) {
       this.progress.quizStats.completedMockExams.push(subjectId);
-      this.saveProgress();
+      if (!skipSave) this.saveProgress();
     }
+  }
+
+  normalizeMockExamHistory(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    const byId = new Map();
+    for (const raw of rawList) {
+      if (!raw || typeof raw !== 'object') continue;
+      const subjectId = typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '';
+      if (!ALL_SUBJECT_KEYS.includes(subjectId)) continue;
+      const score10 = Number(raw.score10);
+      const score100 = Number(raw.score100);
+      const correct = Number(raw.correct);
+      const total = Number(raw.total);
+      const elapsedSeconds = Math.max(0, Number(raw.elapsedSeconds) || 0);
+      if (!Number.isFinite(score10) || !Number.isFinite(total) || total <= 0) continue;
+
+      const takenAt =
+        typeof raw.takenAt === 'string' && raw.takenAt
+          ? raw.takenAt
+          : new Date().toISOString();
+      const id =
+        typeof raw.id === 'string' && raw.id.trim()
+          ? raw.id.trim()
+          : `${subjectId}_${takenAt}_${Math.round(score100 || score10 * 10)}`;
+
+      if (!byId.has(id)) {
+        byId.set(id, {
+          id,
+          subjectId,
+          score10: Math.round(score10 * 10) / 10,
+          score100: Number.isFinite(score100)
+            ? Math.round(score100 * 10) / 10
+            : Math.round(score10 * 100) / 10,
+          correct: Math.max(0, Math.round(Number.isFinite(correct) ? correct : 0)),
+          total: Math.round(total),
+          elapsedSeconds: Math.round(elapsedSeconds),
+          takenAt,
+        });
+      }
+    }
+    return Array.from(byId.values())
+      .sort((a, b) => (b.takenAt || '').localeCompare(a.takenAt || ''))
+      .slice(0, 50);
+  }
+
+  recordMockExamAttempt(
+    { subjectId, score10, score100, correct, total, elapsedSeconds },
+    { skipSave = false } = {}
+  ) {
+    if (!ALL_SUBJECT_KEYS.includes(subjectId)) return null;
+    if (!this.progress.quizStats || typeof this.progress.quizStats !== 'object') {
+      this.progress.quizStats = {
+        correctQuestions: [],
+        completedProcessTasks: [],
+        completedMockExams: [],
+        mockExamHistory: [],
+      };
+    }
+    const existing = this.normalizeMockExamHistory(this.progress.quizStats.mockExamHistory);
+    const entry = {
+      id: `mock-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      subjectId,
+      score10: Math.round((Number(score10) || 0) * 10) / 10,
+      score100: Math.round((Number(score100) || 0) * 10) / 10,
+      correct: Math.max(0, Math.round(Number(correct) || 0)),
+      total: Math.max(1, Math.round(Number(total) || 1)),
+      elapsedSeconds: Math.max(0, Math.round(Number(elapsedSeconds) || 0)),
+      takenAt: new Date().toISOString(),
+    };
+    this.progress.quizStats.mockExamHistory = this.normalizeMockExamHistory([entry, ...existing]);
+    this.markMockExamCompleted(subjectId, { skipSave: true });
+    if (!skipSave) this.saveProgress();
+    return entry;
+  }
+
+  getMockExamHistory(subjectId = null, limit = 5) {
+    const all = this.normalizeMockExamHistory(this.progress.quizStats?.mockExamHistory);
+    const filtered = subjectId ? all.filter((item) => item.subjectId === subjectId) : all;
+    return limit > 0 ? filtered.slice(0, limit) : filtered;
+  }
+
+  getChapterWeaknessStats(subjectId) {
+    const subject = this.getSubject(subjectId);
+    if (!subject || !Array.isArray(subject.chapters)) return [];
+
+    const correctSet = new Set(this.progress.quizStats?.correctQuestions || []);
+    const wrongByChapter = new Map();
+    for (const item of this.progress.wrongAnswers || []) {
+      if (item.subjectId !== subjectId || !item.chapterId) continue;
+      wrongByChapter.set(item.chapterId, (wrongByChapter.get(item.chapterId) || 0) + 1);
+    }
+    const skippedByChapter = new Map();
+    for (const item of this.progress.skippedQuestions || []) {
+      if (item.subjectId !== subjectId || !item.chapterId) continue;
+      skippedByChapter.set(item.chapterId, (skippedByChapter.get(item.chapterId) || 0) + 1);
+    }
+
+    const stats = subject.chapters.map((ch) => {
+      const qs = this.getChapterPracticeQuestions(ch);
+      const total = qs.length;
+      const solved = qs.filter((q) => q && q.id && correctSet.has(q.id)).length;
+      const wrong = wrongByChapter.get(ch.id) || 0;
+      const skipped = skippedByChapter.get(ch.id) || 0;
+      const attempted = solved + wrong;
+      const accuracy = attempted > 0 ? Math.round((solved / attempted) * 100) : null;
+      return {
+        chapterId: ch.id,
+        chapterObj: ch,
+        solved,
+        wrong,
+        skipped,
+        total,
+        attempted,
+        accuracy,
+      };
+    });
+
+    return stats.sort((a, b) => {
+      if (b.wrong !== a.wrong) return b.wrong - a.wrong;
+      if (b.skipped !== a.skipped) return b.skipped - a.skipped;
+      const accA = a.accuracy === null ? 101 : a.accuracy;
+      const accB = b.accuracy === null ? 101 : b.accuracy;
+      if (accA !== accB) return accA - accB;
+      const ratioA = a.total > 0 ? a.solved / a.total : 1;
+      const ratioB = b.total > 0 ? b.solved / b.total : 1;
+      return ratioA - ratioB;
+    });
   }
 
   /* ==================== PROGRESS TRACKING ==================== */
@@ -2195,6 +2463,11 @@ export class DataManager {
       ...(cleanRemote.skippedQuestions || []),
     ]).filter((item) => !correctSet.has(item.questionId));
 
+    const mockExamHistory = this.normalizeMockExamHistory([
+      ...(cleanLocal.quizStats?.mockExamHistory || []),
+      ...(cleanRemote.quizStats?.mockExamHistory || []),
+    ]);
+
     const merged = {
       completedChapters,
       wrongAnswers,
@@ -2208,6 +2481,7 @@ export class DataManager {
         correctQuestions,
         completedProcessTasks,
         completedMockExams,
+        mockExamHistory,
         ...(Object.keys(removals).length > 0 ? { removals } : {}),
         ...(Object.keys(completedAt).length > 0 ? { completedAt } : {}),
       },
@@ -2240,6 +2514,10 @@ export class DataManager {
         merged.quizStats.completedProcessTasks
       ) &&
       sameIdSet(cleanLocal.quizStats?.completedMockExams, merged.quizStats.completedMockExams) &&
+      sameIdSet(
+        (cleanLocal.quizStats?.mockExamHistory || []).map((x) => x.id),
+        merged.quizStats.mockExamHistory.map((x) => x.id)
+      ) &&
       sameFlashcards(cleanLocal.flashcardProgress, merged.flashcardProgress) &&
       sameQuestionIdSet(cleanLocal.wrongAnswers, merged.wrongAnswers) &&
       sameQuestionIdSet(cleanLocal.savedQuestions, merged.savedQuestions) &&
