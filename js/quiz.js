@@ -1892,7 +1892,7 @@ export class RandomPracticeEngine {
     const maxNeg = allowNegativeUg ? 30 : 0;
 
     const updateBarVisual = (stageIdx, key, val) => {
-      const col = this.rootEl.querySelector(`[data-ed-col="usr-${stageIdx}-${key}"]`);
+      const col = this.stageEl.querySelector(`[data-ed-col="usr-${stageIdx}-${key}"]`);
       if (!col) return;
       const valEl = col.querySelector('.ed-bar-val');
       if (valEl) valEl.textContent = `${val}%`;
@@ -1906,7 +1906,7 @@ export class RandomPracticeEngine {
       }
     };
 
-    this.rootEl.querySelectorAll('.ed-slider-input').forEach((slider) => {
+    this.stageEl.querySelectorAll('.ed-slider-input').forEach((slider) => {
       slider.addEventListener('input', (e) => {
         const stIdx = parseInt(e.target.dataset.edStage, 10);
         const key = e.target.dataset.edKey;
@@ -1914,7 +1914,7 @@ export class RandomPracticeEngine {
         if (!draft[stIdx]) return;
         draft[stIdx][key] = val;
 
-        const numEl = this.rootEl.querySelector(`[data-ed-num="${stIdx}-${key}"]`);
+        const numEl = this.stageEl.querySelector(`[data-ed-num="${stIdx}-${key}"]`);
         if (numEl) numEl.textContent = `${val}%`;
 
         updateBarVisual(stIdx, key, val);

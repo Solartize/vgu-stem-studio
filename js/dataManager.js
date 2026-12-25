@@ -78,13 +78,11 @@ export const I18N = {
     chaptersLabel: 'Chapters & Lectures',
     reviewMistakes: 'Review Mistakes',
     savedExercises: 'Saved Exercises',
-    importBackupBtn: '⇄ Import / Backup JSON',
     subj_physics: 'Physics 1',
     subj_linalg: 'Linear Algebra',
     subj_calculus: 'Calculus 1',
     subj_english_eng: 'English for Engineering',
     tabFormulas: 'Formula Vault',
-    tabLab: 'Interactive Lab',
     tabQuiz: 'Practice Quiz',
     tabGlossary: 'Glossary & Flashcards',
     tabProcess: 'Process Builder',
@@ -212,18 +210,13 @@ export const I18N = {
     toastChapterCleared: 'Chapter review mark cleared.',
     toastSessionMarked: 'Session marked as reviewed!',
     toastSessionCleared: 'Session review mark cleared.',
-    toastBackupDownloaded: 'Curriculum backup downloaded (.json)',
-    toastCurriculumUpdated: 'Curriculum updated & saved to localStorage!',
-    toastCurriculumReset: 'Curriculum restored to default JSON files.',
     toastProcessVerified: 'Process sequence verified & saved!',
-    confirmReset: 'Reset all subjects back to the default JSON files? Custom imported chapters will be removed.',
     reviewedBadge: '✓ Reviewed',
     openBadge: 'Open',
     quizCount: '{solved}/{total} quiz',
     coreFormulasCount: '{n} core formulas & theorems',
     noFormulasTitle: 'No formulas in this chapter yet',
     noFormulasDesc: 'Use "Import / Backup JSON" to add formulas from NotebookLM.',
-    paramsControls: 'Parameters & Controls',
     chapterPractice: 'Chapter Practice',
     examPracticeBtn: 'Exam Practice (A1–A5)',
     reviewWrongBtn: 'Review Wrong Answers',
@@ -328,76 +321,9 @@ export const I18N = {
     // Cloud Sync Modal
     modalTitle: 'Cloud Run Sync',
     modalSubtitle: 'Sync your personal study progress, flashcards, bookmarks, and wrong-answer history via Google Cloud Run.',
-    targetSubjectLabel: 'Target Subject',
-    autoDetectOpt: 'Auto-detect from JSON',
-    loadSampleBtn: 'Load Sample Chapter JSON',
-    exportBackupBtn: 'Export Backup (.json)',
-    jsonPayloadLabel: 'JSON Payload (supports full subject, single chapter/session, array, or { chapterId, questions/mcqs })',
-    resetDefaultBtn: 'Reset to Default Data',
     cancelBtn: 'Cancel',
-    mergeSaveBtn: 'Merge & Save to LocalStorage',
-    sampleLoadedMsg: 'Sample NotebookLM chapter template loaded. Click "Merge & Save" to add it.',
-    pasteFirstMsg: 'Please paste a JSON payload first.',
-    mergeSuccessMsg: 'Success! Added {a} chapter(s), updated {u} chapter(s), and merged {q} question(s).',
-    // Visualizers
-    phyTitle: 'Projectile & Vector Lab',
-    phySubtitle: 'Real-time 2D kinematics with live velocity decomposition (vx, vy, and resultant v).',
-    phyV0: 'Initial Velocity (v₀)',
-    phyAngle: 'Launch Angle (θ)',
-    phyGravity: 'Gravity (g)',
-    phyTime: 'Time Scrubber (t)',
-    phyEarth: 'Earth (9.81)',
-    phyMoon: 'Moon (1.62)',
-    phyMars: 'Mars (3.71)',
-    phyJupiter: 'Jupiter (24.8)',
-    phyLegend: '<strong>Vector Legend:</strong><br/>• <span style="color:#38bdf8">Cyan</span> = Total velocity <strong>v</strong> (tangent to path)<br/>• <span style="color:#34d399">Emerald</span> = Constant horizontal <strong>vₓ</strong><br/>• <span style="color:#fbbf24">Amber</span> = Vertical <strong>vᵧ</strong> (zero at apex)',
-    phyTelPos: 'Position (x, y)',
-    phyTelVel: 'Velocity (vx, vy)',
-    phyTelSpeed: 'Speed |v|',
-    phyTelRange: 'Range / Flight T',
-    laTitle: '2D Matrix Transformation Lab',
-    laSubtitle: 'Drag basis vectors î (cyan) and ĵ (rose) directly on the grid, or edit the 2×2 matrix entries.',
-    laEigenOn: 'Eigenvectors: ON',
-    laEigenOff: 'Eigenvectors: OFF',
-    laResetId: 'Reset Identity',
-    laMatLabel: 'Transformation Matrix A = [ î\'  ĵ\' ]',
-    laPresetsLabel: 'Quick Matrix Presets',
-    laPresetShear: 'Horizontal Shear',
-    laPresetRot: 'Rotate 45°',
-    laPresetScale: 'Anisotropic Scale',
-    laPresetSym: 'Symmetric (Real λ)',
-    laPresetReflect: 'Reflect X-axis',
-    laPresetSingular: 'Singular (det=0)',
-    laTip: '<strong>Interactive Tip:</strong> Click &amp; drag the glowing tips of <span style="color:#38bdf8">î\'</span> or <span style="color:#f472b6">ĵ\'</span> on the canvas. Gold dashed lines indicate real <strong>eigenvector spans</strong> where A·v = λv.',
-    laTelDet: 'Determinant det(A)',
-    laTelTrace: 'Trace tr(A)',
-    laTelEigen: 'Eigenvalues',
-    laTelStatus: 'Space Status',
-    laStatusSingular: 'Singular (Rank < 2)',
-    laStatusPos: 'Invertible (+Orient)',
-    laStatusNeg: 'Invertible (Flipped)',
-    calcTitle: 'Derivative & Riemann Sum Lab',
-    calcSubtitle: 'Explore tangent slope f\'(x₀) and Riemann rectangle approximations for definite integrals.',
-    calcLeft: 'Left Riemann',
-    calcMid: 'Midpoint Riemann',
-    calcRight: 'Right Riemann',
-    calcFnLabel: 'Function f(x)',
-    calcFnSyntax: 'JS / Math syntax',
-    calcPresetQuad: 'Quadratic',
-    calcPresetCubic: 'Cubic',
-    calcPresetGauss: 'Gaussian Bell',
-    calcX0: 'Tangent Point (x₀)',
-    calcN: 'Riemann Rectangles (n)',
-    calcBounds: 'Integral Bounds [a, b]',
-    calcGuide: '<strong>Visual Guide:</strong> Slide <strong>x₀</strong> to move the gold tangent line, and increase <strong>n</strong> to watch the Riemann sum converge to the exact definite integral.',
-    calcTelSlope: 'f(x₀) & Slope f\'(x₀)',
-    calcTelRiemann: 'Riemann Sum (n={n})',
-    calcTelExact: 'Exact Integral ∫',
-    calcTelErr: 'Approx. Error |Δ|',
     // Cloud Run Sync (studio-backend)
     dataSyncBtn: '☁ Cloud Sync',
-    modalTabCloud: '☁ Cloud Run Sync',
-    modalTabLocal: '⇄ Local JSON Import / Backup',
     cloudDesc: 'Sync your personal study progress, flashcards, bookmarks, and wrong-answer history across devices via Google Cloud Run (studio-backend).',
     cloudUrlLabel: 'Backend URL (Cloud Run)',
     cloudUrlPlaceholder: 'https://studio-backend-xxxx.a.run.app',
@@ -436,13 +362,11 @@ export const I18N = {
     chaptersLabel: 'Chương & Bài giảng',
     reviewMistakes: 'Ôn câu làm sai',
     savedExercises: 'Câu hỏi đã lưu',
-    importBackupBtn: '⇄ Nhập / Sao lưu JSON',
     subj_physics: 'Vật lý 1 (Physics 1)',
     subj_linalg: 'Đại số Tuyến tính (Linear Algebra)',
     subj_calculus: 'Giải tích 1 (Calculus 1)',
     subj_english_eng: 'English for Engineering',
     tabFormulas: 'Kho Công Thức',
-    tabLab: 'Mô Phỏng Tương Tác',
     tabQuiz: 'Luyện Đề',
     tabGlossary: 'Từ Vựng & Flashcards',
     tabProcess: 'Mô Tả Quy Trình',
@@ -570,18 +494,13 @@ export const I18N = {
     toastChapterCleared: 'Đã bỏ đánh dấu ôn tập chương.',
     toastSessionMarked: 'Đã đánh dấu hoàn thành Session!',
     toastSessionCleared: 'Đã bỏ đánh dấu Session.',
-    toastBackupDownloaded: 'Đã tải xuống file sao lưu (.json)',
-    toastCurriculumUpdated: 'Đã cập nhật dữ liệu & lưu vào localStorage!',
-    toastCurriculumReset: 'Đã khôi phục dữ liệu mặc định từ file JSON.',
     toastProcessVerified: 'Đã xác nhận đúng trình tự & lưu tiến độ!',
-    confirmReset: 'Khôi phục toàn bộ môn học về dữ liệu JSON mặc định? Các chương bạn tự nhập thêm sẽ bị xóa.',
     reviewedBadge: '✓ Đã ôn',
     openBadge: 'Chưa ôn',
     quizCount: '{solved}/{total} câu',
     coreFormulasCount: '{n} công thức & định lý trọng tâm',
     noFormulasTitle: 'Chưa có công thức trong chương này',
     noFormulasDesc: 'Dùng nút "Nhập / Sao lưu JSON" để thêm công thức từ NotebookLM.',
-    paramsControls: 'Thông số & Điều khiển',
     chapterPractice: 'Luyện tập theo chương',
     examPracticeBtn: 'Luyện đề thi (A1–A5)',
     reviewWrongBtn: 'Ôn lại câu đã làm sai',
@@ -686,76 +605,9 @@ export const I18N = {
     // Cloud Sync Modal
     modalTitle: 'Đồng bộ Cloud Run',
     modalSubtitle: 'Đồng bộ tiến độ học tập, Flashcard, câu đã lưu và câu làm sai giữa các thiết bị qua Google Cloud Run.',
-    targetSubjectLabel: 'Môn học đích',
-    autoDetectOpt: 'Tự nhận diện từ JSON',
-    loadSampleBtn: 'Tải mẫu JSON chương mới',
-    exportBackupBtn: 'Xuất file sao lưu (.json)',
-    jsonPayloadLabel: 'Nội dung JSON (hỗ trợ cả môn, 1 chương/Session, mảng chương hoặc { chapterId, questions/mcqs })',
-    resetDefaultBtn: 'Khôi phục mặc định',
     cancelBtn: 'Đóng',
-    mergeSaveBtn: 'Gộp & Lưu vào LocalStorage',
-    sampleLoadedMsg: 'Đã nạp mẫu JSON chuẩn cho NotebookLM. Nhấn "Gộp & Lưu" để thêm vào ứng dụng.',
-    pasteFirstMsg: 'Vui lòng dán nội dung JSON trước khi lưu.',
-    mergeSuccessMsg: 'Thành công! Đã thêm {a} chương, cập nhật {u} chương và gộp {q} câu hỏi.',
-    // Visualizers
-    phyTitle: 'Phòng thí nghiệm Ném xiên & Vector (Projectile Lab)',
-    phySubtitle: 'Mô phỏng động học 2D thời gian thực, hiển thị vector vận tốc thành phần (vx, vy) và vận tốc tổng v.',
-    phyV0: 'Vận tốc đầu (v₀)',
-    phyAngle: 'Góc ném (θ)',
-    phyGravity: 'Gia tốc trọng trường (g)',
-    phyTime: 'Thanh tua thời gian (t)',
-    phyEarth: 'Trái Đất (9.81)',
-    phyMoon: 'Mặt Trăng (1.62)',
-    phyMars: 'Sao Hỏa (3.71)',
-    phyJupiter: 'Sao Mộc (24.8)',
-    phyLegend: '<strong>Chú thích Vector:</strong><br/>• <span style="color:#38bdf8">Xanh dương</span> = Vận tốc tổng <strong>v</strong> (tiếp tuyến quỹ đạo)<br/>• <span style="color:#34d399">Xanh lá</span> = Thành phần ngang <strong>vₓ</strong> (không đổi)<br/>• <span style="color:#fbbf24">Vàng</span> = Thành phần đứng <strong>vᵧ</strong> (bằng 0 tại đỉnh)',
-    phyTelPos: 'Tọa độ (x, y)',
-    phyTelVel: 'Vận tốc (vx, vy)',
-    phyTelSpeed: 'Tốc độ |v|',
-    phyTelRange: 'Tầm xa R / Thời gian bay T',
-    laTitle: 'Biến đổi Tuyến tính Ma trận 2D (Matrix Transformation)',
-    laSubtitle: 'Kéo thả trực tiếp vector cơ sở î (xanh) và ĵ (hồng) trên lưới tọa độ hoặc nhập hệ số ma trận 2×2.',
-    laEigenOn: 'Vector riêng (Eigenvectors): BẬT',
-    laEigenOff: 'Vector riêng (Eigenvectors): TẮT',
-    laResetId: 'Ma trận đơn vị (I)',
-    laMatLabel: 'Ma trận biến đổi A = [ î\'  ĵ\' ]',
-    laPresetsLabel: 'Ma trận mẫu nhanh',
-    laPresetShear: 'Trượt ngang (Shear)',
-    laPresetRot: 'Quay 45° (Rotation)',
-    laPresetScale: 'Co giãn trục (Scale)',
-    laPresetSym: 'Đối xứng (λ thực)',
-    laPresetReflect: 'Đối xứng trục X',
-    laPresetSingular: 'Suy biến (det=0)',
-    laTip: '<strong>Mẹo tương tác:</strong> Kéo thả đầu mút <span style="color:#38bdf8">î\'</span> hoặc <span style="color:#f472b6">ĵ\'</span> trên Canvas. Đường nét đứt vàng là phương <strong>Vector riêng (Eigenvectors)</strong> thỏa mãn A·v = λv.',
-    laTelDet: 'Định thức det(A)',
-    laTelTrace: 'Vết ma trận tr(A)',
-    laTelEigen: 'Trị riêng (Eigenvalues)',
-    laTelStatus: 'Trạng thái không gian',
-    laStatusSingular: 'Suy biến (Hạng < 2)',
-    laStatusPos: 'Khả nghịch (Giữ hướng)',
-    laStatusNeg: 'Khả nghịch (Đảo hướng)',
-    calcTitle: 'Đạo hàm & Tổng Riemann (Derivative & Riemann Sum)',
-    calcSubtitle: 'Khám phá hệ số góc tiếp tuyến f\'(x₀) và xấp xỉ diện tích tích phân xác định bằng tổng Riemann.',
-    calcLeft: 'Riemann Trái (Left)',
-    calcMid: 'Riemann Giữa (Midpoint)',
-    calcRight: 'Riemann Phải (Right)',
-    calcFnLabel: 'Hàm số f(x)',
-    calcFnSyntax: 'Cú pháp Toán / JS',
-    calcPresetQuad: 'Bậc hai (Parabol)',
-    calcPresetCubic: 'Bậc ba (Cubic)',
-    calcPresetGauss: 'Chuông Gauss',
-    calcX0: 'Điểm tiếp tuyến (x₀)',
-    calcN: 'Số hình chữ nhật (n)',
-    calcBounds: 'Cận tích phân [a, b]',
-    calcGuide: '<strong>Hướng dẫn trực quan:</strong> Trượt <strong>x₀</strong> để quan sát tiếp tuyến vàng, tăng <strong>n</strong> để thấy Tổng Riemann (Riemann Sum) hội tụ về tích phân chính xác.',
-    calcTelSlope: 'f(x₀) & Đạo hàm f\'(x₀)',
-    calcTelRiemann: 'Tổng Riemann (n={n})',
-    calcTelExact: 'Tích phân chính xác ∫',
-    calcTelErr: 'Sai số xấp xỉ |Δ|',
     // Cloud Run Sync (studio-backend)
     dataSyncBtn: '☁ Đồng bộ Cloud',
-    modalTabCloud: '☁ Cloud Run Sync',
-    modalTabLocal: '⇄ Nhập / Xuất JSON cục bộ',
     cloudDesc: 'Đồng bộ 2 chiều tiến độ học tập, trạng thái Flashcard, câu đã lưu và câu làm sai giữa các thiết bị qua Google Cloud Run (studio-backend).',
     cloudUrlLabel: 'URL Backend (Cloud Run)',
     cloudUrlPlaceholder: 'https://studio-backend-xxxx.a.run.app',
@@ -949,18 +801,6 @@ export class DataManager {
     }
   }
 
-  saveCustomAdditions() {
-    try {
-      localStorage.setItem(
-        STORAGE_KEYS.CUSTOM_ADDITIONS,
-        JSON.stringify(this.customCurriculumAdditions)
-      );
-      localStorage.setItem(STORAGE_KEYS.CURRICULUM_VERSION, String(CURRICULUM_VERSION));
-    } catch (err) {
-      console.warn('Could not save customCurriculumAdditions to localStorage:', err);
-    }
-  }
-
   /**
    * Merge a single chapter/patch object into a subject inside this.curriculum.
    * Returns { added, updated, questionsAdded, normalizedChapter }.
@@ -1104,38 +944,6 @@ export class DataManager {
         }
       }
     }
-  }
-
-  /**
-   * Record a manually imported chapter/patch into customCurriculumAdditions.
-   */
-  recordCustomAddition(subjectKey, normalizedChapter) {
-    if (!Array.isArray(this.customCurriculumAdditions[subjectKey])) {
-      this.customCurriculumAdditions[subjectKey] = [];
-    }
-    const list = this.customCurriculumAdditions[subjectKey];
-    const existing = list.find((c) => c.id === normalizedChapter.id);
-    if (!existing) {
-      list.push(structuredClone(normalizedChapter));
-      return;
-    }
-    if (normalizedChapter.title) existing.title = normalizedChapter.title;
-    if (normalizedChapter.summary) existing.summary = normalizedChapter.summary;
-
-    const appendUnique = (arrKey, idField) => {
-      if (!Array.isArray(normalizedChapter[arrKey])) return;
-      existing[arrKey] = existing[arrKey] || [];
-      for (const item of normalizedChapter[arrKey]) {
-        if (!existing[arrKey].some((e) => e[idField] === item[idField])) {
-          existing[arrKey].push(structuredClone(item));
-        }
-      }
-    };
-    appendUnique('formulas', 'title');
-    appendUnique('questions', 'id');
-    appendUnique('mcqs', 'id');
-    appendUnique('vocabulary', 'term');
-    appendUnique('processTasks', 'title');
   }
 
   /**
@@ -2332,144 +2140,6 @@ export class DataManager {
     return qIdSet.size;
   }
 
-  /* ==================== NOTEBOOKLM JSON IMPORT / EXPORT ==================== */
-
-  /**
-   * Merge pasted JSON (from NotebookLM or backup) into the live curriculum.
-   * Supports:
-   *  1) Full backup object: { physics: {...}, linalg: {...}, calculus: {...} }
-   *  2) Subject object: { id: "physics", chapters: [...] }
-   *  3) Single chapter object: { id: "phy-lec-6", title: "...", formulas: [...], questions: [...] }
-   *  4) Array of chapter objects: [ {...}, {...} ]
-   *  5) Patch object: { chapterId: "phy-lec-1", formulas?: [...], questions?: [...] }
-   */
-  importAndMergeJson(rawText, targetSubject = 'auto', activeSubjectId = 'physics') {
-    let parsed;
-    try {
-      parsed = JSON.parse(rawText);
-    } catch (err) {
-      throw new Error(`Invalid JSON syntax: ${err.message}`);
-    }
-
-    if (!parsed || typeof parsed !== 'object') {
-      throw new Error('JSON payload must be an object or an array of chapters.');
-    }
-
-    let chaptersAdded = 0;
-    let chaptersUpdated = 0;
-    let questionsAdded = 0;
-
-    const resolveTargetSubject = (hintId) => {
-      if (targetSubject !== 'auto' && this.curriculum[targetSubject]) {
-        return targetSubject;
-      }
-      if (hintId && this.curriculum[hintId]) return hintId;
-      return activeSubjectId;
-    };
-
-    const mergeChapterIntoSubject = (subjectKey, rawChapter) => {
-      const res = this.mergeChapterIntoSubject(subjectKey, rawChapter);
-      this.recordCustomAddition(subjectKey, res.normalizedChapter);
-      chaptersAdded += res.added;
-      chaptersUpdated += res.updated;
-      questionsAdded += res.questionsAdded;
-    };
-
-    // Case 1: Full backup containing any subject keys
-    if (ALL_SUBJECT_KEYS.some((k) => parsed[k])) {
-      for (const key of ALL_SUBJECT_KEYS) {
-        const list = parsed[key]?.chapters || parsed[key]?.sessions;
-        if (Array.isArray(list)) {
-          for (const ch of list) {
-            mergeChapterIntoSubject(key, ch);
-          }
-        }
-      }
-    }
-    // Case 2: Array of chapters / sessions
-    else if (Array.isArray(parsed)) {
-      const subjectKey = resolveTargetSubject(null);
-      for (const ch of parsed) {
-        mergeChapterIntoSubject(subjectKey, ch);
-      }
-    }
-    // Case 3: Full single subject object { id, chapters|sessions: [...] }
-    else if (Array.isArray(parsed.chapters) || Array.isArray(parsed.sessions)) {
-      const subjectKey = resolveTargetSubject(parsed.id);
-      const list = parsed.chapters || parsed.sessions;
-      for (const ch of list) {
-        mergeChapterIntoSubject(subjectKey, ch);
-      }
-    }
-    // Case 4: Patch object { chapterId, formulas?, questions?, mcqs?, vocabulary?, processTasks? }
-    else if (parsed.chapterId) {
-      const subjectKey = resolveTargetSubject(parsed.subjectId);
-      mergeChapterIntoSubject(subjectKey, {
-        id: parsed.chapterId,
-        title: parsed.title,
-        summary: parsed.summary,
-        formulas: parsed.formulas,
-        questions: parsed.questions,
-        mcqs: parsed.mcqs,
-        vocabulary: parsed.vocabulary,
-        processTasks: parsed.processTasks,
-      });
-    }
-    // Case 5: Single chapter/session object
-    else if (
-      parsed.title ||
-      parsed.formulas ||
-      parsed.questions ||
-      parsed.mcqs ||
-      parsed.vocabulary ||
-      parsed.processTasks
-    ) {
-      const subjectKey = resolveTargetSubject(parsed.subjectId);
-      mergeChapterIntoSubject(subjectKey, parsed);
-    } else {
-      throw new Error(
-        'Unrecognized JSON structure. Expected a chapter/session object, array, subject object, or { chapterId, questions/mcqs }.'
-      );
-    }
-
-    this.saveCustomAdditions();
-    return { chaptersAdded, chaptersUpdated, questionsAdded };
-  }
-
-  exportBackup() {
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      app: 'VGU STEM Studio',
-      customCurriculumAdditions: this.customCurriculumAdditions,
-      progress: this.progress,
-      ...this.curriculum,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    const dateStamp = new Date().toISOString().slice(0, 10);
-    link.href = url;
-    link.download = `vgu-stem-studio-backup-${dateStamp}.json`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-  }
-
-  resetToDefaults() {
-    try {
-      localStorage.removeItem(STORAGE_KEYS.CURRICULUM);
-      localStorage.removeItem(STORAGE_KEYS.CUSTOM_ADDITIONS);
-    } catch {
-      // ignore storage errors
-    }
-    this.customCurriculumAdditions = {};
-    this.curriculum = structuredClone(this.defaults);
-    return this.curriculum;
-  }
-
   /* ==================== GOOGLE CLOUD RUN 2-WAY SYNC ==================== */
 
   setOnCloudSyncUpdate(callback) {
@@ -2899,139 +2569,5 @@ export class DataManager {
     this._onCloudSyncUpdate?.();
 
     return { lastSynced: syncedTime, hasChanges };
-  }
-
-  getSampleChapterJson(subjectId) {
-    const samples = {
-      physics: {
-        id: 'phy-lec-6',
-        title: 'Lecture 6: Potential Energy & Conservation of Energy',
-        summary: 'Conservative forces, gravitational & elastic potential energy, and mechanical energy conservation.',
-        formulas: [
-          {
-            title: 'Conservation of Mechanical Energy',
-            latex: 'K_i + U_i = K_f + U_f \\quad (W_{\\text{nc}} = 0)',
-            explanation: 'When only conservative forces (gravity, ideal springs) do work, total mechanical energy $E = K + U$ remains constant.',
-            tags: ['Energy', 'Conservation'],
-          },
-        ],
-        questions: [
-          {
-            id: 'phy-6-q1',
-            type: 'numeric',
-            prompt: 'A $2\\text{ kg}$ ball is dropped from a height of $h = 5\\text{ m}$ ($g = 9.8\\text{ m/s}^2$). What is its speed just before hitting the ground (in $\\text{m/s}$, round to 2 decimals)?',
-            answer: 9.9,
-            tolerance: 0.1,
-            unit: 'm/s',
-            hints: [
-              'Apply conservation of energy: $mgh = \\frac{1}{2}mv^2$.',
-              'Cancel mass $m$: $v = \\sqrt{2gh}$.',
-              'Compute $v = \\sqrt{2 \\times 9.8 \\times 5} = \\sqrt{98} \\approx 9.90\\text{ m/s}$.',
-            ],
-            explanation: 'From $mgh = \\frac{1}{2}mv^2$, $v = \\sqrt{2gh} = \\sqrt{98} \\approx 9.90\\text{ m/s}$.',
-          },
-        ],
-      },
-      linalg: {
-        id: 'la-lec-7',
-        title: 'Lecture 7: Orthogonality & Gram-Schmidt Process',
-        summary: 'Inner products, orthogonal projections, orthonormal bases, and least-squares approximations.',
-        formulas: [
-          {
-            title: 'Orthogonal Projection onto a Vector',
-            latex: '\\operatorname{proj}_{\\vec{u}}(\\vec{v}) = \\frac{\\vec{v} \\cdot \\vec{u}}{\\vec{u} \\cdot \\vec{u}} \\vec{u}',
-            explanation: 'Decomposes $\\vec{v}$ into a component parallel to $\\vec{u}$ and an orthogonal residual.',
-            tags: ['Orthogonality', 'Projection'],
-          },
-        ],
-        questions: [
-          {
-            id: 'la-7-q1',
-            type: 'mcq',
-            prompt: 'Two non-zero vectors $\\vec{u}$ and $\\vec{v}$ in $\\mathbb{R}^n$ are orthogonal if and only if:',
-            options: ['$\\vec{u} \\cdot \\vec{v} = 0$', '$\\vec{u} \\cdot \\vec{v} = 1$', '$\\vec{u} = \\vec{v}$', '$|\\vec{u}| = |\\vec{v}|$'],
-            answer: 0,
-            hints: [
-              'Recall $\\vec{u}\\cdot\\vec{v} = |\\vec{u}||\\vec{v}|\\cos\\theta$.',
-              'Orthogonal means $\\theta = 90^\\circ$, and $\\cos(90^\\circ) = 0$.',
-            ],
-            explanation: 'Orthogonality is defined by a zero inner product: $\\vec{u} \\cdot \\vec{v} = 0$.',
-          },
-        ],
-      },
-      calculus: {
-        id: 'calc-ch-6',
-        title: 'Chapter 6: Improper Integrals & Sequences',
-        summary: 'Type I & II improper integrals, p-test convergence, and monotone sequence convergence.',
-        formulas: [
-          {
-            title: 'p-Integral Convergence Test',
-            latex: '\\int_1^{\\infty} \\frac{1}{x^p}\\,dx \\text{ converges} \\iff p > 1',
-            explanation: 'A fast benchmark for comparison tests in signal energy and improper integral analysis.',
-            tags: ['Improper Integrals', 'Convergence'],
-          },
-        ],
-        questions: [
-          {
-            id: 'calc-6-q1',
-            type: 'numeric',
-            prompt: 'Evaluate the convergent improper integral $\\int_1^{\\infty} \\frac{1}{x^2}\\,dx$.',
-            answer: 1,
-            tolerance: 0.01,
-            unit: '',
-            hints: [
-              'Write as a limit: $\\lim_{t \\to \\infty} \\left[-\\frac{1}{x}\\right]_1^t$.',
-              'Evaluate $\\lim_{t \\to \\infty} \\left(-\\frac{1}{t} + 1\\right) = 0 + 1 = 1$.',
-            ],
-            explanation: '$\\int_1^{\\infty} x^{-2}\\,dx = \\lim_{t\\to\\infty}(1 - 1/t) = 1$.',
-          },
-        ],
-      },
-      english_eng: {
-        id: 'een-s8',
-        title: 'Session 8: PCB Design & Testing Documentation',
-        summary: 'Schematic review terminology, signal integrity constraints, and test-procedure writing.',
-        vocabulary: [
-          {
-            id: 'een-v-sample-1',
-            term: 'Ground Plane',
-            pos: 'noun phrase',
-            definition: 'A large continuous copper area on a PCB connected to the circuit reference ground to minimize return-path impedance and EMI.',
-            example: 'High-speed clock traces shall be routed directly over an unbroken ground plane to reduce crosstalk.',
-            conditionKeywords: ['shall'],
-          },
-        ],
-        mcqs: [
-          {
-            id: 'een-8-q1',
-            section: 'A1',
-            type: 'mcq',
-            prompt: '[A1 — Engineering Vocabulary] Unwanted electromagnetic coupling between two adjacent PCB signal traces is known as:',
-            options: ['Crosstalk', 'Hysteresis', 'Quantization', 'Rectification'],
-            answer: 0,
-            hints: ['It refers to one signal trace "talking" into a neighboring trace.'],
-            explanation: 'Crosstalk is unintended capacitive or inductive coupling between nearby signal lines.',
-          },
-        ],
-        processTasks: [
-          {
-            id: 'een-p-sample-1',
-            title: 'PCB Bring-Up & Power Rail Verification',
-            scenario: 'Describe the safe bring-up sequence for a newly assembled 3.3 V microcontroller board using a current-limited 5.0 V bench supply (100 mA limit).',
-            keySpecs: ['3.3 V', '5.0 V', '100 mA'],
-            steps: [
-              'First, the PCB is visually inspected for solder bridges and reversed polarized components.',
-              'Next, continuity between power rails and ground is checked with a multimeter to rule out short circuits.',
-              'Then, a 5.0 V bench supply with a 100 mA current limit is applied to the board input.',
-              'Finally, the regulated 3.3 V rail is verified before flashing the microcontroller firmware.',
-            ],
-            modelParagraph:
-              'First, the assembled PCB is visually inspected for solder bridges and component polarity. Next, a continuity check is performed between the power rails and ground. Then, a 5.0 V bench supply limited to 100 mA is connected to the input. Finally, the regulated 3.3 V rail is verified prior to programming the microcontroller.',
-          },
-        ],
-      },
-    };
-
-    return JSON.stringify(samples[subjectId] || samples.physics, null, 2);
   }
 }
