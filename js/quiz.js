@@ -9,7 +9,7 @@
  *  3. MockExamEngine — Timed VGU Mock Exam (Lobby, Active Room, Auto-Grading & Review)
  */
 
-import { renderMath, t, loc } from './dataManager.js';
+import { renderMath, t, loc, escapeHtml, sanitizeHtml } from './dataManager.js';
 
 /* ============================================================================
    SHARED SHUFFLE UTILITIES (FISHER-YATES)
@@ -24,7 +24,7 @@ export function fisherYatesShuffle(items) {
   return arr;
 }
 
-function parseNumericResponse(raw) {
+export function parseNumericResponse(raw) {
   const norm = String(raw ?? '').trim().replace(/,/g, '.');
   if (!norm) return Number.NaN;
   const fracMatch = norm.match(
@@ -672,21 +672,21 @@ export class RandomPracticeEngine {
                 <span class="muted-label">${t('savedChapterFilterLabel')}:</span>
                 <select id="rnd-review-chapter-select" class="input-select rnd-review-chapter-select">
                   <option value="all" ${this.reviewChapterFilter === 'all' ? 'selected' : ''}>
-                    ${this.escapeHtml(t('savedAllChapters', { n: activeReviewTotal }))}
+                    ${escapeHtml(t('savedAllChapters', { n: activeReviewTotal }))}
                   </option>
                   ${regularChapters
                     .map((ch) => {
                       const chCount = this.getReviewEntries(this.mode, this.subjectId, ch.id).length;
-                      return `<option value="${this.escapeHtml(ch.id)}" ${
+                      return `<option value="${escapeHtml(ch.id)}" ${
                         this.reviewChapterFilter === ch.id ? 'selected' : ''
-                      }>${this.escapeHtml(loc(ch, 'title'))} (${chCount})</option>`;
+                      }>${escapeHtml(loc(ch, 'title'))} (${chCount})</option>`;
                     })
                     .join('')}
                   ${
                     mockExtraCount > 0
                       ? `<option value="__mock_exam__" ${
                           this.reviewChapterFilter === '__mock_exam__' ? 'selected' : ''
-                        }>${this.escapeHtml(t('mockExamChapterTitle'))} (${mockExtraCount})</option>`
+                        }>${escapeHtml(t('mockExamChapterTitle'))} (${mockExtraCount})</option>`
                       : ''
                   }
                 </select>
@@ -1002,11 +1002,11 @@ export class RandomPracticeEngine {
                       <div class="classic-q-meta">
                         <span class="classic-q-num">#${origIndex + 1}</span>
                         <span class="quiz-type-badge ${isEssay ? 'essay-badge' : ''}">${q.section ? t('sectionPrefix', { sec: q.section }) : ''}${typeLabel}</span>
-                        ${q.source ? `<span class="tag">${this.escapeHtml(q.source)}</span>` : ''}
-                        ${chLabel ? `<span class="pill" style="font-size:0.68rem;">${this.escapeHtml(chLabel)}</span>` : ''}
+                        ${q.source ? `<span class="tag">${escapeHtml(q.source)}</span>` : ''}
+                        ${chLabel ? `<span class="pill" style="font-size:0.68rem;">${escapeHtml(chLabel)}</span>` : ''}
                         ${isSaved ? `<span class="classic-q-star" aria-label="Bookmarked">★</span>` : ''}
                       </div>
-                      <div class="classic-q-preview">${promptText}</div>
+                      <div class="classic-q-preview">${sanitizeHtml(promptText)}</div>
                     </div>
                     <span class="classic-status-badge ${statusCls}">${statusLabel}</span>
                   </button>
@@ -1179,9 +1179,10 @@ export class RandomPracticeEngine {
         <div class="quiz-figure-wrap">
           <img
             class="quiz-figure-img"
-            src="${this.escapeHtml(q.image)}"
-            alt="${this.escapeHtml(q.source || 'Exercise figure')}"
+            src="${escapeHtml(q.image)}"
+            alt="${escapeHtml(q.source || 'Exercise figure')}"
             loading="lazy"
+            decoding="async"
           />
         </div>
       `
@@ -1196,7 +1197,7 @@ export class RandomPracticeEngine {
               .map(
                 (h, i) => `
                   <div class="hint-step">
-                    <strong>${t('stepLabel', { n: i + 1 })}</strong> ${h}
+                    <strong>${t('stepLabel', { n: i + 1 })}</strong> ${sanitizeHtml(h)}
                   </div>
                 `
               )
@@ -1222,7 +1223,7 @@ export class RandomPracticeEngine {
                 return `
                   <button class="${cls}" data-rnd-opt="${idx}" ${this.submitted ? 'disabled' : ''}>
                     <span class="option-letter">${letter}</span>
-                    <span>${opt}</span>
+                    <span>${sanitizeHtml(opt)}</span>
                   </button>
                 `;
               })
@@ -1237,9 +1238,9 @@ export class RandomPracticeEngine {
               id="rnd-essay-input"
               class="essay-scratchpad"
               rows="${q.energyDiagram ? '2' : '4'}"
-              placeholder="${this.escapeHtml(t('essayScratchpadPlaceholder'))}"
+              placeholder="${escapeHtml(t('essayScratchpadPlaceholder'))}"
               ${this.submitted ? 'disabled' : ''}
-            >${this.escapeHtml(this.essayDraft)}</textarea>
+            >${escapeHtml(this.essayDraft)}</textarea>
           </div>
         `
         : `
@@ -1253,7 +1254,7 @@ export class RandomPracticeEngine {
               value="${String(this.numericDraft).replace(/"/g, '&quot;')}"
               ${this.submitted ? 'disabled' : ''}
             />
-            ${q.unit ? `<span class="numeric-unit">${q.unit}</span>` : ''}
+            ${q.unit ? `<span class="numeric-unit">${sanitizeHtml(q.unit)}</span>` : ''}
           </div>
         `;
 
@@ -1273,7 +1274,7 @@ export class RandomPracticeEngine {
           ? `<strong>${feedbackBannerTitle}</strong>`
           : `<strong>${t('showSolutionBtn')}</strong>`;
         const answerBoxHtml = answerText
-          ? `<div class="essay-answer-box"><strong>${t('expectedLabel')}</strong> ${answerText}</div>`
+          ? `<div class="essay-answer-box"><strong>${t('expectedLabel')}</strong> ${sanitizeHtml(answerText)}</div>`
           : '';
         const selfCheckHtml =
           this.solutionRevealed && !this.submitted
@@ -1301,7 +1302,7 @@ export class RandomPracticeEngine {
             ${headerHtml}
             ${answerBoxHtml}
             ${refDiagramHtml}
-            <div class="essay-explanation-body">${explanationText}</div>
+            <div class="essay-explanation-body">${sanitizeHtml(explanationText)}</div>
           </div>
           ${selfCheckHtml}
         `;
@@ -1312,10 +1313,10 @@ export class RandomPracticeEngine {
           <strong>${feedbackBannerTitle}</strong>
           ${
             !this.lastResultCorrect && q.type === 'numeric'
-              ? ` ${t('expectedLabel')} <code>${q.answer}${q.unit ? ' ' + q.unit : ''}</code>.`
+              ? ` ${t('expectedLabel')} <code>${escapeHtml(q.answer)}${q.unit ? ' ' + escapeHtml(q.unit) : ''}</code>.`
               : ''
           }
-          <div style="margin-top:6px">${explanationText}</div>
+          <div style="margin-top:6px">${sanitizeHtml(explanationText)}</div>
         </div>
       `;
     }
@@ -1345,9 +1346,9 @@ export class RandomPracticeEngine {
 
     const originBadge =
       this.mode === 'wrong' || this.mode === 'saved' || this.mode === 'unanswered'
-        ? `<span class="pill" style="font-size:0.7rem">${this.escapeHtml(subjLabel)} · ${this.escapeHtml(chLabel)}</span>`
+        ? `<span class="pill" style="font-size:0.7rem">${escapeHtml(subjLabel)} · ${escapeHtml(chLabel)}</span>`
         : this.isSummaryMode() && chLabel
-        ? `<span class="pill" style="font-size:0.7rem">${this.escapeHtml(chLabel)}</span>`
+        ? `<span class="pill" style="font-size:0.7rem">${escapeHtml(chLabel)}</span>`
         : '';
 
     const isBookmarked = this.dataManager.isQuestionSaved(q.id);
@@ -1380,7 +1381,7 @@ export class RandomPracticeEngine {
         <div class="quiz-card-top">
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <span class="quiz-type-badge ${isEssay ? 'essay-badge' : ''}">${q.section ? t('sectionPrefix', { sec: q.section }) : ''}${typeLabel}</span>
-            ${q.source ? `<span class="tag">${this.escapeHtml(q.source)}</span>` : ''}
+            ${q.source ? `<span class="tag">${escapeHtml(q.source)}</span>` : ''}
             ${originBadge}
           </div>
           <div class="quiz-card-top-right">
@@ -1398,7 +1399,7 @@ export class RandomPracticeEngine {
           </div>
         </div>
 
-        <div class="quiz-prompt">${promptText}</div>
+        <div class="quiz-prompt">${sanitizeHtml(promptText)}</div>
         ${figureHtml}
 
         ${answerInputHtml}
@@ -1822,7 +1823,7 @@ export class RandomPracticeEngine {
         const stNote = loc(st, 'note') || st.note || '';
         const bars = isReference ? st.bars : draft[idx];
         const slidersHtml = isReference
-          ? `<p class="ed-stage-note">${this.escapeHtml(stNote)}</p>`
+          ? `<p class="ed-stage-note">${escapeHtml(stNote)}</p>`
           : `
             <div class="ed-sliders">
               ${[
@@ -1856,7 +1857,7 @@ export class RandomPracticeEngine {
 
         return `
           <div class="ed-stage-card ${isReference ? 'is-ref' : ''}">
-            <div class="ed-stage-title">${this.escapeHtml(stLabel)}</div>
+            <div class="ed-stage-title">${escapeHtml(stLabel)}</div>
             ${this.renderEnergyBarsHtml(bars, {
               allowNegativeUg,
               stageIdx: idx,
@@ -1873,7 +1874,7 @@ export class RandomPracticeEngine {
         <div class="ed-reference-box">
           <div class="ed-header-row">
             <span class="ed-ref-title">📊 ${t('edReferenceDiagram')}</span>
-            <span class="ed-system-pill">${t('edSystemLabel')} ${this.escapeHtml(systemText)}</span>
+            <span class="ed-system-pill">${t('edSystemLabel')} ${escapeHtml(systemText)}</span>
           </div>
           <div class="ed-stages-grid">${stagesHtml}</div>
         </div>
@@ -1881,10 +1882,10 @@ export class RandomPracticeEngine {
     }
 
     return `
-      <div class="ed-studio" data-ed-qid="${this.escapeHtml(q.id)}">
+      <div class="ed-studio" data-ed-qid="${escapeHtml(q.id)}">
         <div class="ed-header-row">
           <span class="pill">📊 ${t('edBadge')}</span>
-          <span class="ed-system-pill">${t('edSystemLabel')} ${this.escapeHtml(systemText)}</span>
+          <span class="ed-system-pill">${t('edSystemLabel')} ${escapeHtml(systemText)}</span>
           ${
             !disabled
               ? `<button id="ed-btn-reset" type="button" class="btn btn-ghost btn-sm">${t('edResetBtn')}</button>`
@@ -1935,23 +1936,19 @@ export class RandomPracticeEngine {
         const tot = (draft[stIdx].K || 0) + (draft[stIdx].Ug || 0) + (draft[stIdx].Us || 0) + (draft[stIdx].Eint || 0);
         updateBarVisual(stIdx, 'Total', tot);
       });
+      slider.addEventListener('change', () => {
+        this.saveCurrentSession();
+      });
     });
 
     const resetBtn = document.getElementById('ed-btn-reset');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         this.energyDrafts[q.id] = ed.stages.map(() => ({ K: 0, Ug: 0, Us: 0, Eint: 0 }));
+        this.saveCurrentSession();
         this.render();
       });
     }
-  }
-
-  escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
   }
 }
 
@@ -2262,11 +2259,14 @@ export class MockExamEngine {
         wrongCount += 1;
       }
 
-      // Sync to Review Mistakes / Progress bank
-      this.dataManager.recordQuestionResult(entry.subjectId, entry.chapterId, q.id, isRight);
+      // Sync to Review Mistakes / Progress bank (batched; saved once after loop)
+      this.dataManager.recordQuestionResult(entry.subjectId, entry.chapterId, q.id, isRight, {
+        skipSave: true,
+      });
 
       return { entry, userAns, isRight };
     });
+    this.dataManager.saveProgress();
 
     // Mark Mock Exam as completed for this subject (counts toward Subject Mastery %)
     this.dataManager.markMockExamCompleted(this.subjectId);
@@ -2381,7 +2381,7 @@ export class MockExamEngine {
                 return `
                   <button class="quiz-option-btn ${selected ? 'selected' : ''}" data-mock-opt="${idx}">
                     <span class="option-letter">${letter}</span>
-                    <span>${opt}</span>
+                    <span>${sanitizeHtml(opt)}</span>
                   </button>
                 `;
               })
@@ -2398,7 +2398,7 @@ export class MockExamEngine {
               placeholder="${t('numericPlaceholder')}"
               value="${String(userAns ?? '').replace(/"/g, '&quot;')}"
             />
-            ${q.unit ? `<span class="numeric-unit">${q.unit}</span>` : ''}
+            ${q.unit ? `<span class="numeric-unit">${sanitizeHtml(q.unit)}</span>` : ''}
           </div>
         `;
 
@@ -2406,8 +2406,8 @@ export class MockExamEngine {
       <div class="mock-room-header">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <span class="pill">${t('questionCounter', { cur: this.currentIndex + 1, total })}</span>
-          ${q.section ? `<span class="tag">Section ${this.escapeHtml(q.section)}</span>` : ''}
-          ${q.source ? `<span class="tag">${this.escapeHtml(q.source)}</span>` : ''}
+          ${q.section ? `<span class="tag">Section ${escapeHtml(q.section)}</span>` : ''}
+          ${q.source ? `<span class="tag">${escapeHtml(q.source)}</span>` : ''}
         </div>
 
         <div class="mock-timer-box">
@@ -2432,11 +2432,11 @@ export class MockExamEngine {
             </button>
           </div>
 
-          <div class="quiz-prompt">${promptText}</div>
+          <div class="quiz-prompt">${sanitizeHtml(promptText)}</div>
 
           ${
             q.image
-              ? `<div class="quiz-figure-wrap"><img class="quiz-figure-img" src="${this.escapeHtml(q.image)}" alt="${this.escapeHtml(q.source || 'Exercise figure')}" loading="lazy" /></div>`
+              ? `<div class="quiz-figure-wrap"><img class="quiz-figure-img" src="${escapeHtml(q.image)}" alt="${escapeHtml(q.source || 'Exercise figure')}" loading="lazy" decoding="async" /></div>`
               : ''
           }
 
@@ -2592,14 +2592,14 @@ export class MockExamEngine {
             let correctAnsText = '';
             if (q.type === 'mcq') {
               if (userAns !== undefined && userAns !== null && options[userAns] !== undefined) {
-                yourAnsText = `${String.fromCharCode(65 + userAns)}. ${options[userAns]}`;
+                yourAnsText = `${String.fromCharCode(65 + userAns)}. ${sanitizeHtml(options[userAns])}`;
               }
-              correctAnsText = `${String.fromCharCode(65 + q.answer)}. ${options[q.answer] || ''}`;
+              correctAnsText = `${String.fromCharCode(65 + q.answer)}. ${sanitizeHtml(options[q.answer] || '')}`;
             } else {
               if (userAns !== undefined && String(userAns).trim() !== '') {
-                yourAnsText = `${this.escapeHtml(userAns)}${q.unit ? ' ' + this.escapeHtml(q.unit) : ''}`;
+                yourAnsText = `${escapeHtml(userAns)}${q.unit ? ' ' + escapeHtml(q.unit) : ''}`;
               }
-              correctAnsText = `${this.escapeHtml(q.answer)}${q.unit ? ' ' + this.escapeHtml(q.unit) : ''}`;
+              correctAnsText = `${escapeHtml(q.answer)}${q.unit ? ' ' + escapeHtml(q.unit) : ''}`;
             }
 
             const isSaved = this.dataManager.isQuestionSaved(q.id);
@@ -2609,7 +2609,7 @@ export class MockExamEngine {
                 <div class="quiz-card-top">
                   <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                     <span class="quiz-type-badge">Q${idx + 1} · ${isRight ? '✓' : '✕'}</span>
-                    ${q.source ? `<span class="tag">${this.escapeHtml(q.source)}</span>` : ''}
+                    ${q.source ? `<span class="tag">${escapeHtml(q.source)}</span>` : ''}
                   </div>
                   <button
                     type="button"
@@ -2621,10 +2621,10 @@ export class MockExamEngine {
                     <span class="bookmark-label">${isSaved ? t('bookmarkSaved') : t('bookmarkSave')}</span>
                   </button>
                 </div>
-                <div class="quiz-prompt">${promptText}</div>
+                <div class="quiz-prompt">${sanitizeHtml(promptText)}</div>
                 ${
                   q.image
-                    ? `<div class="quiz-figure-wrap"><img class="quiz-figure-img" src="${this.escapeHtml(q.image)}" alt="${this.escapeHtml(q.source || 'Exercise figure')}" loading="lazy" /></div>`
+                    ? `<div class="quiz-figure-wrap"><img class="quiz-figure-img" src="${escapeHtml(q.image)}" alt="${escapeHtml(q.source || 'Exercise figure')}" loading="lazy" decoding="async" /></div>`
                     : ''
                 }
                 <div class="review-answers">
@@ -2632,10 +2632,10 @@ export class MockExamEngine {
                   ${!isRight ? `<div><strong>${t('mockCorrectAnswer')}</strong> <span class="text-success">${correctAnsText}</span></div>` : ''}
                 </div>
                 <div class="feedback-banner ${isRight ? 'correct' : 'wrong'}">
-                  <div>${explanationText}</div>
+                  <div>${sanitizeHtml(explanationText)}</div>
                   ${
                     hints.length > 0
-                      ? `<div style="margin-top:8px; font-size:0.84rem; opacity:0.92;">${hints.map((h, hi) => `<div><strong>${t('stepLabel', { n: hi + 1 })}</strong> ${h}</div>`).join('')}</div>`
+                      ? `<div style="margin-top:8px; font-size:0.84rem; opacity:0.92;">${hints.map((h, hi) => `<div><strong>${t('stepLabel', { n: hi + 1 })}</strong> ${sanitizeHtml(h)}</div>`).join('')}</div>`
                       : ''
                   }
                 </div>
@@ -2677,13 +2677,5 @@ export class MockExamEngine {
         }
       });
     });
-  }
-
-  escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
   }
 }

@@ -8,7 +8,7 @@
   <meta http-equiv="Expires" content="0" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self';"
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-3jiHk7CfdPFoCgBBHIhlRJR9bD8kRaLMHESWa6d8EPI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; connect-src 'self' https://*.a.run.app https://*.run.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self';"
   />
   <title>VGU STEM Studio — ECE Interactive Learning Hub</title>
 
@@ -41,17 +41,10 @@
   ></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=25" />
+  <link rel="stylesheet" href="style.css?v=26" />
 
   <!-- Cache-busting Import Map for ES Modules -->
-  <script type="importmap">
-    {
-      "imports": {
-        "./js/dataManager.js": "./js/dataManager.js?v=25",
-        "./js/quiz.js": "./js/quiz.js?v=25"
-      }
-    }
-  </script>
+  <script type="importmap">{"imports":{"./js/dataManager.js":"./js/dataManager.js?v=26","./js/quiz.js":"./js/quiz.js?v=26"}}</script>
 </head>
 <body data-subject="physics">
   <!-- Mobile Drawer Backdrop -->
@@ -393,6 +386,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Entry Point -->
-  <script type="module" src="js/main.js?v=25"></script>
+  <script type="module" src="js/main.js?v=26"></script>
 </body>
 </html>

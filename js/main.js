@@ -7,7 +7,7 @@
  * Random Exercises, Mock Exam, and Cloud Sync / JSON modal.
  */
 
-import { DataManager, renderMath, t, loc, getLang, setLang } from './dataManager.js';
+import { DataManager, renderMath, t, loc, getLang, setLang, escapeHtml, sanitizeHtml } from './dataManager.js';
 import { RandomPracticeEngine, MockExamEngine } from './quiz.js';
 
 const STATE_KEY = 'vgu_stem_studio_nav_state_v1';
@@ -693,7 +693,7 @@ class StemStudioApp {
       const reviewed = this.dataManager.isChapterReviewed(chapter.id);
 
       btn.innerHTML = `
-        <span class="chapter-item-title">${this.escapeHtml(loc(chapter, 'title'))}</span>
+        <span class="chapter-item-title">${escapeHtml(loc(chapter, 'title'))}</span>
         <span class="chapter-item-meta">
           <span>${t('quizCount', { solved: stats.solved, total: stats.total })}</span>
           ${reviewed ? `<span class="chapter-check">${t('reviewedBadge')}</span>` : `<span>${t('openBadge')}</span>`}
@@ -715,7 +715,7 @@ class StemStudioApp {
     summaryBtn.className = `chapter-item virtual-chapter summary-chapter${summaryId === this.state.chapterId ? ' active' : ''}`;
     summaryBtn.dataset.chapterId = summaryId;
     summaryBtn.innerHTML = `
-      <span class="chapter-item-title"><span class="chapter-virtual-icon" aria-hidden="true">✦</span> ${this.escapeHtml(t('summaryChapterTitle'))}</span>
+      <span class="chapter-item-title"><span class="chapter-virtual-icon" aria-hidden="true">✦</span> ${escapeHtml(t('summaryChapterTitle'))}</span>
       <span class="chapter-item-meta">
         <span>${t('quizCount', { solved: subjStats.solved, total: subjStats.total })}</span>
         <span class="chapter-virtual-tag">${t('summaryChapterBadge')}</span>
@@ -734,7 +734,7 @@ class StemStudioApp {
     mockBtn.className = `chapter-item virtual-chapter mock-exam-chapter${mockExamId === this.state.chapterId ? ' active' : ''}`;
     mockBtn.dataset.chapterId = mockExamId;
     mockBtn.innerHTML = `
-      <span class="chapter-item-title"><span class="chapter-virtual-icon" aria-hidden="true">⏱</span> ${this.escapeHtml(t('mockExamChapterTitle'))}</span>
+      <span class="chapter-item-title"><span class="chapter-virtual-icon" aria-hidden="true">⏱</span> ${escapeHtml(t('mockExamChapterTitle'))}</span>
       <span class="chapter-item-meta">
         <span>${t('mockQuestionsCount', { n: mockCount })} · ${t('mockMinutes', { m: mockCfg.minutes })}</span>
         ${mockDone ? `<span class="chapter-check">${t('mockCompletedBadge')}</span>` : `<span class="mock-pending-badge">${t('mockNotTakenBadge')}</span>`}
@@ -845,7 +845,7 @@ class StemStudioApp {
             class="input-text een-search-input"
             type="text"
             placeholder="${t('searchVocabPlaceholder')}"
-            value="${this.escapeHtml(this.eenState.searchQuery)}"
+            value="${escapeHtml(this.eenState.searchQuery)}"
           />
           ${
             !isSummary
@@ -973,11 +973,11 @@ class StemStudioApp {
       if (this.eenState.flashcardIndex >= items.length) this.eenState.flashcardIndex = 0;
       const card = items[this.eenState.flashcardIndex];
       const kwHtml = (card.conditionKeywords || [])
-        .map((k) => `<span class="keyword-chip">${this.escapeHtml(k)}</span>`)
+        .map((k) => `<span class="keyword-chip">${escapeHtml(k)}</span>`)
         .join('');
       const sourceBadgeHtml =
         isSummary && card.sessionTitle
-          ? `<span class="pill formula-source-badge">${this.escapeHtml(card.sessionTitle)}</span>`
+          ? `<span class="pill formula-source-badge">${escapeHtml(card.sessionTitle)}</span>`
           : '';
 
       bodyEl.innerHTML = `
@@ -991,19 +991,19 @@ class StemStudioApp {
             <div class="flashcard-inner">
               <div class="flashcard-face flashcard-front">
                 ${sourceBadgeHtml}
-                <span class="pos-badge">${this.escapeHtml(card.pos || 'term')}</span>
-                <h3>${card.term}</h3>
+                <span class="pos-badge">${escapeHtml(card.pos || 'term')}</span>
+                <h3>${sanitizeHtml(card.term)}</h3>
                 ${kwHtml ? `<div class="keyword-row">${kwHtml}</div>` : ''}
                 <span class="muted-label" style="margin-top:8px">${t('tapToReveal')}</span>
               </div>
               <div class="flashcard-face flashcard-back">
                 <div class="vocab-card-top">
-                  <strong>${card.term}</strong>
-                  <span class="pos-badge">${this.escapeHtml(card.pos || 'term')}</span>
+                  <strong>${sanitizeHtml(card.term)}</strong>
+                  <span class="pos-badge">${escapeHtml(card.pos || 'term')}</span>
                 </div>
                 ${sourceBadgeHtml}
-                <p class="vocab-def">${loc(card, 'definition')}</p>
-                <p class="vocab-example"><strong>${t('eceExample')}</strong> ${card.example}</p>
+                <p class="vocab-def">${sanitizeHtml(loc(card, 'definition'))}</p>
+                <p class="vocab-example"><strong>${t('eceExample')}</strong> ${sanitizeHtml(card.example)}</p>
                 ${kwHtml ? `<div class="keyword-row"><span class="muted-label" style="font-size:0.75rem">${t('conditionCues')}</span> ${kwHtml}</div>` : ''}
               </div>
             </div>
@@ -1063,7 +1063,7 @@ class StemStudioApp {
         ${items
           .map((item) => {
             const kwHtml = (item.conditionKeywords || [])
-              .map((k) => `<span class="keyword-chip">${this.escapeHtml(k)}</span>`)
+              .map((k) => `<span class="keyword-chip">${escapeHtml(k)}</span>`)
               .join('');
             const statusCls =
               item.status === 'mastered'
@@ -1073,18 +1073,18 @@ class StemStudioApp {
                 : '';
             const sourceBadge =
               isSummary && item.sessionTitle
-                ? `<div class="formula-source-row"><span class="pill formula-source-badge">${this.escapeHtml(item.sessionTitle)}</span></div>`
+                ? `<div class="formula-source-row"><span class="pill formula-source-badge">${escapeHtml(item.sessionTitle)}</span></div>`
                 : '';
 
             return `
               <article class="vocab-card ${statusCls}">
                 ${sourceBadge}
                 <div class="vocab-card-top">
-                  <h3 class="vocab-term">${item.term}</h3>
-                  <span class="pos-badge">${this.escapeHtml(item.pos || 'term')}</span>
+                  <h3 class="vocab-term">${sanitizeHtml(item.term)}</h3>
+                  <span class="pos-badge">${escapeHtml(item.pos || 'term')}</span>
                 </div>
-                <p class="vocab-def">${loc(item, 'definition')}</p>
-                <p class="vocab-example"><strong>${t('eceExample')}</strong> ${item.example}</p>
+                <p class="vocab-def">${sanitizeHtml(loc(item, 'definition'))}</p>
+                <p class="vocab-example"><strong>${t('eceExample')}</strong> ${sanitizeHtml(item.example)}</p>
                 ${
                   kwHtml
                     ? `<div class="keyword-row"><span class="muted-label" style="font-size:0.75rem">${t('conditionCues')}</span> ${kwHtml}</div>`
@@ -1218,7 +1218,7 @@ class StemStudioApp {
                 .map(
                   (tk, idx) => `
                     <button class="een-sec-pill ${idx === this.eenState.selectedProcessTaskIdx ? 'active' : ''}" data-process-task-idx="${idx}">
-                      ${idx + 1}. ${this.escapeHtml(tk.title)}
+                      ${idx + 1}. ${escapeHtml(tk.title)}
                     </button>
                   `
                 )
@@ -1235,8 +1235,8 @@ class StemStudioApp {
         <section class="process-card">
           <div class="lab-stage-header" style="margin-bottom:0">
             <div>
-              <h3>${t('seqHeading', { title: this.escapeHtml(task.title) })}</h3>
-              <p class="muted-label" style="margin-top:4px">${loc(task, 'scenario')}</p>
+              <h3>${t('seqHeading', { title: escapeHtml(task.title) })}</h3>
+              <p class="muted-label" style="margin-top:4px">${sanitizeHtml(loc(task, 'scenario'))}</p>
             </div>
           </div>
 
@@ -1250,7 +1250,7 @@ class StemStudioApp {
                 return `
                   <div class="sequence-item ${stateCls}" draggable="true" data-seq-pos="${pos}">
                     <span class="seq-index">${pos + 1}</span>
-                    <span class="seq-text">${task.steps[origIdx]}</span>
+                    <span class="seq-text">${sanitizeHtml(task.steps[origIdx])}</span>
                     <div class="seq-move-btns">
                       <button class="seq-move-btn" data-move-up="${pos}" ${pos === 0 ? 'disabled' : ''} aria-label="Move up">▲</button>
                       <button class="seq-move-btn" data-move-down="${pos}" ${pos === order.length - 1 ? 'disabled' : ''} aria-label="Move down">▼</button>
@@ -1288,7 +1288,7 @@ class StemStudioApp {
                 .map(
                   (spec) => `
                     <span class="spec-chip ${evalRes.matchedSpecs.includes(spec) ? 'matched' : ''}">
-                      ${evalRes.matchedSpecs.includes(spec) ? '✓ ' : ''}${this.escapeHtml(spec)}
+                      ${evalRes.matchedSpecs.includes(spec) ? '✓ ' : ''}${escapeHtml(spec)}
                     </span>
                   `
                 )
@@ -1301,7 +1301,7 @@ class StemStudioApp {
             class="json-textarea"
             rows="7"
             placeholder="${t('paraPlaceholder')}"
-          >${this.escapeHtml(draft)}</textarea>
+          >${escapeHtml(draft)}</textarea>
 
           <div id="een-checklist-box" class="checklist-box">
             <div class="checklist-row ${evalRes.connectorsOk ? 'passed' : ''}">
@@ -1328,7 +1328,7 @@ class StemStudioApp {
             showModel
               ? `<div class="model-answer-box">
                    <strong style="color:var(--accent); display:block; margin-bottom:4px;">${t('modelDescLabel')}</strong>
-                   ${this.escapeHtml(task.modelParagraph || '')}
+                   ${escapeHtml(task.modelParagraph || '')}
                  </div>`
               : ''
           }
@@ -1429,7 +1429,7 @@ class StemStudioApp {
           .map(
             (spec) => `
               <span class="spec-chip ${live.matchedSpecs.includes(spec) ? 'matched' : ''}">
-                ${live.matchedSpecs.includes(spec) ? '✓ ' : ''}${this.escapeHtml(spec)}
+                ${live.matchedSpecs.includes(spec) ? '✓ ' : ''}${escapeHtml(spec)}
               </span>
             `
           )
@@ -1487,21 +1487,21 @@ class StemStudioApp {
     this.formulaGridEl.innerHTML = formulas
       .map((f) => {
         const tagsHtml = (f.tags || [])
-          .map((tag) => `<span class="tag">${this.escapeHtml(tag)}</span>`)
+          .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
           .join('');
         const sourceBadgeHtml =
           isSummary && f._sourceChapterObj
-            ? `<div class="formula-source-row"><span class="pill formula-source-badge">${this.escapeHtml(loc(f._sourceChapterObj, 'title'))}</span></div>`
+            ? `<div class="formula-source-row"><span class="pill formula-source-badge">${escapeHtml(loc(f._sourceChapterObj, 'title'))}</span></div>`
             : '';
         return `
           <article class="formula-card">
             ${sourceBadgeHtml}
             <div class="formula-card-header">
-              <h3 class="formula-card-title">${this.escapeHtml(loc(f, 'title'))}</h3>
+              <h3 class="formula-card-title">${escapeHtml(loc(f, 'title'))}</h3>
               <div class="formula-tags">${tagsHtml}</div>
             </div>
-            <div class="formula-math-box">$$${f.latex}$$</div>
-            <p class="formula-explanation">${this.escapeHtml(loc(f, 'explanation') || '')}</p>
+            <div class="formula-math-box">$$${escapeHtml(f.latex)}$$</div>
+            <p class="formula-explanation">${escapeHtml(loc(f, 'explanation') || '')}</p>
           </article>
         `;
       })
@@ -1850,14 +1850,6 @@ class StemStudioApp {
     setTimeout(() => {
       el.remove();
     }, 3000);
-  }
-
-  escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
   }
 }
 

@@ -20,11 +20,11 @@ export const SYNC_PROGRESS_KEYS = [
 
 const STORAGE_KEYS = {
   CURRICULUM: 'vgu_stem_studio_curriculum_v1', // legacy key (cleared automatically on version bump)
-  CUSTOM_ADDITIONS: 'vgu_stem_studio_custom_additions_v1',
   CURRICULUM_VERSION: 'vgu_stem_studio_curriculum_version',
   PROGRESS: 'vgu_stem_studio_progress_v1',
   LANG: 'vgu_stem_studio_lang_v1',
   CLOUD_CONFIG: 'vgu_stem_studio_cloud_config_v1',
+  CLOUD_PIN: 'vgu_stem_studio_cloud_pin_session_v1',
 };
 
 /* ==========================================================================
@@ -353,6 +353,7 @@ export const I18N = {
     cloudErrNotFound: 'Sync endpoint not found (404). Please verify the Backend URL.',
     cloudErrServer: 'Cloud Run server error ({status}). Please try again shortly.',
     cloudErrNetwork: 'Network error or timeout. Please check your connection and Backend URL.',
+    cloudErrTimeout: 'Cloud sync timed out (15s). Please try again.',
     cloudErrBadJson: 'Cloud response is not valid VGU STEM Studio progress JSON.',
   },
   vi: {
@@ -637,6 +638,7 @@ export const I18N = {
     cloudErrNotFound: 'Không tìm thấy endpoint đồng bộ (404). Vui lòng kiểm tra URL Backend.',
     cloudErrServer: 'Lỗi máy chủ Cloud Run ({status}). Vui lòng thử lại sau.',
     cloudErrNetwork: 'Lỗi kết nối mạng hoặc hết thời gian chờ. Vui lòng kiểm tra Internet và URL Backend.',
+    cloudErrTimeout: 'Hết thời gian chờ đồng bộ Cloud (15 giây). Vui lòng thử lại.',
     cloudErrBadJson: 'Dữ liệu trả về từ Cloud không đúng định dạng tiến độ VGU STEM Studio.',
   },
 };
@@ -662,19 +664,39 @@ const SUBJECT_FILES = {
 
 const ALL_SUBJECT_KEYS = Object.keys(SUBJECT_FILES);
 
+const ALLOWED_INLINE_TAGS = new Set(['strong', 'em', 'b', 'i', 'sub', 'sup', 'code']);
+
+export function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export function sanitizeHtml(str) {
+  return escapeHtml(str)
+    .replace(/&lt;(\/?)([a-zA-Z]+)&gt;/g, (match, slash, tag) => {
+      const lower = tag.toLowerCase();
+      if (ALLOWED_INLINE_TAGS.has(lower)) return `<${slash}${lower}>`;
+      if (!slash && lower === 'br') return '<br>';
+      return match;
+    })
+    .replace(/&lt;br\s*\/&gt;/gi, '<br/>');
+}
+
 /**
  * Utility: Safely render all KaTeX expressions inside a DOM element.
  * Supports $$...$$, $...$, \[...\], and \(...\).
  */
-export function renderMath(element) {
+export function renderMath(element, attempt = 0) {
   if (!element) return;
   if (typeof window.renderMathInElement !== 'function') {
-    // Retry briefly if KaTeX defer script is still initializing
-    setTimeout(() => {
-      if (typeof window.renderMathInElement === 'function') {
-        renderMath(element);
-      }
-    }, 150);
+    if (attempt < 5) {
+      setTimeout(() => {
+        renderMath(element, attempt + 1);
+      }, 150);
+    }
     return;
   }
 
@@ -718,7 +740,6 @@ export class DataManager {
   constructor() {
     this.defaults = {};
     this.curriculum = {};
-    this.customCurriculumAdditions = {};
     this._needsLocalProgressCleanup = false;
     this.progress = this.loadProgress();
     this.cloudConfig = this.loadCloudConfig();
@@ -729,17 +750,15 @@ export class DataManager {
   }
 
   /**
-   * Always load fresh static curriculum from repo ./data/*.json,
-   * clear any stale legacy curriculum cache on version bump, and
-   * overlay only the user's manual customCurriculumAdditions.
+   * Load static curriculum from repo ./data/*.json using CURRICULUM_VERSION
+   * for cache-busting, and clear any stale legacy curriculum cache on version bump.
    */
   async init() {
-    const cacheBuster = Date.now();
     const entries = Object.entries(SUBJECT_FILES);
     const results = await Promise.all(
       entries.map(async ([key, url]) => {
-        const freshUrl = `${url}?t=${cacheBuster}`;
-        const response = await fetch(freshUrl, { cache: 'no-store' });
+        const freshUrl = `${url}?v=${CURRICULUM_VERSION}`;
+        const response = await fetch(freshUrl);
         if (!response.ok) {
           throw new Error(`Failed to fetch ${freshUrl} (HTTP ${response.status})`);
         }
@@ -784,163 +803,6 @@ export class DataManager {
     }
 
     return this.curriculum;
-  }
-
-  loadCustomAdditions() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_ADDITIONS);
-      if (!raw) return {};
-      const parsed = JSON.parse(raw);
-      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-    } catch (err) {
-      console.warn('Could not parse customCurriculumAdditions in localStorage:', err);
-      return {};
-    }
-  }
-
-  /**
-   * Merge a single chapter/patch object into a subject inside this.curriculum.
-   * Returns { added, updated, questionsAdded, normalizedChapter }.
-   */
-  mergeChapterIntoSubject(subjectKey, rawChapter) {
-    const subject = this.curriculum[subjectKey];
-    if (!subject) throw new Error(`Unknown subject "${subjectKey}".`);
-    if (!rawChapter.title && !rawChapter.id) {
-      throw new Error('Each chapter must have at least a "title" or "id".');
-    }
-
-    const chapterId =
-      rawChapter.id ||
-      `${subjectKey}-custom-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-
-    const normalizedFormulas = Array.isArray(rawChapter.formulas) ? rawChapter.formulas : [];
-    const rawQuestions = Array.isArray(rawChapter.questions)
-      ? rawChapter.questions
-      : Array.isArray(rawChapter.mcqs)
-      ? rawChapter.mcqs
-      : [];
-    const normalizedQuestions = rawQuestions.map((q, idx) => ({
-      ...q,
-      id: q.id || `${chapterId}-q-${Date.now()}-${idx}`,
-      type:
-        q.type === 'essay' || q.type === 'mcq' || q.type === 'numeric'
-          ? q.type
-          : Array.isArray(q.options)
-          ? 'mcq'
-          : 'numeric',
-      hints: Array.isArray(q.hints) ? q.hints : [],
-    }));
-    const normalizedVocab = (Array.isArray(rawChapter.vocabulary) ? rawChapter.vocabulary : []).map(
-      (v, idx) => ({
-        ...v,
-        id: v.id || `${chapterId}-v-${Date.now()}-${idx}`,
-        conditionKeywords: Array.isArray(v.conditionKeywords) ? v.conditionKeywords : [],
-      })
-    );
-    const normalizedTasks = (
-      Array.isArray(rawChapter.processTasks) ? rawChapter.processTasks : []
-    ).map((t, idx) => ({
-      ...t,
-      id: t.id || `${chapterId}-p-${Date.now()}-${idx}`,
-      keySpecs: Array.isArray(t.keySpecs) ? t.keySpecs : [],
-      steps: Array.isArray(t.steps) ? t.steps : [],
-    }));
-
-    const isEen = subjectKey === 'english_eng';
-    const existing = subject.chapters.find((c) => c.id === chapterId);
-    let added = 0;
-    let updated = 0;
-    let questionsAdded = 0;
-
-    if (existing) {
-      if (rawChapter.title) existing.title = rawChapter.title;
-      if (rawChapter.summary) existing.summary = rawChapter.summary;
-
-      if (normalizedFormulas.length) {
-        existing.formulas = existing.formulas || [];
-        for (const f of normalizedFormulas) {
-          if (!existing.formulas.some((ef) => ef.title === f.title)) {
-            existing.formulas.push(structuredClone(f));
-          }
-        }
-      }
-
-      if (normalizedVocab.length) {
-        existing.vocabulary = existing.vocabulary || [];
-        for (const v of normalizedVocab) {
-          if (!existing.vocabulary.some((ev) => ev.term === v.term)) {
-            existing.vocabulary.push(structuredClone(v));
-          }
-        }
-      }
-
-      if (normalizedTasks.length) {
-        existing.processTasks = existing.processTasks || [];
-        for (const t of normalizedTasks) {
-          if (!existing.processTasks.some((et) => et.title === t.title)) {
-            existing.processTasks.push(structuredClone(t));
-          }
-        }
-      }
-
-      const qKey = isEen ? 'mcqs' : 'questions';
-      existing[qKey] = existing[qKey] || [];
-      for (const q of normalizedQuestions) {
-        if (!existing[qKey].some((eq) => eq.id === q.id)) {
-          existing[qKey].push(structuredClone(q));
-          questionsAdded += 1;
-        }
-      }
-      updated = 1;
-    } else {
-      const newEntry = {
-        id: chapterId,
-        title: rawChapter.title || chapterId,
-        summary: rawChapter.summary || 'Imported session/chapter notes and practice problems.',
-      };
-      if (isEen) {
-        newEntry.vocabulary = structuredClone(normalizedVocab);
-        newEntry.mcqs = structuredClone(normalizedQuestions);
-        newEntry.processTasks = structuredClone(normalizedTasks);
-      } else {
-        newEntry.formulas = structuredClone(normalizedFormulas);
-        newEntry.questions = structuredClone(normalizedQuestions);
-      }
-      subject.chapters.push(newEntry);
-      added = 1;
-      questionsAdded = normalizedQuestions.length;
-    }
-
-    const normalizedChapter = {
-      id: chapterId,
-      ...(rawChapter.title ? { title: rawChapter.title } : {}),
-      ...(rawChapter.summary ? { summary: rawChapter.summary } : {}),
-      ...(normalizedFormulas.length ? { formulas: normalizedFormulas } : {}),
-      ...(normalizedQuestions.length
-        ? { [isEen ? 'mcqs' : 'questions']: normalizedQuestions }
-        : {}),
-      ...(normalizedVocab.length ? { vocabulary: normalizedVocab } : {}),
-      ...(normalizedTasks.length ? { processTasks: normalizedTasks } : {}),
-    };
-
-    return { added, updated, questionsAdded, normalizedChapter };
-  }
-
-  /**
-   * Re-apply all user-imported customCurriculumAdditions on top of fresh repo defaults.
-   */
-  applyCustomAdditions() {
-    for (const key of ALL_SUBJECT_KEYS) {
-      const additions = this.customCurriculumAdditions?.[key];
-      if (!Array.isArray(additions) || additions.length === 0) continue;
-      for (const rawChapter of additions) {
-        try {
-          this.mergeChapterIntoSubject(key, rawChapter);
-        } catch (err) {
-          console.warn(`Skipping invalid custom addition in ${key}:`, err);
-        }
-      }
-    }
   }
 
   /**
@@ -1035,142 +897,66 @@ export class DataManager {
     return { subjectId: resolvedSubjectId, chapterId: resolvedChapterId };
   }
 
-  /**
-   * Normalize wrongAnswers / wrongQuestions entries so every item has
-   * { questionId, subjectId, chapterId } with valid subjectId and chapterId.
-   */
+  _normalizeQuestionList(rawList, timestampKey = null) {
+    if (!Array.isArray(rawList)) return [];
+    const byId = new Map();
+
+    for (const raw of rawList) {
+      let questionId = '';
+      let chapterId = '';
+      let subjectId = '';
+      let ts = '';
+
+      if (typeof raw === 'string') {
+        questionId = raw.trim();
+      } else if (raw && typeof raw === 'object') {
+        questionId = String(raw.questionId || raw.id || '').trim();
+        chapterId = typeof raw.chapterId === 'string' ? raw.chapterId.trim() : '';
+        subjectId = typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '';
+        if (timestampKey && typeof raw[timestampKey] === 'string' && raw[timestampKey]) {
+          ts = raw[timestampKey];
+        }
+      }
+
+      if (!questionId) continue;
+
+      const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
+      const existing = byId.get(questionId);
+      const hasNewerTs =
+        Boolean(timestampKey && ts) && (!existing?.[timestampKey] || ts > existing[timestampKey]);
+      if (
+        !existing ||
+        (!existing.subjectId && locInfo.subjectId) ||
+        (!existing.chapterId && locInfo.chapterId) ||
+        hasNewerTs
+      ) {
+        const entry = {
+          questionId,
+          subjectId: locInfo.subjectId || existing?.subjectId || '',
+          chapterId: locInfo.chapterId || existing?.chapterId || '',
+        };
+        if (timestampKey) {
+          entry[timestampKey] = hasNewerTs
+            ? ts
+            : existing?.[timestampKey] || ts || new Date().toISOString();
+        }
+        byId.set(questionId, entry);
+      }
+    }
+
+    return Array.from(byId.values());
+  }
+
   normalizeWrongList(rawList) {
-    if (!Array.isArray(rawList)) return [];
-    const byId = new Map();
-
-    for (const raw of rawList) {
-      let questionId = '';
-      let chapterId = '';
-      let subjectId = '';
-
-      if (typeof raw === 'string') {
-        questionId = raw.trim();
-      } else if (raw && typeof raw === 'object') {
-        questionId = String(raw.questionId || raw.id || '').trim();
-        chapterId = typeof raw.chapterId === 'string' ? raw.chapterId.trim() : '';
-        subjectId = typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '';
-      }
-
-      if (!questionId) continue;
-
-      const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
-      const finalSubjectId = locInfo.subjectId;
-      const finalChapterId = locInfo.chapterId;
-
-      const existing = byId.get(questionId);
-      if (
-        !existing ||
-        (!existing.subjectId && finalSubjectId) ||
-        (!existing.chapterId && finalChapterId)
-      ) {
-        byId.set(questionId, {
-          questionId,
-          subjectId: finalSubjectId || existing?.subjectId || '',
-          chapterId: finalChapterId || existing?.chapterId || '',
-        });
-      }
-    }
-
-    return Array.from(byId.values());
+    return this._normalizeQuestionList(rawList, null);
   }
 
-  /**
-   * Normalize savedQuestions entries so every item has
-   * { questionId, subjectId, chapterId, savedAt }.
-   */
   normalizeSavedList(rawList) {
-    if (!Array.isArray(rawList)) return [];
-    const byId = new Map();
-
-    for (const raw of rawList) {
-      let questionId = '';
-      let chapterId = '';
-      let subjectId = '';
-      let savedAt = '';
-
-      if (typeof raw === 'string') {
-        questionId = raw.trim();
-      } else if (raw && typeof raw === 'object') {
-        questionId = String(raw.questionId || raw.id || '').trim();
-        chapterId = typeof raw.chapterId === 'string' ? raw.chapterId.trim() : '';
-        subjectId = typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '';
-        savedAt = typeof raw.savedAt === 'string' && raw.savedAt ? raw.savedAt : '';
-      }
-
-      if (!questionId) continue;
-
-      const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
-      const finalSubjectId = locInfo.subjectId;
-      const finalChapterId = locInfo.chapterId;
-
-      const existing = byId.get(questionId);
-      if (
-        !existing ||
-        (!existing.subjectId && finalSubjectId) ||
-        (!existing.chapterId && finalChapterId)
-      ) {
-        byId.set(questionId, {
-          questionId,
-          subjectId: finalSubjectId || existing?.subjectId || '',
-          chapterId: finalChapterId || existing?.chapterId || '',
-          savedAt: savedAt || existing?.savedAt || new Date().toISOString(),
-        });
-      }
-    }
-
-    return Array.from(byId.values());
+    return this._normalizeQuestionList(rawList, 'savedAt');
   }
 
-  /**
-   * Normalize skippedQuestions entries so every item has
-   * { questionId, subjectId, chapterId, skippedAt }.
-   */
   normalizeSkippedList(rawList) {
-    if (!Array.isArray(rawList)) return [];
-    const byId = new Map();
-
-    for (const raw of rawList) {
-      let questionId = '';
-      let chapterId = '';
-      let subjectId = '';
-      let skippedAt = '';
-
-      if (typeof raw === 'string') {
-        questionId = raw.trim();
-      } else if (raw && typeof raw === 'object') {
-        questionId = String(raw.questionId || raw.id || '').trim();
-        chapterId = typeof raw.chapterId === 'string' ? raw.chapterId.trim() : '';
-        subjectId = typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '';
-        skippedAt = typeof raw.skippedAt === 'string' && raw.skippedAt ? raw.skippedAt : '';
-      }
-
-      if (!questionId) continue;
-
-      const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
-      const finalSubjectId = locInfo.subjectId;
-      const finalChapterId = locInfo.chapterId;
-
-      const existing = byId.get(questionId);
-      if (
-        !existing ||
-        (!existing.subjectId && finalSubjectId) ||
-        (!existing.chapterId && finalChapterId)
-      ) {
-        byId.set(questionId, {
-          questionId,
-          subjectId: finalSubjectId || existing?.subjectId || '',
-          chapterId: finalChapterId || existing?.chapterId || '',
-          skippedAt: skippedAt || existing?.skippedAt || new Date().toISOString(),
-        });
-      }
-    }
-
-    return Array.from(byId.values());
+    return this._normalizeQuestionList(rawList, 'skippedAt');
   }
 
   createEmptyProgress() {
@@ -1754,6 +1540,44 @@ export class DataManager {
     return (this.progress.completedChapters || []).includes(chapterId);
   }
 
+  _recordRemoval(bucket, id) {
+    if (!id) return;
+    if (!this.progress.quizStats || typeof this.progress.quizStats !== 'object') {
+      this.progress.quizStats = {
+        correctQuestions: [],
+        completedProcessTasks: [],
+        completedMockExams: [],
+      };
+    }
+    if (!this.progress.quizStats.removals || typeof this.progress.quizStats.removals !== 'object') {
+      this.progress.quizStats.removals = {};
+    }
+    if (!this.progress.quizStats.removals[bucket] || typeof this.progress.quizStats.removals[bucket] !== 'object') {
+      this.progress.quizStats.removals[bucket] = {};
+    }
+    this.progress.quizStats.removals[bucket][id] = new Date().toISOString();
+  }
+
+  _clearRemoval(bucket, id) {
+    if (!id || !this.progress.quizStats?.removals?.[bucket]) return;
+    delete this.progress.quizStats.removals[bucket][id];
+  }
+
+  _recordCompletedAt(chapterId) {
+    if (!chapterId) return;
+    if (!this.progress.quizStats || typeof this.progress.quizStats !== 'object') {
+      this.progress.quizStats = {
+        correctQuestions: [],
+        completedProcessTasks: [],
+        completedMockExams: [],
+      };
+    }
+    if (!this.progress.quizStats.completedAt || typeof this.progress.quizStats.completedAt !== 'object') {
+      this.progress.quizStats.completedAt = {};
+    }
+    this.progress.quizStats.completedAt[chapterId] = new Date().toISOString();
+  }
+
   toggleChapterReviewed(chapterId) {
     if (this.isVirtualChapter(chapterId)) return false;
     if (!Array.isArray(this.progress.completedChapters)) {
@@ -1762,14 +1586,17 @@ export class DataManager {
     const idx = this.progress.completedChapters.indexOf(chapterId);
     if (idx >= 0) {
       this.progress.completedChapters.splice(idx, 1);
+      this._recordRemoval('completedChapters', chapterId);
     } else {
       this.progress.completedChapters.push(chapterId);
+      this._clearRemoval('completedChapters', chapterId);
+      this._recordCompletedAt(chapterId);
     }
     this.saveProgress();
     return this.isChapterReviewed(chapterId);
   }
 
-  recordQuestionResult(subjectId, chapterId, questionId, isCorrect) {
+  recordQuestionResult(subjectId, chapterId, questionId, isCorrect, { skipSave = false } = {}) {
     const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
     const resolvedSubjectId = locInfo.subjectId;
     const resolvedChapterId = locInfo.chapterId;
@@ -1818,15 +1645,17 @@ export class DataManager {
         }
       }
     }
-    this.saveProgress();
+    if (!skipSave) {
+      this.saveProgress();
+    }
   }
 
-  getWrongQuestionEntries(subjectFilter = null, chapterFilter = null) {
+  _getQuestionEntries(rawList, subjectFilter = null, chapterFilter = null) {
     const valid = [];
     const filterBySubject = subjectFilter !== null && subjectFilter !== undefined;
     const filterByChapter = chapterFilter !== null && chapterFilter !== undefined;
 
-    for (const entry of this.progress.wrongAnswers || []) {
+    for (const entry of rawList || []) {
       const locInfo = this.resolveQuestionLocation(
         entry.subjectId,
         entry.chapterId,
@@ -1855,6 +1684,10 @@ export class DataManager {
       }
     }
     return valid;
+  }
+
+  getWrongQuestionEntries(subjectFilter = null, chapterFilter = null) {
+    return this._getQuestionEntries(this.progress.wrongAnswers, subjectFilter, chapterFilter);
   }
 
   /* ==================== SAVED / BOOKMARKED QUESTIONS ==================== */
@@ -1873,6 +1706,7 @@ export class DataManager {
     let saved = false;
     if (idx >= 0) {
       this.progress.savedQuestions.splice(idx, 1);
+      this._recordRemoval('savedQuestions', questionId);
       saved = false;
     } else {
       const locInfo = this.resolveQuestionLocation(subjectId, chapterId, questionId);
@@ -1882,6 +1716,7 @@ export class DataManager {
         chapterId: locInfo.chapterId,
         savedAt: new Date().toISOString(),
       });
+      this._clearRemoval('savedQuestions', questionId);
       saved = true;
     }
     this.saveProgress();
@@ -1889,39 +1724,7 @@ export class DataManager {
   }
 
   getSavedQuestionEntries(subjectFilter = null, chapterFilter = null) {
-    const valid = [];
-    const filterBySubject = subjectFilter !== null && subjectFilter !== undefined;
-    const filterByChapter = chapterFilter !== null && chapterFilter !== undefined;
-
-    for (const entry of this.progress.savedQuestions || []) {
-      const locInfo = this.resolveQuestionLocation(
-        entry.subjectId,
-        entry.chapterId,
-        entry.questionId
-      );
-      const entrySubjectId = locInfo.subjectId;
-      const entryChapterId = locInfo.chapterId;
-      if (!entrySubjectId) continue;
-      if (filterBySubject && entrySubjectId !== subjectFilter) continue;
-      if (filterByChapter && entryChapterId !== chapterFilter) continue;
-
-      const resolved = this.findQuestionById(entrySubjectId, entryChapterId, entry.questionId);
-      if (resolved) {
-        const resolvedChapterId = resolved.chapter ? resolved.chapter.id : entryChapterId;
-        if (filterByChapter && resolvedChapterId !== chapterFilter) continue;
-        valid.push({
-          ...entry,
-          subjectId: entrySubjectId,
-          chapterId: resolvedChapterId,
-          subjectName: this.curriculum[entrySubjectId]?.name || entrySubjectId,
-          chapterTitle: resolved.chapter
-            ? resolved.chapter.title
-            : resolved.question.source || 'Mock Exam',
-          question: resolved.question,
-        });
-      }
-    }
-    return valid;
+    return this._getQuestionEntries(this.progress.savedQuestions, subjectFilter, chapterFilter);
   }
 
   /* ==================== SKIPPED / UNANSWERED QUESTIONS ==================== */
@@ -1954,51 +1757,8 @@ export class DataManager {
     this.saveProgress();
   }
 
-  removeQuestionSkipped(questionId) {
-    if (!questionId || !Array.isArray(this.progress.skippedQuestions)) return;
-    const before = this.progress.skippedQuestions.length;
-    this.progress.skippedQuestions = this.progress.skippedQuestions.filter(
-      (item) => item.questionId !== questionId
-    );
-    if (this.progress.skippedQuestions.length !== before) {
-      this.saveProgress();
-    }
-  }
-
   getSkippedQuestionEntries(subjectFilter = null, chapterFilter = null) {
-    const valid = [];
-    const filterBySubject = subjectFilter !== null && subjectFilter !== undefined;
-    const filterByChapter = chapterFilter !== null && chapterFilter !== undefined;
-
-    for (const entry of this.progress.skippedQuestions || []) {
-      const locInfo = this.resolveQuestionLocation(
-        entry.subjectId,
-        entry.chapterId,
-        entry.questionId
-      );
-      const entrySubjectId = locInfo.subjectId;
-      const entryChapterId = locInfo.chapterId;
-      if (!entrySubjectId) continue;
-      if (filterBySubject && entrySubjectId !== subjectFilter) continue;
-      if (filterByChapter && entryChapterId !== chapterFilter) continue;
-
-      const resolved = this.findQuestionById(entrySubjectId, entryChapterId, entry.questionId);
-      if (resolved) {
-        const resolvedChapterId = resolved.chapter ? resolved.chapter.id : entryChapterId;
-        if (filterByChapter && resolvedChapterId !== chapterFilter) continue;
-        valid.push({
-          ...entry,
-          subjectId: entrySubjectId,
-          chapterId: resolvedChapterId,
-          subjectName: this.curriculum[entrySubjectId]?.name || entrySubjectId,
-          chapterTitle: resolved.chapter
-            ? resolved.chapter.title
-            : resolved.question.source || 'Mock Exam',
-          question: resolved.question,
-        });
-      }
-    }
-    return valid;
+    return this._getQuestionEntries(this.progress.skippedQuestions, subjectFilter, chapterFilter);
   }
 
   getSubjectMasteryPercent(subjectId) {
@@ -2114,6 +1874,8 @@ export class DataManager {
     if (!this.progress.completedChapters.includes(chapter.id)) {
       this.progress.completedChapters.push(chapter.id);
     }
+    this._clearRemoval('completedChapters', chapter.id);
+    this._recordCompletedAt(chapter.id);
 
     this.saveProgress();
     return qIds.length;
@@ -2138,6 +1900,7 @@ export class DataManager {
         (id) => id !== chapter.id
       );
     }
+    this._recordRemoval('completedChapters', chapter.id);
 
     this.saveProgress();
     return qIdSet.size;
@@ -2170,6 +1933,29 @@ export class DataManager {
     }
   }
 
+  _persistCloudConfig() {
+    const publicConfig = {
+      backendUrl: this.cloudConfig.backendUrl,
+      autoPull: this.cloudConfig.autoPull,
+      autoPush: this.cloudConfig.autoPush,
+      lastSynced: this.cloudConfig.lastSynced,
+    };
+    try {
+      localStorage.setItem(STORAGE_KEYS.CLOUD_CONFIG, JSON.stringify(publicConfig));
+    } catch {
+      // ignore storage errors
+    }
+    try {
+      if (this.cloudConfig.pin) {
+        sessionStorage.setItem(STORAGE_KEYS.CLOUD_PIN, this.cloudConfig.pin);
+      } else {
+        sessionStorage.removeItem(STORAGE_KEYS.CLOUD_PIN);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+
   loadCloudConfig() {
     const fallback = {
       backendUrl: '',
@@ -2178,19 +1964,31 @@ export class DataManager {
       autoPush: true,
       lastSynced: '',
     };
+    let sessionPin = '';
+    try {
+      sessionPin = (sessionStorage.getItem(STORAGE_KEYS.CLOUD_PIN) || '').trim();
+    } catch {
+      // ignore storage errors
+    }
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.CLOUD_CONFIG);
-      if (!raw) return fallback;
+      if (!raw) return { ...fallback, pin: sessionPin };
       const parsed = JSON.parse(raw);
-      return {
+      const legacyPin = typeof parsed.pin === 'string' ? parsed.pin.trim() : '';
+      const cfg = {
         backendUrl: this.normalizeBackendUrl(parsed.backendUrl),
-        pin: typeof parsed.pin === 'string' ? parsed.pin.trim() : '',
+        pin: sessionPin || legacyPin,
         autoPull: typeof parsed.autoPull === 'boolean' ? parsed.autoPull : true,
         autoPush: typeof parsed.autoPush === 'boolean' ? parsed.autoPush : true,
         lastSynced: typeof parsed.lastSynced === 'string' ? parsed.lastSynced : '',
       };
+      if (legacyPin) {
+        this.cloudConfig = cfg;
+        this._persistCloudConfig();
+      }
+      return cfg;
     } catch {
-      return fallback;
+      return { ...fallback, pin: sessionPin };
     }
   }
 
@@ -2217,11 +2015,7 @@ export class DataManager {
       clearTimeout(this._autoPushTimer);
       this._autoPushTimer = null;
     }
-    try {
-      localStorage.setItem(STORAGE_KEYS.CLOUD_CONFIG, JSON.stringify(this.cloudConfig));
-    } catch {
-      // ignore storage errors
-    }
+    this._persistCloudConfig();
     return this.getCloudConfig();
   }
 
@@ -2233,6 +2027,11 @@ export class DataManager {
     this._lastSyncSuccessAt = 0;
     try {
       localStorage.removeItem(STORAGE_KEYS.CLOUD_CONFIG);
+    } catch {
+      // ignore storage errors
+    }
+    try {
+      sessionStorage.removeItem(STORAGE_KEYS.CLOUD_PIN);
     } catch {
       // ignore storage errors
     }
@@ -2316,9 +2115,39 @@ export class DataManager {
       return out;
     };
 
+    const mergeTimestampMap = (a = {}, b = {}) => {
+      const mergedMap = {};
+      const srcA = a && typeof a === 'object' ? a : {};
+      const srcB = b && typeof b === 'object' ? b : {};
+      for (const [k, v] of [...Object.entries(srcA), ...Object.entries(srcB)]) {
+        if (typeof v !== 'string' || !v) continue;
+        if (!mergedMap[k] || v > mergedMap[k]) mergedMap[k] = v;
+      }
+      return mergedMap;
+    };
+
+    const mergeRemovals = (a = {}, b = {}) => {
+      const out = {};
+      for (const bucket of ['completedChapters', 'savedQuestions']) {
+        const mergedBucket = mergeTimestampMap(a?.[bucket], b?.[bucket]);
+        if (Object.keys(mergedBucket).length > 0) out[bucket] = mergedBucket;
+      }
+      return out;
+    };
+
+    const removals = mergeRemovals(cleanLocal.quizStats?.removals, cleanRemote.quizStats?.removals);
+    const completedAt = mergeTimestampMap(
+      cleanLocal.quizStats?.completedAt,
+      cleanRemote.quizStats?.completedAt
+    );
+    const removedChapters = removals.completedChapters || {};
+    const removedSaved = removals.savedQuestions || {};
+
     const completedChapters = unionStrings(
       cleanLocal.completedChapters,
       cleanRemote.completedChapters
+    ).filter(
+      (id) => !removedChapters[id] || (completedAt[id] && completedAt[id] > removedChapters[id])
     );
     const masteredFormulas = unionStrings(
       cleanLocal.masteredFormulas,
@@ -2356,7 +2185,10 @@ export class DataManager {
     const savedQuestions = this.normalizeSavedList([
       ...(cleanLocal.savedQuestions || []),
       ...(cleanRemote.savedQuestions || []),
-    ]);
+    ]).filter((item) => {
+      const removedAt = removedSaved[item.questionId];
+      return !removedAt || (item.savedAt && item.savedAt > removedAt);
+    });
 
     const skippedQuestions = this.normalizeSkippedList([
       ...(cleanLocal.skippedQuestions || []),
@@ -2376,6 +2208,8 @@ export class DataManager {
         correctQuestions,
         completedProcessTasks,
         completedMockExams,
+        ...(Object.keys(removals).length > 0 ? { removals } : {}),
+        ...(Object.keys(completedAt).length > 0 ? { completedAt } : {}),
       },
     };
 
@@ -2486,7 +2320,8 @@ export class DataManager {
         },
         body: JSON.stringify(payload),
       });
-    } catch {
+    } catch (err) {
+      if (err?.name === 'AbortError') throw new Error(t('cloudErrTimeout'));
       throw new Error(t('cloudErrNetwork'));
     } finally {
       clearTimeout(timeoutId);
@@ -2499,11 +2334,7 @@ export class DataManager {
     const syncedTime = this.formatSyncTimestamp();
     this.cloudConfig.lastSynced = syncedTime;
     this._lastSyncSuccessAt = Date.now();
-    try {
-      localStorage.setItem(STORAGE_KEYS.CLOUD_CONFIG, JSON.stringify(this.cloudConfig));
-    } catch {
-      // ignore storage errors
-    }
+    this._persistCloudConfig();
     this._onCloudSyncUpdate?.();
 
     return { lastSynced: syncedTime };
@@ -2536,7 +2367,8 @@ export class DataManager {
           'x-app-pin': pin,
         },
       });
-    } catch {
+    } catch (err) {
+      if (err?.name === 'AbortError') throw new Error(t('cloudErrTimeout'));
       throw new Error(t('cloudErrNetwork'));
     } finally {
       clearTimeout(timeoutId);
@@ -2594,11 +2426,7 @@ export class DataManager {
     const syncedTime = this.formatSyncTimestamp();
     this.cloudConfig.lastSynced = syncedTime;
     this._lastSyncSuccessAt = Date.now();
-    try {
-      localStorage.setItem(STORAGE_KEYS.CLOUD_CONFIG, JSON.stringify(this.cloudConfig));
-    } catch {
-      // ignore storage errors
-    }
+    this._persistCloudConfig();
     this._onCloudSyncUpdate?.();
 
     return { lastSynced: syncedTime, hasChanges };
