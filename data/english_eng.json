@@ -1600,6 +1600,563 @@
       ]
     },
     {
+      "id": "een-s6",
+      "title": "Session 6: Reading Datasheets and Technical Specifications",
+      "title_vi": "Session 6: Đọc Datasheet & Thông số Kỹ thuật (Datasheets & Specs)",
+      "summary": "Datasheet structure (Features through Application Information), MIN/TYP/MAX tables, Absolute Maximum Ratings vs. Recommended Operating Conditions, Accuracy vs. Resolution, Pinout & 5-part component descriptions, TI TMP102 case study, and AI summary verification.",
+      "summary_vi": "Cấu trúc datasheet (từ Features đến Application Information), bảng MIN/TYP/MAX, phân biệt Absolute Maximum Ratings vs. Recommended Operating Conditions, Accuracy vs. Resolution, đọc Pinout & mô tả linh kiện 5 phần, case study TI TMP102 và kiểm chứng tóm tắt AI.",
+      "vocabulary": [
+        {
+          "id": "een-v-61",
+          "term": "Absolute Maximum Ratings",
+          "pos": "noun phrase",
+          "definition": "Extreme stress limits (voltage, current, temperature) beyond which permanent physical damage to a component may occur; these values must NOT be used for continuous operation.",
+          "definition_vi": "Giới hạn chịu đựng tối đa tuyệt đối (điện áp, dòng điện, nhiệt độ) mà nếu vượt quá có thể gây hỏng hóc vĩnh viễn linh kiện; TUYỆT ĐỐI KHÔNG dùng để vận hành liên tục.",
+          "example": "For the TMP102, the absolute maximum supply voltage is $4\\text{ V}$, which represents a stress limit rather than a safe continuous operating voltage.",
+          "conditionKeywords": [
+            "must not exceed",
+            "stress limit",
+            "permanent damage"
+          ]
+        },
+        {
+          "id": "een-v-62",
+          "term": "Recommended Operating Conditions",
+          "pos": "noun phrase",
+          "definition": "The normal operating range of supply voltage, temperature, and signal levels within which the manufacturer guarantees that the device meets its published electrical specifications.",
+          "definition_vi": "Điều kiện vận hành khuyến nghị — dải điện áp nguồn, nhiệt độ và tín hiệu làm việc bình thường mà nhà sản xuất đảm bảo linh kiện đạt đúng thông số kỹ thuật công bố.",
+          "example": "Under recommended operating conditions, the TMP102 supply voltage ranges from $1.4\\text{ V}$ to $3.6\\text{ V}$, with a nominal value of $3.3\\text{ V}$.",
+          "conditionKeywords": [
+            "ranges from",
+            "nominal",
+            "under stated conditions"
+          ]
+        },
+        {
+          "id": "een-v-63",
+          "term": "MIN / TYP / MAX",
+          "pos": "abbreviation",
+          "definition": "Standard datasheet specification columns indicating the guaranteed minimum bound (MIN), a representative average value (TYP, not guaranteed across all units), and the guaranteed maximum bound (MAX).",
+          "definition_vi": "Ba cột chuẩn trong bảng thông số datasheet: MIN (giới hạn dưới được đảm bảo), TYP (giá trị điển hình tham khảo, không đảm bảo cho mọi linh kiện), và MAX (giới hạn trên được đảm bảo).",
+          "example": "Reliable circuit design must rely on MIN and MAX worst-case limits rather than TYP values alone.",
+          "conditionKeywords": [
+            "worst-case",
+            "guaranteed",
+            "typical"
+          ]
+        },
+        {
+          "id": "een-v-64",
+          "term": "Accuracy",
+          "pos": "noun",
+          "definition": "How close a measured value is to the true physical value, typically specified as a maximum error bound (e.g., $\\pm 2^\\circ\\text{C}$) under stated operating conditions.",
+          "definition_vi": "Độ chính xác — mức độ gần của giá trị đo được so với giá trị vật lý thực, thường biểu diễn bằng sai số tối đa (ví dụ $\\pm 2^\\circ\\text{C}$) trong điều kiện xác định.",
+          "example": "The TMP102 offers a typical accuracy of $\\pm 0.5^\\circ\\text{C}$ from $-25^\\circ\\text{C}$ to $+85^\\circ\\text{C}$, while its maximum error reaches $\\pm 2^\\circ\\text{C}$ in that range and $\\pm 3^\\circ\\text{C}$ over the full range.",
+          "conditionKeywords": [
+            "typical",
+            "maximum error",
+            "stated conditions"
+          ]
+        },
+        {
+          "id": "een-v-65",
+          "term": "Resolution",
+          "pos": "noun",
+          "definition": "The smallest incremental change in a physical quantity that a sensor or ADC can detect and represent digitally; high resolution does not automatically imply high accuracy.",
+          "definition_vi": "Độ phân giải — mức thay đổi nhỏ nhất của đại lượng vật lý mà cảm biến hoặc ADC có thể phát hiện và biểu diễn bằng số; độ phân giải cao KHÔNG đồng nghĩa với độ chính xác cao.",
+          "example": "Although the TMP102 provides a fine temperature resolution of $0.0625^\\circ\\text{C}$, its worst-case accuracy over the full range is still $\\pm 3^\\circ\\text{C}$.",
+          "conditionKeywords": [
+            "smallest change",
+            "not identical to"
+          ]
+        },
+        {
+          "id": "een-v-66",
+          "term": "Open-Drain Output",
+          "pos": "noun phrase",
+          "definition": "A digital output configuration that can actively pull the line LOW to ground ($\\text{GND}$) via a transistor, but cannot drive the line HIGH without an external pull-up resistor.",
+          "definition_vi": "Ngõ ra cực máng hở (open-drain) — cấu trúc ngõ ra chỉ có thể chủ động kéo đường tín hiệu xuống mức THẤP (GND), bắt buộc cần điện trở kéo lên (pull-up resistor) bên ngoài để đạt mức CAO.",
+          "example": "Because both the ALERT and SDA pins on the TMP102 are open-drain outputs, each line requires an external pull-up resistor to $V^+$.",
+          "conditionKeywords": [
+            "requires",
+            "pull-up resistor",
+            "LOW"
+          ]
+        },
+        {
+          "id": "een-v-67",
+          "term": "Pull-Up Resistor",
+          "pos": "noun phrase",
+          "definition": "An external resistor connected between a signal line and the positive supply rail ($V^+$) to hold an open-drain or bus line at a defined logic HIGH state when no device pulls it LOW.",
+          "definition_vi": "Điện trở kéo lên — điện trở nối giữa đường tín hiệu và nguồn dương ($V^+$) nhằm giữ đường bus hoặc ngõ ra open-drain ở mức logic CAO xác định khi không có thiết bị nào kéo xuống thấp.",
+          "example": "In an $\\text{I}^2\\text{C}$ bus, external pull-up resistors are connected to SCL and SDA to establish valid logic HIGH levels.",
+          "conditionKeywords": [
+            "connected to",
+            "logic HIGH"
+          ]
+        },
+        {
+          "id": "een-v-68",
+          "term": "Pinout (Pin Configuration)",
+          "pos": "noun",
+          "definition": "The datasheet section mapping each physical package pin number to its name, signal type (power, input, output, I/O), and electrical function (e.g., SCL, SDA, GND, V+, NC, GPIO).",
+          "definition_vi": "Sơ đồ chân (Pinout) — mục trong datasheet ánh xạ từng số thứ tự chân vật lý với tên chân, loại tín hiệu và chức năng điện (ví dụ: SCL, SDA, GND, V+, NC, GPIO).",
+          "example": "Before wiring the 6-pin SOT563 TMP102 package, the engineer checks the pinout to verify that Pin 5 is $V^+$ and Pin 2 is GND.",
+          "conditionKeywords": [
+            "pin number",
+            "function",
+            "I/O"
+          ]
+        },
+        {
+          "id": "een-v-69",
+          "term": "Tolerance",
+          "pos": "noun",
+          "definition": "The permissible limit or range of variation in a component parameter or measurement around its nominal value under specified operating conditions.",
+          "definition_vi": "Dung sai — phạm vi sai lệch cho phép của một thông số linh kiện hoặc phép đo xung quanh giá trị danh định trong điều kiện quy định.",
+          "example": "A $10\\text{ k}\\Omega$ pull-up resistor with a $\\pm 1\\%$ tolerance has an acceptable resistance between $9.9\\text{ k}\\Omega$ and $10.1\\text{ k}\\Omega$.",
+          "conditionKeywords": [
+            "permissible",
+            "nominal"
+          ]
+        },
+        {
+          "id": "een-v-70",
+          "term": "Conversion Time",
+          "pos": "noun phrase",
+          "definition": "The duration required by a digital sensor or analog-to-digital converter (ADC) to complete one measurement cycle and update its output register.",
+          "definition_vi": "Thời gian chuyển đổi — khoảng thời gian cần thiết để cảm biến số hoặc bộ ADC hoàn tất một chu kỳ đo và cập nhật giá trị vào thanh ghi ngõ ra.",
+          "example": "The microcontroller waits for the sensor conversion time to elapse before reading the temperature register over $\\text{I}^2\\text{C}$.",
+          "conditionKeywords": [
+            "duration",
+            "before reading"
+          ]
+        },
+        {
+          "id": "een-v-71",
+          "term": "I²C / SMBus Interface",
+          "pos": "noun phrase",
+          "definition": "A two-wire synchronous serial communication bus using a serial clock line (SCL) and a bidirectional serial data line (SDA) to connect low-speed peripherals to a microcontroller.",
+          "definition_vi": "Giao tiếp nối tiếp hai dây $\\text{I}^2\\text{C}$ / SMBus — sử dụng đường xung nhịp (SCL) và đường dữ liệu hai chiều (SDA) để kết nối các cảm biến/ngoại vi với vi điều khiển.",
+          "example": "The TMP102 communicates with a $3.3\\text{ V}$ microcontroller via an $\\text{I}^2\\text{C}$/SMBus-compatible digital interface.",
+          "conditionKeywords": [
+            "two-wire",
+            "SCL",
+            "SDA"
+          ]
+        },
+        {
+          "id": "een-v-72",
+          "term": "Typical Characteristics",
+          "pos": "noun phrase",
+          "definition": "A datasheet section presenting graphical curves of representative performance versus temperature, supply voltage, or frequency; helpful for design trends but not guaranteed worst-case bounds.",
+          "definition_vi": "Đặc tuyến điển hình — mục trong datasheet chứa các đồ thị biểu diễn hành vi trung bình của linh kiện theo nhiệt độ, điện áp hoặc tần số; dùng để hiểu xu hướng thiết kế nhưng không phải giới hạn đảm bảo.",
+          "example": "The Typical Characteristics plots illustrate how TMP102 quiescent current varies with ambient temperature at $3.3\\text{ V}$.",
+          "conditionKeywords": [
+            "representative",
+            "not guaranteed"
+          ]
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "een-6-q1",
+          "section": "A1",
+          "type": "mcq",
+          "source": "Session 6 · Vocabulary (Accuracy vs. Resolution)",
+          "prompt": "A digital temperature sensor has a resolution of $0.0625^\\circ\\text{C}$ and a maximum error of $\\pm 2^\\circ\\text{C}$. What does the $0.0625^\\circ\\text{C}$ figure specify?",
+          "prompt_vi": "Một cảm biến nhiệt độ số có độ phân giải (resolution) $0.0625^\\circ\\text{C}$ và sai số tối đa $\\pm 2^\\circ\\text{C}$. Con số $0.0625^\\circ\\text{C}$ cho biết điều gì?",
+          "options": [
+            "The smallest incremental temperature change the sensor can detect and represent digitally",
+            "The maximum possible deviation between the measured reading and the true temperature",
+            "The guaranteed accuracy across the entire operating temperature range",
+            "The thermal drift per hour during continuous operation"
+          ],
+          "options_vi": [
+            "Mức thay đổi nhiệt độ nhỏ nhất mà cảm biến có thể phát hiện và biểu diễn bằng số",
+            "Độ lệch tối đa có thể xảy ra giữa giá trị đo và nhiệt độ thực",
+            "Độ chính xác được đảm bảo trên toàn dải nhiệt độ làm việc",
+            "Độ trôi nhiệt mỗi giờ khi vận hành liên tục"
+          ],
+          "answer": 0,
+          "hints": [
+            "Distinguish between how finely a reading is stepped (resolution) and how close it is to the true value (accuracy).",
+            "High resolution ($0.0625^\\circ\\text{C}$) does NOT guarantee small measurement error."
+          ],
+          "hints_vi": [
+            "Phân biệt giữa bước chia nhỏ nhất của giá trị số (resolution) và độ gần với giá trị thật (accuracy).",
+            "Độ phân giải cao ($0.0625^\\circ\\text{C}$) KHÔNG đồng nghĩa với sai số đo nhỏ."
+          ],
+          "explanation": "Resolution ($0.0625^\\circ\\text{C}$) is the smallest detectable step in the digital output. Accuracy ($\\pm 2^\\circ\\text{C}$ max error) describes how close the measurement is to the true temperature.",
+          "explanation_vi": "Resolution ($0.0625^\\circ\\text{C}$) là bước chia nhỏ nhất mà cảm biến phát hiện được. Accuracy (sai số tối đa $\\pm 2^\\circ\\text{C}$) mới phản ánh độ gần với nhiệt độ thực tế."
+        },
+        {
+          "id": "een-6-q2",
+          "section": "A1",
+          "type": "mcq",
+          "source": "Session 6 · Vocabulary (Open-Drain Output)",
+          "prompt": "In a component datasheet, a pin is labeled as an \"open-drain output\". What hardware requirement does this imply?",
+          "prompt_vi": "Trong datasheet linh kiện, một chân được ghi là \"open-drain output\". Điều này đòi hỏi yêu cầu phần cứng nào?",
+          "options": [
+            "An external pull-up resistor must be connected to a positive supply rail to achieve a logic HIGH level",
+            "The pin must be left floating (unconnected) during normal operation",
+            "The pin can directly source high current to drive a DC motor without external parts",
+            "A series fuse must be placed between the pin and ground to prevent short circuits"
+          ],
+          "options_vi": [
+            "Cần nối một điện trở kéo lên (pull-up resistor) bên ngoài tới nguồn dương để tạo mức logic CAO (HIGH)",
+            "Chân này phải được bỏ trống (không kết nối) khi vận hành bình thường",
+            "Chân này có thể tự cấp dòng lớn trực tiếp để lái động cơ DC mà không cần linh kiện ngoài",
+            "Cần mắc nối tiếp cầu chì giữa chân này và GND để chống ngắn mạch"
+          ],
+          "answer": 0,
+          "hints": [
+            "An open-drain transistor can pull the line LOW to GND, but cannot actively push it HIGH.",
+            "Without a pull-up resistor, the line floats when the internal transistor turns off."
+          ],
+          "hints_vi": [
+            "Transistor cực máng hở chỉ kéo được đường dây xuống mức THẤP (GND), không tự đẩy lên mức CAO được.",
+            "Nếu thiếu pull-up resistor, đường dây sẽ bị thả nổi (floating) khi transistor ngắt."
+          ],
+          "explanation": "An open-drain output only sinks current to pull the signal LOW; an external pull-up resistor to $V^+$ is required to establish a valid logic HIGH state.",
+          "explanation_vi": "Ngõ ra open-drain chỉ có thể kéo tín hiệu xuống mức THẤP (GND), nên bắt buộc phải có điện trở kéo lên (pull-up resistor) nối với $V^+$ để tạo mức CAO hợp lệ."
+        },
+        {
+          "id": "een-6-q3",
+          "section": "A1",
+          "type": "mcq",
+          "source": "Session 6 · Vocabulary (Pinout Abbreviations)",
+          "prompt": "Which mapping of common datasheet pinout abbreviations is completely accurate?",
+          "prompt_vi": "Cách giải thích nào sau đây về các ký hiệu viết tắt phổ biến trên sơ đồ chân (pinout) là hoàn toàn chính xác?",
+          "options": [
+            "SDA = Serial Data, SCL = Serial Clock, NC = No Connection, GPIO = General-Purpose Input/Output",
+            "SDA = Supply Direct Analog, SCL = System Current Limit, NC = Negative Collector, GPIO = Ground Power I/O",
+            "SDA = Serial Data, SCL = Signal Clear, NC = Normally Closed, GPIO = Gate Pulse Input Only",
+            "SDA = Sensor Digital Address, SCL = Serial Clock, NC = No Connection, GPIO = General-Purpose Input/Output"
+          ],
+          "options_vi": [
+            "SDA = Serial Data, SCL = Serial Clock, NC = No Connection, GPIO = General-Purpose Input/Output",
+            "SDA = Supply Direct Analog, SCL = System Current Limit, NC = Negative Collector, GPIO = Ground Power I/O",
+            "SDA = Serial Data, SCL = Signal Clear, NC = Normally Closed, GPIO = Gate Pulse Input Only",
+            "SDA = Sensor Digital Address, SCL = Serial Clock, NC = No Connection, GPIO = General-Purpose Input/Output"
+          ],
+          "answer": 0,
+          "hints": [
+            "Recall the two-wire $\\text{I}^2\\text{C}$ bus lines: data (SDA) and clock (SCL).",
+            "On IC pinouts, NC means No Connection (internally unconnected), and GPIO is General-Purpose Input/Output."
+          ],
+          "hints_vi": [
+            "Nhớ 2 đường tín hiệu của bus $\\text{I}^2\\text{C}$: dữ liệu (SDA) và xung nhịp (SCL).",
+            "Trên sơ đồ chân IC, NC là No Connection (không kết nối) và GPIO là General-Purpose Input/Output."
+          ],
+          "explanation": "Standard IC pinout abbreviations: SDA (Serial Data), SCL (Serial Clock), NC (No Connection), and GPIO (General-Purpose Input/Output).",
+          "explanation_vi": "Các ký hiệu chuẩn trong datasheet: SDA (Serial Data — dữ liệu nối tiếp), SCL (Serial Clock — xung nhịp nối tiếp), NC (No Connection — không kết nối), và GPIO (General-Purpose Input/Output — vào/ra đa năng)."
+        },
+        {
+          "id": "een-6-q4",
+          "section": "A2",
+          "type": "mcq",
+          "source": "Session 6 · Reading (Datasheet Navigation)",
+          "prompt": "An engineer needs to check (1) the maximum overvoltage a chip can survive without permanent damage, and (2) a reference circuit schematic with recommended decoupling capacitors. Which two datasheet sections should be consulted?",
+          "prompt_vi": "Một kỹ sư cần tra cứu (1) mức quá áp tối đa mà chip chịu được trước khi hỏng vĩnh viễn, và (2) sơ đồ mạch mẫu kèm tụ lọc nguồn khuyến nghị. Kỹ sư nên xem hai mục nào trong datasheet?",
+          "options": [
+            "(1) Absolute Maximum Ratings; (2) Application Information",
+            "(1) Recommended Operating Conditions; (2) Features",
+            "(1) Typical Characteristics; (2) General Description",
+            "(1) Timing Requirements; (2) Pin Configuration"
+          ],
+          "options_vi": [
+            "(1) Absolute Maximum Ratings; (2) Application Information",
+            "(1) Recommended Operating Conditions; (2) Features",
+            "(1) Typical Characteristics; (2) General Description",
+            "(1) Timing Requirements; (2) Pin Configuration"
+          ],
+          "answer": 0,
+          "hints": [
+            "Stress/damage thresholds always live in \"Absolute Maximum Ratings\".",
+            "Reference schematics, layout guidelines, and external component selection appear in \"Application Information\" (or Typical Application)."
+          ],
+          "hints_vi": [
+            "Ngưỡng chịu đựng gây hỏng hóc luôn nằm ở mục \"Absolute Maximum Ratings\".",
+            "Mạch mẫu, tụ bypass và hướng dẫn thiết kế nằm ở mục \"Application Information\"."
+          ],
+          "explanation": "Absolute Maximum Ratings defines permanent damage limits, whereas Application Information provides reference schematics, external component guidance, and PCB layout recommendations.",
+          "explanation_vi": "Mục Absolute Maximum Ratings nêu giới hạn gây hỏng hóc vĩnh viễn, còn Application Information cung cấp sơ đồ mạch ứng dụng mẫu và hướng dẫn chọn linh kiện ngoài."
+        },
+        {
+          "id": "een-6-q5",
+          "section": "A2",
+          "type": "mcq",
+          "source": "Session 6 · Reading (MIN / TYP / MAX Tables)",
+          "prompt": "Why should an engineer NOT base a safety-critical tolerance budget solely on the \"TYP\" (Typical) column of an Electrical Characteristics table?",
+          "prompt_vi": "Tại sao kỹ sư KHÔNG nên chỉ dựa vào cột \"TYP\" (Typical) trong bảng Electrical Characteristics khi tính toán ngân sách sai số cho thiết kế quan trọng?",
+          "options": [
+            "TYP values represent average unit behavior under nominal conditions and are not guaranteed across every manufactured device or full temperature range",
+            "TYP values are always worse than MAX values and lead to overly expensive designs",
+            "TYP values only apply when the device is operated at its Absolute Maximum Rating",
+            "TYP values are measured with the power supply disconnected"
+          ],
+          "options_vi": [
+            "Giá trị TYP chỉ là mức trung bình đại diện ở điều kiện danh định, không được đảm bảo cho mọi linh kiện sản xuất ra hay toàn dải nhiệt độ",
+            "Giá trị TYP luôn tệ hơn giá trị MAX nên làm tăng chi phí thiết kế",
+            "Giá trị TYP chỉ áp dụng khi chạy linh kiện ở mức Absolute Maximum Rating",
+            "Giá trị TYP được đo khi ngắt nguồn cấp"
+          ],
+          "answer": 0,
+          "hints": [
+            "Compare what is guaranteed by production testing (MIN/MAX) versus what is merely representative (TYP).",
+            "For TMP102, TYP accuracy is $\\pm 0.5^\\circ\\text{C}$, but worst-case MAX error is $\\pm 2^\\circ\\text{C}$ to $\\pm 3^\\circ\\text{C}$."
+          ],
+          "hints_vi": [
+            "So sánh giá trị được đảm bảo khi xuất xưởng (MIN/MAX) với giá trị chỉ mang tính đại diện (TYP).",
+            "Ví dụ ở TMP102: độ chính xác TYP là $\\pm 0.5^\\circ\\text{C}$, nhưng sai số MAX có thể lên tới $\\pm 2^\\circ\\text{C}$ hoặc $\\pm 3^\\circ\\text{C}$."
+          ],
+          "explanation": "TYP figures indicate representative performance at nominal conditions (often $25^\\circ\\text{C}$). Guaranteed worst-case limits are specified in the MIN and MAX columns.",
+          "explanation_vi": "Cột TYP chỉ mang tính tham khảo ở điều kiện chuẩn (thường $25^\\circ\\text{C}$). Để đảm bảo mạch chạy đúng trong mọi trường hợp xấu nhất, kỹ sư phải dựa vào cột MIN và MAX."
+        },
+        {
+          "id": "een-6-q6",
+          "section": "A3",
+          "type": "mcq",
+          "source": "Session 6 · TI TMP102 Datasheet (Rev I, June 2024)",
+          "prompt": "According to the TI TMP102 datasheet, Recommended Operating Conditions specify $V^+ = 1.4\\text{ V}$ to $3.6\\text{ V}$ (nominal $3.3\\text{ V}$), and Absolute Maximum Ratings specify $V^+_{\\max} = 4\\text{ V}$. Which supply design decision is valid?",
+          "prompt_vi": "Theo datasheet TI TMP102, Recommended Operating Conditions quy định $V^+ = 1.4\\text{ V}$ đến $3.6\\text{ V}$ (danh định $3.3\\text{ V}$) và Absolute Maximum Ratings là $V^+_{\\max} = 4\\text{ V}$. Quyết định cấp nguồn nào sau đây là hợp lệ?",
+          "options": [
+            "Powering the TMP102 from a regulated $3.3\\text{ V}$ rail is valid; operating continuously at $4\\text{ V}$ or $5\\text{ V}$ is invalid",
+            "Operating continuously at $4\\text{ V}$ is safe because $4\\text{ V}$ does not exceed the Absolute Maximum Rating",
+            "Powering the TMP102 from a $5\\text{ V}$ Arduino rail is acceptable as long as temperature stays below $85^\\circ\\text{C}$",
+            "Powering the TMP102 at $1.2\\text{ V}$ is valid because lower voltage always reduces error"
+          ],
+          "options_vi": [
+            "Cấp nguồn từ đường ổn áp $3.3\\text{ V}$ là hợp lệ; vận hành liên tục ở $4\\text{ V}$ hoặc $5\\text{ V}$ là không hợp lệ",
+            "Vận hành liên tục ở $4\\text{ V}$ là an toàn vì $4\\text{ V}$ chưa vượt quá Absolute Maximum Rating",
+            "Cấp nguồn $5\\text{ V}$ từ Arduino là chấp nhận được miễn nhiệt độ dưới $85^\\circ\\text{C}$",
+            "Cấp nguồn $1.2\\text{ V}$ là hợp lệ vì điện áp thấp hơn luôn giảm sai số"
+          ],
+          "answer": 0,
+          "hints": [
+            "Check whether $3.3\\text{ V}$ lies inside $1.4\\text{ V} \\le V^+ \\le 3.6\\text{ V}$.",
+            "Absolute Maximum Ratings ($4\\text{ V}$) are damage thresholds, never continuous operating points; $5\\text{ V}$ exceeds even the damage limit."
+          ],
+          "hints_vi": [
+            "Kiểm tra $3.3\\text{ V}$ có nằm trong dải khuyến nghị $1.4\\text{ V} \\le V^+ \\le 3.6\\text{ V}$ không.",
+            "Mức $4\\text{ V}$ là giới hạn chịu đựng (không dùng liên tục), còn $5\\text{ V}$ vượt quá cả giới hạn hỏng hóc."
+          ],
+          "explanation": "$3.3\\text{ V}$ is the nominal supply voltage inside the $1.4\\text{–}3.6\\text{ V}$ recommended range. Continuous operation at $4\\text{ V}$ violates recommended operating conditions, and $5\\text{ V}$ exceeds the absolute maximum rating ($4\\text{ V}$).",
+          "explanation_vi": "$3.3\\text{ V}$ là điện áp danh định nằm gọn trong dải khuyến nghị $1.4\\text{–}3.6\\text{ V}$. Chạy liên tục ở $4\\text{ V}$ vi phạm điều kiện khuyến nghị, còn $5\\text{ V}$ vượt ngưỡng hỏng hóc tuyệt đối ($4\\text{ V}$)."
+        },
+        {
+          "id": "een-6-q7",
+          "section": "A3",
+          "type": "mcq",
+          "source": "Session 6 · TI TMP102 Datasheet (Accuracy Table)",
+          "prompt": "For the TI TMP102 over its full specified temperature range ($-40^\\circ\\text{C}$ to $+125^\\circ\\text{C}$), what is the guaranteed maximum temperature error?",
+          "prompt_vi": "Đối với cảm biến TI TMP102 trên toàn dải nhiệt độ quy định ($-40^\\circ\\text{C}$ đến $+125^\\circ\\text{C}$), sai số nhiệt độ tối đa (MAX error) được đảm bảo là bao nhiêu?",
+          "options": [
+            "$\\pm 3^\\circ\\text{C}$",
+            "$\\pm 0.5^\\circ\\text{C}$",
+            "$\\pm 2^\\circ\\text{C}$",
+            "$\\pm 0.0625^\\circ\\text{C}$"
+          ],
+          "options_vi": [
+            "$\\pm 3^\\circ\\text{C}$",
+            "$\\pm 0.5^\\circ\\text{C}$",
+            "$\\pm 2^\\circ\\text{C}$",
+            "$\\pm 0.0625^\\circ\\text{C}$"
+          ],
+          "answer": 0,
+          "hints": [
+            "Check the temperature condition carefully: $-25^\\circ\\text{C}$ to $+85^\\circ\\text{C}$ vs. full range $-40^\\circ\\text{C}$ to $+125^\\circ\\text{C}$.",
+            "$\\pm 0.5^\\circ\\text{C}$ is TYP ($-25^\\circ\\text{C}$ to $+85^\\circ\\text{C}$), $\\pm 2^\\circ\\text{C}$ is MAX ($-25^\\circ\\text{C}$ to $+85^\\circ\\text{C}$), and $\\pm 3^\\circ\\text{C}$ is MAX across the full range."
+          ],
+          "hints_vi": [
+            "Đọc kỹ điều kiện dải nhiệt độ: dải hẹp ($-25^\\circ\\text{C}$ đến $+85^\\circ\\text{C}$) khác toàn dải ($-40^\\circ\\text{C}$ đến $+125^\\circ\\text{C}$).",
+            "$\\pm 0.5^\\circ\\text{C}$ là TYP, $\\pm 2^\\circ\\text{C}$ là MAX trong dải $-25^\\circ\\text{C}$ đến $+85^\\circ\\text{C}$, còn $\\pm 3^\\circ\\text{C}$ là MAX trên toàn dải."
+          ],
+          "explanation": "In the TMP102 datasheet, maximum error is $\\pm 2^\\circ\\text{C}$ from $-25^\\circ\\text{C}$ to $+85^\\circ\\text{C}$ and $\\pm 3^\\circ\\text{C}$ over the full $-40^\\circ\\text{C}$ to $+125^\\circ\\text{C}$ range. $0.0625^\\circ\\text{C}$ is resolution, not accuracy.",
+          "explanation_vi": "Theo datasheet TMP102, sai số tối đa là $\\pm 2^\\circ\\text{C}$ trong dải $-25^\\circ\\text{C}$ đến $+85^\\circ\\text{C}$ và $\\pm 3^\\circ\\text{C}$ trên toàn dải $-40^\\circ\\text{C}$ đến $+125^\\circ\\text{C}$. $0.0625^\\circ\\text{C}$ là độ phân giải, không phải sai số."
+        },
+        {
+          "id": "een-6-q8",
+          "section": "A3",
+          "type": "mcq",
+          "source": "Session 6 · TI TMP102 Pinout (6-pin SOT563)",
+          "prompt": "On the 6-pin SOT563 TI TMP102 package (Pin 1 SCL, Pin 2 GND, Pin 3 ALERT, Pin 4 ADD0, Pin 5 $V^+$, Pin 6 SDA), which two pins are explicitly open-drain outputs on the TMP102 requiring external pull-up resistors (and how is Pin 4 ADD0 configured)?",
+          "prompt_vi": "Trên vỏ 6 chân SOT563 của TI TMP102 (Chân 1 SCL, Chân 2 GND, Chân 3 ALERT, Chân 4 ADD0, Chân 5 $V^+$, Chân 6 SDA), hai chân nào là ngõ ra open-drain trên TMP102 cần điện trở kéo lên ngoài (và Chân 4 ADD0 được nối thế nào)?",
+          "options": [
+            "Pin 3 (ALERT) and Pin 6 (SDA) are open-drain and require pull-up resistors; Pin 4 (ADD0) selects the $\\text{I}^2\\text{C}$ address by tying to GND or $V^+$ (or SCL/SDA)",
+            "Pin 2 (GND) and Pin 5 ($V^+$) require pull-up resistors; Pin 4 (ADD0) must be left unconnected",
+            "Only Pin 1 (SCL) requires a pull-up resistor; Pin 3 (ALERT) and Pin 6 (SDA) are push-pull outputs",
+            "Pin 4 (ADD0) and Pin 5 ($V^+$) are open-drain outputs; Pin 6 (SDA) connects directly to GND"
+          ],
+          "options_vi": [
+            "Chân 3 (ALERT) và Chân 6 (SDA) là open-drain cần pull-up resistor; Chân 4 (ADD0) chọn địa chỉ $\\text{I}^2\\text{C}$ bằng cách nối GND hoặc $V^+$ (hoặc SCL/SDA)",
+            "Chân 2 (GND) và Chân 5 ($V^+$) cần pull-up resistor; Chân 4 (ADD0) phải để trống",
+            "Chỉ Chân 1 (SCL) cần pull-up resistor; Chân 3 (ALERT) và Chân 6 (SDA) là ngõ ra push-pull",
+            "Chân 4 (ADD0) và Chân 5 ($V^+$) là open-drain; Chân 6 (SDA) nối trực tiếp xuống GND"
+          ],
+          "answer": 0,
+          "hints": [
+            "Check the pin functions: Pin 3 ALERT (overtemperature alert) and Pin 6 SDA (serial data I/O) are open-drain pins.",
+            "Pin 4 ADD0 sets the $\\text{I}^2\\text{C}$ slave address (commonly tied to GND or $V^+$)."
+          ],
+          "hints_vi": [
+            "Xem chức năng từng chân: Chân 3 ALERT (cảnh báo quá nhiệt) và Chân 6 SDA (dữ liệu nối tiếp I/O) đều là open-drain.",
+            "Chân 4 ADD0 dùng để chọn địa chỉ $\\text{I}^2\\text{C}$ (thường nối GND hoặc $V^+$)."
+          ],
+          "explanation": "On the TMP102, Pin 3 (ALERT) and Pin 6 (SDA) are open-drain pins requiring external pull-up resistors (note that the $\\text{I}^2\\text{C}$ SCL bus line also uses a pull-up resistor). Pin 4 (ADD0) configures the $\\text{I}^2\\text{C}$ address by connecting to GND or $V^+$.",
+          "explanation_vi": "Trên TMP102, Chân 3 (ALERT) và Chân 6 (SDA) là chân open-drain cần điện trở kéo lên ngoài (lưu ý đường xung nhịp SCL của bus $\\text{I}^2\\text{C}$ cũng có điện trở kéo lên). Chân 4 (ADD0) nối GND hoặc $V^+$ để chọn địa chỉ $\\text{I}^2\\text{C}$."
+        },
+        {
+          "id": "een-6-q9",
+          "section": "A4",
+          "type": "mcq",
+          "source": "Session 6 · Technical Communication (Spec Language)",
+          "prompt": "Which sentence most accurately expresses the TMP102 supply voltage and accuracy specifications in formal engineering English?",
+          "prompt_vi": "Câu nào sau đây diễn đạt chính xác nhất thông số điện áp nguồn và độ chính xác của TMP102 theo chuẩn tiếng Anh kỹ thuật?",
+          "options": [
+            "The recommended supply voltage ranges from $1.4\\text{ V}$ to $3.6\\text{ V}$ and must not exceed $4\\text{ V}$; typical accuracy is $\\pm 0.5^\\circ\\text{C}$ under stated conditions ($-25^\\circ\\text{C}$ to $+85^\\circ\\text{C}$).",
+            "The TMP102 works great anywhere up to $4\\text{ V}$ and always guarantees $\\pm 0.5^\\circ\\text{C}$ accuracy.",
+            "Supply voltage is around $3.3\\text{ V}$ or $5\\text{ V}$, and the sensor is super accurate at $0.0625^\\circ\\text{C}$.",
+            "The supply voltage should never be less than $4\\text{ V}$ so the sensor stays accurate under all conditions."
+          ],
+          "options_vi": [
+            "The recommended supply voltage ranges from $1.4\\text{ V}$ to $3.6\\text{ V}$ and must not exceed $4\\text{ V}$; typical accuracy is $\\pm 0.5^\\circ\\text{C}$ under stated conditions ($-25^\\circ\\text{C}$ to $+85^\\circ\\text{C}$).",
+            "The TMP102 works great anywhere up to $4\\text{ V}$ and always guarantees $\\pm 0.5^\\circ\\text{C}$ accuracy.",
+            "Supply voltage is around $3.3\\text{ V}$ or $5\\text{ V}$, and the sensor is super accurate at $0.0625^\\circ\\text{C}$.",
+            "The supply voltage should never be less than $4\\text{ V}$ so the sensor stays accurate under all conditions."
+          ],
+          "answer": 0,
+          "hints": [
+            "Look for formal technical collocations: \"ranges from ... to ...\", \"must not exceed\", and \"under stated conditions\".",
+            "Eliminate informal adjectives (\"works great\", \"super accurate\") and factually wrong claims ($5\\text{ V}$, \"always guarantees $\\pm 0.5^\\circ\\text{C}$\")."
+          ],
+          "hints_vi": [
+            "Tìm các cấu trúc diễn đạt thông số chuẩn kỹ thuật: \"ranges from ... to ...\", \"must not exceed\", \"under stated conditions\".",
+            "Loại các câu dùng văn nói (\"works great\", \"super accurate\") hoặc sai thông số thực tế."
+          ],
+          "explanation": "Option A uses exact engineering phrasing (\"ranges from ... to ...\", \"must not exceed\", \"under stated conditions\") and preserves the distinction between recommended range, absolute maximum, and typical accuracy.",
+          "explanation_vi": "Đáp án A dùng đúng mẫu câu kỹ thuật chuẩn (\"ranges from ... to ...\", \"must not exceed\", \"under stated conditions\") và giữ nguyên tính chính xác của từng điều kiện thông số."
+        },
+        {
+          "id": "een-6-q10",
+          "section": "A4",
+          "type": "mcq",
+          "source": "Session 6 · Technical Communication (5-Part Component Description)",
+          "prompt": "When writing a structured 5-part engineering description of an electronic component from its datasheet, what is the recommended logical order of the five parts?",
+          "prompt_vi": "Khi viết đoạn mô tả kỹ thuật chuẩn 5 phần cho một linh kiện điện tử từ datasheet, thứ tự logic khuyến nghị là gì?",
+          "options": [
+            "Identification → Function → Specifications → Interface → Application",
+            "Application → Pinout → Price → Absolute Maximum Ratings → Identification",
+            "Interface → Typical Characteristics → Function → Packaging → Identification",
+            "Specifications → Application → Identification → Marketing Slogan → Interface"
+          ],
+          "options_vi": [
+            "Identification (Định danh) → Function (Chức năng) → Specifications (Thông số) → Interface (Giao tiếp) → Application (Ứng dụng)",
+            "Application → Pinout → Price → Absolute Maximum Ratings → Identification",
+            "Interface → Typical Characteristics → Function → Packaging → Identification",
+            "Specifications → Application → Identification → Marketing Slogan → Interface"
+          ],
+          "answer": 0,
+          "hints": [
+            "Start by naming/classifying the part (Identification) and what it does (Function).",
+            "Follow with quantitative limits (Specifications), how it connects (Interface), and where it is used (Application)."
+          ],
+          "hints_vi": [
+            "Bắt đầu bằng việc định danh linh kiện (Identification) và nêu chức năng chính (Function).",
+            "Tiếp theo là thông số định lượng (Specifications), chuẩn giao tiếp (Interface) và ứng dụng thực tế (Application)."
+          ],
+          "explanation": "The 5-part component description follows: (1) Identification, (2) Function, (3) Key Specifications (with conditions), (4) Interface/Pinout, and (5) Typical Application.",
+          "explanation_vi": "Cấu trúc mô tả linh kiện 5 phần chuẩn gồm: (1) Identification, (2) Function, (3) Specifications (kèm điều kiện), (4) Interface, và (5) Application."
+        },
+        {
+          "id": "een-6-q11",
+          "section": "A5",
+          "type": "mcq",
+          "source": "Session 6 · AI Literacy (TMP102 Summary Audit)",
+          "prompt": "An AI generated this summary of the TI TMP102: \"The TMP102 runs safely on a $5\\text{ V}$ or continuous $4\\text{ V}$ supply, guarantees $\\pm 0.5^\\circ\\text{C}$ accuracy across its full temperature range with a maximum error of $0.0625^\\circ\\text{C}$, and its SDA pin needs no pull-up resistor.\" How many distinct technical errors are in this AI summary?",
+          "prompt_vi": "AI tạo đoạn tóm tắt sau về TI TMP102: \"TMP102 chạy an toàn ở nguồn $5\\text{ V}$ hoặc chạy liên tục ở $4\\text{ V}$, đảm bảo độ chính xác $\\pm 0.5^\\circ\\text{C}$ trên toàn dải nhiệt độ với sai số tối đa $0.0625^\\circ\\text{C}$, và chân SDA không cần điện trở kéo lên.\" Có bao nhiêu lỗi sai kỹ thuật riêng biệt trong đoạn tóm tắt này?",
+          "options": [
+            "5 errors: $5\\text{ V}$ supply, continuous $4\\text{ V}$ operation, guaranteed $\\pm 0.5^\\circ\\text{C}$ full-range accuracy, confusing $0.0625^\\circ\\text{C}$ resolution with max error, and claiming SDA needs no pull-up resistor",
+            "2 errors: only the $5\\text{ V}$ supply and the SDA pull-up claim are incorrect",
+            "3 errors: $4\\text{ V}$ continuous operation is valid, and $0.0625^\\circ\\text{C}$ is the true maximum error",
+            "1 error: only the $5\\text{ V}$ supply exceeds the datasheet limit"
+          ],
+          "options_vi": [
+            "5 lỗi: cấp nguồn $5\\text{ V}$, chạy liên tục ở $4\\text{ V}$, đảm bảo $\\pm 0.5^\\circ\\text{C}$ toàn dải, nhầm độ phân giải $0.0625^\\circ\\text{C}$ thành sai số tối đa, và nói SDA không cần pull-up resistor",
+            "2 lỗi: chỉ sai ở nguồn $5\\text{ V}$ và điện trở kéo lên chân SDA",
+            "3 lỗi: chạy liên tục ở $4\\text{ V}$ là hợp lệ và $0.0625^\\circ\\text{C}$ đúng là sai số tối đa",
+            "1 lỗi: chỉ có nguồn $5\\text{ V}$ là vượt giới hạn datasheet"
+          ],
+          "answer": 0,
+          "hints": [
+            "Check every numerical value and hardware claim against the TI TMP102 Rev I datasheet.",
+            "Count each violation separately: (1) $5\\text{ V}$, (2) continuous $4\\text{ V}$, (3) guaranteed $\\pm 0.5^\\circ\\text{C}$ full range, (4) $0.0625^\\circ\\text{C}$ as max error, (5) no SDA pull-up."
+          ],
+          "hints_vi": [
+            "Đối chiếu từng con số và nhận định phần cứng với datasheet TI TMP102 (Rev I).",
+            "Đếm đủ 5 điểm sai: (1) nguồn $5\\text{ V}$, (2) chạy liên tục $4\\text{ V}$, (3) đảm bảo $\\pm 0.5^\\circ\\text{C}$ toàn dải, (4) nhầm $0.0625^\\circ\\text{C}$ là sai số max, (5) SDA không cần pull-up."
+          ],
+          "explanation": "All 5 claims contradict the TMP102 datasheet: (1) $5\\text{ V}$ exceeds the $4\\text{ V}$ absolute max; (2) $4\\text{ V}$ is an absolute maximum rating, not safe for continuous operation (recommended max is $3.6\\text{ V}$); (3) $\\pm 0.5^\\circ\\text{C}$ is typical over $-25^\\circ\\text{C}$ to $+85^\\circ\\text{C}$, not guaranteed full-range; (4) $0.0625^\\circ\\text{C}$ is resolution, whereas max error is $\\pm 2^\\circ\\text{C}$ / $\\pm 3^\\circ\\text{C}$; (5) SDA is open-drain and requires a pull-up resistor.",
+          "explanation_vi": "Cả 5 điểm đều trái với datasheet TMP102: (1) $5\\text{ V}$ vượt ngưỡng hỏng $4\\text{ V}$; (2) $4\\text{ V}$ là Absolute Max, không dùng liên tục (tối đa khuyến nghị $3.6\\text{ V}$); (3) $\\pm 0.5^\\circ\\text{C}$ chỉ là TYP trong dải $-25^\\circ\\text{C}$ đến $+85^\\circ\\text{C}$; (4) $0.0625^\\circ\\text{C}$ là resolution, còn sai số MAX là $\\pm 2^\\circ\\text{C}$ / $\\pm 3^\\circ\\text{C}$; (5) SDA là open-drain nên bắt buộc cần pull-up resistor."
+        },
+        {
+          "id": "een-6-q12",
+          "section": "A5",
+          "type": "mcq",
+          "source": "Session 6 · AI Literacy (Correcting AI Output)",
+          "prompt": "An AI assistant states: \"Since the TMP102 has a $4\\text{ V}$ rating and $0.0625^\\circ\\text{C}$ resolution, it can be powered continuously at $4\\text{ V}$ to measure temperature within $\\pm 0.0625^\\circ\\text{C}$.\" Which revision is technically accurate?",
+          "prompt_vi": "Trợ lý AI viết: \"Vì TMP102 có mức $4\\text{ V}$ và độ phân giải $0.0625^\\circ\\text{C}$, nó có thể chạy liên tục ở $4\\text{ V}$ để đo nhiệt độ chính xác trong $\\pm 0.0625^\\circ\\text{C}$.\" Bản sửa lại nào chính xác về mặt kỹ thuật?",
+          "options": [
+            "The TMP102 must be operated within $1.4\\text{–}3.6\\text{ V}$ (nominal $3.3\\text{ V}$), as $4\\text{ V}$ is an absolute maximum stress limit; its $0.0625^\\circ\\text{C}$ specification is resolution, whereas worst-case error is $\\pm 2^\\circ\\text{C}$ ($-25^\\circ\\text{C}$ to $+85^\\circ\\text{C}$) or $\\pm 3^\\circ\\text{C}$ (full range).",
+            "The TMP102 can run at $4\\text{ V}$ continuously if an external pull-up resistor is attached, achieving $\\pm 0.0625^\\circ\\text{C}$ accuracy.",
+            "The TMP102 operates from $1.4\\text{ V}$ to $4\\text{ V}$ continuously and guarantees $\\pm 0.5^\\circ\\text{C}$ worst-case error across $-40^\\circ\\text{C}$ to $+125^\\circ\\text{C}$.",
+            "The TMP102 requires $5\\text{ V}$ for full $0.0625^\\circ\\text{C}$ accuracy, while $3.3\\text{ V}$ reduces its resolution to $\\pm 3^\\circ\\text{C}$."
+          ],
+          "options_vi": [
+            "TMP102 phải vận hành trong dải $1.4\\text{–}3.6\\text{ V}$ (danh định $3.3\\text{ V}$), vì $4\\text{ V}$ là giới hạn chịu đựng tối đa tuyệt đối; $0.0625^\\circ\\text{C}$ là độ phân giải, còn sai số xấu nhất là $\\pm 2^\\circ\\text{C}$ ($-25^\\circ\\text{C}$ đến $+85^\\circ\\text{C}$) hoặc $\\pm 3^\\circ\\text{C}$ (toàn dải).",
+            "TMP102 có thể chạy liên tục ở $4\\text{ V}$ nếu gắn điện trở kéo lên ngoài và đạt độ chính xác $\\pm 0.0625^\\circ\\text{C}$.",
+            "TMP102 hoạt động liên tục từ $1.4\\text{ V}$ đến $4\\text{ V}$ và đảm bảo sai số xấu nhất $\\pm 0.5^\\circ\\text{C}$ trên dải $-40^\\circ\\text{C}$ đến $+125^\\circ\\text{C}$.",
+            "TMP102 cần $5\\text{ V}$ để đạt độ chính xác $0.0625^\\circ\\text{C}$, còn $3.3\\text{ V}$ làm giảm độ phân giải xuống $\\pm 3^\\circ\\text{C}$."
+          ],
+          "answer": 0,
+          "hints": [
+            "Correct BOTH errors: (1) recommended operating voltage vs. absolute max rating, and (2) resolution vs. accuracy.",
+            "Verify exact numbers: $1.4\\text{–}3.6\\text{ V}$, $4\\text{ V}$ abs max, $0.0625^\\circ\\text{C}$ resolution, $\\pm 2^\\circ\\text{C}$ / $\\pm 3^\\circ\\text{C}$ max error."
+          ],
+          "hints_vi": [
+            "Sửa đủ CẢ HAI lỗi: (1) điện áp vận hành khuyến nghị vs. giới hạn chịu đựng tuyệt đối, và (2) độ phân giải vs. độ chính xác.",
+            "Đối chiếu số liệu: $1.4\\text{–}3.6\\text{ V}$, abs max $4\\text{ V}$, resolution $0.0625^\\circ\\text{C}$, max error $\\pm 2^\\circ\\text{C}$ / $\\pm 3^\\circ\\text{C}$."
+          ],
+          "explanation": "Option A accurately distinguishes Recommended Operating Conditions ($1.4\\text{–}3.6\\text{ V}$) from Absolute Maximum Ratings ($4\\text{ V}$) and separates resolution ($0.0625^\\circ\\text{C}$) from worst-case accuracy ($\\pm 2^\\circ\\text{C}$ / $\\pm 3^\\circ\\text{C}$).",
+          "explanation_vi": "Đáp án A phân tách chính xác điều kiện vận hành khuyến nghị ($1.4\\text{–}3.6\\text{ V}$) với giới hạn chịu đựng ($4\\text{ V}$), đồng thời tách bạch độ phân giải ($0.0625^\\circ\\text{C}$) với sai số tối đa ($\\pm 2^\\circ\\text{C}$ / $\\pm 3^\\circ\\text{C}$)."
+        }
+      ],
+      "processTasks": [
+        {
+          "id": "een-p-8",
+          "title": "Systematic Datasheet Verification & TMP102 Hardware Bring-Up",
+          "scenario": "Order the engineering steps and write a formal process paragraph describing how the TI TMP102 digital temperature sensor is verified from its datasheet and connected to a $3.3\\text{ V}$ microcontroller over $\\text{I}^2\\text{C}$.",
+          "scenario_vi": "Hãy sắp xếp trình tự và viết đoạn mô tả quy trình kỹ thuật (bằng tiếng Anh, dùng Present Simple Passive + từ nối trình tự) cho quá trình kiểm tra datasheet và đấu nối phần cứng cảm biến nhiệt độ TI TMP102 với vi điều khiển $3.3\\text{ V}$ qua giao tiếp $\\text{I}^2\\text{C}$.",
+          "keySpecs": [
+            "1.4–3.6 V",
+            "3.3 V",
+            "0.0625°C",
+            "I²C",
+            "pull-up resistor"
+          ],
+          "steps": [
+            "First, the Recommended Operating Conditions and Absolute Maximum Ratings are verified in the TMP102 datasheet to confirm that a $3.3\\text{ V}$ supply rail lies safely within the $1.4\\text{–}3.6\\text{ V}$ operating range.",
+            "Next, the 6-pin SOT563 pinout is checked so that $V^+$ (Pin 5) and GND (Pin 2) are connected properly and ADD0 (Pin 4) is tied to GND or $V^+$ to set the $\\text{I}^2\\text{C}$ address.",
+            "Then, an external pull-up resistor is connected from the $3.3\\text{ V}$ rail to each open-drain line (SDA, ALERT, and the $\\text{I}^2\\text{C}$ SCL bus line).",
+            "After that, the TMP102 is powered up and its temperature register is read over the $\\text{I}^2\\text{C}$ interface by the microcontroller after the required conversion time.",
+            "Finally, the raw digital output is scaled by the $0.0625^\\circ\\text{C}$ resolution per LSB and interpreted alongside the datasheet worst-case accuracy bounds."
+          ],
+          "modelParagraph": "First, the Recommended Operating Conditions and Absolute Maximum Ratings are checked in the TMP102 datasheet to confirm that the 3.3 V microcontroller rail lies safely within the 1.4–3.6 V operating range. Next, the 6-pin SOT563 pinout is verified so that V+ and GND are wired correctly and ADD0 is tied to GND or V+ to assign the I²C address. Then, an external pull-up resistor is installed on each open-drain line, including SDA, ALERT, and the I²C SCL bus. After that, the sensor is powered on and temperature data is read over the I²C interface once the conversion time elapses. Finally, the digital reading is multiplied by the 0.0625°C resolution and evaluated within the specified maximum accuracy limits."
+        }
+      ]
+    },
+    {
       "id": "een-s7",
       "title": "Session 7: Embedded Systems & Technical Process Description",
       "title_vi": "Session 7: Hệ thống Nhúng & Mô tả Quy trình Kỹ thuật",
@@ -2730,6 +3287,536 @@
             "Finally, the recovered digital information is delivered to the destination application or electronic subsystem."
           ],
           "modelParagraph": "First, digital information is generated by the information source and supplied to the transmitter. Next, the data is converted into a radio-frequency waveform through encoding, modulation, and amplification, and radiated via an antenna. Then, the electromagnetic signal propagates through the wireless channel, where its quality may be affected by attenuation, noise, and interference. After that, the incoming signal is captured by the receiving antenna and processed by the receiver using filtering, synchronization, demodulation, and decoding. Finally, the recovered information is delivered to the destination subsystem."
+        }
+      ]
+    },
+    {
+      "id": "een-s11",
+      "title": "Session 11: Power, Energy, and Electric Vehicles: Reading Technical Arguments",
+      "title_vi": "Session 11: Công suất, Năng lượng & Xe điện (EV): Đọc Lập luận Kỹ thuật",
+      "summary": "Power (W, kW) vs. Energy (J, kWh, $E = P \\times t$), efficiency ($\\eta$), EV driving range estimation, BEV powertrain & regenerative braking, evaluating technical arguments (Fact, Claim, Evidence, Opinion, Assumption, Limitation, Prediction), 6 common reasoning errors, 5-step critical summary, and AI summary verification.",
+      "summary_vi": "Phân biệt Công suất (W, kW) vs. Năng lượng (J, kWh, $E = P \\times t$), hiệu suất ($\\eta$), tính tầm hoạt động xe điện (Range), cấu tạo & phanh tái sinh trên BEV, đánh giá lập luận kỹ thuật (Fact/Claim/Evidence/Opinion/Assumption/Limitation/Prediction), 6 lỗi lập luận thường gặp, tóm tắt phản biện 5 bước và kiểm chứng tóm tắt AI.",
+      "vocabulary": [
+        {
+          "id": "een-v-73",
+          "term": "Power",
+          "pos": "noun",
+          "definition": "The rate at which energy is transferred, consumed, or converted per unit time, measured in watts ($\\text{W}$) or kilowatts ($\\text{kW}$), where $P = E / t$.",
+          "definition_vi": "Công suất — tốc độ truyền tải, tiêu thụ hoặc chuyển hóa năng lượng trên một đơn vị thời gian, đo bằng watt ($\\text{W}$) hoặc kilowatt ($\\text{kW}$), với $P = E / t$.",
+          "example": "A $100\\text{ kW}$ traction motor specifies the maximum rate of power delivery, not the total energy stored in the battery.",
+          "conditionKeywords": [
+            "rate",
+            "per unit time",
+            "kW"
+          ]
+        },
+        {
+          "id": "een-v-74",
+          "term": "Energy",
+          "pos": "noun",
+          "definition": "The total quantity of work performed or electrical energy stored and consumed over a period of time, measured in joules ($\\text{J}$) or kilowatt-hours ($\\text{kWh}$), where $E = P \\times t$.",
+          "definition_vi": "Năng lượng — tổng lượng công thực hiện hoặc điện năng lưu trữ/tiêu thụ trong một khoảng thời gian, đo bằng joule ($\\text{J}$) hoặc kilowatt-giờ ($\\text{kWh}$), với $E = P \\times t$.",
+          "example": "Charging a battery at a constant power of $50\\text{ kW}$ for $0.6\\text{ hours}$ transfers $30\\text{ kWh}$ of electrical energy.",
+          "conditionKeywords": [
+            "total quantity",
+            "kWh",
+            "E = P × t"
+          ]
+        },
+        {
+          "id": "een-v-75",
+          "term": "Efficiency ($\\eta$)",
+          "pos": "noun",
+          "definition": "The ratio of useful output energy (or power) to total input energy (or power), expressed as a percentage: $\\eta = (E_{\\text{useful}} / E_{\\text{input}}) \\times 100\\%$.",
+          "definition_vi": "Hiệu suất ($\\eta$) — tỷ lệ giữa năng lượng (hoặc công suất) có ích ở đầu ra so với tổng năng lượng đầu vào, tính theo phần trăm: $\\eta = (E_{\\text{useful}} / E_{\\text{input}}) \\times 100\\%$.",
+          "example": "Electric drivetrains achieve high energy conversion efficiency, typically $80\\text{–}90\\%$, because less energy is lost as waste heat.",
+          "conditionKeywords": [
+            "useful output",
+            "input",
+            "percentage"
+          ]
+        },
+        {
+          "id": "een-v-76",
+          "term": "Usable vs. Nominal Battery Capacity",
+          "pos": "noun phrase",
+          "definition": "Nominal capacity is the total rated energy stored in a battery pack ($\\text{kWh}$), whereas usable capacity is the accessible portion allowed by the BMS to preserve cell longevity and used to estimate driving range.",
+          "definition_vi": "Dung lượng khả dụng vs. Dung lượng danh định — dung lượng danh định là tổng năng lượng thiết kế của bộ pin ($\\text{kWh}$), còn dung lượng khả dụng là phần thực tế BMS cho phép khai thác để bảo vệ tuổi thọ pin và dùng để tính tầm hoạt động.",
+          "example": "Driving range shall be estimated from usable battery capacity rather than nominal capacity to avoid overstating vehicle range.",
+          "conditionKeywords": [
+            "usable",
+            "nominal",
+            "driving range"
+          ]
+        },
+        {
+          "id": "een-v-77",
+          "term": "Traction Battery & BMS",
+          "pos": "noun phrase",
+          "definition": "The high-voltage DC battery pack that supplies propulsion energy in a BEV, supervised by the Battery Management System (BMS) to monitor voltage, current, temperature, and state of charge.",
+          "definition_vi": "Pin kéo (Traction Battery) & Hệ thống quản lý pin (BMS) — khối pin DC điện áp cao cấp năng lượng chạy xe BEV, được BMS giám sát điện áp, dòng điện, nhiệt độ và mức sạc (SoC) để đảm bảo an toàn.",
+          "example": "The BMS continuously monitors cell voltages and temperatures inside the traction battery to prevent overcharging or thermal runaway.",
+          "conditionKeywords": [
+            "high-voltage DC",
+            "monitors",
+            "state of charge"
+          ]
+        },
+        {
+          "id": "een-v-78",
+          "term": "Inverter",
+          "pos": "noun",
+          "definition": "A power-electronic converter in a BEV that converts DC power from the traction battery into variable-frequency AC power to drive the electric motor (and converts AC back to DC during regenerative braking).",
+          "definition_vi": "Bộ nghịch lưu (Inverter) — mạch điện tử công suất trên xe điện chuyển đổi dòng DC từ pin kéo thành dòng AC có tần số thay đổi để điều khiển động cơ điện (và chuyển ngược AC sang DC khi phanh tái sinh).",
+          "example": "During acceleration, DC electrical energy from the traction battery is converted into three-phase AC by the inverter.",
+          "conditionKeywords": [
+            "DC to AC",
+            "variable-frequency"
+          ]
+        },
+        {
+          "id": "een-v-79",
+          "term": "Regenerative Braking",
+          "pos": "noun phrase",
+          "definition": "A deceleration mechanism in electric vehicles in which the electric motor operates as a generator, converting part of the vehicle's kinetic energy back into electrical energy stored in the traction battery.",
+          "definition_vi": "Phanh tái sinh — cơ chế thu hồi năng lượng khi giảm tốc, trong đó động cơ điện hoạt động như máy phát để biến một phần động năng của xe thành điện năng nạp ngược lại vào pin kéo.",
+          "example": "During deceleration, regenerative braking recovers a portion of kinetic energy and improves urban driving efficiency.",
+          "conditionKeywords": [
+            "generator",
+            "kinetic energy",
+            "recovers"
+          ]
+        },
+        {
+          "id": "een-v-80",
+          "term": "Tailpipe vs. Lifecycle Emissions",
+          "pos": "noun phrase",
+          "definition": "Tailpipe emissions are exhaust gases released directly during driving (zero for BEVs), whereas lifecycle emissions account for vehicle and battery manufacturing, electricity generation, use-phase energy, and end-of-life recycling.",
+          "definition_vi": "Phát thải ống xả vs. Phát thải vòng đời — phát thải ống xả là khí thải trực tiếp khi xe chạy (bằng 0 với BEV), còn phát thải vòng đời tính cả sản xuất xe/pin, sản xuất điện sạc, vận hành và tái chế cuối vòng đời.",
+          "example": "Although a BEV produces zero tailpipe emissions, its total lifecycle emissions depend heavily on electricity grid carbon intensity and battery manufacturing.",
+          "conditionKeywords": [
+            "zero tailpipe",
+            "lifecycle",
+            "depends on"
+          ]
+        },
+        {
+          "id": "een-v-81",
+          "term": "Claim vs. Evidence",
+          "pos": "noun phrase",
+          "definition": "A claim is an assertion or conclusion proposed by an author, whereas evidence consists of verifiable measurements, calculations, or cited studies that support or test that claim.",
+          "definition_vi": "Luận điểm (Claim) vs. Bằng chứng (Evidence) — Claim là nhận định hoặc kết luận tác giả đưa ra, còn Evidence là số liệu đo đạc, phép tính hoặc nghiên cứu trích dẫn có thể kiểm chứng nhằm chứng minh cho luận điểm đó.",
+          "example": "The report supports its emissions claim with quantitative evidence from the IEA Global EV Outlook 2024.",
+          "conditionKeywords": [
+            "assertion",
+            "verifiable data"
+          ]
+        },
+        {
+          "id": "een-v-82",
+          "term": "Assumption & Limitation",
+          "pos": "noun phrase",
+          "definition": "An assumption is a premise accepted as true for a calculation or model, while a limitation defines the scope, boundary conditions, or excluded factors that restrict how broadly a conclusion applies.",
+          "definition_vi": "Giả định (Assumption) & Giới hạn (Limitation) — Assumption là tiền đề mặc định trong mô hình/phép tính, còn Limitation chỉ rõ phạm vi, điều kiện biên hoặc yếu tố chưa xét đến làm giới hạn khả năng áp dụng của kết luận.",
+          "example": "A key limitation of the grid-$\\text{CO}_2$ calculation is that it excludes emissions from battery manufacturing and end-of-life recycling.",
+          "conditionKeywords": [
+            "scope",
+            "excludes",
+            "boundary conditions"
+          ]
+        },
+        {
+          "id": "een-v-83",
+          "term": "Critical Summary",
+          "pos": "noun phrase",
+          "definition": "A structured 5-step engineering summary that states the main claim, key evidence, underlying assumptions, scope limitations, and an overall evaluation—going beyond simple paraphrasing.",
+          "definition_vi": "Tóm tắt phản biện — bản tóm tắt kỹ thuật 5 bước không chỉ nhắc lại ý chính mà còn chỉ rõ luận điểm, bằng chứng cốt lõi, giả định nền, giới hạn phạm vi và đánh giá tổng thể.",
+          "example": "Unlike a descriptive summary, a critical summary explicitly notes that the IEA 50% reduction applies only to a global-average scenario over 15 years or $200{,}000\\text{ km}$.",
+          "conditionKeywords": [
+            "assumptions",
+            "limitations",
+            "evaluation"
+          ]
+        },
+        {
+          "id": "een-v-84",
+          "term": "Onboard Charger & DC/DC Converter",
+          "pos": "noun phrase",
+          "definition": "Auxiliary BEV power-electronics modules: the onboard charger converts external AC grid power into DC to charge the traction battery, while the DC/DC converter steps down high-voltage DC to low-voltage DC (e.g., $12\\text{ V}$) for vehicle electronics.",
+          "definition_vi": "Bộ sạc trên xe (Onboard Charger) & Bộ biến đổi DC/DC — bộ sạc chuyển điện lưới AC thành DC để nạp pin kéo, còn bộ DC/DC hạ điện áp DC cao xuống điện áp DC thấp (như $12\\text{ V}$) cấp cho hệ thống điện phụ trợ.",
+          "example": "When plugged into a home AC outlet, the onboard charger rectifies AC mains into DC for the traction battery, while the DC/DC converter supplies the $12\\text{ V}$ cabin electronics.",
+          "conditionKeywords": [
+            "AC to DC",
+            "steps down",
+            "auxiliary"
+          ]
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "een-11-q1",
+          "section": "A1",
+          "type": "mcq",
+          "source": "Session 11 · Vocabulary (Power vs. Energy & Capacity)",
+          "prompt": "Which pair of statements correctly distinguishes electrical power, electrical energy, and usable battery capacity in an electric vehicle?",
+          "prompt_vi": "Cặp phát biểu nào phân biệt chính xác giữa công suất điện (Power), năng lượng điện (Energy) và dung lượng pin khả dụng (Usable battery capacity) trên xe điện?",
+          "options": [
+            "Power ($\\text{kW}$) is the rate of energy transfer, whereas energy ($\\text{kWh}$) is the total quantity stored or consumed; driving range should be estimated using usable capacity rather than nominal capacity",
+            "Power ($\\text{kWh}$) is stored inside the battery, whereas energy ($\\text{kW}$) is the speed of charging; nominal capacity is always smaller than usable capacity",
+            "Power and energy have the same SI unit ($\\text{kW}$), and usable battery capacity equals $100\\%$ of nominal capacity under all conditions",
+            "Power ($\\text{J}$) measures total distance traveled, whereas energy ($\\text{W}$) measures motor torque"
+          ],
+          "options_vi": [
+            "Công suất ($\\text{kW}$) là tốc độ truyền năng lượng, còn năng lượng ($\\text{kWh}$) là tổng lượng lưu trữ/tiêu thụ; tầm hoạt động phải ước tính theo dung lượng khả dụng thay vì dung lượng danh định",
+            "Công suất ($\\text{kWh}$) được lưu trong pin, còn năng lượng ($\\text{kW}$) là tốc độ sạc; dung lượng danh định luôn nhỏ hơn dung lượng khả dụng",
+            "Công suất và năng lượng có cùng đơn vị SI ($\\text{kW}$), và dung lượng khả dụng luôn bằng $100\\%$ dung lượng danh định",
+            "Công suất ($\\text{J}$) đo tổng quãng đường đi được, còn năng lượng ($\\text{W}$) đo mô-men xoắn động cơ"
+          ],
+          "answer": 0,
+          "hints": [
+            "Check the units: Power = $\\text{W}$ or $\\text{kW}$; Energy = $\\text{J}$ or $\\text{kWh}$ ($E = P \\times t$).",
+            "BMS reserves a safety buffer, so usable capacity is slightly less than nominal capacity."
+          ],
+          "hints_vi": [
+            "Kiểm tra đơn vị: Công suất (Power) = $\\text{W}$ hoặc $\\text{kW}$; Năng lượng (Energy) = $\\text{J}$ hoặc $\\text{kWh}$ ($E = P \\times t$).",
+            "BMS luôn giữ vùng đệm bảo vệ pin nên dung lượng khả dụng (usable) nhỏ hơn dung lượng danh định (nominal)."
+          ],
+          "explanation": "Power ($\\text{W}, \\text{kW}$) is the rate of energy transfer, while Energy ($\\text{J}, \\text{kWh}$) is total energy stored or consumed ($E = P \\times t$). Usable battery capacity is the accessible energy available for driving range calculations.",
+          "explanation_vi": "Công suất ($\\text{W}, \\text{kW}$) là tốc độ chuyển hóa năng lượng, còn Năng lượng ($\\text{J}, \\text{kWh}$) là tổng năng lượng lưu trữ/tiêu thụ ($E = P \\times t$). Dung lượng khả dụng là phần năng lượng thực dùng để ước tính tầm hoạt động."
+        },
+        {
+          "id": "een-11-q2",
+          "section": "A1",
+          "type": "mcq",
+          "source": "Session 11 · Vocabulary (BEV Architecture)",
+          "prompt": "In a Battery Electric Vehicle (BEV), which component converts high-voltage DC from the traction battery into AC to drive the electric motor, and which mechanism recovers kinetic energy during deceleration?",
+          "prompt_vi": "Trong xe điện thuần pin (BEV), bộ phận nào chuyển đổi dòng DC điện áp cao từ pin kéo sang AC để lái động cơ điện, và cơ chế nào thu hồi động năng khi giảm tốc?",
+          "options": [
+            "Inverter; Regenerative braking",
+            "DC/DC converter; Mechanical friction braking",
+            "Onboard charger; Battery Management System (BMS)",
+            "Drivetrain; Tailpipe exhaust recovery"
+          ],
+          "options_vi": [
+            "Inverter (Bộ nghịch lưu); Regenerative braking (Phanh tái sinh)",
+            "Bộ biến đổi DC/DC; Phanh ma sát cơ khí",
+            "Onboard charger (Bộ sạc trên xe); Hệ thống quản lý pin (BMS)",
+            "Drivetrain (Hệ truyền động); Thu hồi khí thải ống xả"
+          ],
+          "answer": 0,
+          "hints": [
+            "DC → AC conversion for motor propulsion is performed by the inverter.",
+            "During deceleration, the motor acts as a generator in regenerative braking."
+          ],
+          "hints_vi": [
+            "Chuyển đổi DC → AC cấp cho động cơ điện là nhiệm vụ của Inverter.",
+            "Khi giảm tốc, động cơ đóng vai trò máy phát trong cơ chế phanh tái sinh (Regenerative braking)."
+          ],
+          "explanation": "The inverter converts DC from the traction battery into variable-frequency AC for the electric motor. During deceleration, regenerative braking uses the motor as a generator to return part of the kinetic energy to the battery.",
+          "explanation_vi": "Inverter chuyển điện DC từ pin kéo thành điện AC cho động cơ điện. Khi phanh/giảm tốc, cơ chế phanh tái sinh (regenerative braking) dùng động cơ như máy phát để nạp một phần động năng ngược về pin."
+        },
+        {
+          "id": "een-11-q3",
+          "section": "A2",
+          "type": "mcq",
+          "source": "Session 11 · Reading (EV Emissions & IEA Global EV Outlook 2024)",
+          "prompt": "In the Session 11 reading citing the IEA Global EV Outlook 2024, what is the main quantitative evidence presented for a medium-sized BEV sold in 2023 compared with an equivalent petrol car?",
+          "prompt_vi": "Trong bài đọc Session 11 trích dẫn báo cáo IEA Global EV Outlook 2024, bằng chứng định lượng chính được đưa ra cho một chiếc BEV cỡ trung bán năm 2023 so với xe xăng tương đương là gì?",
+          "options": [
+            "It produces roughly half the lifecycle emissions of an equivalent petrol car over approximately 15 years or $200{,}000\\text{ km}$ under a global-average scenario",
+            "It produces zero lifecycle emissions from manufacturing through end-of-life recycling",
+            "It eliminates $90\\%$ of emissions within the first $10{,}000\\text{ km}$ regardless of the electricity grid",
+            "It produces higher lifecycle emissions than a petrol car in every country due to battery manufacturing"
+          ],
+          "options_vi": [
+            "Nó tạo ra khoảng một nửa lượng phát thải vòng đời so với xe xăng tương đương trong khoảng 15 năm hoặc $200{,}000\\text{ km}$ theo kịch bản trung bình toàn cầu",
+            "Nó tạo ra 0 phát thải vòng đời từ khâu sản xuất đến tái chế cuối đời",
+            "Nó cắt giảm $90\\%$ phát thải ngay trong $10{,}000\\text{ km}$ đầu tiên bất kể nguồn điện lưới",
+            "Nó tạo ra phát thải vòng đời cao hơn xe xăng ở mọi quốc gia do khâu sản xuất pin"
+          ],
+          "answer": 0,
+          "hints": [
+            "Look for the exact IEA 2024 numbers: ~half lifecycle emissions, ~15 years or $200{,}000\\text{ km}$.",
+            "Remember that BEVs have zero tailpipe emissions, NOT zero lifecycle emissions."
+          ],
+          "hints_vi": [
+            "Tìm đúng số liệu IEA 2024: khoảng một nửa phát thải vòng đời, trong ~15 năm hoặc $200{,}000\\text{ km}$.",
+            "Nhớ phân biệt: BEV có phát thải ống xả bằng 0 (zero tailpipe), KHÔNG phải phát thải vòng đời bằng 0."
+          ],
+          "explanation": "The IEA Global EV Outlook 2024 estimates that a medium-sized BEV sold in 2023 emits about half the lifecycle greenhouse gases of a comparable petrol car over ~15 years or $200{,}000\\text{ km}$ under the stated global-average scenario.",
+          "explanation_vi": "Báo cáo IEA Global EV Outlook 2024 ước tính một xe BEV cỡ trung bán năm 2023 thải khoảng một nửa lượng khí thải vòng đời so với xe xăng tương đương trong ~15 năm hoặc $200{,}000\\text{ km}$ theo kịch bản trung bình toàn cầu."
+        },
+        {
+          "id": "een-11-q4",
+          "section": "A2",
+          "type": "mcq",
+          "source": "Session 11 · Reading (Scope & Limitations of IEA Evidence)",
+          "prompt": "Why can the IEA 2024 estimate (\"roughly half the lifecycle emissions\") NOT be generalized as a universal guarantee for every electric vehicle on the road?",
+          "prompt_vi": "Tại sao ước tính của IEA 2024 (\"khoảng một nửa phát thải vòng đời\") KHÔNG thể khái quát hóa thành cam kết đúng cho mọi chiếc xe điện trên đường?",
+          "options": [
+            "Because it applies to a stated global-average scenario (medium-sized BEV, ~15 years / $200{,}000\\text{ km}$), whereas actual emissions vary with electricity grid carbon intensity, battery size, manufacturing energy, and total mileage",
+            "Because IEA only measures tailpipe emissions and ignores electricity generation completely",
+            "Because electric vehicles cannot travel more than $100{,}000\\text{ km}$ before the battery fails",
+            "Because petrol cars also have zero tailpipe emissions when driven on highways"
+          ],
+          "options_vi": [
+            "Vì con số đó chỉ áp dụng cho kịch bản trung bình toàn cầu đã nêu (BEV cỡ trung, ~15 năm / $200{,}000\\text{ km}$), còn thực tế phụ thuộc vào độ sạch của điện lưới, kích cỡ pin, năng lượng sản xuất và tổng quãng đường sử dụng",
+            "Vì IEA chỉ đo phát thải ống xả mà bỏ qua hoàn toàn nguồn điện sạc",
+            "Vì xe điện không thể chạy quá $100{,}000\\text{ km}$ trước khi hỏng pin",
+            "Vì xe xăng cũng không phát thải ống xả khi chạy trên cao tốc"
+          ],
+          "answer": 0,
+          "hints": [
+            "Ask what conditions the IEA number depends on: average grid mix, vehicle class, and lifetime mileage.",
+            "Charging from a coal-heavy grid ($0.7\\text{ kg CO}_2/\\text{kWh}$) yields far higher operational emissions than a low-carbon grid ($0.2\\text{ kg CO}_2/\\text{kWh}$)."
+          ],
+          "hints_vi": [
+            "Xem các điều kiện nền của ước tính IEA: cơ cấu điện lưới trung bình, phân khúc xe, và tổng quãng đường vòng đời.",
+            "Sạc từ lưới điện nhiều nhiệt điện than ($0.7\\text{ kg CO}_2/\\text{kWh}$) phát thải cao hơn nhiều so với lưới điện sạch ($0.2\\text{ kg CO}_2/\\text{kWh}$)."
+          ],
+          "explanation": "Engineering arguments are bounded by their stated conditions. The IEA figure reflects a global-average scenario; real-world lifecycle emissions vary significantly with local grid carbon intensity, battery capacity, and vehicle lifetime mileage.",
+          "explanation_vi": "Mọi lập luận kỹ thuật đều gắn với điều kiện biên. Số liệu IEA áp dụng cho kịch bản trung bình toàn cầu; thực tế phát thải vòng đời biến thiên mạnh theo cơ cấu nguồn điện địa phương, dung lượng pin và tổng quãng đường vận hành."
+        },
+        {
+          "id": "een-11-q5",
+          "section": "A3",
+          "type": "numeric",
+          "source": "Session 11 · Calculation (EV Driving Range)",
+          "prompt": "An electric vehicle has a usable battery energy of $60\\text{ kWh}$ and an average energy consumption of $15\\text{ kWh/100 km}$. Using $\\text{Range (km)} = (\\text{Usable Energy} / \\text{Consumption}) \\times 100$, calculate the estimated driving range in $\\text{km}$.",
+          "prompt_vi": "Một xe điện có dung lượng pin khả dụng là $60\\text{ kWh}$ và mức tiêu thụ năng lượng trung bình là $15\\text{ kWh/100 km}$. Dùng công thức $\\text{Range (km)} = (\\text{Usable Energy} / \\text{Consumption}) \\times 100$, hãy tính tầm hoạt động ước tính theo đơn vị $\\text{km}$.",
+          "answer": 400,
+          "tolerance": 0.5,
+          "unit": "km",
+          "hints": [
+            "Substitute $\\text{Usable Energy} = 60\\text{ kWh}$ and $\\text{Consumption} = 15\\text{ kWh/100 km}$.",
+            "$\\text{Range} = (60 / 15) \\times 100 = 4 \\times 100 = 400\\text{ km}$."
+          ],
+          "hints_vi": [
+            "Thay $\\text{Usable Energy} = 60\\text{ kWh}$ và $\\text{Consumption} = 15\\text{ kWh/100 km}$ vào công thức.",
+            "$\\text{Range} = (60 / 15) \\times 100 = 4 \\times 100 = 400\\text{ km}$."
+          ],
+          "explanation": "$\\text{Range} = (60\\text{ kWh} / 15\\text{ kWh/100 km}) \\times 100 = 400\\text{ km}$. (Similarly, the Session 11 textbook example with $54\\text{ kWh}$ and $18\\text{ kWh/100 km}$ gives $(54/18)\\times 100 = 300\\text{ km}$.) Note that real range assumes constant average consumption and varies with speed, terrain, and temperature.",
+          "explanation_vi": "$\\text{Range} = (60 / 15) \\times 100 = 400\\text{ km}$. (Tương tự ví dụ chuẩn trong bài: $54\\text{ kWh}$ chia $18\\text{ kWh/100 km}$ nhân $100 = 300\\text{ km}$.) Lưu ý kết quả dựa trên giả định mức tiêu thụ trung bình không đổi."
+        },
+        {
+          "id": "een-11-q6",
+          "section": "A3",
+          "type": "numeric",
+          "source": "Session 11 · Calculation (Grid CO₂ Emissions)",
+          "prompt": "An EV consumes $18\\text{ kWh/100 km}$ (including charging losses). Under Case B, the electricity grid emits $0.7\\text{ kg CO}_2/\\text{kWh}$. Calculate the grid-electricity emissions in $\\text{kg CO}_2/\\text{100 km}$.",
+          "prompt_vi": "Một xe điện tiêu thụ $18\\text{ kWh/100 km}$ (đã tính tổn hao sạc). Ở Case B, lưới điện có hệ số phát thải $0.7\\text{ kg CO}_2/\\text{kWh}$. Tính lượng phát thải từ điện lưới theo đơn vị $\\text{kg CO}_2/\\text{100 km}$.",
+          "answer": 12.6,
+          "tolerance": 0.1,
+          "unit": "kg CO2/100 km",
+          "hints": [
+            "Multiply energy consumption per $100\\text{ km}$ by the grid emission factor.",
+            "$18\\text{ kWh/100 km} \\times 0.7\\text{ kg CO}_2/\\text{kWh} = 12.6\\text{ kg CO}_2/\\text{100 km}$."
+          ],
+          "hints_vi": [
+            "Nhân mức tiêu thụ điện trên $100\\text{ km}$ với hệ số phát thải của lưới điện.",
+            "$18 \\times 0.7 = 12.6\\text{ kg CO}_2/\\text{100 km}$."
+          ],
+          "explanation": "$18 \\times 0.7 = 12.6\\text{ kg CO}_2/\\text{100 km}$ (compared with Case A at $0.2\\text{ kg CO}_2/\\text{kWh}$: $18 \\times 0.2 = 3.6\\text{ kg CO}_2/\\text{100 km}$). Important limitation: this figure covers grid electricity during use only and excludes vehicle/battery manufacturing and recycling.",
+          "explanation_vi": "$18 \\times 0.7 = 12.6\\text{ kg CO}_2/\\text{100 km}$ (so với Case A ở $0.2\\text{ kg CO}_2/\\text{kWh}$ chỉ là $3.6\\text{ kg CO}_2/\\text{100 km}$). Lưu ý giới hạn: đây mới chỉ là phát thải từ điện lưới khi sạc, chưa tính sản xuất xe/pin và tái chế."
+        },
+        {
+          "id": "een-11-q7",
+          "section": "A3",
+          "type": "numeric",
+          "source": "Session 11 · Calculation (Energy Efficiency)",
+          "prompt": "During a test cycle, an electric drivetrain draws $60\\text{ kWh}$ of electrical input energy from the battery and delivers $51\\text{ kWh}$ of useful mechanical energy to the wheels. Calculate the efficiency $\\eta$ in percent ($\\%$).",
+          "prompt_vi": "Trong một chu kỳ thử nghiệm, hệ truyền động điện lấy $60\\text{ kWh}$ điện năng đầu vào từ pin và truyền $51\\text{ kWh}$ cơ năng có ích tới bánh xe. Tính hiệu suất $\\eta$ theo đơn vị phần trăm ($\\%$).",
+          "answer": 85,
+          "tolerance": 0.5,
+          "unit": "%",
+          "hints": [
+            "Use the efficiency formula: $\\eta = (E_{\\text{useful}} / E_{\\text{input}}) \\times 100\\%$.",
+            "$\\eta = (51 / 60) \\times 100\\% = 0.85 \\times 100\\% = 85\\%$."
+          ],
+          "hints_vi": [
+            "Áp dụng công thức hiệu suất: $\\eta = (E_{\\text{useful}} / E_{\\text{input}}) \\times 100\\%$.",
+            "$\\eta = (51 / 60) \\times 100\\% = 85\\%$."
+          ],
+          "explanation": "$\\eta = (E_{\\text{useful}} / E_{\\text{input}}) \\times 100\\% = (51 / 60) \\times 100\\% = 85\\%$. The remaining $9\\text{ kWh}$ ($15\\%$) is dissipated as thermal, electrical, and mechanical losses.",
+          "explanation_vi": "$\\eta = (51 / 60) \\times 100\\% = 85\\%$. Phần $9\\text{ kWh}$ ($15\\%$) còn lại là tổn hao nhiệt, điện và cơ khí."
+        },
+        {
+          "id": "een-11-q8",
+          "section": "A3",
+          "type": "mcq",
+          "source": "Session 11 · Calculation ($E = P \\times t$ & Units)",
+          "prompt": "A DC fast charger supplies a constant power of $50\\text{ kW}$ for $36\\text{ minutes}$ ($0.6\\text{ h}$). How much energy is delivered, with the correct unit?",
+          "prompt_vi": "Một trụ sạc nhanh DC cấp công suất không đổi $50\\text{ kW}$ trong $36\\text{ phút}$ ($0.6\\text{ giờ}$). Lượng năng lượng truyền được là bao nhiêu kèm đơn vị đúng?",
+          "options": [
+            "$30\\text{ kWh}$",
+            "$30\\text{ kW}$",
+            "$1800\\text{ kWh}$",
+            "$83.3\\text{ kWh}$"
+          ],
+          "options_vi": [
+            "$30\\text{ kWh}$",
+            "$30\\text{ kW}$",
+            "$1800\\text{ kWh}$",
+            "$83.3\\text{ kWh}$"
+          ],
+          "answer": 0,
+          "hints": [
+            "Convert minutes to hours: $36\\text{ min} = 36/60 = 0.6\\text{ h}$.",
+            "Apply $E = P \\times t = 50\\text{ kW} \\times 0.6\\text{ h}$, and keep the energy unit $\\text{kWh}$."
+          ],
+          "hints_vi": [
+            "Đổi phút sang giờ: $36\\text{ phút} = 0.6\\text{ h}$.",
+            "Tính $E = P \\times t = 50\\text{ kW} \\times 0.6\\text{ h} = 30\\text{ kWh}$ (chú ý đơn vị năng lượng là $\\text{kWh}$, không phải $\\text{kW}$)."
+          ],
+          "explanation": "$E = P \\times t = 50\\text{ kW} \\times 0.6\\text{ h} = 30\\text{ kWh}$. Option B uses the wrong unit ($\\text{kW}$ is power), and Option C forgot to convert minutes to hours.",
+          "explanation_vi": "$E = P \\times t = 50\\text{ kW} \\times 0.6\\text{ h} = 30\\text{ kWh}$. Đáp án B sai đơn vị ($\\text{kW}$ là công suất), đáp án C quên đổi phút sang giờ."
+        },
+        {
+          "id": "een-11-q9",
+          "section": "A4",
+          "type": "mcq",
+          "source": "Session 11 · Technical Arguments (Statement Classification)",
+          "prompt": "Classify these two statements from an EV report:\n(1) \"This calculation includes grid electricity during charging but excludes battery manufacturing and end-of-life recycling.\"\n(2) \"Battery electric vehicles are clearly the best transport technology for everyone.\"",
+          "prompt_vi": "Phân loại hai phát biểu sau trong báo cáo về xe điện:\n(1) \"Phép tính này chỉ tính điện lưới khi sạc mà chưa bao gồm sản xuất pin và tái chế cuối vòng đời.\"\n(2) \"Xe điện thuần pin rõ ràng là công nghệ giao thông tốt nhất cho tất cả mọi người.\"",
+          "options": [
+            "(1) Limitation; (2) Opinion",
+            "(1) Prediction; (2) Fact",
+            "(1) Opinion; (2) Evidence",
+            "(1) Assumption; (2) Quantitative evidence"
+          ],
+          "options_vi": [
+            "(1) Limitation (Giới hạn); (2) Opinion (Ý kiến chủ quan)",
+            "(1) Prediction (Dự đoán); (2) Fact (Sự kiện)",
+            "(1) Opinion (Ý kiến); (2) Evidence (Bằng chứng)",
+            "(1) Assumption (Giả định); (2) Bằng chứng định lượng"
+          ],
+          "answer": 0,
+          "hints": [
+            "Statement (1) explicitly defines what the calculation excludes (a scope boundary → Limitation).",
+            "Statement (2) uses subjective value language (\"clearly the best ... for everyone\") without evidence (→ Opinion)."
+          ],
+          "hints_vi": [
+            "Câu (1) nêu rõ yếu tố bị loại trừ khỏi phạm vi phép tính → Limitation (Giới hạn).",
+            "Câu (2) dùng từ ngữ đánh giá chủ quan (\"clearly the best ... for everyone\") không kèm số liệu → Opinion."
+          ],
+          "explanation": "Statement (1) identifies a scope Limitation by stating excluded lifecycle stages. Statement (2) is an unsubstantiated Opinion using subjective superlatives (\"best ... for everyone\").",
+          "explanation_vi": "Câu (1) là Limitation vì chỉ rõ phạm vi chưa xét đến của phép tính. Câu (2) là Opinion vì mang tính nhận định chủ quan không kèm bằng chứng hay điều kiện."
+        },
+        {
+          "id": "een-11-q10",
+          "section": "A4",
+          "type": "mcq",
+          "source": "Session 11 · Technical Arguments (6 Common Reasoning Errors)",
+          "prompt": "A student writes: \"A $100\\text{ kW}$ electric motor uses $100\\text{ kWh}$ of battery energy every second.\" Which of the 6 common technical reasoning errors is committed here?",
+          "prompt_vi": "Một sinh viên viết: \"Một động cơ điện $100\\text{ kW}$ tiêu thụ $100\\text{ kWh}$ năng lượng pin mỗi giây.\" Câu này mắc lỗi lập luận kỹ thuật nào trong 6 lỗi thường gặp?",
+          "options": [
+            "Confusing two quantities (conflating power in $\\text{kW}$ with energy in $\\text{kWh}$ and misstating the time unit)",
+            "Selective evidence (cherry-picking only favorable grid data)",
+            "Unsupported prediction (forecasting future battery prices without data)",
+            "Unsupported generalization (applying one city's data to the whole world)"
+          ],
+          "options_vi": [
+            "Confusing two quantities — Nhầm lẫn hai đại lượng (đánh đồng công suất $\\text{kW}$ với năng lượng $\\text{kWh}$ và sai đơn vị thời gian)",
+            "Selective evidence — Chọn lọc bằng chứng thiên lệch",
+            "Unsupported prediction — Dự đoán không có cơ sở",
+            "Unsupported generalization — Khái quát hóa vô căn cứ"
+          ],
+          "answer": 0,
+          "hints": [
+            "A $100\\text{ kW}$ motor consumes $100\\text{ kWh}$ in one HOUR, not one second ($100\\text{ kW} = 100\\text{ kJ/s}$).",
+            "The error mixes up Power ($\\text{kW}$) and Energy ($\\text{kWh}$)."
+          ],
+          "hints_vi": [
+            "Động cơ $100\\text{ kW}$ tiêu thụ $100\\text{ kWh}$ trong 1 GIỜ, không phải 1 giây ($100\\text{ kW} = 100\\text{ kJ/s}$).",
+            "Đây là lỗi nhầm lẫn giữa hai đại lượng vật lý Công suất ($\\text{kW}$) và Năng lượng ($\\text{kWh}$)."
+          ],
+          "explanation": "This is \"Confusing two quantities\": a $100\\text{ kW}$ motor draws $100\\text{ kJ}$ per second, or $100\\text{ kWh}$ per hour—not $100\\text{ kWh}$ per second. The other 5 reasoning errors are Unsupported generalization, Missing condition, Selective evidence, Unsupported prediction, and Inappropriate comparison.",
+          "explanation_vi": "Đây là lỗi Confusing two quantities (nhầm lẫn hai đại lượng): động cơ $100\\text{ kW}$ tiêu thụ $100\\text{ kJ/s}$ hoặc $100\\text{ kWh/giờ}$, chứ không phải $100\\text{ kWh/giây}$. 5 lỗi còn lại gồm: Unsupported generalization, Missing condition, Selective evidence, Unsupported prediction, và Inappropriate comparison."
+        },
+        {
+          "id": "een-11-q11",
+          "section": "A5",
+          "type": "mcq",
+          "source": "Session 11 · AI Literacy (Auditing an EV Summary)",
+          "prompt": "An AI summary claims: \"Because BEVs have zero tailpipe emissions, they have zero lifecycle emissions; every EV cuts emissions by at least $50\\%$, and electricity sources or battery manufacturing have no significant effect.\" Which audit verdict is correct?",
+          "prompt_vi": "Một đoạn tóm tắt do AI tạo viết: \"Vì BEV có phát thải ống xả bằng 0 nên chúng có phát thải vòng đời bằng 0; mọi xe điện đều giảm ít nhất $50\\%$ phát thải, còn nguồn điện và sản xuất pin không ảnh hưởng đáng kể.\" Nhận định kiểm chứng nào đúng?",
+          "options": [
+            "Inaccurate on 3 counts: it equates zero tailpipe with zero lifecycle emissions, overgeneralizes the conditional IEA global-average ~50% figure to \"every EV\", and falsely dismisses grid mix and battery manufacturing impacts",
+            "Mostly accurate because zero tailpipe emissions guarantee at least $50\\%$ lifecycle reduction everywhere",
+            "Only the battery manufacturing point is inaccurate; zero tailpipe emissions do equal zero lifecycle emissions",
+            "Accurate according to the IEA Global EV Outlook 2024"
+          ],
+          "options_vi": [
+            "Sai ở 3 điểm: đánh đồng phát thải ống xả bằng 0 với phát thải vòng đời bằng 0, khái quát hóa quá mức con số trung bình toàn cầu ~50% của IEA cho \"mọi EV\", và phủ nhận sai lệch ảnh hưởng của nguồn điện cùng sản xuất pin",
+            "Gần như chính xác vì phát thải ống xả bằng 0 luôn đảm bảo giảm ít nhất $50\\%$ phát thải vòng đời ở mọi nơi",
+            "Chỉ sai ở ý sản xuất pin; phát thải ống xả bằng 0 thực chất đồng nghĩa phát thải vòng đời bằng 0",
+            "Hoàn toàn chính xác theo báo cáo IEA Global EV Outlook 2024"
+          ],
+          "answer": 0,
+          "hints": [
+            "Check each clause: (1) tailpipe vs. lifecycle, (2) \"every EV\" vs. IEA global-average scenario, (3) grid mix ($3.6$ vs. $12.6\\text{ kg CO}_2/\\text{100 km}$) and battery manufacturing.",
+            "All three clauses contain classic reasoning/factual errors."
+          ],
+          "hints_vi": [
+            "Kiểm tra từng vế: (1) ống xả vs. vòng đời, (2) \"mọi EV\" vs. kịch bản trung bình toàn cầu IEA, (3) ảnh hưởng nguồn điện ($3.6$ vs. $12.6\\text{ kg CO}_2/\\text{100 km}$) và sản xuất pin.",
+            "Cả 3 vế đều chứa lỗi sai thực tế và lỗi lập luận."
+          ],
+          "explanation": "The AI summary commits three major errors: (1) confusing zero tailpipe emissions with zero lifecycle emissions; (2) unsupported generalization of the IEA global-average ~50% estimate to \"every EV\"; and (3) ignoring the strong impact of grid carbon intensity and battery manufacturing.",
+          "explanation_vi": "Đoạn tóm tắt AI sai 3 điểm cốt lõi: (1) đồng nhất zero tailpipe với zero lifecycle; (2) khái quát hóa quá mức con số trung bình toàn cầu ~50% của IEA cho mọi xe điện; (3) bỏ qua tác động lớn của cơ cấu điện lưới và quá trình sản xuất pin."
+        },
+        {
+          "id": "een-11-q12",
+          "section": "A5",
+          "type": "mcq",
+          "source": "Session 11 · AI Literacy (5-Step Critical Summary)",
+          "prompt": "Which rewritten summary best follows the Session 11 Critical Summary standard when summarizing the EV lifecycle emissions argument?",
+          "prompt_vi": "Đoạn viết lại nào tuân thủ tốt nhất chuẩn Tóm tắt Phản biện (Critical Summary) của Session 11 khi tóm tắt lập luận về phát thải vòng đời xe điện?",
+          "options": [
+            "Although BEVs produce zero tailpipe emissions, their lifecycle emissions depend on battery production and grid carbon intensity; IEA (2024) estimates ~50% lower lifecycle emissions for a medium-sized BEV over 15 years / $200{,}000\\text{ km}$, but this reflects a global-average scenario rather than a universal guarantee.",
+            "BEVs have zero tailpipe emissions and therefore eliminate all carbon emissions from road transport.",
+            "According to IEA 2024, every electric car cuts emissions in half immediately after purchase, proving EVs are always cleaner.",
+            "An EV consuming $18\\text{ kWh/100 km}$ emits $3.6\\text{ kg CO}_2/\\text{100 km}$ worldwide, so battery manufacturing can be ignored."
+          ],
+          "options_vi": [
+            "Mặc dù BEV có phát thải ống xả bằng 0, phát thải vòng đời phụ thuộc vào sản xuất pin và độ sạch của điện lưới; IEA (2024) ước tính BEV cỡ trung giảm ~50% phát thải vòng đời trong 15 năm / $200{,}000\\text{ km}$, nhưng đây là kịch bản trung bình toàn cầu chứ không phải đảm bảo cho mọi xe.",
+            "BEV có phát thải ống xả bằng 0 nên loại bỏ hoàn toàn phát thải carbon khỏi giao thông đường bộ.",
+            "Theo IEA 2024, mọi xe điện đều giảm một nửa phát thải ngay khi mua, chứng minh EV luôn sạch hơn.",
+            "Xe điện tiêu thụ $18\\text{ kWh/100 km}$ chỉ thải $3.6\\text{ kg CO}_2/\\text{100 km}$ trên toàn cầu, nên có thể bỏ qua sản xuất pin."
+          ],
+          "answer": 0,
+          "hints": [
+            "A critical summary preserves the main claim, cites the evidence accurately, and explicitly states conditions and limitations.",
+            "Reject options that drop scope conditions (\"worldwide\", \"every\", \"eliminates all\")."
+          ],
+          "hints_vi": [
+            "Tóm tắt phản biện chuẩn luôn giữ đúng luận điểm chính, trích dẫn bằng chứng chính xác và nêu rõ điều kiện biên/giới hạn.",
+            "Loại các câu bỏ điều kiện phạm vi (\"toàn cầu\", \"mọi xe\", \"loại bỏ hoàn toàn\")."
+          ],
+          "explanation": "Option A captures the nuanced claim, accurate IEA 2024 evidence (medium-sized BEV, 15 years / $200{,}000\\text{ km}$), and key scope limitations (global-average scenario, grid mix, battery production).",
+          "explanation_vi": "Đáp án A nêu đủ luận điểm khách quan, bằng chứng IEA 2024 kèm điều kiện (BEV cỡ trung, 15 năm / $200{,}000\\text{ km}$) và giới hạn phạm vi (kịch bản trung bình toàn cầu, phụ thuộc lưới điện và sản xuất pin)."
+        }
+      ],
+      "processTasks": [
+        {
+          "id": "een-p-9",
+          "title": "Battery Electric Vehicle (BEV) Energy Flow & Regenerative Braking",
+          "scenario": "Order the steps and write a formal technical process paragraph explaining how electrical energy flows from the DC traction battery through the inverter, electric motor, and drivetrain to propel a BEV, and how kinetic energy is partially recovered during regenerative braking.",
+          "scenario_vi": "Sắp xếp trình tự và viết đoạn mô tả quy trình kỹ thuật (bằng tiếng Anh, dùng Present Simple Passive + từ nối trình tự) giải thích dòng năng lượng trên xe điện BEV: từ pin kéo DC → bộ nghịch lưu (inverter) đổi sang AC → động cơ điện → hệ truyền động (drivetrain) ra bánh xe, và cơ chế phanh tái sinh (regenerative braking) thu hồi động năng về pin khi giảm tốc.",
+          "keySpecs": [
+            "DC",
+            "AC",
+            "inverter",
+            "drivetrain",
+            "regenerative braking"
+          ],
+          "steps": [
+            "First, high-voltage DC electrical energy is stored in the traction battery and monitored continuously by the Battery Management System (BMS).",
+            "Next, the DC power is converted into variable-frequency AC power by the inverter according to the driver's torque demand.",
+            "Then, the AC electrical energy is converted into mechanical rotational energy by the electric motor.",
+            "After that, mechanical torque is transmitted through the drivetrain to the wheels to propel the vehicle.",
+            "Finally, during deceleration, regenerative braking is activated so that the electric motor operates as a generator and a portion of the vehicle's kinetic energy is converted back into DC electrical energy and returned to the traction battery."
+          ],
+          "modelParagraph": "First, high-voltage DC electrical energy is stored in the traction battery under the supervision of the Battery Management System. Next, during acceleration, the DC power is converted into variable-frequency AC power by the inverter. Then, the AC electrical energy is transformed into mechanical rotation by the electric motor. After that, the resulting mechanical torque is delivered through the drivetrain to the wheels to propel the vehicle. Finally, when the vehicle decelerates, regenerative braking is engaged: the electric motor functions as a generator, and part of the kinetic energy is converted back via the inverter into DC electrical energy to recharge the traction battery."
         }
       ]
     }

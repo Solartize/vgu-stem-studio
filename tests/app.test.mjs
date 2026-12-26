@@ -581,7 +581,7 @@ describe('Phase A: Mock Exam History, Chapter Weakness Radar, Auto-Save & Surgic
             correct: 17,
             total: 20,
             elapsedSeconds: 1500,
-            takenAt: '2026-12-26T00:00:00.000Z',
+            takenAt: new Date(Date.now() + 60_000).toISOString(),
           },
         ],
       },
