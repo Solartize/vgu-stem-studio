@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 27;
+const CURRICULUM_VERSION = 28;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
@@ -15,6 +15,7 @@ export const SYNC_PROGRESS_KEYS = [
   'skippedQuestions',
   'masteredFormulas',
   'flashcardProgress',
+  'savedVocab',
   'quizStats',
 ];
 
@@ -283,6 +284,9 @@ export const I18N = {
     allStatus: 'All Status',
     statusMastered: 'Mastered (Đã thuộc)',
     statusReview: 'Needs Review (Cần ôn lại)',
+    statusBookmarked: '★ Bookmarked',
+    bookmarkVocabTitle: 'Bookmark vocabulary',
+    unbookmarkVocabTitle: 'Remove bookmark',
     glossaryMode: 'Glossary',
     flashcardsMode: 'Flashcards',
     noVocabTitle: 'No matching engineering terms',
@@ -616,6 +620,9 @@ export const I18N = {
     allStatus: 'Mọi trạng thái',
     statusMastered: 'Đã thuộc',
     statusReview: 'Cần ôn lại',
+    statusBookmarked: '★ Đã đánh dấu',
+    bookmarkVocabTitle: 'Đánh dấu từ vựng',
+    unbookmarkVocabTitle: 'Bỏ đánh dấu',
     glossaryMode: 'Bảng từ vựng',
     flashcardsMode: 'Thẻ lật Flashcards',
     noVocabTitle: 'Không tìm thấy thuật ngữ phù hợp',
@@ -1102,6 +1109,7 @@ export class DataManager {
       skippedQuestions: [], // Array of { questionId, subjectId, chapterId, skippedAt }
       masteredFormulas: [],
       flashcardProgress: {}, // Map of { [vocabId]: 'mastered' | 'review' }
+      savedVocab: [], // Array of bookmarked EEN vocab IDs
       quizStats: {
         correctQuestions: [],
         completedProcessTasks: [],
@@ -1149,6 +1157,7 @@ export class DataManager {
       Array.isArray(legacyProgress.masteredFormulas) ||
       (legacyProgress.vocabStatus && typeof legacyProgress.vocabStatus === 'object') ||
       (legacyProgress.flashcardProgress && typeof legacyProgress.flashcardProgress === 'object') ||
+      Array.isArray(legacyProgress.savedVocab) ||
       Array.isArray(legacyProgress.completedProcessTasks) ||
       (legacyProgress.quizStats && typeof legacyProgress.quizStats === 'object');
 
@@ -1188,6 +1197,12 @@ export class DataManager {
       ? rawData.masteredFormulas
       : Array.isArray(legacyProgress.masteredFormulas)
       ? legacyProgress.masteredFormulas
+      : [];
+
+    const rawSavedVocab = Array.isArray(rawData.savedVocab)
+      ? rawData.savedVocab
+      : Array.isArray(legacyProgress.savedVocab)
+      ? legacyProgress.savedVocab
       : [];
 
     const rawFlashcards =
@@ -1253,6 +1268,7 @@ export class DataManager {
       skippedQuestions: this.normalizeSkippedList(rawSkipped),
       masteredFormulas: rawMastered.filter((id) => typeof id === 'string' && id.trim()),
       flashcardProgress: { ...rawFlashcards },
+      savedVocab: [...new Set(rawSavedVocab.filter((id) => typeof id === 'string' && id.trim()))],
       quizStats: {
         ...rawQuizStatsObj,
         correctQuestions: rawCorrect.filter((id) => typeof id === 'string' && id.trim()),
@@ -1630,6 +1646,28 @@ export class DataManager {
       this.progress.flashcardProgress[vocabId] = status;
     }
     this.saveProgress();
+  }
+
+  isVocabSaved(vocabId) {
+    return Array.isArray(this.progress.savedVocab) && this.progress.savedVocab.includes(vocabId);
+  }
+
+  toggleSavedVocab(vocabId) {
+    if (!vocabId || typeof vocabId !== 'string') return false;
+    if (!Array.isArray(this.progress.savedVocab)) {
+      this.progress.savedVocab = [];
+    }
+    const idx = this.progress.savedVocab.indexOf(vocabId);
+    let saved;
+    if (idx >= 0) {
+      this.progress.savedVocab.splice(idx, 1);
+      saved = false;
+    } else {
+      this.progress.savedVocab.push(vocabId);
+      saved = true;
+    }
+    this.saveProgress();
+    return saved;
   }
 
   markProcessTaskCompleted(taskId) {
@@ -2321,7 +2359,7 @@ export class DataManager {
   }
 
   /**
-   * Build cloud sync payload containing STRICTLY the 7 keys in SYNC_PROGRESS_KEYS.
+   * Build cloud sync payload containing STRICTLY the keys in SYNC_PROGRESS_KEYS.
    * Static curriculum arrays from ./data/*.json (subjects, chapters, formulas,
    * questions, summerExercises, mockExamPool) are NEVER packaged for Cloud Run.
    */
@@ -2343,6 +2381,7 @@ export class DataManager {
       skippedQuestions: normalizedSkipped,
       masteredFormulas: [...(this.progress.masteredFormulas || [])],
       flashcardProgress: { ...(this.progress.flashcardProgress || {}) },
+      savedVocab: [...(this.progress.savedVocab || [])],
       quizStats: {
         ...rawQuizStats,
         correctQuestions: [...(rawQuizStats.correctQuestions || [])],
@@ -2421,6 +2460,10 @@ export class DataManager {
       cleanLocal.masteredFormulas,
       cleanRemote.masteredFormulas
     );
+    const savedVocab = unionStrings(
+      cleanLocal.savedVocab,
+      cleanRemote.savedVocab
+    );
     const correctQuestions = unionStrings(
       cleanLocal.quizStats?.correctQuestions,
       cleanRemote.quizStats?.correctQuestions
@@ -2475,6 +2518,7 @@ export class DataManager {
       skippedQuestions,
       masteredFormulas,
       flashcardProgress,
+      savedVocab,
       quizStats: {
         ...(cleanRemote.quizStats || {}),
         ...(cleanLocal.quizStats || {}),
@@ -2508,6 +2552,7 @@ export class DataManager {
     const hasChanges = !(
       sameIdSet(cleanLocal.completedChapters, merged.completedChapters) &&
       sameIdSet(cleanLocal.masteredFormulas, merged.masteredFormulas) &&
+      sameIdSet(cleanLocal.savedVocab, merged.savedVocab) &&
       sameIdSet(cleanLocal.quizStats?.correctQuestions, merged.quizStats.correctQuestions) &&
       sameIdSet(
         cleanLocal.quizStats?.completedProcessTasks,

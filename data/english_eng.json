@@ -1031,8 +1031,8 @@
       "id": "een-s5",
       "title": "Session 5: Electric & Magnetic Circuits, Equations & Datasheets",
       "title_vi": "Session 5: Mạch Điện & Mạch Từ, Giải thích Công thức & Datasheet",
-      "summary": "Electrical & magnetic quantities/units, ECE collocations (voltage across / current through), Ohm's law, Power, KCL/KVL, inductance ($v_L=Ldi/dt$), datasheets, and AI circuit error verification.",
-      "summary_vi": "Đại lượng & đơn vị mạch điện/mạch từ, cụm từ kết hợp ECE, định luật Ohm, công suất, KCL/KVL, cuộn cảm ($v_L=Ldi/dt$), đọc datasheet và bắt lỗi sai kỹ thuật của AI.",
+      "summary": "Electrical & magnetic quantities/units, ECE collocations (voltage across / current through), Ohm's law, Power, KCL/KVL, inductance ($v_L = L\\,di/dt$), datasheets, and AI circuit error verification.",
+      "summary_vi": "Đại lượng & đơn vị mạch điện/mạch từ, cụm từ kết hợp ECE, định luật Ohm, công suất, KCL/KVL, cuộn cảm ($v_L = L\\,di/dt$), đọc datasheet và bắt lỗi sai kỹ thuật của AI.",
       "vocabulary": [
         {
           "id": "een-v-10",

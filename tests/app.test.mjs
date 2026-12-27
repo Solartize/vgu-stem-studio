@@ -681,4 +681,36 @@ describe('Phase A: Mock Exam History, Chapter Weakness Radar, Auto-Save & Surgic
     engine2.clearExamDraft();
     assert.equal(engine2.loadExamDraft('physics'), null);
   });
+
+  test('savedVocab toggles, stays backward-compatible, and union-merges in Cloud Sync', () => {
+    const dm = new DataManager();
+    dm.curriculum = makeFixtureCurriculum();
+
+    assert.equal(dm.isVocabSaved('een-v-1'), false);
+    assert.equal(dm.toggleSavedVocab('een-v-1'), true);
+    assert.equal(dm.isVocabSaved('een-v-1'), true);
+    assert.deepEqual(dm.buildUnifiedCloudPayload().savedVocab, ['een-v-1']);
+
+    // Backward-compatible with legacy remote payload lacking savedVocab
+    const legacyRemote = {
+      completedChapters: ['phy-lec-1'],
+      wrongAnswers: [],
+      savedQuestions: [],
+      skippedQuestions: [],
+      masteredFormulas: [],
+      flashcardProgress: {},
+      quizStats: { correctQuestions: [], completedProcessTasks: [], completedMockExams: [] },
+    };
+    const { merged: mergedLegacy } = dm.mergeProgress(dm.progress, legacyRemote);
+    assert.deepEqual(mergedLegacy.savedVocab, ['een-v-1']);
+
+    // Union merge across devices
+    const remoteWithVocab = { ...legacyRemote, savedVocab: ['een-v-1', 'een-v-61'] };
+    const { merged, hasChanges } = dm.mergeProgress(dm.progress, remoteWithVocab);
+    assert.equal(hasChanges, true);
+    assert.deepEqual(merged.savedVocab, ['een-v-1', 'een-v-61']);
+
+    assert.equal(dm.toggleSavedVocab('een-v-1'), false);
+    assert.equal(dm.isVocabSaved('een-v-1'), false);
+  });
 });

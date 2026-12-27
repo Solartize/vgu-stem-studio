@@ -1776,6 +1776,18 @@ input[type="range"]::-webkit-slider-thumb {
   gap: 10px;
 }
 
+.vocab-card-top-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vocab-bookmark-btn {
+  padding: 2px 8px;
+  line-height: 1.2;
+}
+
 .vocab-term {
   margin: 0;
   font-size: 1.06rem;
@@ -1908,6 +1920,12 @@ input[type="range"]::-webkit-slider-thumb {
 .flashcard-front {
   align-items: center;
   text-align: center;
+}
+
+.flashcard-front .vocab-bookmark-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
 }
 
 .flashcard-front h3 {

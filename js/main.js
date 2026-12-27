@@ -548,12 +548,12 @@ class StemStudioApp {
       return;
     }
     if (this.dataManager.isMockExamChapter(this.state.chapterId)) {
-      this.chapterNavActiveCrumb.textContent = `· ⏱ ${t('mockExamChapterTitle')}`;
+      this.chapterNavActiveCrumb.textContent = `⏱ ${t('mockExamChapterTitle')}`;
     } else if (this.dataManager.isSummaryChapter(this.state.chapterId)) {
-      this.chapterNavActiveCrumb.textContent = `· ✦ ${t('summaryChapterTitle')}`;
+      this.chapterNavActiveCrumb.textContent = `✦ ${t('summaryChapterTitle')}`;
     } else {
       const ch = this.dataManager.getChapter(this.state.subjectId, this.state.chapterId);
-      this.chapterNavActiveCrumb.textContent = ch ? `· ${loc(ch, 'title')}` : '';
+      this.chapterNavActiveCrumb.textContent = ch ? loc(ch, 'title') : '';
     }
   }
 
@@ -861,6 +861,8 @@ class StemStudioApp {
       this.chapterTitleEl.textContent = loc(chapter, 'title');
       this.chapterSummaryEl.textContent = loc(chapter, 'summary') || '';
     }
+    renderMath(this.chapterTitleEl);
+    renderMath(this.chapterSummaryEl);
 
     if (subject.id === 'english_eng') {
       this.renderEenGlossary(chapter, { isSummary });
@@ -897,8 +899,10 @@ class StemStudioApp {
     for (const ch of sourceChapters) {
       for (const item of ch.vocabulary || []) {
         const status = this.dataManager.getVocabStatus(item.id);
+        const saved = this.dataManager.isVocabSaved(item.id);
         if (this.eenState.masteryFilter === 'mastered' && status !== 'mastered') continue;
         if (this.eenState.masteryFilter === 'review' && status !== 'review') continue;
+        if (this.eenState.masteryFilter === 'bookmarked' && !saved) continue;
 
         if (q) {
           const hay = [
@@ -913,7 +917,7 @@ class StemStudioApp {
             .toLowerCase();
           if (!hay.includes(q)) continue;
         }
-        list.push({ ...item, sessionTitle: loc(ch, 'title'), _chapterObj: ch, status });
+        list.push({ ...item, sessionTitle: loc(ch, 'title'), _chapterObj: ch, status, saved });
       }
     }
     return list;
@@ -946,6 +950,7 @@ class StemStudioApp {
           }
           <select id="een-mastery-filter" class="input-select" style="width:auto">
             <option value="all" ${this.eenState.masteryFilter === 'all' ? 'selected' : ''}>${t('allStatus')}</option>
+            <option value="bookmarked" ${this.eenState.masteryFilter === 'bookmarked' ? 'selected' : ''}>${t('statusBookmarked')}</option>
             <option value="mastered" ${this.eenState.masteryFilter === 'mastered' ? 'selected' : ''}>${t('statusMastered')}</option>
             <option value="review" ${this.eenState.masteryFilter === 'review' ? 'selected' : ''}>${t('statusReview')}</option>
           </select>
@@ -1067,6 +1072,18 @@ class StemStudioApp {
           ? `<span class="pill formula-source-badge">${escapeHtml(card.sessionTitle)}</span>`
           : '';
 
+      const bookmarkBtnHtml = `
+        <button
+          type="button"
+          class="bookmark-btn vocab-bookmark-btn ${card.saved ? 'saved' : ''}"
+          data-vocab-bookmark="${escapeHtml(card.id)}"
+          aria-pressed="${card.saved ? 'true' : 'false'}"
+          title="${escapeHtml(card.saved ? t('unbookmarkVocabTitle') : t('bookmarkVocabTitle'))}"
+        >
+          <span class="bookmark-star" aria-hidden="true">${card.saved ? '★' : '☆'}</span>
+        </button>
+      `;
+
       bodyEl.innerHTML = `
         <div class="flashcard-stage">
           <div class="flashcard-nav">
@@ -1077,6 +1094,7 @@ class StemStudioApp {
           <div id="een-flashcard-scene" class="flashcard-scene ${this.eenState.flashcardFlipped ? 'flipped' : ''}">
             <div class="flashcard-inner">
               <div class="flashcard-face flashcard-front">
+                ${bookmarkBtnHtml}
                 ${sourceBadgeHtml}
                 <span class="pos-badge">${escapeHtml(card.pos || 'term')}</span>
                 <h3>${sanitizeHtml(card.term)}</h3>
@@ -1086,7 +1104,10 @@ class StemStudioApp {
               <div class="flashcard-face flashcard-back">
                 <div class="vocab-card-top">
                   <strong>${sanitizeHtml(card.term)}</strong>
-                  <span class="pos-badge">${escapeHtml(card.pos || 'term')}</span>
+                  <div class="vocab-card-top-meta">
+                    <span class="pos-badge">${escapeHtml(card.pos || 'term')}</span>
+                    ${bookmarkBtnHtml}
+                  </div>
                 </div>
                 ${sourceBadgeHtml}
                 <p class="vocab-def">${sanitizeHtml(loc(card, 'definition'))}</p>
@@ -1110,6 +1131,18 @@ class StemStudioApp {
           </div>
         </div>
       `;
+
+      bodyEl.querySelectorAll('[data-vocab-bookmark]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const nowSaved = this.dataManager.toggleSavedVocab(card.id);
+          if (!nowSaved && this.eenState.masteryFilter === 'bookmarked') {
+            this.eenState.flashcardFlipped = false;
+          }
+          this.refreshProgressUI();
+          this.renderEenVocabBody(chapter, { isSummary });
+        });
+      });
 
       document.getElementById('een-flashcard-scene').addEventListener('click', () => {
         this.eenState.flashcardFlipped = !this.eenState.flashcardFlipped;
@@ -1168,7 +1201,18 @@ class StemStudioApp {
                 ${sourceBadge}
                 <div class="vocab-card-top">
                   <h3 class="vocab-term">${sanitizeHtml(item.term)}</h3>
-                  <span class="pos-badge">${escapeHtml(item.pos || 'term')}</span>
+                  <div class="vocab-card-top-meta">
+                    <span class="pos-badge">${escapeHtml(item.pos || 'term')}</span>
+                    <button
+                      type="button"
+                      class="bookmark-btn vocab-bookmark-btn ${item.saved ? 'saved' : ''}"
+                      data-vocab-bookmark="${escapeHtml(item.id)}"
+                      aria-pressed="${item.saved ? 'true' : 'false'}"
+                      title="${escapeHtml(item.saved ? t('unbookmarkVocabTitle') : t('bookmarkVocabTitle'))}"
+                    >
+                      <span class="bookmark-star" aria-hidden="true">${item.saved ? '★' : '☆'}</span>
+                    </button>
+                  </div>
                 </div>
                 <p class="vocab-def">${sanitizeHtml(loc(item, 'definition'))}</p>
                 <p class="vocab-example"><strong>${t('eceExample')}</strong> ${sanitizeHtml(item.example)}</p>
@@ -1199,6 +1243,16 @@ class StemStudioApp {
           .join('')}
       </div>
     `;
+
+    bodyEl.querySelectorAll('[data-vocab-bookmark]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.vocabBookmark;
+        this.dataManager.toggleSavedVocab(id);
+        this.refreshProgressUI();
+        this.renderEenVocabBody(chapter, { isSummary });
+      });
+    });
 
     bodyEl.querySelectorAll('[data-vocab-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
