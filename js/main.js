@@ -112,12 +112,23 @@ class StemStudioApp {
     this.btnShortcutsHelp = document.getElementById('btn-shortcuts-help');
     this.btnCloseShortcuts = document.getElementById('btn-close-shortcuts');
 
+    this.reportPopover = document.getElementById('report-issue-popover');
+    this.btnReportIssue = document.getElementById('btn-report-issue');
+    this.btnCloseReportIssue = document.getElementById('btn-close-report-issue');
+    this.reportForm = document.getElementById('report-issue-form');
+    this.reportContextInput = document.getElementById('report-issue-context');
+    this.reportMessageInput = document.getElementById('report-issue-message');
+    this.reportStatusEl = document.getElementById('report-issue-status');
+    this.btnSubmitReportIssue = document.getElementById('btn-submit-report-issue');
+
     this.drawerState = {
       open: false,
       scope: 'chapter', // 'chapter' | 'all'
       query: '',
     };
     this.shortcutsOpen = false;
+    this.reportOpen = false;
+    this._reportInFlight = false;
 
     // Sub-modules
     this.randomPractice = new RandomPracticeEngine({
@@ -272,6 +283,12 @@ class StemStudioApp {
     }
     if (this.cloudPinInput) {
       this.cloudPinInput.placeholder = t('cloudPinPlaceholder');
+    }
+    if (this.reportMessageInput) {
+      this.reportMessageInput.placeholder = t('reportMessagePlaceholder');
+    }
+    if (this.btnReportIssue) {
+      this.btnReportIssue.title = t('reportIssueTitle');
     }
     if (this.btnCloseSidebar) {
       const closeLabel = t('closeSidebarLabel');
@@ -490,6 +507,17 @@ class StemStudioApp {
     }
     if (this.btnCloseShortcuts) {
       this.btnCloseShortcuts.addEventListener('click', () => this.closeShortcutsPopover());
+    }
+
+    // Quick Report Issue Popover events
+    if (this.btnReportIssue) {
+      this.btnReportIssue.addEventListener('click', () => this.toggleReportIssuePopover());
+    }
+    if (this.btnCloseReportIssue) {
+      this.btnCloseReportIssue.addEventListener('click', () => this.closeReportIssuePopover());
+    }
+    if (this.reportForm) {
+      this.reportForm.addEventListener('submit', (e) => this.handleReportIssueSubmit(e));
     }
 
     // Global Keyboard Shortcuts
@@ -2164,9 +2192,135 @@ class StemStudioApp {
     renderMath(this.formulaDrawerBody);
   }
 
+  /* ==================== QUICK REPORT ISSUE POPOVER ==================== */
+
+  buildCurrentReportContext() {
+    const parts = [];
+    const subject = this.dataManager.getSubject(this.state.subjectId);
+    if (subject) parts.push(loc(subject, 'name'));
+
+    if (this.dataManager.isMockExamChapter(this.state.chapterId)) {
+      parts.push(t('mockExamChapterTitle'));
+    } else if (this.dataManager.isSummaryChapter(this.state.chapterId)) {
+      parts.push(t('summaryChapterTitle'));
+    } else {
+      const ch = this.dataManager.getChapter(this.state.subjectId, this.state.chapterId);
+      if (ch) parts.push(loc(ch, 'title'));
+    }
+
+    if (!this.dataManager.isMockExamChapter(this.state.chapterId)) {
+      const isEen = this.state.subjectId === 'english_eng';
+      if (this.state.activeTab === 'formulas') {
+        const subMode = isEen
+          ? ` (${this.eenState.viewMode === 'flashcards' ? t('flashcardsMode') : t('glossaryMode')})`
+          : '';
+        parts.push((isEen ? t('tabGlossary') : t('tabFormulas')) + subMode);
+      } else if (this.state.activeTab === 'process') {
+        parts.push(t('tabProcess'));
+      } else if (this.state.activeTab === 'random') {
+        parts.push(t('tabRandom'));
+        const curItem = this.randomPractice?.isQuestionActive?.()
+          ? this.randomPractice.queue?.[this.randomPractice.currentIndex]
+          : null;
+        const curQId = curItem?.question?.id || curItem?.id;
+        if (curQId) parts.push(`Q: ${curQId}`);
+      }
+    }
+
+    return parts.filter(Boolean).join(' · ');
+  }
+
+  toggleReportIssuePopover() {
+    if (this.reportOpen) {
+      this.closeReportIssuePopover();
+      return;
+    }
+    this.closeShortcutsPopover();
+    this.reportOpen = true;
+    if (this.reportContextInput) {
+      this.reportContextInput.value = this.buildCurrentReportContext();
+    }
+    if (this.reportStatusEl) {
+      this.reportStatusEl.textContent = '';
+      this.reportStatusEl.hidden = true;
+    }
+    if (this.reportPopover) {
+      this.reportPopover.hidden = false;
+    }
+    if (this.btnReportIssue) {
+      this.btnReportIssue.setAttribute('aria-expanded', 'true');
+    }
+    if (this.reportMessageInput) {
+      this.reportMessageInput.focus();
+    }
+  }
+
+  closeReportIssuePopover() {
+    if (!this.reportOpen) return;
+    this.reportOpen = false;
+    if (this.reportPopover) {
+      this.reportPopover.hidden = true;
+    }
+    if (this.btnReportIssue) {
+      this.btnReportIssue.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  async handleReportIssueSubmit(e) {
+    e.preventDefault();
+    if (this._reportInFlight) return;
+
+    const context = this.reportContextInput ? this.reportContextInput.value.trim() : '';
+    const message = this.reportMessageInput ? this.reportMessageInput.value.trim() : '';
+
+    if (!message) {
+      if (this.reportStatusEl) {
+        this.reportStatusEl.textContent = t('reportErrEmpty');
+        this.reportStatusEl.hidden = false;
+      }
+      if (this.reportMessageInput) this.reportMessageInput.focus();
+      return;
+    }
+
+    this._reportInFlight = true;
+    if (this.reportStatusEl) {
+      this.reportStatusEl.textContent = '';
+      this.reportStatusEl.hidden = true;
+    }
+    if (this.btnSubmitReportIssue) {
+      this.btnSubmitReportIssue.disabled = true;
+      this.btnSubmitReportIssue.textContent = t('reportSendingBtn');
+    }
+
+    try {
+      await this.dataManager.reportIssue({
+        context,
+        message,
+        pageUrl: window.location.href,
+      });
+      if (this.reportMessageInput) this.reportMessageInput.value = '';
+      this.closeReportIssuePopover();
+      this.showToast(t('reportSuccessToast'), 'success');
+    } catch (err) {
+      const msg = err?.message || 'Unknown error';
+      if (this.reportStatusEl) {
+        this.reportStatusEl.textContent = `${t('reportFailedPrefix')}${msg}`;
+        this.reportStatusEl.hidden = false;
+      }
+      this.showToast(`${t('reportFailedPrefix')}${msg}`, 'error');
+    } finally {
+      this._reportInFlight = false;
+      if (this.btnSubmitReportIssue) {
+        this.btnSubmitReportIssue.disabled = false;
+        this.btnSubmitReportIssue.textContent = t('reportSendBtn');
+      }
+    }
+  }
+
   /* ==================== KEYBOARD SHORTCUTS POPOVER & HANDLER ==================== */
 
   toggleShortcutsPopover() {
+    if (!this.shortcutsOpen) this.closeReportIssuePopover();
     this.shortcutsOpen = !this.shortcutsOpen;
     if (this.shortcutsPopover) {
       this.shortcutsPopover.hidden = !this.shortcutsOpen;
@@ -2295,6 +2449,10 @@ class StemStudioApp {
         this.closeJsonModal();
         return;
       }
+      if (this.reportOpen) {
+        this.closeReportIssuePopover();
+        return;
+      }
       if (this.shortcutsOpen) {
         this.closeShortcutsPopover();
         return;
@@ -2309,9 +2467,10 @@ class StemStudioApp {
       return;
     }
 
-    // Ignore when modifier keys (Ctrl/Cmd/Alt) are held, modal is open, or user is typing in a field
+    // Ignore when modifier keys (Ctrl/Cmd/Alt) are held, modal/report is open, or user is typing in a field
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (this.jsonModal && !this.jsonModal.hidden) return;
+    if (this.reportOpen) return;
     if (isEditableTarget(e.target)) return;
 
     const keyLower = typeof e.key === 'string' ? e.key.toLowerCase() : '';

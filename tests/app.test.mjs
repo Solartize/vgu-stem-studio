@@ -713,4 +713,43 @@ describe('Phase A: Mock Exam History, Chapter Weakness Radar, Auto-Save & Surgic
     assert.equal(dm.toggleSavedVocab('een-v-1'), false);
     assert.equal(dm.isVocabSaved('een-v-1'), false);
   });
+
+  test('reportIssue posts expected payload with x-app-pin and handles errors', async () => {
+    const dm = new DataManager();
+    dm.saveCloudConfig({ backendUrl: 'https://studio-backend.a.run.app/', pin: '9988' });
+
+    const calls = [];
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = async (url, init) => {
+      calls.push({ url, init });
+      return { ok: true, status: 200, json: async () => ({ ok: true }) };
+    };
+
+    try {
+      const res = await dm.reportIssue({
+        context: 'English for Engineering · Session 6',
+        message: 'Sai đơn vị điện áp',
+        pageUrl: 'https://example.com/#een',
+      });
+      assert.equal(res.ok, true);
+      assert.equal(calls.length, 1);
+      assert.equal(calls[0].url, 'https://studio-backend.a.run.app/api/report-issue');
+      assert.equal(calls[0].init.method, 'POST');
+      assert.equal(calls[0].init.headers['x-app-pin'], '9988');
+      assert.deepEqual(JSON.parse(calls[0].init.body), {
+        app: 'VGU STEM Studio',
+        context: 'English for Engineering · Session 6',
+        message: 'Sai đơn vị điện áp',
+        pageUrl: 'https://example.com/#een',
+      });
+
+      await assert.rejects(
+        () => dm.reportIssue({ context: 'Test', message: '   ' }),
+        /describe the issue|nhập nội dung/i
+      );
+    } finally {
+      globalThis.fetch = origFetch;
+      dm.clearCloudConfig();
+    }
+  });
 });

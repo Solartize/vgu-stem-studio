@@ -287,6 +287,16 @@ export const I18N = {
     statusBookmarked: '★ Bookmarked',
     bookmarkVocabTitle: 'Bookmark vocabulary',
     unbookmarkVocabTitle: 'Remove bookmark',
+    reportIssueBtn: 'Report',
+    reportIssueTitle: '🚩 Quick Report Issue',
+    reportContextLabel: 'Current context',
+    reportMessageLabel: 'Issue details',
+    reportMessagePlaceholder: 'Wrong definition, formula typo, display bug...',
+    reportSendBtn: 'Send',
+    reportSendingBtn: 'Sending...',
+    reportErrEmpty: 'Please describe the issue before sending.',
+    reportSuccessToast: 'Issue reported to Discord!',
+    reportFailedPrefix: 'Could not send report: ',
     glossaryMode: 'Glossary',
     flashcardsMode: 'Flashcards',
     noVocabTitle: 'No matching engineering terms',
@@ -623,6 +633,16 @@ export const I18N = {
     statusBookmarked: '★ Đã đánh dấu',
     bookmarkVocabTitle: 'Đánh dấu từ vựng',
     unbookmarkVocabTitle: 'Bỏ đánh dấu',
+    reportIssueBtn: 'Báo lỗi',
+    reportIssueTitle: '🚩 Báo lỗi nhanh',
+    reportContextLabel: 'Ngữ cảnh hiện tại',
+    reportMessageLabel: 'Nội dung lỗi cần sửa',
+    reportMessagePlaceholder: 'Sai nghĩa, lỗi công thức, lỗi hiển thị...',
+    reportSendBtn: 'Gửi',
+    reportSendingBtn: 'Đang gửi...',
+    reportErrEmpty: 'Vui lòng nhập nội dung lỗi trước khi gửi.',
+    reportSuccessToast: 'Đã gửi báo lỗi lên Discord!',
+    reportFailedPrefix: 'Gửi báo lỗi thất bại: ',
     glossaryMode: 'Bảng từ vựng',
     flashcardsMode: 'Thẻ lật Flashcards',
     noVocabTitle: 'Không tìm thấy thuật ngữ phù hợp',
@@ -2662,6 +2682,54 @@ export class DataManager {
 
     return { lastSynced: syncedTime };
     });
+  }
+
+  /**
+   * Send a quick issue report to studio-backend (Discord webhook bridge).
+   * POST <backendUrl>/api/report-issue
+   */
+  async reportIssue({ context = '', message = '', pageUrl = '' } = {}) {
+    const baseUrl = this.normalizeBackendUrl(this.cloudConfig.backendUrl);
+    const pin = (this.cloudConfig.pin || '').trim();
+    const cleanMessage = String(message || '').trim();
+    if (!baseUrl) throw new Error(t('cloudErrNoUrl'));
+    if (!pin) throw new Error(t('cloudErrNoPin'));
+    if (!cleanMessage) throw new Error(t('reportErrEmpty'));
+
+    const url = `${baseUrl}/api/report-issue`;
+    const payload = {
+      app: 'VGU STEM Studio',
+      context: String(context || '').trim(),
+      message: cleanMessage,
+      pageUrl: String(pageUrl || (typeof window !== 'undefined' ? window.location.href : '')),
+    };
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+    let response;
+    try {
+      response = await fetch(url, {
+        method: 'POST',
+        cache: 'no-store',
+        signal: controller.signal,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-app-pin': pin,
+        },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      if (err?.name === 'AbortError') throw new Error(t('cloudErrTimeout'));
+      throw new Error(t('cloudErrNetwork'));
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    if (!response.ok) {
+      throw this.mapCloudHttpError(response.status);
+    }
+
+    return { ok: true };
   }
 
   /**

@@ -8,7 +8,7 @@
   <meta http-equiv="Expires" content="0" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-328q1xxfn+nkNDXnQlJwQ5y+Nw0IjOvmluDh2MWVpX8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; connect-src 'self' https://*.a.run.app https://*.run.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self';"
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-ht7F2zuMPfJwyS2RA7Ut327oio1XRG79OYG+2B2fXxw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; connect-src 'self' https://*.a.run.app https://*.run.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self';"
   />
   <title>VGU STEM Studio — ECE Interactive Learning Hub</title>
 
@@ -41,10 +41,10 @@
   ></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=30" />
+  <link rel="stylesheet" href="style.css?v=31" />
 
   <!-- Cache-busting Import Map for ES Modules -->
-  <script type="importmap">{"imports":{"./js/dataManager.js":"./js/dataManager.js?v=30","./js/quiz.js":"./js/quiz.js?v=30"}}</script>
+  <script type="importmap">{"imports":{"./js/dataManager.js":"./js/dataManager.js?v=31","./js/quiz.js":"./js/quiz.js?v=31"}}</script>
 </head>
 <body data-subject="physics">
   <!-- Mobile Drawer Backdrop -->
@@ -449,20 +449,77 @@
     <div id="shortcuts-popover-body" class="shortcuts-popover-body"></div>
   </div>
 
-  <button
-    id="btn-shortcuts-help"
-    type="button"
-    class="shortcuts-fab"
-    aria-label="Keyboard shortcuts (?)"
-    title="Keyboard shortcuts (?)"
+  <!-- ==================== QUICK REPORT ISSUE POPOVER ==================== -->
+  <div
+    id="report-issue-popover"
+    class="report-popover"
+    hidden
+    role="dialog"
+    aria-labelledby="report-issue-title"
   >
-    ?
-  </button>
+    <div class="shortcuts-popover-header">
+      <h4 id="report-issue-title" data-i18n="reportIssueTitle">🚩 Báo lỗi nhanh</h4>
+      <button id="btn-close-report-issue" type="button" class="icon-btn" aria-label="Close report">
+        ✕
+      </button>
+    </div>
+    <form id="report-issue-form" class="report-popover-form" novalidate>
+      <label class="report-field">
+        <span class="report-field-label" data-i18n="reportContextLabel">Ngữ cảnh hiện tại</span>
+        <input
+          id="report-issue-context"
+          class="input-text report-context-input"
+          type="text"
+          autocomplete="off"
+        />
+      </label>
+      <label class="report-field">
+        <span class="report-field-label" data-i18n="reportMessageLabel">Nội dung lỗi cần sửa</span>
+        <textarea
+          id="report-issue-message"
+          class="input-text report-message-input"
+          rows="4"
+          placeholder="Sai nghĩa, lỗi công thức, lỗi hiển thị..."
+          required
+        ></textarea>
+      </label>
+      <p id="report-issue-status" class="report-status-msg" hidden role="alert"></p>
+      <div class="report-popover-footer">
+        <button id="btn-submit-report-issue" type="submit" class="btn btn-primary btn-sm" data-i18n="reportSendBtn">
+          Gửi
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Floating Bottom-Right Actions -->
+  <div class="floating-fab-group">
+    <button
+      id="btn-report-issue"
+      type="button"
+      class="report-fab"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      title="Báo lỗi nhanh"
+    >
+      <span class="report-fab-icon" aria-hidden="true">🚩</span>
+      <span data-i18n="reportIssueBtn">Báo lỗi</span>
+    </button>
+    <button
+      id="btn-shortcuts-help"
+      type="button"
+      class="shortcuts-fab"
+      aria-label="Keyboard shortcuts (?)"
+      title="Keyboard shortcuts (?)"
+    >
+      ?
+    </button>
+  </div>
 
   <!-- Toast Container -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Entry Point -->
-  <script type="module" src="js/main.js?v=30"></script>
+  <script type="module" src="js/main.js?v=31"></script>
 </body>
 </html>
