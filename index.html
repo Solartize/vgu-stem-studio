@@ -8,7 +8,7 @@
   <meta http-equiv="Expires" content="0" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-ht7F2zuMPfJwyS2RA7Ut327oio1XRG79OYG+2B2fXxw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; connect-src 'self' https://*.a.run.app https://*.run.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self';"
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-FaJ2cJuc2UXzQkfVDFlRUYd2o+HPleo7guEyPRCaMZY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; connect-src 'self' https://*.a.run.app https://*.run.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self';"
   />
   <title>VGU STEM Studio — ECE Interactive Learning Hub</title>
 
@@ -41,10 +41,10 @@
   ></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=32" />
 
   <!-- Cache-busting Import Map for ES Modules -->
-  <script type="importmap">{"imports":{"./js/dataManager.js":"./js/dataManager.js?v=31","./js/quiz.js":"./js/quiz.js?v=31"}}</script>
+  <script type="importmap">{"imports":{"./js/dataManager.js":"./js/dataManager.js?v=32","./js/quiz.js":"./js/quiz.js?v=32"}}</script>
 </head>
 <body data-subject="physics">
   <!-- Mobile Drawer Backdrop -->
@@ -79,38 +79,49 @@
         </div>
       </div>
 
-      <!-- Subject Switcher -->
+      <!-- Subject Switcher (Collapsible Semester Group) -->
       <div class="sidebar-section">
-        <div class="section-label" data-i18n="subjectsLabel">Subjects</div>
-        <div class="subject-switcher" role="tablist" aria-label="Select Subject">
-          <button class="subject-btn active" data-subject="physics" role="tab" aria-selected="true">
-            <span class="subject-dot" style="--dot: #38bdf8"></span>
-            <span class="subject-meta">
-              <strong data-i18n="subj_physics">Physics 1</strong>
-              <small>ECE-PHY101</small>
-            </span>
+        <div id="semester-group-ws26" class="semester-group">
+          <button
+            id="btn-toggle-semester-ws26"
+            type="button"
+            class="semester-toggle-btn"
+            aria-expanded="true"
+            aria-controls="subject-switcher-ws26"
+          >
+            <span class="semester-toggle-label" data-i18n="subjectsLabel">Winter Semester 2026</span>
+            <span class="semester-chevron" aria-hidden="true">▾</span>
           </button>
-          <button class="subject-btn" data-subject="linalg" role="tab" aria-selected="false">
-            <span class="subject-dot" style="--dot: #a78bfa"></span>
-            <span class="subject-meta">
-              <strong data-i18n="subj_linalg">Linear Algebra</strong>
-              <small>ECE-MAT102</small>
-            </span>
-          </button>
-          <button class="subject-btn" data-subject="calculus" role="tab" aria-selected="false">
-            <span class="subject-dot" style="--dot: #34d399"></span>
-            <span class="subject-meta">
-              <strong data-i18n="subj_calculus">Calculus 1</strong>
-              <small>ECE-MAT101</small>
-            </span>
-          </button>
-          <button class="subject-btn" data-subject="english_eng" role="tab" aria-selected="false">
-            <span class="subject-dot" style="--dot: #fbbf24"></span>
-            <span class="subject-meta">
-              <strong data-i18n="subj_english_eng">English for Engineering</strong>
-              <small>ECE-EEN</small>
-            </span>
-          </button>
+          <div id="subject-switcher-ws26" class="subject-switcher" role="tablist" aria-label="Select Subject">
+            <button class="subject-btn active" data-subject="physics" role="tab" aria-selected="true">
+              <span class="subject-dot" style="--dot: #38bdf8"></span>
+              <span class="subject-meta">
+                <strong data-i18n="subj_physics">Physics 1</strong>
+                <small>ECE-PHY101</small>
+              </span>
+            </button>
+            <button class="subject-btn" data-subject="linalg" role="tab" aria-selected="false">
+              <span class="subject-dot" style="--dot: #a78bfa"></span>
+              <span class="subject-meta">
+                <strong data-i18n="subj_linalg">Linear Algebra</strong>
+                <small>ECE-MAT102</small>
+              </span>
+            </button>
+            <button class="subject-btn" data-subject="calculus" role="tab" aria-selected="false">
+              <span class="subject-dot" style="--dot: #34d399"></span>
+              <span class="subject-meta">
+                <strong data-i18n="subj_calculus">Calculus 1</strong>
+                <small>ECE-MAT101</small>
+              </span>
+            </button>
+            <button class="subject-btn" data-subject="english_eng" role="tab" aria-selected="false">
+              <span class="subject-dot" style="--dot: #fbbf24"></span>
+              <span class="subject-meta">
+                <strong data-i18n="subj_english_eng">English for Engineering</strong>
+                <small>ECE-EEN</small>
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -520,6 +531,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Entry Point -->
-  <script type="module" src="js/main.js?v=31"></script>
+  <script type="module" src="js/main.js?v=32"></script>
 </body>
 </html>

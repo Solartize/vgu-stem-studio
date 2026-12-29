@@ -6989,6 +6989,910 @@
       ],
       "explanation": "With $f(x) = x - e^{-x}$ and $f'(x) = 1 + e^{-x}$, Newton's method gives $x_1 \\approx 0.5663$ and $x_2 \\approx 0.5671$, converging to $0.567$ (correct to 3 decimal places).",
       "explanation_vi": "Với $f(x) = x - e^{-x}$ và $f'(x) = 1 + e^{-x}$, phương pháp Newton cho $x_1 \\approx 0.5663$ và $x_2 \\approx 0.5671$, hội tụ về nghiệm $0.567$ (chính xác đến 3 chữ số thập phân)."
+    },
+    {
+      "id": "calc-mock-23-q1",
+      "slot": 1,
+      "source": "ECE 2023 (July 2024 Sample Test) - Q1",
+      "type": "mcq",
+      "prompt": "(a) Find the domain of the function $f(x) = \\frac{\\ln(x^2 - 4x + 3)}{\\sqrt{x + 2}}$. (b) Let $f(x) = x^2 + 2x + 3$ and $g(x) = \\sqrt{2x}$. Find $(f \\circ g)(1)$.",
+      "prompt_vi": "(a) Tìm tập xác định (Domain) của hàm số $f(x) = \\frac{\\ln(x^2 - 4x + 3)}{\\sqrt{x + 2}}$. (b) Cho $f(x) = x^2 + 2x + 3$ và $g(x) = \\sqrt{2x}$. Tính $(f \\circ g)(1)$.",
+      "options": [
+        "$(a)\\; (-2, 1) \\cup (3, \\infty);\\quad (b)\\; 5 + 2\\sqrt{2}$",
+        "$(a)\\; (-\\infty, 1) \\cup (3, \\infty);\\quad (b)\\; 5 + 2\\sqrt{2}$",
+        "$(a)\\; (-2, 1) \\cup (3, \\infty);\\quad (b)\\; 7 + 2\\sqrt{2}$",
+        "$(a)\\; [-2, 1) \\cup (3, \\infty);\\quad (b)\\; 5 + \\sqrt{2}$"
+      ],
+      "options_vi": [
+        "$(a)\\; (-2, 1) \\cup (3, \\infty);\\quad (b)\\; 5 + 2\\sqrt{2}$",
+        "$(a)\\; (-\\infty, 1) \\cup (3, \\infty);\\quad (b)\\; 5 + 2\\sqrt{2}$",
+        "$(a)\\; (-2, 1) \\cup (3, \\infty);\\quad (b)\\; 7 + 2\\sqrt{2}$",
+        "$(a)\\; [-2, 1) \\cup (3, \\infty);\\quad (b)\\; 5 + \\sqrt{2}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "For (a), require both $x^2 - 4x + 3 = (x - 1)(x - 3) > 0$ (for $\\ln$) and $x + 2 > 0$ (for the square root in the denominator).",
+        "Intersecting $x \\in (-\\infty, 1) \\cup (3, \\infty)$ with $x > -2$ gives $(-2, 1) \\cup (3, \\infty)$.",
+        "For (b), $g(1) = \\sqrt{2}$, so $(f \\circ g)(1) = f(\\sqrt{2}) = (\\sqrt{2})^2 + 2\\sqrt{2} + 3 = 5 + 2\\sqrt{2}$."
+      ],
+      "hints_vi": [
+        "Câu (a), cần đồng thời $x^2 - 4x + 3 = (x - 1)(x - 3) > 0$ (điều kiện của $\\ln$) và $x + 2 > 0$ (căn ở mẫu số).",
+        "Giao hai điều kiện $x \\in (-\\infty, 1) \\cup (3, \\infty)$ và $x > -2$ ta được $(-2, 1) \\cup (3, \\infty)$.",
+        "Câu (b), $g(1) = \\sqrt{2}$, suy ra $(f \\circ g)(1) = f(\\sqrt{2}) = (\\sqrt{2})^2 + 2\\sqrt{2} + 3 = 5 + 2\\sqrt{2}$."
+      ],
+      "explanation": "The domain requires $(x - 1)(x - 3) > 0$ and $x + 2 > 0$, yielding $(-2, 1) \\cup (3, \\infty)$. For the composition, $(f \\circ g)(1) = f(\\sqrt{2}) = 2 + 2\\sqrt{2} + 3 = 5 + 2\\sqrt{2}$.",
+      "explanation_vi": "Tập xác định thỏa $(x - 1)(x - 3) > 0$ và $x + 2 > 0$, nên là $(-2, 1) \\cup (3, \\infty)$. Hàm hợp $(f \\circ g)(1) = f(\\sqrt{2}) = 2 + 2\\sqrt{2} + 3 = 5 + 2\\sqrt{2}$."
+    },
+    {
+      "id": "calc-mock-23-q2",
+      "slot": 2,
+      "source": "ECE 2023 (July 2024 Sample Test) - Q2",
+      "type": "mcq",
+      "prompt": "Let $f(x) = \\begin{cases} -2x + \\alpha & \\text{if } x < 1 \\\\ x^2 - 2x + 1 & \\text{if } x \\ge 1, \\end{cases}$ where $\\alpha$ is a constant. (i) Find $\\alpha$ so that $f$ is continuous everywhere. (ii) With this $\\alpha$, is $f$ differentiable at $x = 1$?",
+      "prompt_vi": "Cho $f(x) = \\begin{cases} -2x + \\alpha & \\text{nếu } x < 1 \\\\ x^2 - 2x + 1 & \\text{nếu } x \\ge 1, \\end{cases}$ với $\\alpha$ là hằng số. (i) Tìm $\\alpha$ để $f$ liên tục trên toàn bộ $\\mathbb{R}$. (ii) Với giá trị $\\alpha$ vừa tìm, $f$ có khả vi tại $x = 1$ không?",
+      "options": [
+        "$(i)\\; \\alpha = 2;\\quad (ii)\\; \\text{NOT differentiable at } x = 1 \\text{ since } f'_-(1) = -2 \\ne f'_+(1) = 0$",
+        "$(i)\\; \\alpha = 2;\\quad (ii)\\; \\text{Differentiable at } x = 1 \\text{ with } f'(1) = 0$",
+        "$(i)\\; \\alpha = 0;\\quad (ii)\\; \\text{NOT differentiable at } x = 1 \\text{ since } f'_-(1) = -2 \\ne f'_+(1) = 0$",
+        "$(i)\\; \\alpha = 2;\\quad (ii)\\; \\text{Differentiable at } x = 1 \\text{ with } f'(1) = -2$"
+      ],
+      "options_vi": [
+        "$(i)\\; \\alpha = 2;\\quad (ii)\\; \\text{KHÔNG khả vi tại } x = 1 \\text{ vì } f'_-(1) = -2 \\ne f'_+(1) = 0$",
+        "$(i)\\; \\alpha = 2;\\quad (ii)\\; \\text{Khả vi tại } x = 1 \\text{ với } f'(1) = 0$",
+        "$(i)\\; \\alpha = 0;\\quad (ii)\\; \\text{KHÔNG khả vi tại } x = 1 \\text{ vì } f'_-(1) = -2 \\ne f'_+(1) = 0$",
+        "$(i)\\; \\alpha = 2;\\quad (ii)\\; \\text{Khả vi tại } x = 1 \\text{ với } f'(1) = -2$"
+      ],
+      "answer": 0,
+      "hints": [
+        "For continuity at $x = 1$: $\\lim_{x \\to 1^-} (-2x + \\alpha) = -2 + \\alpha$ must equal $f(1) = 1^2 - 2(1) + 1 = 0$, giving $\\alpha = 2$.",
+        "Compute the left-hand derivative: for $x < 1$, $f'(x) = -2 \\implies f'_-(1) = -2$.",
+        "Compute the right-hand derivative: for $x > 1$, $f'(x) = 2x - 2 \\implies f'_+(1) = 0$. Since $-2 \\ne 0$, $f'(1)$ does not exist."
+      ],
+      "hints_vi": [
+        "Để hàm liên tục tại $x = 1$: $\\lim_{x \\to 1^-} (-2x + \\alpha) = -2 + \\alpha$ phải bằng $f(1) = 1^2 - 2(1) + 1 = 0$, suy ra $\\alpha = 2$.",
+        "Đạo hàm trái: với $x < 1$, $f'(x) = -2 \\implies f'_-(1) = -2$.",
+        "Đạo hàm phải: với $x > 1$, $f'(x) = 2x - 2 \\implies f'_+(1) = 0$. Vì $-2 \\ne 0$ nên $f$ không khả vi tại $x = 1$."
+      ],
+      "explanation": "Setting $\\lim_{x \\to 1^-} f(x) = -2 + \\alpha = 0 = f(1)$ gives $\\alpha = 2$. However, $f'_-(1) = -2 \\ne 0 = f'_+(1)$, so $f$ is not differentiable at $x = 1$.",
+      "explanation_vi": "Cho $\\lim_{x \\to 1^-} f(x) = -2 + \\alpha = 0 = f(1)$ ta được $\\alpha = 2$. Tuy nhiên $f'_-(1) = -2 \\ne 0 = f'_+(1)$ nên $f$ không khả vi tại $x = 1$."
+    },
+    {
+      "id": "calc-mock-23-q3",
+      "slot": 3,
+      "source": "ECE 2023 (July 2024 Sample Test) - Q3",
+      "type": "mcq",
+      "image": "assets/calculus/fig-mock-23-q3.png",
+      "prompt": "The figure shows the graph of a piecewise-linear function $f$ passing through $(-4, 0)$, $(0, 4)$, $(2, 1)$, and $(4, 2)$. Define $g(x) = (x^3 + 4x^2 + 1)f(x)$. (a) Find $g(-1)$. (b) Find $g'(-2)$.",
+      "prompt_vi": "Hình vẽ cho đồ thị hàm số gấp khúc $f$ đi qua các điểm $(-4, 0)$, $(0, 4)$, $(2, 1)$ và $(4, 2)$. Đặt $g(x) = (x^3 + 4x^2 + 1)f(x)$. (a) Tính $g(-1)$. (b) Tính $g'(-2)$.",
+      "options": [
+        "$(a)\\; g(-1) = 12;\\quad (b)\\; g'(-2) = 1$",
+        "$(a)\\; g(-1) = 12;\\quad (b)\\; g'(-2) = 17$",
+        "$(a)\\; g(-1) = 16;\\quad (b)\\; g'(-2) = 1$",
+        "$(a)\\; g(-1) = 12;\\quad (b)\\; g'(-2) = -1$"
+      ],
+      "options_vi": [
+        "$(a)\\; g(-1) = 12;\\quad (b)\\; g'(-2) = 1$",
+        "$(a)\\; g(-1) = 12;\\quad (b)\\; g'(-2) = 17$",
+        "$(a)\\; g(-1) = 16;\\quad (b)\\; g'(-2) = 1$",
+        "$(a)\\; g(-1) = 12;\\quad (b)\\; g'(-2) = -1$"
+      ],
+      "answer": 0,
+      "hints": [
+        "On $[-4, 0]$, the line segment from $(-4, 0)$ to $(0, 4)$ has equation $f(x) = x + 4$, so $f(-1) = 3$, $f(-2) = 2$, and $f'(-2) = 1$.",
+        "For (a): $g(-1) = ((-1)^3 + 4(-1)^2 + 1)f(-1) = 4 \\cdot 3 = 12$.",
+        "For (b), apply Product Rule: $g'(-2) = (3(-2)^2 + 8(-2))f(-2) + ((-2)^3 + 4(-2)^2 + 1)f'(-2) = (-4)(2) + (9)(1) = 1$."
+      ],
+      "hints_vi": [
+        "Trên $[-4, 0]$, đoạn thẳng nối $(-4, 0)$ đến $(0, 4)$ có phương trình $f(x) = x + 4$, nên $f(-1) = 3$, $f(-2) = 2$ và $f'(-2) = 1$.",
+        "Câu (a): $g(-1) = ((-1)^3 + 4(-1)^2 + 1)f(-1) = 4 \\cdot 3 = 12$.",
+        "Câu (b), áp dụng quy tắc đạo hàm tích: $g'(-2) = (3(-2)^2 + 8(-2))f(-2) + ((-2)^3 + 4(-2)^2 + 1)f'(-2) = (-4)(2) + (9)(1) = 1$."
+      ],
+      "explanation": "From $f(x) = x + 4$ on $[-4, 0]$, we have $f(-1) = 3$, $f(-2) = 2$, and $f'(-2) = 1$. Thus $g(-1) = 4 \\cdot 3 = 12$ and $g'(-2) = (-4)(2) + 9(1) = 1$.",
+      "explanation_vi": "Từ $f(x) = x + 4$ trên $[-4, 0]$, ta có $f(-1) = 3$, $f(-2) = 2$ và $f'(-2) = 1$. Suy ra $g(-1) = 4 \\cdot 3 = 12$ và $g'(-2) = (-4)(2) + 9(1) = 1$."
+    },
+    {
+      "id": "calc-mock-23-q4",
+      "slot": 4,
+      "source": "ECE 2023 (July 2024 Sample Test) - Q4",
+      "type": "mcq",
+      "prompt": "(a) Let $f(x) = e^{x^2}\\ln(x^2 + 1)$. Find $f'(x)$. (b) Let $f(x) = (\\sin x)^x$, $0 < x < \\pi/2$. Find $f'(x)$.",
+      "prompt_vi": "(a) Cho $f(x) = e^{x^2}\\ln(x^2 + 1)$. Tìm $f'(x)$. (b) Cho $f(x) = (\\sin x)^x$ với $0 < x < \\pi/2$. Tìm $f'(x)$.",
+      "options": [
+        "$(a)\\; 2xe^{x^2}\\left(\\ln(x^2 + 1) + \\frac{1}{x^2 + 1}\\right);\\quad (b)\\; (\\sin x)^x\\left(\\ln(\\sin x) + x\\cot x\\right)$",
+        "$(a)\\; e^{x^2}\\left(\\ln(x^2 + 1) + \\frac{2x}{x^2 + 1}\\right);\\quad (b)\\; (\\sin x)^x\\left(\\ln(\\sin x) + x\\cot x\\right)$",
+        "$(a)\\; 2xe^{x^2}\\left(\\ln(x^2 + 1) + \\frac{1}{x^2 + 1}\\right);\\quad (b)\\; x(\\sin x)^{x-1}\\cos x$",
+        "$(a)\\; 2xe^{x^2}\\ln(x^2 + 1) + \\frac{e^{x^2}}{x^2 + 1};\\quad (b)\\; (\\sin x)^x\\left(\\ln(\\sin x) + x\\tan x\\right)$"
+      ],
+      "options_vi": [
+        "$(a)\\; 2xe^{x^2}\\left(\\ln(x^2 + 1) + \\frac{1}{x^2 + 1}\\right);\\quad (b)\\; (\\sin x)^x\\left(\\ln(\\sin x) + x\\cot x\\right)$",
+        "$(a)\\; e^{x^2}\\left(\\ln(x^2 + 1) + \\frac{2x}{x^2 + 1}\\right);\\quad (b)\\; (\\sin x)^x\\left(\\ln(\\sin x) + x\\cot x\\right)$",
+        "$(a)\\; 2xe^{x^2}\\left(\\ln(x^2 + 1) + \\frac{1}{x^2 + 1}\\right);\\quad (b)\\; x(\\sin x)^{x-1}\\cos x$",
+        "$(a)\\; 2xe^{x^2}\\ln(x^2 + 1) + \\frac{e^{x^2}}{x^2 + 1};\\quad (b)\\; (\\sin x)^x\\left(\\ln(\\sin x) + x\\tan x\\right)$"
+      ],
+      "answer": 0,
+      "hints": [
+        "For (a), apply Product Rule and Chain Rule: $(e^{x^2})' = 2xe^{x^2}$ and $(\\ln(x^2 + 1))' = \\frac{2x}{x^2 + 1}$.",
+        "For (b), use logarithmic differentiation: $\\ln y = x\\ln(\\sin x)$.",
+        "Differentiate implicitly: $\\frac{y'}{y} = \\ln(\\sin x) + x\\frac{\\cos x}{\\sin x} = \\ln(\\sin x) + x\\cot x$."
+      ],
+      "hints_vi": [
+        "Câu (a), dùng quy tắc tích và hàm hợp: $(e^{x^2})' = 2xe^{x^2}$ và $(\\ln(x^2 + 1))' = \\frac{2x}{x^2 + 1}$.",
+        "Câu (b), lấy đạo hàm logarit: $\\ln y = x\\ln(\\sin x)$.",
+        "Đạo hàm hai vế: $\\frac{y'}{y} = \\ln(\\sin x) + x\\frac{\\cos x}{\\sin x} = \\ln(\\sin x) + x\\cot x$."
+      ],
+      "explanation": "Product and Chain Rules give $f'(x) = 2xe^{x^2}\\ln(x^2 + 1) + \\frac{2xe^{x^2}}{x^2 + 1}$. Logarithmic differentiation of $y = (\\sin x)^x$ yields $y' = (\\sin x)^x(\\ln(\\sin x) + x\\cot x)$.",
+      "explanation_vi": "Quy tắc tích và hàm hợp cho $f'(x) = 2xe^{x^2}\\ln(x^2 + 1) + \\frac{2xe^{x^2}}{x^2 + 1}$. Đạo hàm logarit của $y = (\\sin x)^x$ cho $y' = (\\sin x)^x(\\ln(\\sin x) + x\\cot x)$."
+    },
+    {
+      "id": "calc-mock-23-q5",
+      "slot": 5,
+      "source": "ECE 2023 (July 2024 Sample Test) - Q5",
+      "type": "mcq",
+      "prompt": "(a) Find the absolute maximum and the absolute minimum values of $f(x) = \\frac{x^3}{3} - \\frac{5x^2}{2} + 6x + 3$ on $[-3, 3]$. (b) Evaluate $\\lim_{x \\to 1} \\frac{\\ln(x)}{x^3 - 1}$.",
+      "prompt_vi": "(a) Tìm giá trị lớn nhất và nhỏ nhất tuyệt đối của $f(x) = \\frac{x^3}{3} - \\frac{5x^2}{2} + 6x + 3$ trên đoạn $[-3, 3]$. (b) Tính giới hạn $\\lim_{x \\to 1} \\frac{\\ln(x)}{x^3 - 1}$.",
+      "options": [
+        "$(a)\\; \\text{Max} = \\frac{23}{3},\\; \\text{Min} = -\\frac{93}{2};\\quad (b)\\; \\frac{1}{3}$",
+        "$(a)\\; \\text{Max} = \\frac{15}{2},\\; \\text{Min} = -\\frac{93}{2};\\quad (b)\\; \\frac{1}{3}$",
+        "$(a)\\; \\text{Max} = \\frac{23}{3},\\; \\text{Min} = -\\frac{93}{2};\\quad (b)\\; 0$",
+        "$(a)\\; \\text{Max} = \\frac{23}{3},\\; \\text{Min} = \\frac{15}{2};\\quad (b)\\; 1$"
+      ],
+      "options_vi": [
+        "$(a)\\; \\text{Max} = \\frac{23}{3},\\; \\text{Min} = -\\frac{93}{2};\\quad (b)\\; \\frac{1}{3}$",
+        "$(a)\\; \\text{Max} = \\frac{15}{2},\\; \\text{Min} = -\\frac{93}{2};\\quad (b)\\; \\frac{1}{3}$",
+        "$(a)\\; \\text{Max} = \\frac{23}{3},\\; \\text{Min} = -\\frac{93}{2};\\quad (b)\\; 0$",
+        "$(a)\\; \\text{Max} = \\frac{23}{3},\\; \\text{Min} = \\frac{15}{2};\\quad (b)\\; 1$"
+      ],
+      "answer": 0,
+      "hints": [
+        "For (a), find critical points: $f'(x) = x^2 - 5x + 6 = (x - 2)(x - 3) = 0 \\implies x = 2, 3$.",
+        "Evaluate at critical points and endpoints: $f(-3) = -\\frac{93}{2} = -46.5$, $f(2) = \\frac{23}{3} \\approx 7.67$, $f(3) = \\frac{15}{2} = 7.5$.",
+        "For (b), apply L'Hopital's Rule ($\\frac{0}{0}$): $\\lim_{x \\to 1} \\frac{1/x}{3x^2} = \\frac{1}{3}$."
+      ],
+      "hints_vi": [
+        "Câu (a), tìm điểm dừng: $f'(x) = x^2 - 5x + 6 = (x - 2)(x - 3) = 0 \\implies x = 2, 3$.",
+        "Tính giá trị tại điểm dừng và đầu mút: $f(-3) = -\\frac{93}{2} = -46.5$, $f(2) = \\frac{23}{3} \\approx 7.67$, $f(3) = \\frac{15}{2} = 7.5$.",
+        "Câu (b), áp dụng L'Hopital (dạng $\\frac{0}{0}$): $\\lim_{x \\to 1} \\frac{1/x}{3x^2} = \\frac{1}{3}$."
+      ],
+      "explanation": "On $[-3, 3]$, the absolute maximum is $f(2) = \\frac{23}{3}$ and the absolute minimum is $f(-3) = -\\frac{93}{2}$. By L'Hopital's Rule, $\\lim_{x \\to 1} \\frac{\\ln x}{x^3 - 1} = \\lim_{x \\to 1} \\frac{1}{3x^3} = \\frac{1}{3}$.",
+      "explanation_vi": "Trên $[-3, 3]$, giá trị lớn nhất là $f(2) = \\frac{23}{3}$ và nhỏ nhất là $f(-3) = -\\frac{93}{2}$. Theo quy tắc L'Hopital, $\\lim_{x \\to 1} \\frac{\\ln x}{x^3 - 1} = \\frac{1}{3}$."
+    },
+    {
+      "id": "calc-mock-23-q6",
+      "slot": 6,
+      "source": "ECE 2023 (July 2024 Sample Test) - Q6",
+      "type": "mcq",
+      "prompt": "Evaluate (a) $\\int_0^1 \\frac{2x + 1}{x^2 + 4x + 3}\\,dx$ and (b) $\\int_1^{\\infty} \\frac{x^2}{\\sqrt{1 + x^3}}\\,dx$.",
+      "prompt_vi": "Tính các tích phân sau: (a) $\\int_0^1 \\frac{2x + 1}{x^2 + 4x + 3}\\,dx$ và (b) $\\int_1^{\\infty} \\frac{x^2}{\\sqrt{1 + x^3}}\\,dx$.",
+      "options": [
+        "$(a)\\; \\frac{9}{2}\\ln 2 - \\frac{5}{2}\\ln 3;\\quad (b)\\; \\text{Divergent } (\\infty)$",
+        "$(a)\\; \\frac{5}{2}\\ln 2 - \\frac{3}{2}\\ln 3;\\quad (b)\\; \\text{Divergent } (\\infty)$",
+        "$(a)\\; \\frac{9}{2}\\ln 2 - \\frac{5}{2}\\ln 3;\\quad (b)\\; \\frac{2\\sqrt{2}}{3}$",
+        "$(a)\\; \\ln 4 - \\ln 3;\\quad (b)\\; \\text{Divergent } (\\infty)$"
+      ],
+      "options_vi": [
+        "$(a)\\; \\frac{9}{2}\\ln 2 - \\frac{5}{2}\\ln 3;\\quad (b)\\; \\text{Phân kỳ } (\\infty)$",
+        "$(a)\\; \\frac{5}{2}\\ln 2 - \\frac{3}{2}\\ln 3;\\quad (b)\\; \\text{Phân kỳ } (\\infty)$",
+        "$(a)\\; \\frac{9}{2}\\ln 2 - \\frac{5}{2}\\ln 3;\\quad (b)\\; \\frac{2\\sqrt{2}}{3}$",
+        "$(a)\\; \\ln 4 - \\ln 3;\\quad (b)\\; \\text{Phân kỳ } (\\infty)$"
+      ],
+      "answer": 0,
+      "hints": [
+        "For (a), factor $x^2 + 4x + 3 = (x + 1)(x + 3)$ and use partial fractions: $\\frac{2x + 1}{(x + 1)(x + 3)} = -\\frac{1}{2(x + 1)} + \\frac{5}{2(x + 3)}$.",
+        "Integrate from $0$ to $1$: $\\left[-\\frac{1}{2}\\ln(x+1) + \\frac{5}{2}\\ln(x+3)\\right]_0^1 = -\\frac{1}{2}\\ln 2 + \\frac{5}{2}\\ln 4 - \\frac{5}{2}\\ln 3 = \\frac{9}{2}\\ln 2 - \\frac{5}{2}\\ln 3$.",
+        "For (b), let $u = 1 + x^3$: $\\lim_{b \\to \\infty}\\left[\\frac{2}{3}\\sqrt{1 + x^3}\\right]_1^b = \\infty$ (Divergent)."
+      ],
+      "hints_vi": [
+        "Câu (a), phân tích $x^2 + 4x + 3 = (x + 1)(x + 3)$ và tách phân thức hữu tỷ: $\\frac{2x + 1}{(x + 1)(x + 3)} = -\\frac{1}{2(x + 1)} + \\frac{5}{2(x + 3)}$.",
+        "Lấy tích phân từ $0$ đến $1$: $-\\frac{1}{2}\\ln 2 + \\frac{5}{2}\\ln 4 - \\frac{5}{2}\\ln 3 = \\frac{9}{2}\\ln 2 - \\frac{5}{2}\\ln 3$.",
+        "Câu (b), đặt $u = 1 + x^3$: $\\lim_{b \\to \\infty}\\left[\\frac{2}{3}\\sqrt{1 + x^3}\\right]_1^b = \\infty$ (Phân kỳ)."
+      ],
+      "explanation": "Partial fraction decomposition gives $\\frac{9}{2}\\ln 2 - \\frac{5}{2}\\ln 3$ for (a). For (b), $\\frac{2}{3}\\sqrt{1 + b^3} \\to \\infty$ as $b \\to \\infty$, so the improper integral diverges.",
+      "explanation_vi": "Tách phân thức hữu tỷ cho kết quả câu (a) là $\\frac{9}{2}\\ln 2 - \\frac{5}{2}\\ln 3$. Ở câu (b), $\\frac{2}{3}\\sqrt{1 + b^3} \\to \\infty$ khi $b \\to \\infty$ nên tích phân suy rộng phân kỳ."
+    },
+    {
+      "id": "calc-mock-23-q7",
+      "slot": 7,
+      "source": "ECE 2023 (July 2024 Sample Test) - Q7",
+      "type": "mcq",
+      "prompt": "The region $R$ in the first quadrant is enclosed by the curves $y = 2x$ and $y = 2x^3$. (a) Find the area of $R$. (b) The region $R$ is rotated about the $x$-axis. Find the volume of the resulting solid.",
+      "prompt_vi": "Miền $R$ nằm trong góc phần tư thứ nhất được giới hạn bởi hai đường $y = 2x$ và $y = 2x^3$. (a) Tính diện tích miền $R$. (b) Quay miền $R$ quanh trục $Ox$, tính thể tích khối tròn xoay tạo thành.",
+      "options": [
+        "$(a)\\; \\text{Area} = \\frac{1}{2};\\quad (b)\\; V = \\frac{16\\pi}{21}$",
+        "$(a)\\; \\text{Area} = 1;\\quad (b)\\; V = \\frac{16\\pi}{21}$",
+        "$(a)\\; \\text{Area} = \\frac{1}{2};\\quad (b)\\; V = \\frac{8\\pi}{21}$",
+        "$(a)\\; \\text{Area} = \\frac{1}{4};\\quad (b)\\; V = \\frac{4\\pi}{7}$"
+      ],
+      "options_vi": [
+        "$(a)\\; \\text{Diện tích} = \\frac{1}{2};\\quad (b)\\; V = \\frac{16\\pi}{21}$",
+        "$(a)\\; \\text{Diện tích} = 1;\\quad (b)\\; V = \\frac{16\\pi}{21}$",
+        "$(a)\\; \\text{Diện tích} = \\frac{1}{2};\\quad (b)\\; V = \\frac{8\\pi}{21}$",
+        "$(a)\\; \\text{Diện tích} = \\frac{1}{4};\\quad (b)\\; V = \\frac{4\\pi}{7}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "In the first quadrant ($x \\ge 0$), $2x = 2x^3 \\implies x = 0$ and $x = 1$, with $2x \\ge 2x^3$ on $[0, 1]$.",
+        "Area: $A = \\int_0^1 (2x - 2x^3)\\,dx = \\left[x^2 - \\frac{1}{2}x^4\\right]_0^1 = \\frac{1}{2}$.",
+        "Washer Method about the $x$-axis: $V = \\pi\\int_0^1 \\left((2x)^2 - (2x^3)^2\\right)\\,dx = 4\\pi\\left(\\frac{1}{3} - \\frac{1}{7}\\right) = \\frac{16\\pi}{21}$."
+      ],
+      "hints_vi": [
+        "Trong góc phần tư thứ nhất ($x \\ge 0$), $2x = 2x^3 \\implies x = 0, 1$ và $2x \\ge 2x^3$ trên $[0, 1]$.",
+        "Diện tích: $A = \\int_0^1 (2x - 2x^3)\\,dx = \\left[x^2 - \\frac{1}{2}x^4\\right]_0^1 = \\frac{1}{2}$.",
+        "Thể tích vòng đệm quanh trục $Ox$: $V = \\pi\\int_0^1 (4x^2 - 4x^6)\\,dx = 4\\pi\\left(\\frac{1}{3} - \\frac{1}{7}\\right) = \\frac{16\\pi}{21}$."
+      ],
+      "explanation": "On $[0, 1]$, $A = \\int_0^1 (2x - 2x^3)\\,dx = \\frac{1}{2}$ and $V = \\pi\\int_0^1 (4x^2 - 4x^6)\\,dx = \\frac{16\\pi}{21}$.",
+      "explanation_vi": "Trên $[0, 1]$, diện tích $A = \\int_0^1 (2x - 2x^3)\\,dx = \\frac{1}{2}$ và thể tích $V = \\pi\\int_0^1 (4x^2 - 4x^6)\\,dx = \\frac{16\\pi}{21}$."
+    },
+    {
+      "id": "calc-mock-23-q8",
+      "slot": 8,
+      "source": "ECE 2023 (July 2024 Sample Test) - Q8",
+      "type": "mcq",
+      "prompt": "(a) Suppose that $f(1) = 1$ and $f'(x) \\ge 2$ for all $x$. How small can $f(3)$ possibly be? (b) A particle moves in a straight line with velocity $v(t) = t^2 + 2t + 1$ and initial position $s(0) = -2$. Find its position $s(3)$ and acceleration $a(3)$.",
+      "prompt_vi": "(a) Giả sử $f(1) = 1$ và $f'(x) \\ge 2$ với mọi $x$. Giá trị nhỏ nhất có thể của $f(3)$ là bao nhiêu? (b) Một chất điểm chuyển động thẳng với vận tốc $v(t) = t^2 + 2t + 1$ và vị trí ban đầu $s(0) = -2$. Tìm vị trí $s(3)$ và gia tốc $a(3)$.",
+      "options": [
+        "$(a)\\; f(3) \\ge 5;\\quad (b)\\; s(3) = 19,\\; a(3) = 8$",
+        "$(a)\\; f(3) \\ge 5;\\quad (b)\\; s(3) = 21,\\; a(3) = 8$",
+        "$(a)\\; f(3) \\ge 7;\\quad (b)\\; s(3) = 19,\\; a(3) = 16$",
+        "$(a)\\; f(3) \\ge 3;\\quad (b)\\; s(3) = 19,\\; a(3) = 6$"
+      ],
+      "options_vi": [
+        "$(a)\\; f(3) \\ge 5;\\quad (b)\\; s(3) = 19,\\; a(3) = 8$",
+        "$(a)\\; f(3) \\ge 5;\\quad (b)\\; s(3) = 21,\\; a(3) = 8$",
+        "$(a)\\; f(3) \\ge 7;\\quad (b)\\; s(3) = 19,\\; a(3) = 16$",
+        "$(a)\\; f(3) \\ge 3;\\quad (b)\\; s(3) = 19,\\; a(3) = 6$"
+      ],
+      "answer": 0,
+      "hints": [
+        "For (a), apply the Mean Value Theorem on $[1, 3]$: $\\frac{f(3) - f(1)}{3 - 1} = f'(c) \\ge 2 \\implies f(3) \\ge 1 + 4 = 5$.",
+        "For (b), integrate velocity: $s(t) = \\frac{t^3}{3} + t^2 + t - 2 \\implies s(3) = 9 + 9 + 3 - 2 = 19$.",
+        "Differentiate velocity for acceleration: $a(t) = v'(t) = 2t + 2 \\implies a(3) = 8$."
+      ],
+      "hints_vi": [
+        "Câu (a), áp dụng Định lý Giá trị Trung bình (MVT) trên $[1, 3]$: $\\frac{f(3) - f(1)}{3 - 1} = f'(c) \\ge 2 \\implies f(3) \\ge 1 + 4 = 5$.",
+        "Câu (b), lấy nguyên hàm vận tốc: $s(t) = \\frac{t^3}{3} + t^2 + t - 2 \\implies s(3) = 9 + 9 + 3 - 2 = 19$.",
+        "Đạo hàm vận tốc để tìm gia tốc: $a(t) = v'(t) = 2t + 2 \\implies a(3) = 8$."
+      ],
+      "explanation": "By MVT, $f(3) = f(1) + 2f'(c) \\ge 1 + 4 = 5$. Integrating $v(t)$ gives $s(3) = 19$, and $a(3) = v'(3) = 2(3) + 2 = 8$.",
+      "explanation_vi": "Theo MVT, $f(3) = f(1) + 2f'(c) \\ge 5$. Tích phân $v(t)$ cho $s(3) = 19$, và gia tốc $a(3) = v'(3) = 8$."
+    },
+    {
+      "id": "calc-mock-23-q9",
+      "slot": 9,
+      "source": "ECE 2023 (July 2024 Sample Test) - Q9",
+      "type": "mcq",
+      "prompt": "(a) Given $F(x) = \\int_{x^2+x+1}^0 \\sqrt{t^2 + t + 1}\\,dt$, find $F'(1)$. (b) Given $\\int_1^3 f(x)\\,dx = -1$, $\\int_1^3 x f'(x)\\,dx = 2$, and $f(1) = 4$. Find $f(3)$.",
+      "prompt_vi": "(a) Cho $F(x) = \\int_{x^2+x+1}^0 \\sqrt{t^2 + t + 1}\\,dt$, tìm giá trị $F'(1)$. (b) Cho $\\int_1^3 f(x)\\,dx = -1$, $\\int_1^3 x f'(x)\\,dx = 2$ và $f(1) = 4$. Tìm $f(3)$.",
+      "options": [
+        "$(a)\\; F'(1) = -3\\sqrt{13};\\quad (b)\\; f(3) = \\frac{5}{3}$",
+        "$(a)\\; F'(1) = 3\\sqrt{13};\\quad (b)\\; f(3) = \\frac{5}{3}$",
+        "$(a)\\; F'(1) = -3\\sqrt{13};\\quad (b)\\; f(3) = \\frac{7}{3}$",
+        "$(a)\\; F'(1) = -\\sqrt{13};\\quad (b)\\; f(3) = 1$"
+      ],
+      "options_vi": [
+        "$(a)\\; F'(1) = -3\\sqrt{13};\\quad (b)\\; f(3) = \\frac{5}{3}$",
+        "$(a)\\; F'(1) = 3\\sqrt{13};\\quad (b)\\; f(3) = \\frac{5}{3}$",
+        "$(a)\\; F'(1) = -3\\sqrt{13};\\quad (b)\\; f(3) = \\frac{7}{3}$",
+        "$(a)\\; F'(1) = -\\sqrt{13};\\quad (b)\\; f(3) = 1$"
+      ],
+      "answer": 0,
+      "hints": [
+        "For (a), flip limits: $F(x) = -\\int_0^{x^2+x+1} \\sqrt{t^2 + t + 1}\\,dt$, then apply FTC + Chain Rule with $u(x) = x^2 + x + 1$.",
+        "At $x = 1$: $u(1) = 3$ and $u'(1) = 3$, so $F'(1) = -\\sqrt{3^2 + 3 + 1} \\cdot 3 = -3\\sqrt{13}$.",
+        "For (b), integrate by parts: $\\int_1^3 x f'(x)\\,dx = [x f(x)]_1^3 - \\int_1^3 f(x)\\,dx \\implies 2 = 3f(3) - 4 - (-1) \\implies f(3) = \\frac{5}{3}$."
+      ],
+      "hints_vi": [
+        "Câu (a), đổi cận: $F(x) = -\\int_0^{x^2+x+1} \\sqrt{t^2 + t + 1}\\,dt$, sau đó áp dụng FTC và đạo hàm hàm hợp với $u(x) = x^2 + x + 1$.",
+        "Tại $x = 1$: $u(1) = 3$ và $u'(1) = 3$, nên $F'(1) = -3\\sqrt{3^2 + 3 + 1} = -3\\sqrt{13}$.",
+        "Câu (b), tích phân từng phần: $2 = [xf(x)]_1^3 - \\int_1^3 f(x)\\,dx = 3f(3) - 4 - (-1) \\implies f(3) = \\frac{5}{3}$."
+      ],
+      "explanation": "Reversing limits and applying FTC + Chain Rule gives $F'(1) = -3\\sqrt{13}$. Integration by parts yields $2 = 3f(3) - f(1) - (-1) = 3f(3) - 3$, so $f(3) = \\frac{5}{3}$.",
+      "explanation_vi": "Đổi cận và dùng FTC + quy tắc hàm hợp cho $F'(1) = -3\\sqrt{13}$. Tích phân từng phần cho $2 = 3f(3) - 4 + 1$, suy ra $f(3) = \\frac{5}{3}$."
+    },
+    {
+      "id": "calc-mock-23-q10",
+      "slot": 10,
+      "source": "ECE 2023 (July 2024 Sample Test) - Q10",
+      "type": "numeric",
+      "prompt": "Suppose $f(x)$ and $g(x)$ are bijective differentiable functions, and $h = g \\circ f^{-1}$. Assume $f(1) = 2$, $f'(1) = 4$, and $g'(1) = 5$. Find $h'(2)$.",
+      "prompt_vi": "Giả sử $f(x)$ và $g(x)$ là các hàm song ánh khả vi, và $h = g \\circ f^{-1}$. Biết $f(1) = 2$, $f'(1) = 4$ và $g'(1) = 5$. Tính $h'(2)$.",
+      "answer": 1.25,
+      "tolerance": 0.01,
+      "hints": [
+        "Since $f(1) = 2$, we have $f^{-1}(2) = 1$.",
+        "By the Inverse Function Derivative Theorem, $(f^{-1})'(2) = \\frac{1}{f'(f^{-1}(2))} = \\frac{1}{f'(1)} = \\frac{1}{4}$.",
+        "By the Chain Rule, $h'(2) = g'(f^{-1}(2)) \\cdot (f^{-1})'(2) = g'(1) \\cdot \\frac{1}{4} = \\frac{5}{4} = 1.25$."
+      ],
+      "hints_vi": [
+        "Vì $f(1) = 2$ nên $f^{-1}(2) = 1$.",
+        "Theo định lý đạo hàm hàm ngược: $(f^{-1})'(2) = \\frac{1}{f'(1)} = \\frac{1}{4}$.",
+        "Theo quy tắc hàm hợp: $h'(2) = g'(f^{-1}(2)) \\cdot (f^{-1})'(2) = 5 \\cdot \\frac{1}{4} = \\frac{5}{4} = 1.25$."
+      ],
+      "explanation": "Since $f^{-1}(2) = 1$, applying the Chain Rule and Inverse Function Derivative Theorem gives $h'(2) = g'(1) \\cdot (f^{-1})'(2) = \\frac{g'(1)}{f'(1)} = \\frac{5}{4} = 1.25$.",
+      "explanation_vi": "Vì $f^{-1}(2) = 1$, áp dụng quy tắc hàm hợp và đạo hàm hàm ngược ta được $h'(2) = \\frac{g'(1)}{f'(1)} = \\frac{5}{4} = 1.25$."
+    },
+    {
+      "id": "calc-mock-20-q1",
+      "slot": 5,
+      "source": "ECE 2020 (August) - Q1",
+      "type": "mcq",
+      "prompt": "Find the absolute maximum and the absolute minimum values of the function $f(x) = (x^2 - 2)^2$ on the interval $[-4, 4]$.",
+      "prompt_vi": "Tìm giá trị lớn nhất và giá trị nhỏ nhất tuyệt đối của hàm số $f(x) = (x^2 - 2)^2$ trên đoạn $[-4, 4]$.",
+      "options": [
+        "$\\text{Max} = 196,\\quad \\text{Min} = 0$",
+        "$\\text{Max} = 196,\\quad \\text{Min} = 4$",
+        "$\\text{Max} = 256,\\quad \\text{Min} = 0$",
+        "$\\text{Max} = 14,\\quad \\text{Min} = 0$"
+      ],
+      "options_vi": [
+        "$\\text{Max} = 196,\\quad \\text{Min} = 0$",
+        "$\\text{Max} = 196,\\quad \\text{Min} = 4$",
+        "$\\text{Max} = 256,\\quad \\text{Min} = 0$",
+        "$\\text{Max} = 14,\\quad \\text{Min} = 0$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Differentiate: $f'(x) = 2(x^2 - 2)(2x) = 4x(x^2 - 2) = 0 \\implies x = 0, \\pm\\sqrt{2} \\in [-4, 4]$.",
+        "Evaluate $f$ at critical points and endpoints: $f(\\pm\\sqrt{2}) = 0$, $f(0) = 4$, $f(\\pm 4) = (16 - 2)^2 = 196$.",
+        "Thus absolute max is $196$ and absolute min is $0$."
+      ],
+      "hints_vi": [
+        "Tính đạo hàm: $f'(x) = 4x(x^2 - 2) = 0 \\implies x = 0, \\pm\\sqrt{2} \\in [-4, 4]$.",
+        "Tính giá trị tại các điểm dừng và đầu mút: $f(\\pm\\sqrt{2}) = 0$, $f(0) = 4$, $f(\\pm 4) = 14^2 = 196$.",
+        "Vậy $\\text{Max} = 196$ và $\\text{Min} = 0$."
+      ],
+      "explanation": "Critical points are $x = 0, \\pm\\sqrt{2}$. Comparing $f(\\pm\\sqrt{2}) = 0$, $f(0) = 4$, and $f(\\pm 4) = 196$ gives $\\text{Max} = 196$ and $\\text{Min} = 0$.",
+      "explanation_vi": "Các điểm dừng là $x = 0, \\pm\\sqrt{2}$. So sánh $f(\\pm\\sqrt{2}) = 0$, $f(0) = 4$ và $f(\\pm 4) = 196$ thu được $\\text{Max} = 196$ và $\\text{Min} = 0$."
+    },
+    {
+      "id": "calc-mock-20-q2",
+      "slot": 4,
+      "source": "ECE 2020 (August) - Q2",
+      "type": "mcq",
+      "prompt": "Let $f(x) = x^{\\sqrt{2x}}$ ($x > 0$). Find $f'(x)$.",
+      "prompt_vi": "Cho $f(x) = x^{\\sqrt{2x}}$ ($x > 0$). Tìm đạo hàm $f'(x)$.",
+      "options": [
+        "$x^{\\sqrt{2x}} \\cdot \\frac{\\ln x + 2}{\\sqrt{2x}}$",
+        "$x^{\\sqrt{2x}} \\cdot \\frac{\\ln x + 1}{\\sqrt{2x}}$",
+        "$\\sqrt{2x}\\,x^{\\sqrt{2x} - 1}$",
+        "$x^{\\sqrt{2x}} \\cdot \\frac{2\\ln x + 1}{\\sqrt{2x}}$"
+      ],
+      "options_vi": [
+        "$x^{\\sqrt{2x}} \\cdot \\frac{\\ln x + 2}{\\sqrt{2x}}$",
+        "$x^{\\sqrt{2x}} \\cdot \\frac{\\ln x + 1}{\\sqrt{2x}}$",
+        "$\\sqrt{2x}\\,x^{\\sqrt{2x} - 1}$",
+        "$x^{\\sqrt{2x}} \\cdot \\frac{2\\ln x + 1}{\\sqrt{2x}}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Use logarithmic differentiation: $\\ln y = \\sqrt{2x}\\ln x$.",
+        "Differentiate both sides: $\\frac{y'}{y} = \\frac{1}{\\sqrt{2x}}\\ln x + \\frac{\\sqrt{2x}}{x} = \\frac{\\ln x}{\\sqrt{2x}} + \\frac{2}{\\sqrt{2x}}$.",
+        "Multiply by $y = x^{\\sqrt{2x}}$: $f'(x) = x^{\\sqrt{2x}} \\cdot \\frac{\\ln x + 2}{\\sqrt{2x}}$."
+      ],
+      "hints_vi": [
+        "Lấy logarit tự nhiên hai vế: $\\ln y = \\sqrt{2x}\\ln x$.",
+        "Đạo hàm hai vế: $\\frac{y'}{y} = \\frac{\\ln x}{\\sqrt{2x}} + \\frac{\\sqrt{2x}}{x} = \\frac{\\ln x + 2}{\\sqrt{2x}}$.",
+        "Nhân hai vế với $y = x^{\\sqrt{2x}}$ được $f'(x) = x^{\\sqrt{2x}} \\cdot \\frac{\\ln x + 2}{\\sqrt{2x}}$."
+      ],
+      "explanation": "Taking $\\ln f(x) = \\sqrt{2x}\\ln x$ and differentiating gives $\\frac{f'(x)}{f(x)} = \\frac{\\ln x}{\\sqrt{2x}} + \\frac{\\sqrt{2x}}{x} = \\frac{\\ln x + 2}{\\sqrt{2x}}$, so $f'(x) = x^{\\sqrt{2x}} \\cdot \\frac{\\ln x + 2}{\\sqrt{2x}}$.",
+      "explanation_vi": "Lấy $\\ln f(x) = \\sqrt{2x}\\ln x$ rồi đạo hàm hai vế ta có $f'(x) = x^{\\sqrt{2x}} \\cdot \\frac{\\ln x + 2}{\\sqrt{2x}}$."
+    },
+    {
+      "id": "calc-mock-20-q3",
+      "slot": 11,
+      "source": "ECE 2020 (August) - Q3",
+      "type": "mcq",
+      "prompt": "Suppose that $f(1) = -1$ and $f'(x) \\le 2$ for all values of $x$. Which theorem proves that $f(5) \\le 7$, and what is the key inequality?",
+      "prompt_vi": "Giả sử $f(1) = -1$ và $f'(x) \\le 2$ với mọi $x$. Định lý nào chứng minh được $f(5) \\le 7$, và bất đẳng thức mấu chốt là gì?",
+      "options": [
+        "Mean Value Theorem on $[1, 5]$: $\\frac{f(5) - f(1)}{5 - 1} = f'(c) \\le 2 \\implies f(5) \\le -1 + 2(4) = 7$",
+        "Intermediate Value Theorem on $[1, 5]$: $f(5) \\le f(1) + 2(5) = 9$",
+        "Rolle's Theorem on $[1, 5]$: $f'(c) = 0 \\implies f(5) = f(1) = -1$",
+        "Extreme Value Theorem on $[1, 5]$: $f(5) \\le 2(5) - 1 = 9$"
+      ],
+      "options_vi": [
+        "Định lý Giá trị Trung bình (MVT) trên $[1, 5]$: $\\frac{f(5) - f(1)}{5 - 1} = f'(c) \\le 2 \\implies f(5) \\le -1 + 2(4) = 7$",
+        "Định lý Giá trị Trung gian (IVT) trên $[1, 5]$: $f(5) \\le f(1) + 2(5) = 9$",
+        "Định lý Rolle trên $[1, 5]$: $f'(c) = 0 \\implies f(5) = f(1) = -1$",
+        "Định lý Giá trị Cực trị (EVT) trên $[1, 5]$: $f(5) \\le 2(5) - 1 = 9$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Since $f$ is differentiable everywhere, it is continuous on $[1, 5]$ and differentiable on $(1, 5)$.",
+        "By the Mean Value Theorem, there exists $c \\in (1, 5)$ such that $f'(c) = \\frac{f(5) - f(1)}{5 - 1}$.",
+        "Substitute $f(1) = -1$ and $f'(c) \\le 2$: $f(5) + 1 \\le 8 \\implies f(5) \\le 7$."
+      ],
+      "hints_vi": [
+        "Vì $f$ khả vi mọi nơi nên $f$ liên tục trên $[1, 5]$ và khả vi trên $(1, 5)$.",
+        "Theo Định lý Giá trị Trung bình (MVT), tồn tại $c \\in (1, 5)$ sao cho $f'(c) = \\frac{f(5) - f(1)}{5 - 1}$.",
+        "Thay $f(1) = -1$ và $f'(c) \\le 2$ ta được $f(5) + 1 \\le 8 \\implies f(5) \\le 7$."
+      ],
+      "explanation": "By the Mean Value Theorem on $[1, 5]$, $\\frac{f(5) - (-1)}{5 - 1} = f'(c) \\le 2$, which immediately gives $f(5) \\le -1 + 8 = 7$.",
+      "explanation_vi": "Áp dụng Định lý Giá trị Trung bình (MVT) trên $[1, 5]$, ta có $\\frac{f(5) - (-1)}{5 - 1} = f'(c) \\le 2 \\implies f(5) \\le 7$."
+    },
+    {
+      "id": "calc-mock-20-q4",
+      "slot": 2,
+      "source": "ECE 2020 (August) - Q4",
+      "type": "mcq",
+      "prompt": "Let $f(x) = \\lfloor x \\rfloor$ be the greatest integer that is not greater than $x$. Find $\\lim_{x \\to 0} \\lfloor x \\rfloor$ and $f'\\!\\left(\\frac{1}{2}\\right)$.",
+      "prompt_vi": "Cho $f(x) = \\lfloor x \\rfloor$ là hàm phần nguyên (số nguyên lớn nhất không vượt quá $x$). Tìm $\\lim_{x \\to 0} \\lfloor x \\rfloor$ và $f'\\!\\left(\\frac{1}{2}\\right)$.",
+      "options": [
+        "$\\lim_{x \\to 0} \\lfloor x \\rfloor$ does not exist (DNE);$\\quad f'\\!\\left(\\frac{1}{2}\\right) = 0$",
+        "$\\lim_{x \\to 0} \\lfloor x \\rfloor = 0;\\quad f'\\!\\left(\\frac{1}{2}\\right) = 0$",
+        "$\\lim_{x \\to 0} \\lfloor x \\rfloor$ does not exist (DNE);$\\quad f'\\!\\left(\\frac{1}{2}\\right)$ does not exist",
+        "$\\lim_{x \\to 0} \\lfloor x \\rfloor = -1;\\quad f'\\!\\left(\\frac{1}{2}\\right) = 1$"
+      ],
+      "options_vi": [
+        "$\\lim_{x \\to 0} \\lfloor x \\rfloor$ không tồn tại (DNE);$\\quad f'\\!\\left(\\frac{1}{2}\\right) = 0$",
+        "$\\lim_{x \\to 0} \\lfloor x \\rfloor = 0;\\quad f'\\!\\left(\\frac{1}{2}\\right) = 0$",
+        "$\\lim_{x \\to 0} \\lfloor x \\rfloor$ không tồn tại (DNE);$\\quad f'\\!\\left(\\frac{1}{2}\\right)$ không tồn tại",
+        "$\\lim_{x \\to 0} \\lfloor x \\rfloor = -1;\\quad f'\\!\\left(\\frac{1}{2}\\right) = 1$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Check one-sided limits at $0$: for $-1 < x < 0$, $\\lfloor x \\rfloor = -1$; for $0 < x < 1$, $\\lfloor x \\rfloor = 0$.",
+        "Since $\\lim_{x \\to 0^-} \\lfloor x \\rfloor = -1 \\ne 0 = \\lim_{x \\to 0^+} \\lfloor x \\rfloor$, the two-sided limit does not exist.",
+        "Near $x = \\frac{1}{2}$ (on the open interval $(0, 1)$), $f(x) = 0$ is constant, so $f'\\!\\left(\\frac{1}{2}\\right) = 0$."
+      ],
+      "hints_vi": [
+        "Xét giới hạn một phía tại $0$: với $-1 < x < 0$ thì $\\lfloor x \\rfloor = -1$; với $0 < x < 1$ thì $\\lfloor x \\rfloor = 0$.",
+        "Vì giới hạn trái ($-1$) khác giới hạn phải ($0$) nên $\\lim_{x \\to 0} \\lfloor x \\rfloor$ không tồn tại.",
+        "Trong lân cận $x = \\frac{1}{2}$ (khoảng $(0, 1)$), $f(x) = 0$ là hàm hằng nên $f'\\!\\left(\\frac{1}{2}\\right) = 0$."
+      ],
+      "explanation": "The left-hand limit is $-1$ and the right-hand limit is $0$, so $\\lim_{x \\to 0} \\lfloor x \\rfloor$ does not exist. On $(0, 1)$, $f(x) = 0$ is constant, so $f'\\!\\left(\\frac{1}{2}\\right) = 0$.",
+      "explanation_vi": "Giới hạn trái bằng $-1$ khác giới hạn phải bằng $0$ nên $\\lim_{x \\to 0} \\lfloor x \\rfloor$ không tồn tại. Trên $(0, 1)$, $f(x) = 0$ là hằng số nên $f'\\!\\left(\\frac{1}{2}\\right) = 0$."
+    },
+    {
+      "id": "calc-mock-20-q5",
+      "slot": 5,
+      "source": "ECE 2020 (August) - Q5",
+      "type": "numeric",
+      "prompt": "Evaluate $\\lim_{x \\to -\\infty} \\frac{\\ln(x^2)}{x^2}$.",
+      "prompt_vi": "Tính giới hạn $\\lim_{x \\to -\\infty} \\frac{\\ln(x^2)}{x^2}$.",
+      "answer": 0,
+      "tolerance": 0.01,
+      "hints": [
+        "As $x \\to -\\infty$, $x^2 \\to +\\infty$, so the limit has the indeterminate form $\\frac{\\infty}{\\infty}$.",
+        "Apply L'Hopital's Rule (or substitute $u = x^2 \\to \\infty$): $\\lim_{u \\to \\infty} \\frac{\\ln u}{u} = \\lim_{u \\to \\infty} \\frac{1/u}{1} = 0$."
+      ],
+      "hints_vi": [
+        "Khi $x \\to -\\infty$ thì $x^2 \\to +\\infty$, nên giới hạn có dạng vô định $\\frac{\\infty}{\\infty}$.",
+        "Đặt $u = x^2 \\to +\\infty$ và áp dụng L'Hopital: $\\lim_{u \\to \\infty} \\frac{\\ln u}{u} = \\lim_{u \\to \\infty} \\frac{1}{u} = 0$."
+      ],
+      "explanation": "Letting $u = x^2 \\to \\infty$ and applying L'Hopital's Rule yields $\\lim_{u \\to \\infty} \\frac{\\ln u}{u} = \\lim_{u \\to \\infty} \\frac{1}{u} = 0$.",
+      "explanation_vi": "Đặt $u = x^2 \\to \\infty$ và dùng quy tắc L'Hopital ta được $\\lim_{u \\to \\infty} \\frac{\\ln u}{u} = \\lim_{u \\to \\infty} \\frac{1}{u} = 0$."
+    },
+    {
+      "id": "calc-mock-20-q6",
+      "slot": 8,
+      "source": "ECE 2020 (August) - Q6",
+      "type": "numeric",
+      "prompt": "A particle moves in a straight line and its velocity is given by $v(t) = t^2 + 3t - 2$ and its initial position is $s(0) = -1$. Find its position when $t = 3$, i.e., find $s(3)$.",
+      "prompt_vi": "Một chất điểm chuyển động thẳng với vận tốc $v(t) = t^2 + 3t - 2$ và vị trí ban đầu $s(0) = -1$. Tìm vị trí của chất điểm tại $t = 3$, tức tìm $s(3)$.",
+      "answer": 15.5,
+      "tolerance": 0.01,
+      "hints": [
+        "Integrate velocity: $s(t) = \\frac{t^3}{3} + \\frac{3}{2}t^2 - 2t + C$.",
+        "Using $s(0) = -1$ gives $C = -1$.",
+        "Evaluate at $t = 3$: $s(3) = \\frac{27}{3} + \\frac{27}{2} - 6 - 1 = 9 + 13.5 - 7 = 15.5$."
+      ],
+      "hints_vi": [
+        "Lấy nguyên hàm vận tốc: $s(t) = \\frac{t^3}{3} + \\frac{3}{2}t^2 - 2t + C$.",
+        "Từ $s(0) = -1$ suy ra $C = -1$.",
+        "Thay $t = 3$: $s(3) = 9 + 13.5 - 6 - 1 = 15.5$ (hay $\\frac{31}{2}$)."
+      ],
+      "explanation": "Integrating $v(t)$ with $s(0) = -1$ gives $s(t) = \\frac{t^3}{3} + \\frac{3}{2}t^2 - 2t - 1$, so $s(3) = 9 + \\frac{27}{2} - 6 - 1 = \\frac{31}{2} = 15.5$.",
+      "explanation_vi": "Tích phân $v(t)$ với $s(0) = -1$ cho $s(t) = \\frac{t^3}{3} + \\frac{3}{2}t^2 - 2t - 1$, suy ra $s(3) = \\frac{31}{2} = 15.5$."
+    },
+    {
+      "id": "calc-mock-20-q7",
+      "slot": 7,
+      "source": "ECE 2020 (August) - Q7",
+      "type": "mcq",
+      "prompt": "Find the length of the arc $y = \\frac{2}{3}x^{3/2}$ between $x = 1$ and $x = 4$.",
+      "prompt_vi": "Tính độ dài cung của đường cong $y = \\frac{2}{3}x^{3/2}$ giữa $x = 1$ và $x = 4$.",
+      "options": [
+        "$\\frac{2}{3}(5\\sqrt{5} - 2\\sqrt{2})$",
+        "$\\frac{2}{3}(5\\sqrt{5} - 1)$",
+        "$\\frac{4}{3}(5\\sqrt{5} - 2\\sqrt{2})$",
+        "$5\\sqrt{5} - 2\\sqrt{2}$"
+      ],
+      "options_vi": [
+        "$\\frac{2}{3}(5\\sqrt{5} - 2\\sqrt{2})$",
+        "$\\frac{2}{3}(5\\sqrt{5} - 1)$",
+        "$\\frac{4}{3}(5\\sqrt{5} - 2\\sqrt{2})$",
+        "$5\\sqrt{5} - 2\\sqrt{2}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Compute $y' = x^{1/2} = \\sqrt{x}$, so $1 + (y')^2 = 1 + x$.",
+        "Use the arc length formula: $L = \\int_1^4 \\sqrt{1 + x}\\,dx = \\left[\\frac{2}{3}(1 + x)^{3/2}\\right]_1^4$.",
+        "Evaluate: $\\frac{2}{3}(5^{3/2} - 2^{3/2}) = \\frac{2}{3}(5\\sqrt{5} - 2\\sqrt{2})$."
+      ],
+      "hints_vi": [
+        "Tính $y' = x^{1/2} = \\sqrt{x}$, suy ra $1 + (y')^2 = 1 + x$.",
+        "Áp dụng công thức độ dài cung: $L = \\int_1^4 \\sqrt{1 + x}\\,dx = \\left[\\frac{2}{3}(1 + x)^{3/2}\\right]_1^4$.",
+        "Thay cận: $\\frac{2}{3}(5^{3/2} - 2^{3/2}) = \\frac{2}{3}(5\\sqrt{5} - 2\\sqrt{2})$."
+      ],
+      "explanation": "Since $y' = \\sqrt{x}$, the arc length is $L = \\int_1^4 \\sqrt{1 + x}\\,dx = \\frac{2}{3}(5\\sqrt{5} - 2\\sqrt{2})$.",
+      "explanation_vi": "Với $y' = \\sqrt{x}$, độ dài cung là $L = \\int_1^4 \\sqrt{1 + x}\\,dx = \\frac{2}{3}(5\\sqrt{5} - 2\\sqrt{2})$."
+    },
+    {
+      "id": "calc-mock-20-q8",
+      "slot": 11,
+      "source": "ECE 2020 (August) - Q8",
+      "type": "mcq",
+      "prompt": "Evaluate $\\lim_{x \\to 0} (1 - x)^{\\frac{1}{x}}$.",
+      "prompt_vi": "Tính giới hạn $\\lim_{x \\to 0} (1 - x)^{\\frac{1}{x}}$.",
+      "options": [
+        "$\\frac{1}{e}$",
+        "$e$",
+        "$1$",
+        "$0$"
+      ],
+      "options_vi": [
+        "$\\frac{1}{e}$",
+        "$e$",
+        "$1$",
+        "$0$"
+      ],
+      "answer": 0,
+      "hints": [
+        "This has indeterminate form $1^{\\infty}$. Let $L = \\lim_{x \\to 0} (1 - x)^{1/x}$ and take natural log: $\\ln L = \\lim_{x \\to 0} \\frac{\\ln(1 - x)}{x}$.",
+        "Apply L'Hopital's Rule ($\\frac{0}{0}$): $\\ln L = \\lim_{x \\to 0} \\frac{-1/(1 - x)}{1} = -1$.",
+        "Exponentiate to get $L = e^{-1} = \\frac{1}{e}$."
+      ],
+      "hints_vi": [
+        "Giới hạn có dạng vô định $1^{\\infty}$. Đặt $L = \\lim_{x \\to 0} (1 - x)^{1/x}$ và lấy $\\ln$: $\\ln L = \\lim_{x \\to 0} \\frac{\\ln(1 - x)}{x}$.",
+        "Áp dụng L'Hopital (dạng $\\frac{0}{0}$): $\\ln L = \\lim_{x \\to 0} \\frac{-1/(1 - x)}{1} = -1$.",
+        "Suy ra $L = e^{-1} = \\frac{1}{e}$."
+      ],
+      "explanation": "Taking logarithms gives $\\ln L = \\lim_{x \\to 0} \\frac{\\ln(1 - x)}{x} = -1$ by L'Hopital's Rule, so $L = e^{-1} = \\frac{1}{e}$.",
+      "explanation_vi": "Lấy logarit và áp dụng L'Hopital ta có $\\ln L = \\lim_{x \\to 0} \\frac{\\ln(1 - x)}{x} = -1$, do đó $L = e^{-1} = \\frac{1}{e}$."
+    },
+    {
+      "id": "calc-mock-20-q9",
+      "slot": 7,
+      "source": "ECE 2020 (August) - Q9",
+      "type": "mcq",
+      "prompt": "Find the area of the region enclosed by the curve $y = 2x - x^2$ and the line $y = x$.",
+      "prompt_vi": "Tính diện tích miền phẳng giới hạn bởi đường cong $y = 2x - x^2$ và đường thẳng $y = x$.",
+      "options": [
+        "$\\frac{1}{6}$",
+        "$\\frac{1}{3}$",
+        "$\\frac{1}{2}$",
+        "$\\frac{2}{3}$"
+      ],
+      "options_vi": [
+        "$\\frac{1}{6}$",
+        "$\\frac{1}{3}$",
+        "$\\frac{1}{2}$",
+        "$\\frac{2}{3}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Find intersections: $2x - x^2 = x \\implies x^2 - x = 0 \\implies x = 0$ and $x = 1$.",
+        "On $[0, 1]$, $2x - x^2 \\ge x$, so $A = \\int_0^1 ((2x - x^2) - x)\\,dx = \\int_0^1 (x - x^2)\\,dx$.",
+        "Evaluate: $\\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1 = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$."
+      ],
+      "hints_vi": [
+        "Tìm giao điểm: $2x - x^2 = x \\implies x = 0$ và $x = 1$.",
+        "Trên $[0, 1]$, $2x - x^2 \\ge x$, nên $A = \\int_0^1 (x - x^2)\\,dx$.",
+        "Tính tích phân: $\\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1 = \\frac{1}{6}$."
+      ],
+      "explanation": "The curves intersect at $x = 0$ and $x = 1$, giving $A = \\int_0^1 (x - x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$.",
+      "explanation_vi": "Hai đường cắt nhau tại $x = 0$ và $x = 1$, diện tích là $A = \\int_0^1 (x - x^2)\\,dx = \\frac{1}{6}$."
+    },
+    {
+      "id": "calc-mock-20-q10",
+      "slot": 6,
+      "source": "ECE 2020 (August) - Q10",
+      "type": "mcq",
+      "prompt": "Evaluate $\\int_0^1 \\frac{x - 2}{x^2 + 3x + 2}\\,dx$.",
+      "prompt_vi": "Tính tích phân $\\int_0^1 \\frac{x - 2}{x^2 + 3x + 2}\\,dx$.",
+      "options": [
+        "$4\\ln 3 - 7\\ln 2$",
+        "$4\\ln 3 - 3\\ln 2$",
+        "$3\\ln 2 - 4\\ln 3$",
+        "$7\\ln 2 - 4\\ln 3$"
+      ],
+      "options_vi": [
+        "$4\\ln 3 - 7\\ln 2$",
+        "$4\\ln 3 - 3\\ln 2$",
+        "$3\\ln 2 - 4\\ln 3$",
+        "$7\\ln 2 - 4\\ln 3$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Factor the denominator: $x^2 + 3x + 2 = (x + 1)(x + 2)$.",
+        "Decompose into partial fractions: $\\frac{x - 2}{(x + 1)(x + 2)} = \\frac{-3}{x + 1} + \\frac{4}{x + 2}$.",
+        "Integrate on $[0, 1]$: $[-3\\ln(x + 1) + 4\\ln(x + 2)]_0^1 = (-3\\ln 2 + 4\\ln 3) - (0 + 4\\ln 2) = 4\\ln 3 - 7\\ln 2$."
+      ],
+      "hints_vi": [
+        "Phân tích mẫu số: $x^2 + 3x + 2 = (x + 1)(x + 2)$.",
+        "Tách phân thức hữu tỷ: $\\frac{x - 2}{(x + 1)(x + 2)} = \\frac{-3}{x + 1} + \\frac{4}{x + 2}$.",
+        "Lấy tích phân trên $[0, 1]$: $(-3\\ln 2 + 4\\ln 3) - 4\\ln 2 = 4\\ln 3 - 7\\ln 2$."
+      ],
+      "explanation": "Partial fractions yield $\\int_0^1 \\left(\\frac{-3}{x + 1} + \\frac{4}{x + 2}\\right)dx = [-3\\ln(x + 1) + 4\\ln(x + 2)]_0^1 = 4\\ln 3 - 7\\ln 2$.",
+      "explanation_vi": "Tách phân thức hữu tỷ cho $\\int_0^1 \\left(\\frac{-3}{x + 1} + \\frac{4}{x + 2}\\right)dx = 4\\ln 3 - 7\\ln 2$."
+    },
+    {
+      "id": "calc-mock-20-q11",
+      "slot": 1,
+      "source": "ECE 2020 (August) - Q11",
+      "type": "numeric",
+      "prompt": "Find the critical number of the function $y = 2x^2 + 2x$.",
+      "prompt_vi": "Tìm điểm dừng (critical number) của hàm số $y = 2x^2 + 2x$.",
+      "answer": -0.5,
+      "tolerance": 0.01,
+      "hints": [
+        "Compute the derivative: $y' = 4x + 2$.",
+        "Solve $y' = 0$: $4x + 2 = 0 \\implies x = -\\frac{1}{2} = -0.5$."
+      ],
+      "hints_vi": [
+        "Tính đạo hàm: $y' = 4x + 2$.",
+        "Giải $y' = 0 \\implies x = -\\frac{1}{2} = -0.5$."
+      ],
+      "explanation": "Setting $y' = 4x + 2 = 0$ yields the unique critical number $x = -\\frac{1}{2} = -0.5$.",
+      "explanation_vi": "Giải $y' = 4x + 2 = 0$ cho điểm dừng duy nhất $x = -\\frac{1}{2} = -0.5$."
+    },
+    {
+      "id": "calc-mock-20-q12",
+      "slot": 11,
+      "source": "ECE 2020 (August) - Q12",
+      "type": "numeric",
+      "prompt": "Evaluate $\\lim_{x \\to 0^+} \\frac{\\int_0^x \\sqrt[4]{t^3}\\,dt}{2x}$.",
+      "prompt_vi": "Tính giới hạn $\\lim_{x \\to 0^+} \\frac{\\int_0^x \\sqrt[4]{t^3}\\,dt}{2x}$.",
+      "answer": 0,
+      "tolerance": 0.01,
+      "hints": [
+        "Both numerator and denominator approach $0$ as $x \\to 0^+$ (form $\\frac{0}{0}$).",
+        "Apply L'Hopital's Rule together with FTC Part 1: $\\lim_{x \\to 0^+} \\frac{\\sqrt[4]{x^3}}{2} = \\frac{0}{2} = 0$."
+      ],
+      "hints_vi": [
+        "Tử và mẫu đều tiến về $0$ khi $x \\to 0^+$ (dạng $\\frac{0}{0}$).",
+        "Áp dụng quy tắc L'Hopital kết hợp FTC phần 1: $\\lim_{x \\to 0^+} \\frac{\\sqrt[4]{x^3}}{2} = 0$."
+      ],
+      "explanation": "By L'Hopital's Rule and FTC Part 1, $\\lim_{x \\to 0^+} \\frac{\\int_0^x t^{3/4}\\,dt}{2x} = \\lim_{x \\to 0^+} \\frac{x^{3/4}}{2} = 0$.",
+      "explanation_vi": "Theo quy tắc L'Hopital và FTC phần 1, $\\lim_{x \\to 0^+} \\frac{\\int_0^x t^{3/4}\\,dt}{2x} = \\lim_{x \\to 0^+} \\frac{x^{3/4}}{2} = 0$."
+    },
+    {
+      "id": "calc-mock-20-q13",
+      "slot": 9,
+      "source": "ECE 2020 (August) - Q13",
+      "type": "mcq",
+      "prompt": "Given $F(x) = \\int_1^{5x} \\sqrt{2t + \\sin t}\\,dt$, find the value of $F'(2)$.",
+      "prompt_vi": "Cho $F(x) = \\int_1^{5x} \\sqrt{2t + \\sin t}\\,dt$, tìm giá trị $F'(2)$.",
+      "options": [
+        "$5\\sqrt{20 + \\sin(10)}$",
+        "$\\sqrt{20 + \\sin(10)}$",
+        "$5\\sqrt{4 + \\sin(2)}$",
+        "$10\\sqrt{20 + \\sin(10)}$"
+      ],
+      "options_vi": [
+        "$5\\sqrt{20 + \\sin(10)}$",
+        "$\\sqrt{20 + \\sin(10)}$",
+        "$5\\sqrt{4 + \\sin(2)}$",
+        "$10\\sqrt{20 + \\sin(10)}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Apply FTC Part 1 with Chain Rule: $F'(x) = \\sqrt{2(5x) + \\sin(5x)} \\cdot \\frac{d}{dx}(5x) = 5\\sqrt{10x + \\sin(5x)}$.",
+        "Substitute $x = 2$: $F'(2) = 5\\sqrt{20 + \\sin(10)}$."
+      ],
+      "hints_vi": [
+        "Áp dụng FTC phần 1 kết hợp quy tắc hàm hợp: $F'(x) = 5\\sqrt{10x + \\sin(5x)}$.",
+        "Thay $x = 2$: $F'(2) = 5\\sqrt{20 + \\sin(10)}$."
+      ],
+      "explanation": "By FTC and the Chain Rule, $F'(x) = 5\\sqrt{10x + \\sin(5x)}$, so $F'(2) = 5\\sqrt{20 + \\sin(10)}$.",
+      "explanation_vi": "Theo FTC và quy tắc hàm hợp, $F'(x) = 5\\sqrt{10x + \\sin(5x)}$, suy ra $F'(2) = 5\\sqrt{20 + \\sin(10)}$."
+    },
+    {
+      "id": "calc-mock-20-q14",
+      "slot": 6,
+      "source": "ECE 2020 (August) - Q14",
+      "type": "mcq",
+      "prompt": "Evaluate the improper integral $\\int_0^{\\infty} \\frac{3x}{\\sqrt{2 + 2x^2}}\\,dx$.",
+      "prompt_vi": "Tính tích phân suy rộng $\\int_0^{\\infty} \\frac{3x}{\\sqrt{2 + 2x^2}}\\,dx$.",
+      "options": [
+        "$\\text{Divergent } (\\infty)$",
+        "$\\frac{3\\sqrt{2}}{2}$",
+        "$\\frac{3}{2}$",
+        "$3\\sqrt{2}$"
+      ],
+      "options_vi": [
+        "$\\text{Phân kỳ } (\\infty)$",
+        "$\\frac{3\\sqrt{2}}{2}$",
+        "$\\frac{3}{2}$",
+        "$3\\sqrt{2}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Substitute $u = 2 + 2x^2 \\implies du = 4x\\,dx$, so $3x\\,dx = \\frac{3}{4}du$.",
+        "Antiderivative: $\\frac{3}{4} \\cdot 2\\sqrt{u} = \\frac{3}{2}\\sqrt{2 + 2x^2}$.",
+        "Evaluate the limit: $\\lim_{b \\to \\infty} \\frac{3}{2}(\\sqrt{2 + 2b^2} - \\sqrt{2}) = \\infty$, so the integral diverges."
+      ],
+      "hints_vi": [
+        "Đổi biến $u = 2 + 2x^2 \\implies du = 4x\\,dx$, suy ra $3x\\,dx = \\frac{3}{4}du$.",
+        "Nguyên hàm là $\\frac{3}{2}\\sqrt{2 + 2x^2}$.",
+        "Tính giới hạn: $\\lim_{b \\to \\infty} \\frac{3}{2}(\\sqrt{2 + 2b^2} - \\sqrt{2}) = \\infty$ (Phân kỳ)."
+      ],
+      "explanation": "Since $\\int_0^b \\frac{3x}{\\sqrt{2 + 2x^2}}\\,dx = \\frac{3}{2}(\\sqrt{2 + 2b^2} - \\sqrt{2}) \\to \\infty$ as $b \\to \\infty$, the improper integral is divergent.",
+      "explanation_vi": "Vì $\\int_0^b \\frac{3x}{\\sqrt{2 + 2x^2}}\\,dx = \\frac{3}{2}(\\sqrt{2 + 2b^2} - \\sqrt{2}) \\to \\infty$ khi $b \\to \\infty$, tích phân suy rộng phân kỳ."
+    },
+    {
+      "id": "calc-mock-20-q15",
+      "slot": 9,
+      "source": "ECE 2020 (August) - Q15",
+      "type": "numeric",
+      "prompt": "Given $f(2) = -2$ and $\\int_0^2 f(x)\\,dx = 2$. Find $\\int_0^2 x f'(x)\\,dx$.",
+      "prompt_vi": "Cho $f(2) = -2$ và $\\int_0^2 f(x)\\,dx = 2$. Tính $\\int_0^2 x f'(x)\\,dx$.",
+      "answer": -6,
+      "tolerance": 0.01,
+      "hints": [
+        "Apply integration by parts with $u = x$, $dv = f'(x)\\,dx$ ($du = dx$, $v = f(x)$).",
+        "$\\int_0^2 x f'(x)\\,dx = [x f(x)]_0^2 - \\int_0^2 f(x)\\,dx = 2f(2) - 0 - 2 = 2(-2) - 2 = -6$."
+      ],
+      "hints_vi": [
+        "Áp dụng tích phân từng phần với $u = x$, $dv = f'(x)\\,dx$.",
+        "$\\int_0^2 x f'(x)\\,dx = [x f(x)]_0^2 - \\int_0^2 f(x)\\,dx = 2(-2) - 0 - 2 = -6$."
+      ],
+      "explanation": "By integration by parts, $\\int_0^2 x f'(x)\\,dx = [x f(x)]_0^2 - \\int_0^2 f(x)\\,dx = 2(-2) - 2 = -6$.",
+      "explanation_vi": "Theo tích phân từng phần, $\\int_0^2 x f'(x)\\,dx = 2f(2) - \\int_0^2 f(x)\\,dx = -4 - 2 = -6$."
+    },
+    {
+      "id": "calc-mock-20-q16",
+      "slot": 7,
+      "source": "ECE 2020 (August) - Q16",
+      "type": "mcq",
+      "prompt": "The region $R$ enclosed by the curves $y = x^2$ and $y = x$ is rotated about the $x$-axis. Find the volume of the resulting solid.",
+      "prompt_vi": "Miền $R$ giới hạn bởi hai đường $y = x^2$ và $y = x$ được quay quanh trục $Ox$. Tính thể tích khối tròn xoay tạo thành.",
+      "options": [
+        "$\\frac{2\\pi}{15}$",
+        "$\\frac{\\pi}{6}$",
+        "$\\frac{4\\pi}{15}$",
+        "$\\frac{\\pi}{3}$"
+      ],
+      "options_vi": [
+        "$\\frac{2\\pi}{15}$",
+        "$\\frac{\\pi}{6}$",
+        "$\\frac{4\\pi}{15}$",
+        "$\\frac{\\pi}{3}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Find intersections: $x^2 = x \\implies x = 0, 1$. On $[0, 1]$, $x \\ge x^2$.",
+        "Use the Washer Method: $V = \\pi \\int_0^1 (x^2 - (x^2)^2)\\,dx = \\pi \\left[\\frac{x^3}{3} - \\frac{x^5}{5}\\right]_0^1$.",
+        "Evaluate: $\\pi\\left(\\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{2\\pi}{15}$."
+      ],
+      "hints_vi": [
+        "Giao điểm: $x^2 = x \\implies x = 0, 1$. Trên $[0, 1]$, $x \\ge x^2$.",
+        "Công thức vòng đệm: $V = \\pi \\int_0^1 (x^2 - x^4)\\,dx = \\pi \\left[\\frac{x^3}{3} - \\frac{x^5}{5}\\right]_0^1$.",
+        "Kết quả: $\\pi\\left(\\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{2\\pi}{15}$."
+      ],
+      "explanation": "By the Washer Method on $[0, 1]$, $V = \\pi \\int_0^1 (x^2 - x^4)\\,dx = \\pi\\left(\\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{2\\pi}{15}$.",
+      "explanation_vi": "Theo phương pháp vòng đệm trên $[0, 1]$, $V = \\pi \\int_0^1 (x^2 - x^4)\\,dx = \\frac{2\\pi}{15}$."
+    },
+    {
+      "id": "calc-mock-20-q17",
+      "slot": 6,
+      "source": "ECE 2020 (August) - Q17",
+      "type": "mcq",
+      "prompt": "Evaluate $\\int_0^{\\pi/3} \\cos^3 x\\,dx$.",
+      "prompt_vi": "Tính tích phân $\\int_0^{\\pi/3} \\cos^3 x\\,dx$.",
+      "options": [
+        "$\\frac{3\\sqrt{3}}{8}$",
+        "$\\frac{5\\sqrt{3}}{8}$",
+        "$\\frac{\\sqrt{3}}{2}$",
+        "$\\frac{3\\sqrt{3}}{4}$"
+      ],
+      "options_vi": [
+        "$\\frac{3\\sqrt{3}}{8}$",
+        "$\\frac{5\\sqrt{3}}{8}$",
+        "$\\frac{\\sqrt{3}}{2}$",
+        "$\\frac{3\\sqrt{3}}{4}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Rewrite $\\cos^3 x = (1 - \\sin^2 x)\\cos x$ and substitute $u = \\sin x$, $du = \\cos x\\,dx$.",
+        "Change limits: $u(0) = 0$ and $u(\\pi/3) = \\frac{\\sqrt{3}}{2}$.",
+        "Integrate: $\\int_0^{\\sqrt{3}/2} (1 - u^2)\\,du = \\left[u - \\frac{u^3}{3}\\right]_0^{\\sqrt{3}/2} = \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{3}}{8} = \\frac{3\\sqrt{3}}{8}$."
+      ],
+      "hints_vi": [
+        "Tách $\\cos^3 x = (1 - \\sin^2 x)\\cos x$ và đặt $u = \\sin x$, $du = \\cos x\\,dx$.",
+        "Đổi cận: $u(0) = 0$, $u(\\pi/3) = \\frac{\\sqrt{3}}{2}$.",
+        "Tính tích phân: $\\left[u - \\frac{u^3}{3}\\right]_0^{\\sqrt{3}/2} = \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{3}}{8} = \\frac{3\\sqrt{3}}{8}$."
+      ],
+      "explanation": "With $u = \\sin x$, $\\int_0^{\\pi/3} (1 - \\sin^2 x)\\cos x\\,dx = \\int_0^{\\sqrt{3}/2} (1 - u^2)\\,du = \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{3}}{8} = \\frac{3\\sqrt{3}}{8}$.",
+      "explanation_vi": "Đặt $u = \\sin x$, ta được $\\int_0^{\\sqrt{3}/2} (1 - u^2)\\,du = \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{3}}{8} = \\frac{3\\sqrt{3}}{8}$."
+    },
+    {
+      "id": "calc-mock-20-q18",
+      "slot": 6,
+      "source": "ECE 2020 (August) - Q18",
+      "type": "mcq",
+      "prompt": "Evaluate $\\int_{-\\pi/2}^{\\pi/2} \\sin^2(x)\\cos(x)\\,dx$.",
+      "prompt_vi": "Tính tích phân $\\int_{-\\pi/2}^{\\pi/2} \\sin^2(x)\\cos(x)\\,dx$.",
+      "options": [
+        "$\\frac{2}{3}$",
+        "$0$",
+        "$\\frac{1}{3}$",
+        "$\\frac{4}{3}$"
+      ],
+      "options_vi": [
+        "$\\frac{2}{3}$",
+        "$0$",
+        "$\\frac{1}{3}$",
+        "$\\frac{4}{3}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Substitute $u = \\sin x$, $du = \\cos x\\,dx$.",
+        "Limits transform to $u(-\\pi/2) = -1$ and $u(\\pi/2) = 1$.",
+        "Integrate: $\\int_{-1}^1 u^2\\,du = \\left[\\frac{u^3}{3}\\right]_{-1}^1 = \\frac{1}{3} - \\left(-\\frac{1}{3}\\right) = \\frac{2}{3}$."
+      ],
+      "hints_vi": [
+        "Đặt $u = \\sin x$, $du = \\cos x\\,dx$.",
+        "Đổi cận: $u(-\\pi/2) = -1$, $u(\\pi/2) = 1$.",
+        "Tính tích phân: $\\int_{-1}^1 u^2\\,du = \\frac{1}{3} - \\left(-\\frac{1}{3}\\right) = \\frac{2}{3}$."
+      ],
+      "explanation": "Letting $u = \\sin x$ gives $\\int_{-1}^1 u^2\\,du = \\left[\\frac{u^3}{3}\\right]_{-1}^1 = \\frac{2}{3}$.",
+      "explanation_vi": "Đặt $u = \\sin x$ ta thu được $\\int_{-1}^1 u^2\\,du = \\frac{2}{3}$."
+    },
+    {
+      "id": "calc-mock-20-q19",
+      "slot": 10,
+      "source": "ECE 2020 (August) - Q19",
+      "type": "numeric",
+      "prompt": "If $C(x) = 16000 + 500x - 1.6x^2 + 0.004x^3$ is the cost function and $p(x) = 1700 - 7x$ is the price function, the profit function is $P(x) = x p(x) - C(x)$. How many items of the product should be manufactured and sold to maximize the profit?",
+      "prompt_vi": "Cho hàm chi phí $C(x) = 16000 + 500x - 1.6x^2 + 0.004x^3$ và hàm giá bán $p(x) = 1700 - 7x$. Hàm lợi nhuận là $P(x) = x p(x) - C(x)$. Cần sản xuất và bán bao nhiêu sản phẩm để tối đa hóa lợi nhuận?",
+      "answer": 100,
+      "tolerance": 0.01,
+      "hints": [
+        "Write the profit function: $P(x) = x(1700 - 7x) - C(x) = -16000 + 1200x - 5.4x^2 - 0.004x^3$.",
+        "Set $P'(x) = 1200 - 10.8x - 0.012x^2 = 0$.",
+        "Divide by $-0.012$: $x^2 + 900x - 100000 = (x + 1000)(x - 100) = 0$. Since $x > 0$ and $P''(100) = -13.2 < 0$, $x = 100$ maximizes profit."
+      ],
+      "hints_vi": [
+        "Lập hàm lợi nhuận: $P(x) = -16000 + 1200x - 5.4x^2 - 0.004x^3$.",
+        "Giải $P'(x) = 1200 - 10.8x - 0.012x^2 = 0$.",
+        "Chia cho $-0.012$: $x^2 + 900x - 100000 = (x + 1000)(x - 100) = 0$. Với $x > 0$ và $P''(100) = -13.2 < 0$, lợi nhuận đạt cực đại tại $x = 100$."
+      ],
+      "explanation": "From $P(x) = -16000 + 1200x - 5.4x^2 - 0.004x^3$, solving $P'(x) = -0.012(x - 100)(x + 1000) = 0$ for $x > 0$ gives $x = 100$ items (confirmed maximum by $P''(100) = -13.2 < 0$).",
+      "explanation_vi": "Từ $P(x) = -16000 + 1200x - 5.4x^2 - 0.004x^3$, giải $P'(x) = 0$ với $x > 0$ thu được $x = 100$ sản phẩm (và $P''(100) = -13.2 < 0$ khẳng định cực đại)."
+    },
+    {
+      "id": "calc-mock-20-q20",
+      "slot": 9,
+      "source": "ECE 2020 (August) - Q20",
+      "type": "mcq",
+      "prompt": "Using the Fundamental Theorem of Calculus, find $f(x)$ by differentiating both sides of $\\int_0^{2021x} f(t)\\,dt = \\frac{\\cos(2x)}{2x^2 + 1}$.",
+      "prompt_vi": "Áp dụng Định lý Cơ bản của Giải tích (FTC), tìm $f(x)$ bằng cách đạo hàm hai vế phương trình $\\int_0^{2021x} f(t)\\,dt = \\frac{\\cos(2x)}{2x^2 + 1}$.",
+      "options": [
+        "$f(x) = -\\frac{2\\sin\\!\\left(\\frac{2x}{2021}\\right)\\left(\\frac{2x^2}{2021^2} + 1\\right) + \\frac{4x}{2021}\\cos\\!\\left(\\frac{2x}{2021}\\right)}{2021\\left(\\frac{2x^2}{2021^2} + 1\\right)^2}$",
+        "$f(x) = -\\frac{2\\sin(2x)(2x^2 + 1) + 4x\\cos(2x)}{(2x^2 + 1)^2}$",
+        "$f(x) = \\frac{2\\sin\\!\\left(\\frac{2x}{2021}\\right)\\left(\\frac{2x^2}{2021^2} + 1\\right) - \\frac{4x}{2021}\\cos\\!\\left(\\frac{2x}{2021}\\right)}{2021\\left(\\frac{2x^2}{2021^2} + 1\\right)^2}$",
+        "$f(x) = -\\frac{2\\sin(2x)(2x^2 + 1) + 4x\\cos(2x)}{2021(2x^2 + 1)^2}$"
+      ],
+      "options_vi": [
+        "$f(x) = -\\frac{2\\sin\\!\\left(\\frac{2x}{2021}\\right)\\left(\\frac{2x^2}{2021^2} + 1\\right) + \\frac{4x}{2021}\\cos\\!\\left(\\frac{2x}{2021}\\right)}{2021\\left(\\frac{2x^2}{2021^2} + 1\\right)^2}$",
+        "$f(x) = -\\frac{2\\sin(2x)(2x^2 + 1) + 4x\\cos(2x)}{(2x^2 + 1)^2}$",
+        "$f(x) = \\frac{2\\sin\\!\\left(\\frac{2x}{2021}\\right)\\left(\\frac{2x^2}{2021^2} + 1\\right) - \\frac{4x}{2021}\\cos\\!\\left(\\frac{2x}{2021}\\right)}{2021\\left(\\frac{2x^2}{2021^2} + 1\\right)^2}$",
+        "$f(x) = -\\frac{2\\sin(2x)(2x^2 + 1) + 4x\\cos(2x)}{2021(2x^2 + 1)^2}$"
+      ],
+      "answer": 0,
+      "hints": [
+        "Differentiate the LHS using FTC + Chain Rule: $\\frac{d}{dx}\\int_0^{2021x} f(t)\\,dt = 2021\\,f(2021x)$.",
+        "Differentiate the RHS using Quotient Rule: $\\frac{-2\\sin(2x)(2x^2 + 1) - 4x\\cos(2x)}{(2x^2 + 1)^2}$.",
+        "Divide by $2021$ and substitute $u = 2021x$ (i.e., replace $x$ with $\\frac{x}{2021}$) to obtain $f(x)$."
+      ],
+      "hints_vi": [
+        "Đạo hàm vế trái theo FTC và hàm hợp: $2021\\,f(2021x)$.",
+        "Đạo hàm vế phải theo quy tắc thương: $\\frac{-2\\sin(2x)(2x^2 + 1) - 4x\\cos(2x)}{(2x^2 + 1)^2}$.",
+        "Chia hai vế cho $2021$ rồi đặt $u = 2021x$ (thay $x$ bởi $\\frac{x}{2021}$) để rút ra $f(x)$."
+      ],
+      "explanation": "Differentiating both sides gives $2021\\,f(2021x) = -\\frac{2\\sin(2x)(2x^2 + 1) + 4x\\cos(2x)}{(2x^2 + 1)^2}$. Substituting $u = 2021x$ (so $x = \\frac{u}{2021}$) yields $f(x)$.",
+      "explanation_vi": "Đạo hàm hai vế cho $2021\\,f(2021x) = -\\frac{2\\sin(2x)(2x^2 + 1) + 4x\\cos(2x)}{(2x^2 + 1)^2}$. Đặt $u = 2021x$ (thay $x = \\frac{u}{2021}$) ta thu được $f(x)$."
     }
   ]
 }

@@ -6,7 +6,7 @@
  * progress (reviewed chapters, mastered questions, and wrong-answer bank).
  */
 
-const CURRICULUM_VERSION = 28;
+const CURRICULUM_VERSION = 29;
 
 export const SYNC_PROGRESS_KEYS = [
   'completedChapters',
@@ -74,7 +74,7 @@ export function loc(obj, field, lang = currentLang) {
 export const I18N = {
   en: {
     brandSubtitle: 'ECE Engineering Hub',
-    subjectsLabel: 'Subjects',
+    subjectsLabel: 'Winter Semester 2026',
     subjectMastery: 'Subject Mastery',
     chaptersLabel: 'Chapters & Lectures',
     reviewMistakes: 'Review Mistakes',
@@ -420,7 +420,7 @@ export const I18N = {
   },
   vi: {
     brandSubtitle: 'Cổng Học Tập Kỹ Thuật ECE',
-    subjectsLabel: 'Môn học',
+    subjectsLabel: 'Winter Semester 2026',
     subjectMastery: 'Tiến độ môn học',
     chaptersLabel: 'Chương & Bài giảng',
     reviewMistakes: 'Ôn câu làm sai',

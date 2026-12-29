@@ -35,6 +35,8 @@ class StemStudioApp {
     this.backdrop = document.getElementById('sidebar-backdrop');
     this.btnCloseSidebar = document.getElementById('btn-close-sidebar');
     this.btnReopenSidebar = document.getElementById('btn-reopen-sidebar');
+    this.semesterWs26Group = document.getElementById('semester-group-ws26');
+    this.btnToggleSemesterWs26 = document.getElementById('btn-toggle-semester-ws26');
     this.chapterNavPanel = document.getElementById('chapter-navigator');
     this.chapterNavSubjectBadge = document.getElementById('chapter-nav-subject-badge');
     this.chapterNavActiveCrumb = document.getElementById('chapter-nav-active-crumb');
@@ -174,6 +176,7 @@ class StemStudioApp {
       activeTab: 'formulas',
       sidebarCollapsed: false,
       chaptersCollapsed: false,
+      semesterWs26Collapsed: false,
     };
     try {
       const raw = localStorage.getItem(STATE_KEY);
@@ -194,6 +197,7 @@ class StemStudioApp {
         activeTab: VALID_TABS.has(parsed.activeTab) ? parsed.activeTab : fallback.activeTab,
         sidebarCollapsed: Boolean(parsed.sidebarCollapsed),
         chaptersCollapsed: Boolean(parsed.chaptersCollapsed),
+        semesterWs26Collapsed: Boolean(parsed.semesterWs26Collapsed),
       };
       return merged;
     } catch {
@@ -223,6 +227,7 @@ class StemStudioApp {
     this.dataManager.setOnCloudSyncUpdate(() => this.updateCloudStatusDisplay());
     this.bindEvents();
     this.applySidebarState({ notifyResize: false });
+    this.applySemesterWs26State();
     this.applyChapterNavState();
     this.syncStaticI18n();
     this.syncCloudConfigUI();
@@ -316,6 +321,13 @@ class StemStudioApp {
         }
       });
     });
+
+    // Semester accordion (Winter Semester 2026): collapse/expand
+    if (this.btnToggleSemesterWs26) {
+      this.btnToggleSemesterWs26.addEventListener('click', () => {
+        this.setSemesterWs26Collapsed(!this.state.semesterWs26Collapsed);
+      });
+    }
 
     // Subject switcher buttons
     document.querySelectorAll('.subject-btn').forEach((btn) => {
@@ -541,6 +553,21 @@ class StemStudioApp {
     this.state.sidebarCollapsed = Boolean(collapsed);
     this.saveNavState();
     this.applySidebarState({ notifyResize: true });
+  }
+
+  applySemesterWs26State() {
+    if (!this.semesterWs26Group) return;
+    const collapsed = Boolean(this.state.semesterWs26Collapsed);
+    this.semesterWs26Group.classList.toggle('collapsed', collapsed);
+    if (this.btnToggleSemesterWs26) {
+      this.btnToggleSemesterWs26.setAttribute('aria-expanded', String(!collapsed));
+    }
+  }
+
+  setSemesterWs26Collapsed(collapsed) {
+    this.state.semesterWs26Collapsed = Boolean(collapsed);
+    this.saveNavState();
+    this.applySemesterWs26State();
   }
 
   applyChapterNavState() {
